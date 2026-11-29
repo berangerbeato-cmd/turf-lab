@@ -16,9 +16,7 @@ on:
         required: true
 permissions:
   contents: write
-concurrency:
-  group: turf-repository-writer
-  cancel-in-progress: false
+# Each request computes independently. Archive uses optimistic Git push retries.
 jobs:
   predict:
     runs-on: ubuntu-latest
@@ -60,21 +58,74 @@ jobs:
           RACE_MEETING: ${{ inputs.reunion }}
           RACE_NUMBER: ${{ inputs.course }}
         run: python -m scripts.run_prediction_request
-      - name: Preserve snapshot and prediction, including failed collection evidence
+      - name: Package immutable per-run evidence and publish V4 report
         if: always()
         run: |
+          set -e
+          out="$RUNNER_TEMP/turf-prediction"
+          mkdir -p "$out" predictions_operational data/prediction_inputs reports/operational reports/v4
+          git add predictions_operational data/prediction_inputs reports/operational reports/v4
+          for p in data/history_updates evidence/history_updates reports/sg_ev_probability_comparison_v1 reports/sg_ev_probability_comparison_v2; do
+            if [ -d "$p" ]; then git add --all -- "$p"; fi
+          done
+          run_dir="reports/v4_requests/$GITHUB_RUN_ID"
+          mkdir -p "$run_dir"
+          # Only changed shared reports belong to this execution.
+          for f in reports/operational/request_status.json reports/operational/latest*.json reports/v4/latest.json; do
+            if [ -f "$f" ] && ! git diff --cached --quiet -- "$f"; then
+              mkdir -p "$out/shared/$(dirname "$f")" "$run_dir/$(dirname "$f")"
+              cp "$f" "$out/shared/$f"
+              cp "$f" "$run_dir/$f"
+            fi
+          done
+          git add -f "$run_dir"
+          git diff --cached --binary -- . ':(exclude)reports/operational/request_status.json' ':(exclude)reports/operational/latest*.json' ':(exclude)reports/v4/latest.json' > "$out/immutable.patch"
+          if [ -f "$out/shared/reports/v4/latest.json" ]; then cat "$out/shared/reports/v4/latest.json"; fi
+      - name: Upload per-run report independently of main archive
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: turf-v4-result-${{ github.run_id }}
+          path: ${{ runner.temp }}/turf-prediction/
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Archive independently computed evidence without a global calculation lock
+        if: always()
+        run: |
+          set -e
+          out="$RUNNER_TEMP/turf-prediction"
+          test -f "$out/immutable.patch"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          mkdir -p predictions_operational data/prediction_inputs reports/operational reports/v4
-          git add predictions_operational data/prediction_inputs reports/operational reports/v4
-          for p in data/history_updates evidence/history_updates; do if [ -d "$p" ]; then git add --all -- "$p"; fi; done
-          if [ -d reports/sg_ev_probability_comparison_v1 ]; then git add reports/sg_ev_probability_comparison_v1; fi
-          if [ -d reports/sg_ev_probability_comparison_v2 ]; then git add reports/sg_ev_probability_comparison_v2; fi
-          if ! git diff --cached --quiet; then
-            git commit -m 'Archive prospective race snapshot and experimental prediction'
-            for attempt in 1 2 3; do
-              git pull --rebase origin main || exit 1
-              if git push origin HEAD:main; then exit 0; fi
-            done
-            exit 1
-          fi
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            if [ -s "$out/immutable.patch" ]; then
+              git apply --index --3way "$out/immutable.patch" || {
+                echo "Archive conflict; immutable output remains in the per-run artifact"
+                exit 1
+              }
+            fi
+            # Latest is a convenience pointer, never the canonical per-run report.
+            # An older run finishing late cannot replace a newer request.
+            python - <<'PY'
+          import json, os, shutil
+          from pathlib import Path
+          shared=Path(os.environ['RUNNER_TEMP'])/'turf-prediction'/'shared'
+          status=Path('reports/operational/request_status.json')
+          new=shared/status
+          if new.exists():
+              a=json.loads(new.read_text())
+              b=json.loads(status.read_text()) if status.exists() else {}
+              if a.get('started_at','')>=b.get('started_at',''):
+                  for p in shared.rglob('*.json'):
+                      dest=p.relative_to(shared)
+                      dest.parent.mkdir(parents=True,exist_ok=True)
+                      shutil.copyfile(p,dest)
+          PY
+            git add reports/operational reports/v4
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Archive prospective V4 request $GITHUB_RUN_ID"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
