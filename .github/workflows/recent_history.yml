@@ -1,10 +1,8 @@
 name: Refresh full-history daily results
 on:
   schedule:
-    - cron: '0 6 * * *'
-      timezone: Europe/Paris
-    - cron: '30 8,12,18 * * *'
-      timezone: Europe/Paris
+    # UTC, including redundant morning windows (France UTC+1/+2).
+    - cron: '17 3,5,7,9,13,17 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -26,12 +24,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
       - name: Install model dependencies for prospective V4 scores
         run: pip install -r requirements-v5.txt scipy==1.17.0
       - name: Test strict coverage and incremental recovery
         run: python -m unittest discover -s tests -p 'test_history_sync.py'
       - name: Audit all dates and recover missing inputs only
         run: python -m scripts.sync_history --max-requests 800
+      - name: Assert previous-day history is actually usable
+        run: |
+          python - <<'PY'
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+          import json
+          from turf_lab.history_sync import History
+          day=(datetime.now(ZoneInfo('Europe/Paris')).date()-timedelta(days=1)).isoformat()
+          state=History().day(day)
+          report=json.load(open('reports/history_sync/status.json'))
+          if report.get('required_through') != day or state['programme'] is None or (state['expected'] and not state['records']):
+              raise SystemExit('Previous-day history not ready: '+day)
+          print('Previous-day verified history available:',day,len(state['records']))
+          PY
       - name: Score immutable operational forecasts
         if: success() || failure()
         run: python -m scripts.score_operational
@@ -42,7 +56,7 @@ jobs:
       - name: Score originally captured V3+V2 and History Repair+V2 comparison (no ROI)
         if: success() || failure()
         run: python -m scripts.score_value_history_pair
-      - name: Score integrated 43-feature V4 prestart research forecasts
+      - name: Score integrated 47-feature V4 prestart research forecasts
         if: success() || failure()
         run: python -m scripts.score_v4_integrated_prospective
       - name: Preserve checkpoints and diagnostics even on partial results
