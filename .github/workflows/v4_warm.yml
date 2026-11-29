@@ -28,7 +28,7 @@ jobs:
           cache-dependency-path: requirements-v5.txt
       - run: pip install -r requirements-v5.txt scipy==1.17.0
       - name: Validate unchanged cohort and V4 invariants
-        run: python -m unittest tests.test_prospective_ten_daily tests.test_history_repair_prospective tests.test_v4_multifeature_inference tests.test_v4_all_active -v
+        run: python -m unittest tests.test_prospective_ten_daily tests.test_history_repair_prospective tests.test_v4_multifeature_inference tests.test_v4_all_active tests.test_prediction_request_fastpath -v
       - name: Precompute next ten upcoming races outside validation cohort
         run: python -m scripts.capture_history_repair_prospective --warm
       - name: Archive only the isolated warm cache
