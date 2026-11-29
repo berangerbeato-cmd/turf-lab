@@ -137,7 +137,8 @@ def main():
         day,rn,cn=values[0],int(values[1]),int(values[2])
         root=Path('predictions_operational')/day
         cohort=Path('reports/history_repair_shadow_v1/prospective_forecasts')/day/f'R{rn}C{cn}'/'prediction.json'
-        candidates=[cohort]+sorted(root.glob(state['race_id']+'_*/prediction.json'),reverse=True)
+        warm=Path('reports/v4_warm')/day/f'R{rn}C{cn}'/'prediction.json'
+        candidates=[warm,cohort]+sorted(root.glob(state['race_id']+'_*/prediction.json'),reverse=True)
         if data.get('reuse_prestart_evidence'):
             candidates.insert(0,Path(data['reuse_prestart_evidence']))
         fields=('prediction.json','history_repair_shadow_v1_1.json','v4_speed_context.json','v4_aux_context.json','v4_integrated.json')
