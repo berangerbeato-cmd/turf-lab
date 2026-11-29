@@ -8,75 +8,66 @@
   ],
   "recommendation_audit": "reports/value_audit_2026-10-29/RESULTS.md",
   "primary_model": "available_history_v3",
-  "prediction": "predictions_operational/2026-11-22/2026-11-22_R13C4_20261122T122857803491Z/prediction.json",
-  "race_id": "2026-11-22_R13C4",
-  "predicted_at": "2026-11-22T12:30:44.123562+00:00",
+  "prediction": "predictions_operational/2026-11-29/2026-11-29_R13C5_20261129T121347463848Z/prediction.json",
+  "race_id": "2026-11-29_R13C5",
+  "predicted_at": "2026-11-29T12:15:03.813390+00:00",
   "models": {
     "v6": {
       "probabilities": {
-        "1": 0.032796323783175575,
-        "2": 0.04754919695071128,
-        "3": 0.016852171496178653,
-        "4": 0.047737524714301205,
-        "5": 0.020570136506861837,
-        "6": 0.05848369922933697,
-        "7": 0.038531376235897336,
-        "8": 0.2196830127850059,
-        "9": 0.0192407546949317,
-        "10": 0.03982562673354228,
-        "11": 0.05577774058436671,
-        "12": 0.23915819797519525,
-        "13": 0.04299721312522201,
-        "14": 0.09864417525391227,
-        "15": 0.02215284993136102
+        "1": 0.027386566867422052,
+        "2": 0.03777629605256096,
+        "3": 0.025605750893009323,
+        "4": 0.027899488133590725,
+        "5": 0.0628762385458713,
+        "6": 0.0568613259312369,
+        "7": 0.007021610761807359,
+        "8": 0.08494300590037336,
+        "9": 0.045516319542481934,
+        "10": 0.03723860206957673,
+        "11": 0.42451743567319417,
+        "12": 0.1623573596288753
       },
       "role": "benchmark",
       "model_file": "models/demographics_tandem_v6_candidates.json",
       "model_sha256": "fb2aea565cfba45597ec097d4a7906b89ea804f69f88e308e21468fd2948c994",
       "version": "v6@fb2aea565cfb",
-      "calculated_at": "2026-11-22T12:30:44.123562+00:00"
+      "calculated_at": "2026-11-29T12:15:03.813390+00:00"
     },
     "classic_full": {
       "probabilities": {
-        "1": 0.0164051066479905,
-        "2": 0.03954284412458679,
-        "3": 0.010564519047625169,
-        "4": 0.06585227215396783,
-        "5": 0.041490098831237485,
-        "6": 0.06759386192227869,
-        "7": 0.05708648156450737,
-        "8": 0.14769459608969293,
-        "9": 0.017999705864704188,
-        "10": 0.04933268453624659,
-        "11": 0.041851007641922275,
-        "12": 0.274349027707815,
-        "13": 0.041986408136952126,
-        "14": 0.10423129572254422,
-        "15": 0.0240200900079288
+        "1": 0.027406801176402828,
+        "2": 0.04517225134854179,
+        "3": 0.013563647268432306,
+        "4": 0.030916932213145926,
+        "5": 0.07152649834775705,
+        "6": 0.048869812586335104,
+        "7": 0.0032741302770896053,
+        "8": 0.07080068109356374,
+        "9": 0.048187027887082956,
+        "10": 0.035755972878389226,
+        "11": 0.3125982877627133,
+        "12": 0.29192795716054615
       },
       "role": "benchmark",
       "model_file": "models/full_history/classic.json",
       "model_sha256": "1c5e0e8f49001d00511d0f08a3fa7e05392bcfd85716c55534a49ecad57c0580",
       "version": "classic_full@1c5e0e8f4900",
-      "calculated_at": "2026-11-22T12:30:44.123562+00:00"
+      "calculated_at": "2026-11-29T12:15:03.813390+00:00"
     },
     "available_history_v3": {
       "probabilities": {
-        "1": 0.013688139314485225,
-        "2": 0.037795098038897426,
-        "3": 0.0073131529500153015,
-        "4": 0.06460530826366406,
-        "5": 0.03852290905660699,
-        "6": 0.053573768144498705,
-        "7": 0.049112607907417324,
-        "8": 0.15384639929139693,
-        "9": 0.014540245605929269,
-        "10": 0.035624243209430535,
-        "11": 0.038818904363803496,
-        "12": 0.35275261235248573,
-        "13": 0.0386221704479223,
-        "14": 0.07580197357507872,
-        "15": 0.02538246747836798
+        "1": 0.022276826735220023,
+        "2": 0.04533379886581585,
+        "3": 0.012564167070086922,
+        "4": 0.031297982333194384,
+        "5": 0.06536673809243264,
+        "6": 0.04800769194344759,
+        "7": 0.003259606335134916,
+        "8": 0.05791374712523907,
+        "9": 0.05720284432601364,
+        "10": 0.033877413494449705,
+        "11": 0.3337447391877497,
+        "12": 0.2891544444912155
       },
       "temperature": 0.9411457597147692,
       "role": "primary",
@@ -85,65 +76,159 @@
       "model_file": "models/available_history_v3/last5_available_dq20.json",
       "model_sha256": "c6ccc2335485be3753eaccdaad1926d5a34200602255ac0a6cafcc2a07ae4f24",
       "version": "available_history_v3@c6ccc2335485",
-      "calculated_at": "2026-11-22T12:30:44.123562+00:00"
+      "calculated_at": "2026-11-29T12:15:03.813390+00:00"
     }
   },
   "place": {
     "status": "EV placé non calculable",
     "reason": "No evidenced prestart place quote; V6 has no calibrated placement model.",
-    "number": 12,
+    "number": 11,
     "model": "classic_full",
-    "probability": 0.5187463774323605,
+    "probability": 0.5927907965009311,
     "paid_places": 3,
-    "fair_odds": 1.9277243051791533,
+    "fair_odds": 1.6869357721184344,
     "calibration_sha256": "44c17f2b94d39fdd096a0daf8993165d7d3d64117bef43e8f07ad53c54e95cd6",
     "scope": "Exploratory calibrated top selection only; 10-20 starters, no nonrunners; operator must confirm three paid places.",
     "role": "legacy_classic_benchmark_only"
   },
-  "scheduled_start": "2026-11-22T12:35:00+00:00",
-  "history_through": "2026-11-21",
+  "scheduled_start": "2026-11-29T14:15:00+00:00",
+  "history_through": "2026-11-28",
   "individual_history_check": {
     "status": "RESEARCH_HISTORY_WARNING",
     "affected_runners": [
       1,
       2,
-      10,
-      11
+      3,
+      4,
+      5,
+      6,
+      7,
+      12
     ],
     "runners": [
       {
         "number": 1,
-        "name": "LOLLIPOP D'UNEVIE",
+        "name": "KOKIN DE ROUAISSE",
         "status": "MODEL_HISTORY_INCOMPLETE",
-        "snapshot_career_starts": 35,
-        "model_recent_starts": 0,
-        "individual_prior_starts_returned": 30,
+        "snapshot_career_starts": 50,
+        "model_recent_starts": 1,
+        "individual_prior_starts_returned": 45,
         "missing_recent_starts": [
           {
-            "date": "2026-10-18",
-            "venue": "SAUMUR",
-            "racecourse_code": "SMV",
-            "race_number": 4,
-            "race_name": "PRIX DU CREDIT AGRICOLE DE SAUMUR (Gr A)",
+            "date": "2026-11-15",
+            "venue": "PARAY-LE-MONIAL",
+            "racecourse_code": "PAR",
+            "race_number": 8,
+            "race_name": "PRIX ACM HARMONIE CONCEPT",
             "discipline": "ATTELE",
-            "distance_m": 3250,
-            "distance_covered_m": 3250,
+            "distance_m": 2625,
+            "distance_covered_m": 2625,
             "handicap_m": 0,
             "start_type": "NON_PRECISE",
-            "rank": 10,
+            "rank": null,
+            "arrival_status": "DISQUALIFIE_POUR_ALLURE_IRREGULIERE",
+            "disqualified": true,
+            "seconds_per_km": null,
+            "race_time_seconds": null,
+            "driver": "M.D. DELPECH",
+            "trainer": "F. DELPECH",
+            "shoes_raw": "2",
+            "shoes": "DP",
+            "field_size": 13,
+            "purse_eur": 5500,
+            "race_type": null,
+            "turn": "D",
+            "conditions": "PRIX ACM HARMONIE CONCEPT Course 7 Course H AMATEURS 5.500. - Attelé. - 2.625 mètres. 2.475, 1.375, 770, 440, 275, 110, 55.- dont 5.300 alloués par la S.E.T.F. et 200 par les Amateurs. Pour 6 à 9 ans inclus, n'ayant pas gagné 65.000. - Recul de 25 m. à 35.000. En cas d'élimination, les chevaux drivés par des personnes n'ayant pas gagné trois courses seront maintenus partants en priorité.",
+            "track_condition": {
+              "measureTimestamp": 0
+            },
+            "trainer_opinion_raw": 2
+          },
+          {
+            "date": "2026-10-24",
+            "venue": "GRENADE-SUR-G.",
+            "racecourse_code": "GRE",
+            "race_number": 1,
+            "race_name": "PRIX FRANCK ANNE",
+            "discipline": "ATTELE",
+            "distance_m": 2750,
+            "distance_covered_m": 2750,
+            "handicap_m": 0,
+            "start_type": "NON_PRECISE",
+            "rank": 3,
             "arrival_status": "PLACE",
             "disqualified": false,
-            "seconds_per_km": 85.0,
-            "race_time_seconds": 276.0,
-            "driver": "B. GALLON",
-            "trainer": "ST. DESHAYES",
-            "shoes_raw": "3",
-            "shoes": "D4",
-            "field_size": 18,
+            "seconds_per_km": 76.4,
+            "race_time_seconds": 209.0,
+            "driver": "M. CRIADO",
+            "trainer": "F. DELPECH",
+            "shoes_raw": "2",
+            "shoes": "DP",
+            "field_size": 11,
+            "purse_eur": 10000,
+            "race_type": null,
+            "turn": "G",
+            "conditions": "PRIX FRANCK ANNE Race 1 Class R Race \"A RECLAMER\" 10.000. - Harness. - 2.750 metres. 4.500, 2.500, 1.400, 800, 500, 200, 100.- allocated by the S.E.T.F. For horses aged 6, 7 and 8, who have won less than €105.000, to be claimed for €6.000 or €8.000. - 25 meters ahead for horses to be claimed for €6.000.",
+            "track_condition": {
+              "measureTimestamp": 0
+            },
+            "trainer_opinion_raw": 2
+          },
+          {
+            "date": "2026-10-18",
+            "venue": "CASTELSARRASIN",
+            "racecourse_code": "CTS",
+            "race_number": 4,
+            "race_name": "PRIX O CANAL FLEURY",
+            "discipline": "ATTELE",
+            "distance_m": 2375,
+            "distance_covered_m": 2375,
+            "handicap_m": 0,
+            "start_type": "NON_PRECISE",
+            "rank": null,
+            "arrival_status": "DISQUALIFIE_POUR_ALLURE_IRREGULIERE",
+            "disqualified": true,
+            "seconds_per_km": null,
+            "race_time_seconds": null,
+            "driver": "S. BAZIRE",
+            "trainer": "F. DELPECH",
+            "shoes_raw": null,
+            "shoes": null,
+            "field_size": 16,
             "purse_eur": 16000,
             "race_type": "Course F",
-            "turn": "G",
-            "conditions": "PRIX DU CREDIT AGRICOLE DE SAUMUR Race 4 Class F 16.000 - Harness - 3.250 metres. 7.200, 4.000, 2.240, 1.280, 800, 320, 160 allocated by the S.E.T.F. For 5-year-olds who have won less than €40.000 - 25 meters behind for horses who have won more than €19.500",
+            "turn": "D",
+            "conditions": "PRIX O CANAL FLEURY Race 4 Class F 16.000. - Harness, males. - 2.375 metres. 7.200, 4.000, 2.240, 1.280, 800, 320, 160.- allocated by the S.E.T.F. For entire horses and geldings aged 6, who have won less than €78.000. - 25 meters behind for horses who have won more than €37.000.",
+            "track_condition": {
+              "measureTimestamp": 0
+            },
+            "trainer_opinion_raw": 2
+          },
+          {
+            "date": "2026-10-10",
+            "venue": "MONTAUBAN",
+            "racecourse_code": "MON",
+            "race_number": 7,
+            "race_name": "PRIX DES AMATEURS",
+            "discipline": "ATTELE",
+            "distance_m": 2400,
+            "distance_covered_m": 2400,
+            "handicap_m": 0,
+            "start_type": "NON_PRECISE",
+            "rank": 4,
+            "arrival_status": "PLACE",
+            "disqualified": false,
+            "seconds_per_km": 80.0,
+            "race_time_seconds": 192.0,
+            "driver": "M.D. DELPECH",
+            "trainer": "F. DELPECH",
+            "shoes_raw": null,
+            "shoes": null,
+            "field_size": 16,
+            "purse_eur": 5500,
+            "race_type": "Course G",
+            "turn": "D",
+            "conditions": "PRIX DES AMATEURS Race 7 Class G AMATEURS 5.500. - Harness. - 2.400 metres. 2.475, 1.375, 770, 440, 275, 110, 55.- of which 5.300 allocated by the S.E.T.F. and 200 by the Amateurs. For horses aged between 6 and 10 inclusive, who have won less than €82.000. - 25 meters behind for horses who have won more than €39.000. Only persons who have not won this year are admitted to drive.",
             "track_condition": {
               "measureTimestamp": 0
             },
@@ -153,28 +238,20 @@
         "conflicts": [],
         "excluded": [
           {
-            "date": "2026-11-22",
+            "date": "2026-11-29",
             "reason": "target_or_future_day"
           },
           {
-            "date": "2026-09-20",
-            "reason": "unknown_outcome"
-          },
-          {
-            "date": "2026-05-17",
-            "reason": "unknown_outcome"
-          },
-          {
-            "date": "2024-05-09",
+            "date": "2025-09-28",
             "reason": "unknown_outcome"
           }
         ],
         "supplemented_recent_features_for_research": [
           0.0,
-          0.0,
-          0.0,
-          3.58351893845611,
-          0.2
+          0.2,
+          0.4,
+          2.70805020110221,
+          1.0
         ],
         "frozen_features_unchanged": true,
         "recommendations_allowed": false,
@@ -182,37 +259,37 @@
       },
       {
         "number": 2,
-        "name": "LITTLE EXPRESS",
+        "name": "KAREN D'IRAI",
         "status": "MODEL_HISTORY_INCOMPLETE",
-        "snapshot_career_starts": 23,
-        "model_recent_starts": 0,
-        "individual_prior_starts_returned": 21,
+        "snapshot_career_starts": 39,
+        "model_recent_starts": 4,
+        "individual_prior_starts_returned": 38,
         "missing_recent_starts": [
           {
-            "date": "2026-10-11",
-            "venue": "CHALLANS",
-            "racecourse_code": "CHL",
-            "race_number": 4,
-            "race_name": "PRIX HYPER U CHALLANS",
+            "date": "2026-10-31",
+            "venue": "MARSEILLE PONT DE VIVAUX",
+            "racecourse_code": "PON",
+            "race_number": 8,
+            "race_name": "PRIX KOENIGSBERG",
             "discipline": "ATTELE",
-            "distance_m": 2900,
-            "distance_covered_m": 2900,
+            "distance_m": 2650,
+            "distance_covered_m": 2650,
             "handicap_m": 0,
             "start_type": "NON_PRECISE",
-            "rank": 9,
+            "rank": 5,
             "arrival_status": "PLACE",
             "disqualified": false,
-            "seconds_per_km": 77.7,
-            "race_time_seconds": 225.0,
-            "driver": "M. BARRE",
-            "trainer": "F. COMBOT",
+            "seconds_per_km": 77.3,
+            "race_time_seconds": 204.0,
+            "driver": "D. PAULEAU",
+            "trainer": "D. PAULEAU",
             "shoes_raw": "3",
             "shoes": "D4",
-            "field_size": 15,
-            "purse_eur": 19000,
-            "race_type": "Course E",
-            "turn": "D",
-            "conditions": "PRIX HYPER U CHALLANS Race 4 Class E National Race LeTROT Open des Régions - Ouest - 5 years Qualifying race 19.000. - Harness. - 2.900 metres. 8.550, 4.750, 2.660, 1.520, 950, 380, 190.- allocated by the S.E.T.F. For 5 years, who have won less than €82.000. - 25 meters behind for horses who have won more than €41.000.",
+            "field_size": 8,
+            "purse_eur": 6000,
+            "race_type": "Course G",
+            "turn": "G",
+            "conditions": "PRIX KOENIGSBERG Race 8 Class G CHALLENGE UNAT AMATEURS 6.000. - Harness. - 2.650 metres. 2.700, 1.500, 840, 480, 300, 120, 60.- of which 5.800 allocated by the S.E.T.F. and 200 by the Amateurs. For horses aged between 6 and 9 inclusive, who have won less than €75.000. - 25 meters behind for horses who have won more than €38.000. Only drivers who have won at least two races or who have raced at least thirty times are eligible to drive.",
             "track_condition": {
               "measureTimestamp": 0
             },
@@ -222,24 +299,16 @@
         "conflicts": [],
         "excluded": [
           {
-            "date": "2026-11-22",
+            "date": "2026-11-29",
             "reason": "target_or_future_day"
-          },
-          {
-            "date": "2025-06-14",
-            "reason": "unknown_outcome"
-          },
-          {
-            "date": "2025-05-25",
-            "reason": "unknown_outcome"
           }
         ],
         "supplemented_recent_features_for_research": [
           0.0,
+          0.2,
           0.0,
-          0.0,
-          3.7612001156935624,
-          0.2
+          2.0794415416798357,
+          1.0
         ],
         "frozen_features_unchanged": true,
         "recommendations_allowed": false,
@@ -247,76 +316,59 @@
       },
       {
         "number": 3,
-        "name": "LOLITA DU MIREL",
-        "status": "NO_DISCREPANCY_IN_RETURNED_WINDOW",
-        "snapshot_career_starts": 29,
-        "model_recent_starts": 0,
-        "individual_prior_starts_returned": 21,
-        "missing_recent_starts": [],
+        "name": "KITUS DE BERTRANGE",
+        "status": "MODEL_HISTORY_INCOMPLETE",
+        "snapshot_career_starts": 49,
+        "model_recent_starts": 1,
+        "individual_prior_starts_returned": 47,
+        "missing_recent_starts": [
+          {
+            "date": "2026-10-04",
+            "venue": "ARRAS",
+            "racecourse_code": "ARR",
+            "race_number": 8,
+            "race_name": "PRIX TILDA CONSEIL",
+            "discipline": "ATTELE",
+            "distance_m": 2925,
+            "distance_covered_m": 2900,
+            "handicap_m": -25,
+            "start_type": "NON_PRECISE",
+            "rank": null,
+            "arrival_status": "DISQUALIFIE_POUR_ALLURE_IRREGULIERE",
+            "disqualified": true,
+            "seconds_per_km": null,
+            "race_time_seconds": null,
+            "driver": "N. RIZZO",
+            "trainer": "A. LEBOURGEOIS",
+            "shoes_raw": "3",
+            "shoes": "D4",
+            "field_size": 16,
+            "purse_eur": 5500,
+            "race_type": "Course G",
+            "turn": "D",
+            "conditions": "PRIX DE LA BRASSERIE LA RIVIERE Race 6 Class G Challenge UNAT NIDFE - HIPPOMAT Tolteam AMATEURS 5.500. - Harness. - 2.925 metres. 2.475, 1.375, 770, 440, 275, 110, 55.- of which 5.300 allocated by the S.E.T.F. and 200 by the Amateurs. For horses aged 6, 7 and 8, who have won less than €44.000. - 25 meters ahead for horses driven by persons who have not won three races. In case of elimination, the horse driven by its owner will be maintained as a starter in priority.",
+            "track_condition": {
+              "measureTimestamp": 0
+            },
+            "trainer_opinion_raw": 2
+          }
+        ],
         "conflicts": [],
         "excluded": [
           {
-            "date": "2026-11-22",
+            "date": "2026-11-29",
             "reason": "target_or_future_day"
-          }
-        ],
-        "supplemented_recent_features_for_research": [
-          null,
-          null,
-          null,
-          null,
-          0.0
-        ],
-        "frozen_features_unchanged": true,
-        "recommendations_allowed": false,
-        "limits": "Returned history may be truncated. No assertion of complete career. Supplemented features are not fed to frozen model weights."
-      },
-      {
-        "number": 4,
-        "name": "LUEUR D'HAUFOR",
-        "status": "NO_DISCREPANCY_IN_RETURNED_WINDOW",
-        "snapshot_career_starts": 14,
-        "model_recent_starts": 0,
-        "individual_prior_starts_returned": 14,
-        "missing_recent_starts": [],
-        "conflicts": [],
-        "excluded": [
+          },
           {
-            "date": "2026-11-22",
-            "reason": "target_or_future_day"
+            "date": "2026-08-29",
+            "reason": "unknown_outcome"
           }
         ],
         "supplemented_recent_features_for_research": [
-          null,
-          null,
-          null,
-          null,
-          0.0
-        ],
-        "frozen_features_unchanged": true,
-        "recommendations_allowed": false,
-        "limits": "Returned history may be truncated. No assertion of complete career. Supplemented features are not fed to frozen model weights."
-      },
-      {
-        "number": 5,
-        "name": "LADY DE BEYLEV",
-        "status": "NO_DISCREPANCY_IN_RETURNED_WINDOW",
-        "snapshot_career_starts": 35,
-        "model_recent_starts": 2,
-        "individual_prior_starts_returned": 35,
-        "missing_recent_starts": [],
-        "conflicts": [],
-        "excluded": [
-          {
-            "date": "2026-11-22",
-            "reason": "target_or_future_day"
-          }
-        ],
-        "supplemented_recent_features_for_research": [
+          0.0,
           0.0,
           0.5,
-          0.0,
-          3.7612001156935624,
+          2.0794415416798357,
           0.4
         ],
         "frozen_features_unchanged": true,
@@ -324,107 +376,54 @@
         "limits": "Returned history may be truncated. No assertion of complete career. Supplemented features are not fed to frozen model weights."
       },
       {
-        "number": 6,
-        "name": "LOLLIPOP STAR",
-        "status": "NO_DISCREPANCY_IN_RETURNED_WINDOW",
-        "snapshot_career_starts": 19,
-        "model_recent_starts": 1,
-        "individual_prior_starts_returned": 18,
-        "missing_recent_starts": [],
-        "conflicts": [],
-        "excluded": [
+        "number": 4,
+        "name": "KASHMIR'S FELLA",
+        "status": "MODEL_HISTORY_INCOMPLETE",
+        "snapshot_career_starts": 55,
+        "model_recent_starts": 3,
+        "individual_prior_starts_returned": 51,
+        "missing_recent_starts": [
           {
-            "date": "2026-11-22",
-            "reason": "target_or_future_day"
+            "date": "2026-11-01",
+            "venue": "NIMES",
+            "racecourse_code": "NIM",
+            "race_number": 7,
+            "race_name": "PRIX DE LA TOUSSAINT",
+            "discipline": "ATTELE",
+            "distance_m": 2750,
+            "distance_covered_m": 2750,
+            "handicap_m": 0,
+            "start_type": "NON_PRECISE",
+            "rank": 13,
+            "arrival_status": "PLACE",
+            "disqualified": false,
+            "seconds_per_km": 83.3,
+            "race_time_seconds": 229.0,
+            "driver": "N. JULIEN",
+            "trainer": "N. JULIEN",
+            "shoes_raw": "3",
+            "shoes": "D4",
+            "field_size": 15,
+            "purse_eur": 15000,
+            "race_type": "Course G",
+            "turn": "D",
+            "conditions": "PRIX DE LA TOUSSAINT Race 4 Class G 15.000. - Harness. - 2.750 metres. 6.750, 3.750, 2.100, 1.200, 750, 300, 150.- allocated by the S.E.T.F. For horses aged 6, who have won less than €75.000. - 25 meters behind for horses who have won more than €37.500.",
+            "track_condition": {
+              "label": "Bon souple",
+              "measure": "3,4",
+              "measureTimestamp": 1793530800
+            },
+            "trainer_opinion_raw": 2
           }
         ],
-        "supplemented_recent_features_for_research": [
-          0.0,
-          1.0,
-          0.0,
-          3.1354942159291497,
-          0.2
-        ],
-        "frozen_features_unchanged": true,
-        "recommendations_allowed": false,
-        "limits": "Returned history may be truncated. No assertion of complete career. Supplemented features are not fed to frozen model weights."
-      },
-      {
-        "number": 7,
-        "name": "LEWISIA DE LATOM",
-        "status": "NO_DISCREPANCY_IN_RETURNED_WINDOW",
-        "snapshot_career_starts": 21,
-        "model_recent_starts": 1,
-        "individual_prior_starts_returned": 21,
-        "missing_recent_starts": [],
         "conflicts": [],
         "excluded": [
           {
-            "date": "2026-11-22",
-            "reason": "target_or_future_day"
-          }
-        ],
-        "supplemented_recent_features_for_research": [
-          0.0,
-          0.0,
-          0.0,
-          3.091042453358316,
-          0.2
-        ],
-        "frozen_features_unchanged": true,
-        "recommendations_allowed": false,
-        "limits": "Returned history may be truncated. No assertion of complete career. Supplemented features are not fed to frozen model weights."
-      },
-      {
-        "number": 8,
-        "name": "LOLA DE LA DOUCE",
-        "status": "NO_DISCREPANCY_IN_RETURNED_WINDOW",
-        "snapshot_career_starts": 20,
-        "model_recent_starts": 1,
-        "individual_prior_starts_returned": 18,
-        "missing_recent_starts": [],
-        "conflicts": [],
-        "excluded": [
-          {
-            "date": "2026-11-22",
+            "date": "2026-11-29",
             "reason": "target_or_future_day"
           },
           {
-            "date": "2026-03-15",
-            "reason": "unknown_outcome"
-          },
-          {
-            "date": "2025-05-29",
-            "reason": "unknown_outcome"
-          }
-        ],
-        "supplemented_recent_features_for_research": [
-          0.0,
-          0.0,
-          0.0,
-          3.091042453358316,
-          0.2
-        ],
-        "frozen_features_unchanged": true,
-        "recommendations_allowed": false,
-        "limits": "Returned history may be truncated. No assertion of complete career. Supplemented features are not fed to frozen model weights."
-      },
-      {
-        "number": 9,
-        "name": "LAURIANE DU RIED",
-        "status": "NO_DISCREPANCY_IN_RETURNED_WINDOW",
-        "snapshot_career_starts": 54,
-        "model_recent_starts": 2,
-        "individual_prior_starts_returned": 48,
-        "missing_recent_starts": [],
-        "conflicts": [],
-        "excluded": [
-          {
-            "date": "2026-11-22",
-            "reason": "target_or_future_day"
-          },
-          {
-            "date": "2026-07-28",
+            "date": "2026-05-03",
             "reason": "unknown_outcome"
           },
           {
@@ -434,169 +433,9 @@
         ],
         "supplemented_recent_features_for_research": [
           0.0,
-          0.0,
-          0.5,
-          3.367295829986474,
-          0.4
-        ],
-        "frozen_features_unchanged": true,
-        "recommendations_allowed": false,
-        "limits": "Returned history may be truncated. No assertion of complete career. Supplemented features are not fed to frozen model weights."
-      },
-      {
-        "number": 10,
-        "name": "LOVELY FOUTEAU",
-        "status": "MODEL_HISTORY_INCOMPLETE",
-        "snapshot_career_starts": 21,
-        "model_recent_starts": 2,
-        "individual_prior_starts_returned": 19,
-        "missing_recent_starts": [
-          {
-            "date": "2026-10-25",
-            "venue": "MONTAUBAN",
-            "racecourse_code": "MON",
-            "race_number": 4,
-            "race_name": "PRIX DE TOULOUSE",
-            "discipline": "ATTELE",
-            "distance_m": 2400,
-            "distance_covered_m": 2425,
-            "handicap_m": 25,
-            "start_type": "NON_PRECISE",
-            "rank": 8,
-            "arrival_status": "PLACE",
-            "disqualified": false,
-            "seconds_per_km": 79.0,
-            "race_time_seconds": 191.0,
-            "driver": "M.X. CHARLOT",
-            "trainer": "A. DREUX",
-            "shoes_raw": "2",
-            "shoes": "DP",
-            "field_size": 16,
-            "purse_eur": 16500,
-            "race_type": "Course F",
-            "turn": "D",
-            "conditions": "PRIX DE TOULOUSE Race 3 Class F 16.500. - Harness. - 2.400 metres. 7.425, 4.125, 2.310, 1.320, 825, 330, 165.- allocated by the S.E.T.F. For 5 year olds, who have won less than €40.000. - 25 meters behind for horses who have won more than €18.000.",
-            "track_condition": {
-              "measureTimestamp": 0
-            },
-            "trainer_opinion_raw": 1
-          }
-        ],
-        "conflicts": [],
-        "excluded": [
-          {
-            "date": "2026-11-22",
-            "reason": "target_or_future_day"
-          },
-          {
-            "date": "2026-05-03",
-            "reason": "unknown_outcome"
-          },
-          {
-            "date": "2025-07-26",
-            "reason": "unknown_outcome"
-          }
-        ],
-        "supplemented_recent_features_for_research": [
-          0.0,
-          0.3333333333333333,
-          0.0,
-          3.367295829986474,
-          0.6
-        ],
-        "frozen_features_unchanged": true,
-        "recommendations_allowed": false,
-        "limits": "Returned history may be truncated. No assertion of complete career. Supplemented features are not fed to frozen model weights."
-      },
-      {
-        "number": 11,
-        "name": "LILI DU PRESSOIR",
-        "status": "MODEL_HISTORY_INCOMPLETE",
-        "snapshot_career_starts": 42,
-        "model_recent_starts": 2,
-        "individual_prior_starts_returned": 39,
-        "missing_recent_starts": [
-          {
-            "date": "2026-10-11",
-            "venue": "BIHOREL LES ROUEN",
-            "racecourse_code": "BLR",
-            "race_number": 6,
-            "race_name": "PRIX DES AMIS BACQUEVILLAIS (Gr B)",
-            "discipline": "ATTELE",
-            "distance_m": 2500,
-            "distance_covered_m": 2500,
-            "handicap_m": 0,
-            "start_type": "NON_PRECISE",
-            "rank": 1,
-            "arrival_status": "PLACE",
-            "disqualified": false,
-            "seconds_per_km": null,
-            "race_time_seconds": null,
-            "driver": "J.B. LELIEVRE",
-            "trainer": "E. VARIN",
-            "shoes_raw": "3",
-            "shoes": "D4",
-            "field_size": 12,
-            "purse_eur": 15500,
-            "race_type": "Course F",
-            "turn": "D",
-            "conditions": "PRIX P.M.U. SPORTING BAR Race 5 Class F 15.500. - Harness. - 2.500 metres. 6.975, 3.875, 2.170, 1.240, 775, 310, 155.- allocated by the S.E.T.F. For horses aged 5, who have won less than €30.000.",
-            "track_condition": {
-              "measureTimestamp": 0
-            },
-            "trainer_opinion_raw": 2
-          },
-          {
-            "date": "2026-09-27",
-            "venue": "EVREUX",
-            "racecourse_code": "EVX",
-            "race_number": 6,
-            "race_name": "PX CONSEIL DEPARTEMENTAL DE L'EURE(Gr B)",
-            "discipline": "ATTELE",
-            "distance_m": 2725,
-            "distance_covered_m": 2750,
-            "handicap_m": 25,
-            "start_type": "NON_PRECISE",
-            "rank": 10,
-            "arrival_status": "PLACE",
-            "disqualified": false,
-            "seconds_per_km": null,
-            "race_time_seconds": null,
-            "driver": "FRANCOIS LECATHELINAIS",
-            "trainer": "E. VARIN",
-            "shoes_raw": "3",
-            "shoes": "D4",
-            "field_size": 12,
-            "purse_eur": 14500,
-            "race_type": "Course F",
-            "turn": "D",
-            "conditions": "PRIX D'EVREUX PORTES DE NORMANDIE Race 5 Race F APPRENTICES - LADS-JOCKEYS 14.500. - Harness. - 2.725 metres. 6.525, 3.625, 2.030, 1.160, 725, 290, 145.- allocated by the S.E.T.F. For 5 year olds, who have won less than €39.000. - 25 meters behind for horses who have won more than €19.500.",
-            "track_condition": {
-              "measureTimestamp": 0
-            },
-            "trainer_opinion_raw": 2
-          }
-        ],
-        "conflicts": [],
-        "excluded": [
-          {
-            "date": "2026-11-22",
-            "reason": "target_or_future_day"
-          },
-          {
-            "date": "2025-05-25",
-            "reason": "unknown_outcome"
-          },
-          {
-            "date": "2025-04-21",
-            "reason": "unknown_outcome"
-          }
-        ],
-        "supplemented_recent_features_for_research": [
           0.25,
           0.25,
-          0.0,
-          2.5649493574615367,
+          2.0794415416798357,
           0.8
         ],
         "frozen_features_unchanged": true,
@@ -604,77 +443,60 @@
         "limits": "Returned history may be truncated. No assertion of complete career. Supplemented features are not fed to frozen model weights."
       },
       {
-        "number": 12,
-        "name": "LILI MARLEEN",
-        "status": "NO_DISCREPANCY_IN_RETURNED_WINDOW",
-        "snapshot_career_starts": 7,
+        "number": 5,
+        "name": "KENAVO FAVORI",
+        "status": "MODEL_HISTORY_INCOMPLETE",
+        "snapshot_career_starts": 44,
         "model_recent_starts": 1,
-        "individual_prior_starts_returned": 7,
-        "missing_recent_starts": [],
+        "individual_prior_starts_returned": 40,
+        "missing_recent_starts": [
+          {
+            "date": "2026-10-25",
+            "venue": "MONTAUBAN",
+            "racecourse_code": "MON",
+            "race_number": 5,
+            "race_name": "PRIX DES AMATEURS",
+            "discipline": "ATTELE",
+            "distance_m": 2425,
+            "distance_covered_m": 2425,
+            "handicap_m": 0,
+            "start_type": "NON_PRECISE",
+            "rank": 8,
+            "arrival_status": "PLACE",
+            "disqualified": false,
+            "seconds_per_km": 80.2,
+            "race_time_seconds": 194.0,
+            "driver": "H.C. BAKKER",
+            "trainer": "Y. HAMON",
+            "shoes_raw": null,
+            "shoes": null,
+            "field_size": 16,
+            "purse_eur": 5500,
+            "race_type": "Course G",
+            "turn": "D",
+            "conditions": "PRIX DES AMATEURS Race 4 Class G AMATEURS 5.500. - Harness. - 2.425 metres. 2.475, 1.375, 770, 440, 275, 110, 55.- of which 5.300 allocated by the S.E.T.F. and 200 by the Amateurs. For horses aged 6, 7 and 8, who have won less than €58.000. - 25 meters ahead for horses driven by people who have not won three races. In case of elimination, the horse driven by its owner will be maintained as a starter in priority.",
+            "track_condition": {
+              "measureTimestamp": 0
+            },
+            "trainer_opinion_raw": 3
+          }
+        ],
         "conflicts": [],
         "excluded": [
           {
-            "date": "2026-11-22",
+            "date": "2026-11-29",
             "reason": "target_or_future_day"
+          },
+          {
+            "date": "2025-05-25",
+            "reason": "unknown_outcome"
           }
         ],
         "supplemented_recent_features_for_research": [
           0.0,
-          1.0,
-          0.0,
-          3.367295829986474,
-          0.2
-        ],
-        "frozen_features_unchanged": true,
-        "recommendations_allowed": false,
-        "limits": "Returned history may be truncated. No assertion of complete career. Supplemented features are not fed to frozen model weights."
-      },
-      {
-        "number": 13,
-        "name": "LAURENTINA TURGOT",
-        "status": "NO_DISCREPANCY_IN_RETURNED_WINDOW",
-        "snapshot_career_starts": 26,
-        "model_recent_starts": 1,
-        "individual_prior_starts_returned": 23,
-        "missing_recent_starts": [],
-        "conflicts": [],
-        "excluded": [
-          {
-            "date": "2026-11-22",
-            "reason": "target_or_future_day"
-          }
-        ],
-        "supplemented_recent_features_for_research": [
           0.0,
           0.0,
-          0.0,
-          2.833213344056216,
-          0.2
-        ],
-        "frozen_features_unchanged": true,
-        "recommendations_allowed": false,
-        "limits": "Returned history may be truncated. No assertion of complete career. Supplemented features are not fed to frozen model weights."
-      },
-      {
-        "number": 14,
-        "name": "LADY SLAVE TEK",
-        "status": "NO_DISCREPANCY_IN_RETURNED_WINDOW",
-        "snapshot_career_starts": 26,
-        "model_recent_starts": 2,
-        "individual_prior_starts_returned": 26,
-        "missing_recent_starts": [],
-        "conflicts": [],
-        "excluded": [
-          {
-            "date": "2026-11-22",
-            "reason": "target_or_future_day"
-          }
-        ],
-        "supplemented_recent_features_for_research": [
-          0.5,
-          1.0,
-          0.0,
-          3.367295829986474,
+          2.639057329615259,
           0.4
         ],
         "frozen_features_unchanged": true,
@@ -682,17 +504,229 @@
         "limits": "Returned history may be truncated. No assertion of complete career. Supplemented features are not fed to frozen model weights."
       },
       {
-        "number": 15,
-        "name": "LITTLESNABE",
-        "status": "NO_DISCREPANCY_IN_RETURNED_WINDOW",
-        "snapshot_career_starts": 25,
-        "model_recent_starts": 0,
+        "number": 6,
+        "name": "JOIE DE RENKA",
+        "status": "MODEL_HISTORY_INCOMPLETE",
+        "snapshot_career_starts": 29,
+        "model_recent_starts": 1,
         "individual_prior_starts_returned": 24,
+        "missing_recent_starts": [
+          {
+            "date": "2026-10-04",
+            "venue": "NIMES",
+            "racecourse_code": "NIM",
+            "race_number": 10,
+            "race_name": "PRIX ICI GARD LOZERE",
+            "discipline": "ATTELE",
+            "distance_m": 2750,
+            "distance_covered_m": 2750,
+            "handicap_m": 0,
+            "start_type": "NON_PRECISE",
+            "rank": 9,
+            "arrival_status": "PLACE",
+            "disqualified": false,
+            "seconds_per_km": 86.8,
+            "race_time_seconds": 238.0,
+            "driver": "A. ROMAN",
+            "trainer": "A. TOMASELLI",
+            "shoes_raw": "3",
+            "shoes": "D4",
+            "field_size": 11,
+            "purse_eur": 5500,
+            "race_type": "Course G",
+            "turn": "D",
+            "conditions": "PRIX ICI GARD LOZERE Race 5 Class G AMATEURS 5.500. - Harness. - 2.750 metres. 2.475, 1.375, 770, 440, 275, 110, 55.- of which 5.300 allocated by the S.E.T.F. and 200 by the Amateurs. For horses aged between 6 and 9 inclusive, who have won less than €82.000. - 25 meters behind for horses who have won more than €40.000. In case of elimination, the horse driven by its owner will be maintained as a starter in priority.",
+            "track_condition": {
+              "measureTimestamp": 0
+            },
+            "trainer_opinion_raw": 2
+          }
+        ],
+        "conflicts": [],
+        "excluded": [
+          {
+            "date": "2026-11-29",
+            "reason": "target_or_future_day"
+          },
+          {
+            "date": "2024-08-05",
+            "reason": "unknown_outcome"
+          },
+          {
+            "date": "2023-06-17",
+            "reason": "unknown_outcome"
+          }
+        ],
+        "supplemented_recent_features_for_research": [
+          0.0,
+          0.0,
+          0.0,
+          2.0794415416798357,
+          0.4
+        ],
+        "frozen_features_unchanged": true,
+        "recommendations_allowed": false,
+        "limits": "Returned history may be truncated. No assertion of complete career. Supplemented features are not fed to frozen model weights."
+      },
+      {
+        "number": 7,
+        "name": "IDAHODARCHE",
+        "status": "MODEL_HISTORY_INCOMPLETE",
+        "snapshot_career_starts": 85,
+        "model_recent_starts": 2,
+        "individual_prior_starts_returned": 85,
+        "missing_recent_starts": [
+          {
+            "date": "2026-10-31",
+            "venue": "MARSEILLE PONT DE VIVAUX",
+            "racecourse_code": "PON",
+            "race_number": 8,
+            "race_name": "PRIX KOENIGSBERG",
+            "discipline": "ATTELE",
+            "distance_m": 2650,
+            "distance_covered_m": 2650,
+            "handicap_m": 0,
+            "start_type": "NON_PRECISE",
+            "rank": 6,
+            "arrival_status": "PLACE",
+            "disqualified": false,
+            "seconds_per_km": 77.4,
+            "race_time_seconds": 205.0,
+            "driver": "L. LIGOT",
+            "trainer": "G. CAPORGNO",
+            "shoes_raw": null,
+            "shoes": null,
+            "field_size": 8,
+            "purse_eur": 6000,
+            "race_type": "Course G",
+            "turn": "G",
+            "conditions": "PRIX KOENIGSBERG Race 8 Class G CHALLENGE UNAT AMATEURS 6.000. - Harness. - 2.650 metres. 2.700, 1.500, 840, 480, 300, 120, 60.- of which 5.800 allocated by the S.E.T.F. and 200 by the Amateurs. For horses aged between 6 and 9 inclusive, who have won less than €75.000. - 25 meters behind for horses who have won more than €38.000. Only drivers who have won at least two races or who have raced at least thirty times are eligible to drive.",
+            "track_condition": {
+              "measureTimestamp": 0
+            },
+            "trainer_opinion_raw": 2
+          },
+          {
+            "date": "2026-10-04",
+            "venue": "NIMES",
+            "racecourse_code": "NIM",
+            "race_number": 10,
+            "race_name": "PRIX ICI GARD LOZERE",
+            "discipline": "ATTELE",
+            "distance_m": 2750,
+            "distance_covered_m": 2750,
+            "handicap_m": 0,
+            "start_type": "NON_PRECISE",
+            "rank": 7,
+            "arrival_status": "PLACE",
+            "disqualified": false,
+            "seconds_per_km": 80.8,
+            "race_time_seconds": 222.0,
+            "driver": "G. CAPORGNO",
+            "trainer": "G. CAPORGNO",
+            "shoes_raw": null,
+            "shoes": null,
+            "field_size": 11,
+            "purse_eur": 5500,
+            "race_type": "Course G",
+            "turn": "D",
+            "conditions": "PRIX ICI GARD LOZERE Race 5 Class G AMATEURS 5.500. - Harness. - 2.750 metres. 2.475, 1.375, 770, 440, 275, 110, 55.- of which 5.300 allocated by the S.E.T.F. and 200 by the Amateurs. For horses aged between 6 and 9 inclusive, who have won less than €82.000. - 25 meters behind for horses who have won more than €40.000. In case of elimination, the horse driven by its owner will be maintained as a starter in priority.",
+            "track_condition": {
+              "measureTimestamp": 0
+            },
+            "trainer_opinion_raw": 2
+          }
+        ],
+        "conflicts": [],
+        "excluded": [
+          {
+            "date": "2026-11-29",
+            "reason": "target_or_future_day"
+          }
+        ],
+        "supplemented_recent_features_for_research": [
+          0.0,
+          0.0,
+          0.0,
+          2.0794415416798357,
+          0.8
+        ],
+        "frozen_features_unchanged": true,
+        "recommendations_allowed": false,
+        "limits": "Returned history may be truncated. No assertion of complete career. Supplemented features are not fed to frozen model weights."
+      },
+      {
+        "number": 8,
+        "name": "JEZABEL DE BEYLEV",
+        "status": "NO_DISCREPANCY_IN_RETURNED_WINDOW",
+        "snapshot_career_starts": 63,
+        "model_recent_starts": 1,
+        "individual_prior_starts_returned": 54,
         "missing_recent_starts": [],
         "conflicts": [],
         "excluded": [
           {
-            "date": "2026-11-22",
+            "date": "2026-11-29",
+            "reason": "target_or_future_day"
+          },
+          {
+            "date": "2022-05-15",
+            "reason": "unknown_outcome"
+          }
+        ],
+        "supplemented_recent_features_for_research": [
+          0.0,
+          0.0,
+          0.0,
+          4.04305126783455,
+          0.2
+        ],
+        "frozen_features_unchanged": true,
+        "recommendations_allowed": false,
+        "limits": "Returned history may be truncated. No assertion of complete career. Supplemented features are not fed to frozen model weights."
+      },
+      {
+        "number": 9,
+        "name": "JORDANA",
+        "status": "NO_DISCREPANCY_IN_RETURNED_WINDOW",
+        "snapshot_career_starts": 72,
+        "model_recent_starts": 3,
+        "individual_prior_starts_returned": 70,
+        "missing_recent_starts": [],
+        "conflicts": [],
+        "excluded": [
+          {
+            "date": "2026-11-29",
+            "reason": "target_or_future_day"
+          },
+          {
+            "date": "2023-04-24",
+            "reason": "unknown_outcome"
+          }
+        ],
+        "supplemented_recent_features_for_research": [
+          0.0,
+          0.6666666666666666,
+          0.0,
+          2.0794415416798357,
+          0.6
+        ],
+        "frozen_features_unchanged": true,
+        "recommendations_allowed": false,
+        "limits": "Returned history may be truncated. No assertion of complete career. Supplemented features are not fed to frozen model weights."
+      },
+      {
+        "number": 10,
+        "name": "KINOS DE CRENNES",
+        "status": "NO_DISCREPANCY_IN_RETURNED_WINDOW",
+        "snapshot_career_starts": 54,
+        "model_recent_starts": 0,
+        "individual_prior_starts_returned": 50,
+        "missing_recent_starts": [],
+        "conflicts": [],
+        "excluded": [
+          {
+            "date": "2026-11-29",
             "reason": "target_or_future_day"
           },
           {
@@ -700,7 +734,15 @@
             "reason": "unknown_outcome"
           },
           {
-            "date": "2026-03-14",
+            "date": "2026-03-15",
+            "reason": "unknown_outcome"
+          },
+          {
+            "date": "2024-10-20",
+            "reason": "unknown_outcome"
+          },
+          {
+            "date": "2023-05-18",
             "reason": "unknown_outcome"
           }
         ],
@@ -714,9 +756,104 @@
         "frozen_features_unchanged": true,
         "recommendations_allowed": false,
         "limits": "Returned history may be truncated. No assertion of complete career. Supplemented features are not fed to frozen model weights."
+      },
+      {
+        "number": 11,
+        "name": "KID BLACK",
+        "status": "NO_DISCREPANCY_IN_RETURNED_WINDOW",
+        "snapshot_career_starts": 39,
+        "model_recent_starts": 2,
+        "individual_prior_starts_returned": 39,
+        "missing_recent_starts": [],
+        "conflicts": [],
+        "excluded": [
+          {
+            "date": "2026-11-29",
+            "reason": "target_or_future_day"
+          }
+        ],
+        "supplemented_recent_features_for_research": [
+          0.5,
+          1.0,
+          0.0,
+          3.091042453358316,
+          0.4
+        ],
+        "frozen_features_unchanged": true,
+        "recommendations_allowed": false,
+        "limits": "Returned history may be truncated. No assertion of complete career. Supplemented features are not fed to frozen model weights."
+      },
+      {
+        "number": 12,
+        "name": "HARDI",
+        "status": "MODEL_HISTORY_INCOMPLETE",
+        "snapshot_career_starts": 109,
+        "model_recent_starts": 3,
+        "individual_prior_starts_returned": 106,
+        "missing_recent_starts": [
+          {
+            "date": "2026-10-25",
+            "venue": "MONTAUBAN",
+            "racecourse_code": "MON",
+            "race_number": 8,
+            "race_name": "PRIX DE GRENADE SUR GARONNE",
+            "discipline": "ATTELE",
+            "distance_m": 2400,
+            "distance_covered_m": 2425,
+            "handicap_m": 25,
+            "start_type": "NON_PRECISE",
+            "rank": 11,
+            "arrival_status": "PLACE",
+            "disqualified": false,
+            "seconds_per_km": 79.5,
+            "race_time_seconds": 192.0,
+            "driver": "R. FARRUGIA",
+            "trainer": "H. BEAUMONT",
+            "shoes_raw": null,
+            "shoes": null,
+            "field_size": 16,
+            "purse_eur": 5500,
+            "race_type": "Course G",
+            "turn": "D",
+            "conditions": "PRIX DE GRENADE SUR GARONNE Race 7 Class G AMATEURS 5.500. - Harness. - 2.400 metres. 2.475, 1.375, 770, 440, 275, 110, 55.- of which 5.300 allocated by the S.E.T.F. and 200 by the Amateurs. For horses aged between 7 and 10 inclusive, who have won less than €95.000. - 25 meters behind for horses who have won more than €47.000. In case of elimination, the horse driven by its owner will be maintained as a starter in priority.",
+            "track_condition": {
+              "measureTimestamp": 0
+            },
+            "trainer_opinion_raw": 2
+          }
+        ],
+        "conflicts": [],
+        "excluded": [
+          {
+            "date": "2026-11-29",
+            "reason": "target_or_future_day"
+          },
+          {
+            "date": "2026-06-21",
+            "reason": "unknown_outcome"
+          },
+          {
+            "date": "2020-07-15",
+            "reason": "unknown_outcome"
+          },
+          {
+            "date": "2019-11-11",
+            "reason": "unknown_outcome"
+          }
+        ],
+        "supplemented_recent_features_for_research": [
+          0.5,
+          0.5,
+          0.0,
+          2.0794415416798357,
+          0.8
+        ],
+        "frozen_features_unchanged": true,
+        "recommendations_allowed": false,
+        "limits": "Returned history may be truncated. No assertion of complete career. Supplemented features are not fed to frozen model weights."
       }
     ],
-    "evidence_manifest": "predictions_operational/2026-11-22/2026-11-22_R13C4_20261122T122857803491Z/individual_history_evidence/manifest.json",
+    "evidence_manifest": "predictions_operational/2026-11-29/2026-11-29_R13C5_20261129T121347463848Z/individual_history_evidence/manifest.json",
     "market_independent": true,
     "frozen_features_changed": false,
     "recommendations_allowed": false
@@ -724,79 +861,64 @@
   "runners": [
     {
       "number": 1,
-      "name": "LOLLIPOP D'UNEVIE",
+      "name": "KOKIN DE ROUAISSE",
       "status": "PARTANT"
     },
     {
       "number": 2,
-      "name": "LITTLE EXPRESS",
+      "name": "KAREN D'IRAI",
       "status": "PARTANT"
     },
     {
       "number": 3,
-      "name": "LOLITA DU MIREL",
+      "name": "KITUS DE BERTRANGE",
       "status": "PARTANT"
     },
     {
       "number": 4,
-      "name": "LUEUR D'HAUFOR",
+      "name": "KASHMIR'S FELLA",
       "status": "PARTANT"
     },
     {
       "number": 5,
-      "name": "LADY DE BEYLEV",
+      "name": "KENAVO FAVORI",
       "status": "PARTANT"
     },
     {
       "number": 6,
-      "name": "LOLLIPOP STAR",
+      "name": "JOIE DE RENKA",
       "status": "PARTANT"
     },
     {
       "number": 7,
-      "name": "LEWISIA DE LATOM",
+      "name": "IDAHODARCHE",
       "status": "PARTANT"
     },
     {
       "number": 8,
-      "name": "LOLA DE LA DOUCE",
+      "name": "JEZABEL DE BEYLEV",
       "status": "PARTANT"
     },
     {
       "number": 9,
-      "name": "LAURIANE DU RIED",
+      "name": "JORDANA",
       "status": "PARTANT"
     },
     {
       "number": 10,
-      "name": "LOVELY FOUTEAU",
+      "name": "KINOS DE CRENNES",
       "status": "PARTANT"
     },
     {
       "number": 11,
-      "name": "LILI DU PRESSOIR",
+      "name": "KID BLACK",
       "status": "PARTANT"
     },
     {
       "number": 12,
-      "name": "LILI MARLEEN",
-      "status": "PARTANT"
-    },
-    {
-      "number": 13,
-      "name": "LAURENTINA TURGOT",
-      "status": "PARTANT"
-    },
-    {
-      "number": 14,
-      "name": "LADY SLAVE TEK",
-      "status": "PARTANT"
-    },
-    {
-      "number": 15,
-      "name": "LITTLESNABE",
+      "name": "HARDI",
       "status": "PARTANT"
     }
   ],
-  "request_id": "chat-20261122-r13c4-vire-zeturf-r10c4"
+  "request_id": "chat-20261129-r13c5-zeturf-1310"
 }
