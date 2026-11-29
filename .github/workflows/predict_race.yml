@@ -34,6 +34,11 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-v5.txt
       - run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Pin the request from the triggering commit
+        if: github.event_name == 'push'
+        run: |
+          git show "$GITHUB_SHA:config/prediction_request.json" > "$RUNNER_TEMP/turf_request.json"
+          echo "RACE_REQUEST_FILE=$RUNNER_TEMP/turf_request.json" >> "$GITHUB_ENV"
       - name: Repair yesterday's history if prediction readiness is blocked
         id: prior_day
         run: |
