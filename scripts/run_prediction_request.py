@@ -41,6 +41,9 @@ def main():
            'started_at':datetime.now(timezone.utc).isoformat(),'status':'RUNNING',
            'github_run_id':os.getenv('GITHUB_RUN_ID')}
     dump('reports/operational/request_status.json',state)
+    dump('reports/v4/latest.json',{'version':'turf_lab_v4_fully_integrated_1',
+        'race_id':state['race_id'],'request_id':state['request_id'],'status':'RUNNING',
+        'decision':'NO BET','recommendations_allowed':False})
     if not explicit and data.get('reuse_prestart_evidence'):
         # Reuse immutable fresh prestart evidence; skip stale quote board entirely.
         # No second PMU fetch and no retrospective reconstruction of the runners.
@@ -83,7 +86,12 @@ def main():
         record_history_repair_shadow(path, state)
         if data.get('quotes'):
             from turf_lab.operational_quotes import compare
-            result=compare(json.loads(path.read_text()),data['quotes'])
+            try:
+                result=compare(json.loads(path.read_text()),data['quotes'])
+            except (ValueError,KeyError,TypeError) as error:
+                state['quotes_reason']=str(error)
+                data.pop('quotes',None)
+        if data.get('quotes'):
             dump(path.parent/'quotes.json',data['quotes'])
             dump(path.parent/'comparison.json',result)
             # Optional, isolated comparison: same frozen V2 weights applied to
@@ -141,8 +149,17 @@ def main():
             prices_file = path.parent/'quotes.json'
             if not prices_file.exists():
                 prices_file = None
+            if prices_file is not None:
+                from turf_lab.v4_full_inference import verified_board
+                try:
+                    now=datetime.now(timezone.utc)
+                    _,quote_status=verified_board(json.loads(path.read_text()),data['quotes'],now,now)
+                    if quote_status!='PRESTART': raise ValueError('Quotes no longer fresh')
+                except ValueError as error:
+                    state['quotes_reason']=str(error)
+                    prices_file=None
             v4 = record_v4(path,repair_file,speed_file,aux_file,prices_file)
-            dump('reports/v4/latest.json',v4)
+            dump('reports/v4/latest.json',dict(v4,request_id=state['request_id']))
             state['v4_status'] = v4['status']
             state['v4_report'] = str(path.parent/'v4_integrated.json')
         except (ValueError,TypeError,KeyError,OSError,RuntimeError) as error:
@@ -152,11 +169,16 @@ def main():
                 'race_id':state['race_id'],'status':'BLOCKED_NO_BET',
                 'recommendations_allowed':False,'decision':'NO BET',
                 'reason':str(error),'single_public_response':True})
-        state.update(status='SUCCESS',prediction=str(path),quotes_compared=bool(data.get('quotes')))
+            raise RuntimeError('V4 blocked: '+str(error)) from error
+        state.update(status='SUCCESS',prediction=str(path),quotes_compared=prices_file is not None)
         latest=json.loads(Path('reports/operational/latest.json').read_text())
         dump('reports/operational/latest.json',dict(latest,request_id=state['request_id']))
     except Exception as error:
-        state.update(status='FAILED',error=str(error));raise
+        state.update(status='FAILED',error=str(error))
+        dump('reports/v4/latest.json',{'version':'turf_lab_v4_fully_integrated_1',
+            'race_id':state['race_id'],'request_id':state['request_id'],'status':'BLOCKED_NO_BET',
+            'recommendations_allowed':False,'decision':'NO BET','reason':str(error)})
+        raise
     finally:
         state['completed_at']=datetime.now(timezone.utc).isoformat()
         dump('reports/operational/request_status.json',state)
