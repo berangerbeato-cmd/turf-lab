@@ -30,6 +30,19 @@ def record_history_repair_shadow(prediction_path, state):
         state['history_repair_shadow_reason'] = type(error).__name__ + ': ' + str(error)
 
 
+def same_live_inputs(old,fresh):
+    """Reuse only when race, active field and model-relevant attributes match."""
+    from turf_lab.month_history import identity
+    def key(p):
+        return (p['numPmu'],identity(p),p['statut'],p.get('driver'),p.get('entraineur'),
+                p.get('deferre'),p.get('age'),p.get('sexe'),p.get('handicapDistance'),
+                p.get('musique'),p.get('gainsParticipant'),p.get('placeCorde'),
+                p.get('indicateurInedit'),p.get('nombreCourses'),p.get('nombreVictoires'))
+    return (all(old.get(k)==fresh.get(k) for k in ('race_id','venue','start_type','distance_m','scheduled_start_ms'))
+            and old.get('course',{}).get('conditions')==fresh.get('course',{}).get('conditions')
+            and sorted(map(key,old['participants']))==sorted(map(key,fresh['participants'])))
+
+
 def main():
     values=[os.environ.get(k,'') for k in ('RACE_DATE','RACE_MEETING','RACE_NUMBER')]
     if any(values) and not all(values):raise ValueError('All three explicit inputs required')
@@ -44,32 +57,70 @@ def main():
     dump('reports/v4/latest.json',{'version':'turf_lab_v4_fully_integrated_1',
         'race_id':state['race_id'],'request_id':state['request_id'],'status':'RUNNING',
         'decision':'NO BET','recommendations_allowed':False})
-    if not explicit and data.get('reuse_prestart_evidence'):
-        # Reuse immutable fresh prestart evidence; skip stale quote board entirely.
-        # No second PMU fetch and no retrospective reconstruction of the runners.
-        original_path = Path(data['reuse_prestart_evidence'])
-        original = json.loads(original_path.read_text())
-        if original['race_id'] != state['race_id']:
-            raise ValueError('Reused V4 evidence has a different race identity')
-        if datetime.now(timezone.utc) >= datetime.fromisoformat(original['scheduled_start']):
-            raise ValueError('Reused V4 evidence already passed race start')
-        from turf_lab.v4_multifeature_inference import record as record_v4
-        base = original_path.parent
-        try:
-            v4 = record_v4(original_path, base/'history_repair_shadow_v1_1.json',
-                           base/'v4_speed_context.json', base/'v4_aux_context.json',
-                           quotes_file=None)
-            dump('reports/v4/latest.json', v4)
-            state.update(status='SUCCESS',v4_status=v4['status'],
-                         v4_report=str(base/'v4_integrated.json'),
-                         reused_prestart_evidence=True,quotes_compared=False)
-        except Exception as error:
-            state.update(status='FAILED',error=type(error).__name__+': '+str(error))
-            raise
-        finally:
+    try:
+        # Use already calculated V4 inputs if the exact race and live runner
+        # attributes still match. Write a new report, never rewrite the cohort.
+        from turf_lab.evidence import EvidenceStore, races
+        from scripts.shadow_connections import live_record
+        from turf_lab.month_history import identity
+        day,rn,cn=values[0],int(values[1]),int(values[2])
+        root=Path('predictions_operational')/day
+        cohort=Path('reports/history_repair_shadow_v1/prospective_forecasts')/day/f'R{rn}C{cn}'/'prediction.json'
+        candidates=[cohort]+sorted(root.glob(state['race_id']+'_*/prediction.json'),reverse=True)
+        if data.get('reuse_prestart_evidence'):
+            candidates.insert(0,Path(data['reuse_prestart_evidence']))
+        fields=('prediction.json','history_repair_shadow_v1_1.json','v4_speed_context.json','v4_aux_context.json','v4_integrated.json')
+        for original_path in dict.fromkeys(candidates):
+            base=original_path.parent
+            if not all((base/f).is_file() for f in fields):
+                continue
+            original=json.loads(original_path.read_text())
+            prior=json.loads((base/'v4_integrated.json').read_text())
+            if (original['race_id']!=state['race_id'] or prior.get('race_id')!=state['race_id']
+                    or prior.get('version')!='turf_lab_v4_fully_integrated_1'
+                    or prior.get('freshness')!='PRESTART_RESEARCH'
+                    or datetime.now(timezone.utc)>=datetime.fromisoformat(original['scheduled_start'])):
+                continue
+            request_dir=root/(state['race_id']+'_reuse_'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'))
+            store=EvidenceStore(request_dir/'evidence',max_requests=2)
+            programme=store.programme(day)
+            if not programme: raise ValueError('No fresh programme for reuse')
+            matches=[(m,c) for m,c in races(programme) if m['numOfficiel']==rn and c['numOrdre']==cn]
+            if len(matches)!=1: raise ValueError('Race not found for reuse')
+            m,c=matches[0]
+            raw=store.race(day,rn,cn,'participants')
+            fresh=live_record(day,m,c,(raw or {}).get('participants'),datetime.now(timezone.utc))
+            old=original['target_snapshot']
+            if not same_live_inputs(old,fresh):
+                state['reuse_reason']='LIVE_FIELD_CHANGED'
+                break
+            dump(request_dir/'live_recheck.json',fresh)
+            from turf_lab.v4_multifeature_inference import record as record_v4
+            prices=None
+            if data.get('quotes'):
+                prices=request_dir/'quotes.json'
+                dump(prices,data['quotes'])
+                from turf_lab.v4_full_inference import verified_board
+                try:
+                    now=datetime.now(timezone.utc)
+                    _,quote_status=verified_board(original,data['quotes'],now,now)
+                    if quote_status!='PRESTART': raise ValueError('Quotes no longer fresh')
+                except ValueError as error:
+                    state['quotes_reason']=str(error)
+                    prices=None
+            out=request_dir/'v4_integrated.json'
+            v4=record_v4(original_path,base/'history_repair_shadow_v1_1.json',
+                         base/'v4_speed_context.json',base/'v4_aux_context.json',
+                         quotes_file=prices,output=out)
+            dump('reports/v4/latest.json',dict(v4,request_id=state['request_id']))
+            state.update(status='SUCCESS',v4_status=v4['status'],v4_report=str(out),
+                         reused_prestart_evidence=True,quotes_compared=prices is not None)
             state['completed_at']=datetime.now(timezone.utc).isoformat()
             dump('reports/operational/request_status.json',state)
-        return
+            return
+    except (ValueError,TypeError,KeyError,OSError,RuntimeError) as error:
+        # Fresh full inference is still subject to all frozen gates.
+        state['reuse_reason']=type(error).__name__+': '+str(error)
     try:
         from scripts.predict_operational import run
         path=run(values[0],int(values[1]),int(values[2]))
