@@ -6,7 +6,7 @@ from datetime import datetime,timezone
 from pathlib import Path
 from unittest.mock import patch
 
-from turf_lab.v4_full_inference import load, run, repaired_frame
+from turf_lab.v4_full_inference import load, run, repaired_frame, verified_board
 
 ROOT=Path("predictions_operational/2026-11-21/2026-11-21_R4C5_20261121T172911422587Z")
 HISTORY=Path("reports/history_repair_shadow_v1/replays_nancy_alias_v1_1/2026-11-21_R4C5_20261121T172911422587Z.json")
@@ -60,6 +60,26 @@ class V4FullInferenceTests(unittest.TestCase):
             path.write_text(json.dumps(original))
             with self.assertRaisesRegex(ValueError,"too late"):
                 run(ROOT/"prediction.json",path)
+
+    def test_verified_board_excludes_only_confirmed_nonrunners(self):
+        now=datetime(2026,11,21,18,55,tzinfo=timezone.utc)
+        pred={"race_id":"2026-11-21_R1C1","scheduled_start":"2026-11-21T19:00:00+00:00",
+              "target_snapshot":{"participants":[
+                  {"numPmu":1,"nom":"ALPHA","statut":"PARTANT"},
+                  {"numPmu":2,"nom":"BETA","statut":"NON_PARTANT"},
+                  {"numPmu":3,"nom":"GAMMA","statut":"PARTANT"}]}}
+        quotes={"race_id":pred["race_id"],"verified":True,"source_evidence":"fixture",
+                "odds_format":"DECIMAL_TOTAL_RETURN","observed_at":now.isoformat(),
+                "quotes":[{"number":1,"name":"ALPHA","decimal_odds":1.8},
+                          {"number":3,"name":"GAMMA","decimal_odds":2.0}]}
+        self.assertEqual(verified_board(pred,quotes,now,now),({1:1.8,3:2.0},"PRESTART"))
+        quotes["quotes"].append({"number":2,"name":"BETA","decimal_odds":5.0})
+        with self.assertRaises(ValueError):
+            verified_board(pred,quotes,now,now)
+        quotes["quotes"].pop()
+        pred["target_snapshot"]["participants"][1]["statut"]="PARTANT"
+        with self.assertRaises(ValueError):
+            verified_board(pred,quotes,now,now)
 
     def test_model_integrity_failure_is_not_silent(self):
         with patch("turf_lab.v4_full_inference.sha",return_value="bad-sha"):
