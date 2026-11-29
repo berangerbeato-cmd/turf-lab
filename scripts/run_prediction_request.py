@@ -43,11 +43,68 @@ def same_live_inputs(old,fresh):
             and sorted(map(key,old['participants']))==sorted(map(key,fresh['participants'])))
 
 
+def resolve_quote_race(data, values, evidence_root):
+    """Match the actual active field before expensive history scans.
+    Operator meeting identifiers are not necessarily PMU identifiers.
+    Never infer a partial match or modify the observation timestamp.
+    """
+    from turf_lab.evidence import EvidenceStore, races
+    from turf_lab.operational_quotes import name, stamp
+    from scripts.shadow_connections import live_record
+    board = data.get('quotes')
+    if not board:
+        return values, None
+    day, rn, cn = values[0], int(values[1]), int(values[2])
+    if board.get('verified') is not True or not board.get('source_evidence'):
+        raise ValueError('Unverified quote field')
+    if board.get('race_id') != f'{day}_R{rn}C{cn}':
+        raise ValueError('Requested race and screenshot race ID differ')
+    rows = board['quotes']
+    expected = {q['number']: name(q['name']) for q in rows}
+    if len(expected) != len(rows) or len(expected) < 2:
+        raise ValueError('Invalid or duplicate quote field')
+    now = datetime.now(timezone.utc)
+    observed = stamp(board['observed_at'])
+    if observed > now:
+        raise ValueError('Future quote timestamp')
+    store = EvidenceStore(evidence_root, max_requests=31, delay=0)
+    programme = store.programme(day)
+    if not programme:
+        raise ValueError('No verified programme for race mapping')
+    candidates = [(m,c) for m,c in races(programme) if c['numOrdre']==cn
+                  and datetime.fromtimestamp(c['heureDepart']/1000,timezone.utc)>now
+                  and 0 < (datetime.fromtimestamp(c['heureDepart']/1000,timezone.utc)-observed).total_seconds() <= 3600]
+    candidates.sort(key=lambda mc: mc[0]['numOfficiel'] != rn)
+    matches = []
+    for m,c in candidates:
+        mr = m['numOfficiel']
+        raw = store.race(day,mr,cn,'participants')
+        if not raw:
+            continue
+        try:
+            target = live_record(day,m,c,raw.get('participants'),datetime.now(timezone.utc))
+        except ValueError:
+            continue
+        actual = {p['numPmu']:name(p['nom']) for p in target['participants'] if p['statut']=='PARTANT'}
+        if actual == expected:
+            matches.append((mr,target))
+            if mr == rn:
+                break  # exact complete field confirms the requested identifier
+    if len(matches) != 1:
+        raise ValueError('No unique verified PMU race matching all screenshot runners')
+    mr,target = matches[0]
+    original = board['race_id']
+    board['race_id'] = target['race_id']
+    return [day,str(mr),str(cn)], {'operator_race_id':original,'pmu_race_id':target['race_id'],
+        'venue':target['venue'],'matched_active_runners':len(expected),
+        'observed_at':board['observed_at']}
+
+
 def main():
     values=[os.environ.get(k,'') for k in ('RACE_DATE','RACE_MEETING','RACE_NUMBER')]
     if any(values) and not all(values):raise ValueError('All three explicit inputs required')
     explicit=any(values)
-    data=json.loads(Path('config/prediction_request.json').read_text()) if not explicit else {}
+    data=json.loads(Path(os.environ.get('RACE_REQUEST_FILE','config/prediction_request.json')).read_text()) if not explicit else {}
     if not explicit:values=[str(data[k]) for k in ('date','reunion','course')]
     state={'request_id':data.get('request_id',os.getenv('GITHUB_RUN_ID','explicit-local')),
            'race_id':f'{values[0]}_R{int(values[1])}C{int(values[2])}',
@@ -56,7 +113,21 @@ def main():
     dump('reports/operational/request_status.json',state)
     dump('reports/v4/latest.json',{'version':'turf_lab_v4_fully_integrated_1',
         'race_id':state['race_id'],'request_id':state['request_id'],'status':'RUNNING',
-        'decision':'NO BET','recommendations_allowed':False})
+        'decision':None,'recommendations_allowed':False})
+    try:
+        evidence_root=Path('predictions_operational')/values[0]/('mapping_'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'))/'evidence'
+        values,mapping=resolve_quote_race(data,values,evidence_root)
+        if mapping:
+            state['race_mapping']=mapping
+            state['race_id']=mapping['pmu_race_id']
+            dump('reports/operational/request_status.json',state)
+    except Exception as error:
+        state.update(status='FAILED',error=str(error),completed_at=datetime.now(timezone.utc).isoformat())
+        dump('reports/operational/request_status.json',state)
+        dump('reports/v4/latest.json',{'version':'turf_lab_v4_fully_integrated_1','race_id':state['race_id'],
+            'request_id':state['request_id'],'status':'BLOCKED_RACE_IDENTITY','decision':None,
+            'recommendations_allowed':False,'reason':str(error)})
+        raise
     try:
         # Use already calculated V4 inputs if the exact race and live runner
         # attributes still match. Write a new report, never rewrite the cohort.
