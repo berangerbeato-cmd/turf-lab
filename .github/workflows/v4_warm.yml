@@ -1,0 +1,47 @@
+name: Turf Lab V4 rolling race preparation
+on:
+  schedule:
+    - cron: '5,35 6-20 * * *'
+      timezone: Europe/Paris
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/v4_warm.yml']
+permissions:
+  contents: write
+concurrency:
+  group: turf-v4-warm
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
+      - run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Validate unchanged cohort and V4 invariants
+        run: python -m unittest tests.test_prospective_ten_daily tests.test_history_repair_prospective tests.test_v4_multifeature_inference tests.test_v4_all_active -v
+      - name: Precompute next ten upcoming races outside validation cohort
+        run: python -m scripts.capture_history_repair_prospective --warm
+      - name: Archive only the isolated warm cache
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [ ! -d reports/v4_warm ]; then exit 0; fi
+          git add -f reports/v4_warm
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive rolling V4 prestart cache'
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
