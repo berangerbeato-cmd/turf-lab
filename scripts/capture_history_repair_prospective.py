@@ -109,21 +109,36 @@ def daily_summary(folder, plan):
     return report
 
 
-def capture():
+def capture(warm=False):
     now = datetime.now(timezone.utc)
     today = now.astimezone(ZoneInfo("Europe/Paris")).date()
     day = today.isoformat()
-    if not START <= day <= END:
+    if not warm and not START <= day <= END:
         print("Outside registered independent cohort")
         return {"date":day,"status":"OUTSIDE_WINDOW","saved":[]}
-    folder = ROOT/day
-    discovery = EvidenceStore(folder/"discovery",max_requests=1+MAX_PER_RUN)
+    folder = (Path('reports/v4_warm') if warm else ROOT)/day
+    discovery_root = folder/('discovery_'+now.strftime('%H%M%S%f')) if warm else folder/'discovery'
+    discovery = EvidenceStore(discovery_root,max_requests=1+MAX_PER_RUN)
     programme = discovery.programme(day)
     if not programme:
         raise ValueError("No race programme")
     # The first invocation freezes all ten IDs for this day. Subsequent
     # invocations process the SAME chosen slots, never fresh substitutes.
-    plan=plan_for_day(folder,programme,datetime.now(timezone.utc))
+    if warm:
+        # Operational cache is separate from the frozen validation cohort.
+        # Rolling selection: no outcome/odds filter, upcoming only, retry only
+        # races without an immutable capture or recorded attempt.
+        cutoff=now+timedelta(minutes=25)
+        candidates=sorted(((m,c) for m,c in races(programme)
+            if datetime.fromtimestamp(c['heureDepart']/1000,timezone.utc)>=cutoff
+            and not (folder/f"R{m['numOfficiel']}C{c['numOrdre']}"/'attempt.json').exists()
+            and not (folder/f"R{m['numOfficiel']}C{c['numOrdre']}"/'prediction.json').exists()),
+            key=lambda mc:(mc[1]['heureDepart'],mc[0]['numOfficiel'],mc[1]['numOrdre']))[:MAX_PER_RUN]
+        plan={'date':day,'selected':[{'race_id':f"{day}_R{m['numOfficiel']}C{c['numOrdre']}",
+            'reunion':m['numOfficiel'],'course':c['numOrdre'],'start_ms':c['heureDepart'],
+            'selection_index':i+1} for i,(m,c) in enumerate(candidates)]}
+    else:
+        plan=plan_for_day(folder,programme,datetime.now(timezone.utc))
     pairs={(f"{day}_R{m['numOfficiel']}C{c['numOrdre']}"):(m,c)
            for m,c in races(programme)}
     picks=next_planned(folder,plan,datetime.now(timezone.utc))
@@ -132,8 +147,11 @@ def capture():
            "daily_target":MAX_PER_DAY,"per_execution_limit":MAX_PER_RUN,
            "selection_rule":SELECTION_RULE,
            "selection":"Ten fixed first French harness races selected daily before odds/results, 40 min prestart, max ten attempted per execution; no failed-race replacement"}
+    if warm:
+        state.update(status='WARM_CACHE_ONLY',selection='Rolling upcoming races, separate from independent cohort')
     if not picks:
-        state["daily_summary"]=daily_summary(folder,plan)
+        if not warm:
+            state["daily_summary"]=daily_summary(folder,plan)
         dump(folder/"capture_status.json",state)
         return state
 
@@ -166,7 +184,7 @@ def capture():
             state["skipped"].append({"race_id":rid,"reason":"START_TIME_CHANGED"})
             continue
         now_race=datetime.now(timezone.utc)
-        if datetime.fromtimestamp(item["start_ms"]/1000,timezone.utc)<now_race+timedelta(minutes=LEAD_MINUTES):
+        if datetime.fromtimestamp(item["start_ms"]/1000,timezone.utc)<now_race+timedelta(minutes=10 if warm else LEAD_MINUTES):
             dump(dest/"attempt.json",{"race_id":rid,"status":"MISSED_PRESTART",
                  "attempted_at":now_race.isoformat(),
                  "reason":"Less than 40 minutes before originally scheduled departure; no replacement",
@@ -210,9 +228,10 @@ def capture():
             # unlike user-selected on-demand sidecars.
             sidecar_path=dest/"history_repair_shadow_v1_1.json"
             sidecar=json.loads(sidecar_path.read_text())
-            sidecar["is_independent_prospective_validation"]=True
-            sidecar["selection_rule"]=SELECTION_RULE
-            sidecar["daily_cohort_plan"]=str(folder/PLAN_FILE)
+            sidecar["is_independent_prospective_validation"]=not warm
+            sidecar["selection_rule"]='OPERATIONAL_WARM_CACHE_ONLY' if warm else SELECTION_RULE
+            if not warm:
+                sidecar["daily_cohort_plan"]=str(folder/PLAN_FILE)
             sidecar["selection_index"]=item["selection_index"]
             dump(sidecar_path,sidecar)
             # ONE integrated V4: obtain the 43rd chrono feature from the
@@ -268,10 +287,15 @@ def capture():
                  "selection_index":item["selection_index"],
                  "recommendations_allowed":False})
         print(rid,"archived" if rid in state["saved"] else "skipped",flush=True)
-    state["daily_summary"]=daily_summary(folder,plan)
+    if not warm:
+        state["daily_summary"]=daily_summary(folder,plan)
     dump(folder/"capture_status.json",state)
     return state
 
 
 if __name__=="__main__":
-    print(json.dumps(capture(),ensure_ascii=False,indent=2))
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--warm',action='store_true')
+    args=parser.parse_args()
+    print(json.dumps(capture(warm=args.warm),ensure_ascii=False,indent=2))
