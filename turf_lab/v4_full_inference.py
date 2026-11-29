@@ -103,9 +103,13 @@ def verified_board(pred,quotes,at,now):
     if not (qtime < start and timedelta(0) <= start-qtime <= timedelta(minutes=15)):
         raise ValueError("No valid 15-minute prestart quote")
     parts=pred["target_snapshot"]["participants"]
-    if any(p["statut"] != "PARTANT" for p in parts):
-        raise ValueError("Unverified non-runner in market quote board")
-    field={p["numPmu"]:quote_name(p["nom"]) for p in parts}
+    if any(p["statut"] not in ("PARTANT","NON_PARTANT") for p in parts):
+        raise ValueError("Unverified runner status in market quote board")
+    if len({p["numPmu"] for p in parts})!=len(parts):
+        raise ValueError("Duplicate runner number in verified field")
+    field={p["numPmu"]:quote_name(p["nom"]) for p in parts if p["statut"]=="PARTANT"}
+    if not field:
+        raise ValueError("No active runners in verified field")
     odds={}
     for q in quotes["quotes"]:
         n=q["number"];c=q["decimal_odds"]
