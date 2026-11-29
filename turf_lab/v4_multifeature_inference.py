@@ -174,6 +174,12 @@ def run(prediction_file,repair_file,speed_file,aux_file,quotes_file=None,now=Non
       "gagnant":{"number":ranked[0],"name":names[ranked[0]],
                  "probability":winner[ranked[0]],
                  "basis":"V4_47F_CONTEXT_AND_FITTED_DQ" if odds is None else "V4_47F_CONTEXT_DQ_R_MARKET_AND_PRICE_BANDS"},
+      "winner_ranking":[{"number":n,"name":names[n],"probability":winner[n],
+                         "fair_odds":1/winner[n] if winner[n]>0 else None,
+                         "observed_odds":odds[n] if odds is not None else None,
+                         "indicative_ev":winner[n]*odds[n]-1 if odds is not None else None,
+                         "sport_probability":sports[n],"reliability_R":indices[n]["reliability_R"]}
+                        for n in ranked],
       "top5":{"numbers":top5,"names":[names[n] for n in top5],
               "method":"V4_47F_MAX_JOINT_UNORDERED_FROM_5_STAGES",
               "old_greedy_ranking_reference":previous_greedy_top5},
