@@ -168,6 +168,10 @@ test_stale_future_wrong_market_and_field (test_pmu_quotes.QuoteTests.test_stale_
 test_valid_timestamped_pair (test_pmu_quotes.QuoteTests.test_valid_timestamped_pair) ... ok
 test_only_known_old_gap_allowed (test_prediction_history_exceptions.PredictionHistoryExceptions.test_only_known_old_gap_allowed) ... ok
 test_yesterday_cannot_be_waived (test_prediction_history_exceptions.PredictionHistoryExceptions.test_yesterday_cannot_be_waived) ... ok
+test_mismatch_blocks_before_history_calculation (test_prediction_request_fastpath.RequestRaceMappingTest.test_mismatch_blocks_before_history_calculation) ... ok
+test_operator_meeting_is_corrected_by_complete_field (test_prediction_request_fastpath.RequestRaceMappingTest.test_operator_meeting_is_corrected_by_complete_field) ... ok
+test_unverified_board_blocks (test_prediction_request_fastpath.RequestRaceMappingTest.test_unverified_board_blocks) ... ok
+test_without_quotes_keeps_explicit_request (test_prediction_request_fastpath.RequestRaceMappingTest.test_without_quotes_keeps_explicit_request) ... ok
 test_freeze_and_tamper (test_prospective_cohort.CohortTests.test_freeze_and_tamper) ... ok
 test_no_network_outside_dates (test_prospective_cohort.CohortTests.test_no_network_outside_dates) ... ok
 test_paired_score_reused_without_result_refetch (test_prospective_cohort.CohortTests.test_paired_score_reused_without_result_refetch) ... ok
@@ -486,7 +490,7 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
     __import__(name)
   File "/home/runner/work/turf-lab/turf-lab/tests/test_v4_full_inference.py", line 9, in <module>
-    from turf_lab.v4_full_inference import load, run, repaired_frame
+    from turf_lab.v4_full_inference import load, run, repaired_frame, verified_board
   File "/home/runner/work/turf-lab/turf-lab/turf_lab/v4_full_inference.py", line 14, in <module>
     import numpy as np
 ModuleNotFoundError: No module named 'numpy'
@@ -673,7 +677,7 @@ ModuleNotFoundError: No module named 'numpy'
 
 
 ----------------------------------------------------------------------
-Ran 274 tests in 0.453s
+Ran 278 tests in 0.249s
 
 FAILED (errors=23, skipped=7)
 Outside fixed cohort dates; no requests
