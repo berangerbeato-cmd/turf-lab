@@ -143,6 +143,9 @@ def capture():
               and r["race_id"] not in exclusions["excluded_races"]]
     policy, _ = verify_active()
     history_sha=hashlib.sha256(json.dumps(filtered,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+    # The same verified, strictly prior history is shared by all daily slots.
+    # Cache only within this process; never reuse it on another day.
+    money_cache = None
     for item in picks:
         rn,cn=item["reunion"],item["course"]
         rid=item["race_id"]
@@ -230,7 +233,9 @@ def capture():
                         speed_context["target_field"][str(r["number"])]["context_residual"]
                     ]) for r in v3["runners"]]}
                 from scripts.capture_v4_context import enrich_recent_money
-                money_filtered,money_diag=enrich_recent_money(filtered,day)
+                if money_cache is None:
+                    money_cache = enrich_recent_money(filtered,day)
+                money_filtered,money_diag = money_cache
                 aux=live_context(money_filtered,target,base43)
                 aux["money_enrichment_audit"]=money_diag
                 if datetime.fromisoformat(aux["captured_at"]).timestamp()*1000 >= course["heureDepart"]:
