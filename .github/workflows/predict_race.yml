@@ -68,7 +68,7 @@ jobs:
           for p in data/history_updates evidence/history_updates reports/sg_ev_probability_comparison_v1 reports/sg_ev_probability_comparison_v2; do
             if [ -d "$p" ]; then git add --all -- "$p"; fi
           done
-          run_dir="reports/v4_requests/$GITHUB_RUN_ID"
+          run_dir="reports/v4_requests/$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT"
           mkdir -p "$run_dir"
           # Only changed shared reports belong to this execution.
           for f in reports/operational/request_status.json reports/operational/latest*.json reports/v4/latest.json; do
@@ -78,14 +78,14 @@ jobs:
               cp "$f" "$run_dir/$f"
             fi
           done
-          git add -f "$run_dir"
+          if [ -n "$(find "$run_dir" -type f -print -quit)" ]; then git add -f "$run_dir"; fi
           git diff --cached --binary -- . ':(exclude)reports/operational/request_status.json' ':(exclude)reports/operational/latest*.json' ':(exclude)reports/v4/latest.json' > "$out/immutable.patch"
           if [ -f "$out/shared/reports/v4/latest.json" ]; then cat "$out/shared/reports/v4/latest.json"; fi
       - name: Upload per-run report independently of main archive
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: turf-v4-result-${{ github.run_id }}
+          name: turf-v4-result-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/turf-prediction/
           retention-days: 30
           if-no-files-found: warn
