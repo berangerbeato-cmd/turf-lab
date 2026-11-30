@@ -46,15 +46,38 @@ jobs:
           PY
       - name: Precompute next ten upcoming races outside validation cohort
         run: python -m scripts.capture_history_repair_prospective --warm
-      - name: Preserve warm cache and any verified history repair
+      - name: Package immutable warm evidence and local history overlay
         if: always()
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          set -e
+          out="$RUNNER_TEMP/turf-warm"
+          mkdir -p "$out"
           for p in data/history_updates evidence/history_updates; do
             if [ -d "$p" ]; then git add --all -- "$p"; fi
           done
           if [ -d reports/v4_warm ]; then git add -f reports/v4_warm; fi
+          git diff --cached --binary > "$out/recovery.patch"
+          # The cohort and daily history workflows own the shared overlays.
+          # Keep locally repaired overlays in the artifact, never overwrite
+          # a concurrently repaired binary day file from another writer.
+          if ! git diff --cached --quiet -- data/history_updates; then
+            git restore --source=HEAD --staged --worktree -- data/history_updates
+          fi
+      - name: Preserve recoverable evidence independently of Git push
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: turf-warm-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/turf-warm/
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Archive warm cache and append-only raw history evidence
+        if: always()
+        run: |
+          set -e
+          test -f "$RUNNER_TEMP/turf-warm/recovery.patch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Archive rolling V4 prestart cache'
           for attempt in 1 2 3 4 5; do

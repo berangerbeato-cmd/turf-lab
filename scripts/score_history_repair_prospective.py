@@ -10,6 +10,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from statistics import mean
+from zoneinfo import ZoneInfo
 
 from turf_lab.evidence import dump
 from turf_lab.history_sync import History
@@ -117,18 +118,76 @@ def validate_sidecar(path):
     return sidecar, frozen
 
 
-def verified_top5(history, prediction):
+# Outcome-only reconciliation. Never modify frozen probabilities.
+RECONCILIATION_POLICY = "same_race_final_programme_shift_v1"
+MAX_SCHEDULE_SHIFT_MS = 30 * 60 * 1000
+MIN_SHIFTED_PRESTART_LEAD_MS = 10 * 60 * 1000
+
+
+def reconcile_start(record, prediction, latest_forecast_at=None):
+    """Match revised official scheduled times, not an asserted actual start."""
+    original = int(datetime.fromisoformat(prediction["scheduled_start"]).timestamp()*1000)
+    official = int(record["scheduled_start_ms"])
+    delta = official - original
+    diag = {"policy": RECONCILIATION_POLICY, "original_start_ms": original,
+            "official_start_ms": official, "shift_seconds": delta / 1000,
+            "status": "EXACT" if not delta else "REJECTED"}
+    if not delta:
+        return True, diag
+    def reject(reason):
+        diag["reason"] = reason
+        return False, diag
+    if abs(delta) > MAX_SCHEDULE_SHIFT_MS:
+        return reject("SHIFT_EXCEEDS_30_MINUTES")
+    source = prediction["target_snapshot"]
+    rid = prediction["race_id"]
+    a, b, detail = source.get("course", {}), record.get("course", {}), record.get("detail", {})
+    if not isinstance(detail, dict):
+        return reject("MISSING_FINAL_DETAIL")
+    if (source.get("race_id") != rid or record.get("race_id") != rid
+            or source.get("date") != rid[:10] or record.get("date") != rid[:10]
+            or source.get("scheduled_start_ms") != original
+            or a.get("heureDepart") != original or b.get("heureDepart") != official
+            or detail.get("heureDepart") != official
+            or detail.get("arriveeDefinitive") is not True):
+        return reject("MISSING_OR_CONFLICTING_SCHEDULE_EVIDENCE")
+    for key in ("venue", "distance_m", "country", "start_type"):
+        if source.get(key) is None or source.get(key) != record.get(key):
+            return reject("RACE_METADATA_MISMATCH:" + key)
+    for key in ("numReunion", "numOrdre", "libelle", "discipline", "distance"):
+        if a.get(key) is None or a.get(key) != b.get(key):
+            return reject("COURSE_METADATA_MISMATCH:" + key)
+    if any(datetime.fromtimestamp(ms/1000, ZoneInfo("Europe/Paris")).date().isoformat()
+           != rid[:10] for ms in (original, official)):
+        return reject("SCHEDULE_DATE_MISMATCH")
+    if not latest_forecast_at:
+        return reject("MISSING_FINAL_FORECAST_TIMESTAMP")
+    stamp = datetime.fromisoformat(latest_forecast_at)
+    if stamp.tzinfo is None:
+        return reject("NAIVE_FINAL_FORECAST_TIMESTAMP")
+    lead = min(original, official) - int(stamp.timestamp()*1000)
+    diag["lead_before_earliest_seconds"] = lead / 1000
+    if lead < MIN_SHIFTED_PRESTART_LEAD_MS:
+        return reject("INSUFFICIENT_LEAD_BEFORE_EARLIEST_SCHEDULE")
+    diag["status"] = "SCHEDULE_SHIFT_VERIFIED"
+    return True, diag
+
+
+def verified_top5(history, prediction, latest_forecast_at=None, diagnostic=None):
     source = prediction["target_snapshot"]
     rid = prediction["race_id"]
     record = next((r for r in history["records"] if r["race_id"] == rid), None)
     if record is None:
         return None, "AWAITING_VERIFIED_RESULT"
-    if int(record["scheduled_start_ms"]) != int(datetime.fromisoformat(
-            prediction["scheduled_start"]).timestamp()*1000):
+    ok, timing = reconcile_start(record, prediction, latest_forecast_at)
+    if diagnostic is not None:
+        diagnostic.update(timing)
+    if not ok:
         return None, "RACE_START_MISMATCH"
     old = {p["numPmu"]: p for p in source["participants"]}
     new = {p["numPmu"]: p for p in record["participants"]}
-    if set(old) != set(new):
+    if (len(old) != len(source["participants"]) or len(new) != len(record["participants"])
+            or set(old) != set(new)):
         return None, "FIELD_MISMATCH"
     for n in old:
         if old[n]["statut"] != new[n]["statut"] or identity(old[n]) != identity(new[n]):
@@ -190,10 +249,12 @@ def run(source_paths=None, dest=OUT):
                 cache[day] = history.day(day)
             except (KeyError, TypeError, OSError, ValueError) as e:
                 cache[day] = {"records": [], "error": str(e)}
-        result, status = verified_top5(cache[day], frozen)
+        timing = {}
+        result, status = verified_top5(cache[day], frozen, sidecar["shadow_calculated_at"], timing)
         rec = {"race_id": sidecar["race_id"], "sidecar": filename,
                "model": CANDIDATE_VERSION, "status": status,
-               "runner_changes": sidecar["runners_changed_recent5"]}
+               "runner_changes": sidecar["runners_changed_recent5"],
+               "start_reconciliation": timing}
         if result is None:
             pending.append(rec)
         else:
@@ -209,6 +270,8 @@ def run(source_paths=None, dest=OUT):
               "prospective_start":"2026-11-22T00:00:00+01:00",
               "selection_cohort":"Deterministic predeclared first ten races per day, original two-race cohorts kept only for backward compatibility; no user-selected forecasts",
               "eligible_forecasts":len(chosen), "verified_results":len(scored),
+              "schedule_shift_verified_results":sum(x["start_reconciliation"].get("status")=="SCHEDULE_SHIFT_VERIFIED" for x in scored),
+              "start_reconciliation_policy":RECONCILIATION_POLICY,
               "pending_or_excluded_outcomes":len(pending),
               "candidate_changes":sum(x["runner_changes"]>0 for x in scored+pending),
               "validation_minimum_races":MIN_RACES_FOR_REVIEW,

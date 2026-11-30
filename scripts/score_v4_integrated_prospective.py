@@ -10,7 +10,7 @@ from datetime import datetime
 from pathlib import Path
 from statistics import mean
 
-from scripts.score_history_repair_prospective import validate_sidecar,verified_top5
+from scripts.score_history_repair_prospective import validate_sidecar,verified_top5,RECONCILIATION_POLICY
 from scripts.capture_history_repair_prospective import MAX_PER_RUN
 from turf_lab.history_sync import History
 from turf_lab.evidence import dump
@@ -166,8 +166,10 @@ def run(output=OUT):
                 try:cache[day]=history.day(day)
                 except (ValueError,OSError,KeyError,TypeError) as e:
                     cache[day]={"records":[],"error":str(e)}
-            order,status=verified_top5(cache[day],pred)
+            timing={}
+            order,status=verified_top5(cache[day],pred,saved["generated_at"],timing)
             item={"race_id":rid,"source":str(path),"outcome":status,
+                  "start_reconciliation":timing,
                   "prior_speed_coverage":saved["context_speed"]["coverage"]}
             if order is None:
                 pending.append(item)
@@ -216,6 +218,8 @@ def run(output=OUT):
             "attempted_slots":sum(row["attempted"] for row in daily_plans),
             "captured_planned_slots":sum(row["v4_captured"] for row in daily_plans),
             "original_captures":len(paths),"verified_results":len(scores),
+            "schedule_shift_verified_results":sum(x["start_reconciliation"].get("status")=="SCHEDULE_SHIFT_VERIFIED" for x in scores),
+            "start_reconciliation_policy":RECONCILIATION_POLICY,
             "pending_results":len(pending),"invalid_inputs":len(invalid),
             "minimum_review_races":200,"validation_ready":len(scores)>=200,
             "mean":averages,"scored":scores,"pending":pending,"invalid":invalid,
