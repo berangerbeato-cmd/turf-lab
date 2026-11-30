@@ -59,14 +59,15 @@ jobs:
           python - <<'PY'
           from datetime import datetime, timedelta
           from zoneinfo import ZoneInfo
-          import subprocess, sys
-          from turf_lab.history_sync import History
+          from turf_lab.history_sync import History, Collector
           yesterday=(datetime.now(ZoneInfo("Europe/Paris")).date()-timedelta(days=1)).isoformat()
           state=History().day(yesterday)
           if state["programme"] is None or (state["expected"] and not state["records"]):
-              subprocess.run([sys.executable,"-m","scripts.sync_history","--max-requests","150"],check=True)
-          else:
-              print("Verified prior-day history is available:",yesterday)
+              Collector(150).repair(state)
+              state=History().day(yesterday)
+          if state["programme"] is None or (state["expected"] and not state["records"]):
+              raise SystemExit("Previous-day history unavailable; cohort capture blocked: "+yesterday)
+          print("Verified prior-day history is available:",yesterday,len(state["records"]))
           PY
       - name: Capture up to ten frozen daily harness race slots (no betting)
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[kickoff-v4]')
