@@ -29,15 +29,32 @@ jobs:
       - run: pip install -r requirements-v5.txt scipy==1.17.0
       - name: Validate unchanged cohort and V4 invariants
         run: python -m unittest tests.test_prospective_ten_daily tests.test_history_repair_prospective tests.test_v4_multifeature_inference tests.test_v4_all_active tests.test_prediction_request_fastpath -v
+      - name: Repair missing prior-day history before preparation (bounded)
+        run: |
+          python - <<'PY'
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+          from turf_lab.history_sync import History, Collector
+          day = (datetime.now(ZoneInfo('Europe/Paris')).date()-timedelta(days=1)).isoformat()
+          state = History().day(day)
+          if state['programme'] is None or (state['expected'] and not state['records']):
+              Collector(80).repair(state)
+              state = History().day(day)
+          if state['programme'] is None or (state['expected'] and not state['records']):
+              raise SystemExit('Previous-day history unavailable; prestart preparation blocked: '+day)
+          print('Verified prior-day history:', day, len(state['records']))
+          PY
       - name: Precompute next ten upcoming races outside validation cohort
         run: python -m scripts.capture_history_repair_prospective --warm
-      - name: Archive only the isolated warm cache
+      - name: Preserve warm cache and any verified history repair
         if: always()
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          if [ ! -d reports/v4_warm ]; then exit 0; fi
-          git add -f reports/v4_warm
+          for p in data/history_updates evidence/history_updates; do
+            if [ -d "$p" ]; then git add --all -- "$p"; fi
+          done
+          if [ -d reports/v4_warm ]; then git add -f reports/v4_warm; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Archive rolling V4 prestart cache'
           for attempt in 1 2 3 4 5; do
