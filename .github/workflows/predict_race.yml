@@ -79,7 +79,11 @@ jobs:
             fi
           done
           if [ -n "$(find "$run_dir" -type f -print -quit)" ]; then git add -f "$run_dir"; fi
-          git diff --cached --binary -- . ':(exclude)reports/operational/request_status.json' ':(exclude)reports/operational/latest*.json' ':(exclude)reports/v4/latest.json' > "$out/immutable.patch"
+          # Local repairs are needed for this run but the canonical binary
+          # day overlays belong to the serialized daily/cohort writers.
+          # Keep the exact local overlay in the uploaded per-run artifact.
+          git diff --cached --binary -- data/history_updates > "$out/history-overlay.patch"
+          git diff --cached --binary -- . ':(exclude)data/history_updates' ':(exclude)reports/operational/request_status.json' ':(exclude)reports/operational/latest*.json' ':(exclude)reports/v4/latest.json' > "$out/immutable.patch"
           if [ -f "$out/shared/reports/v4/latest.json" ]; then cat "$out/shared/reports/v4/latest.json"; fi
       - name: Upload per-run report independently of main archive
         if: always()
