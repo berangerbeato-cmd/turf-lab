@@ -1,0 +1,76 @@
+name: Turf Lab PFI research prototype
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pfi_prototype.yml'
+      - 'scripts/pfi_prototype.py'
+  workflow_run:
+    workflows: ["Turf Lab forward history-repair cohort", "Refresh full-history daily results"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: turf-pfi-research
+  cancel-in-progress: false
+jobs:
+  research:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
+      - run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Test PFI memory, fallback and prestart fingerprint isolation
+        run: |
+          python - <<'PY'
+          from scripts.pfi_prototype import decision, fingerprint, FEATURES
+          import numpy as np
+          m=[{"race_id":f"test{i}","fingerprint":[float(i)]*len(FEATURES),"observed_gain":.1} for i in range(12)]
+          assert decision(m,[5.]*len(FEATURES))["pfi_action"]=="no_elo"
+          assert decision(m,[100.]*len(FEATURES))["pfi_action"]=="unchanged"
+          hs=[{"frozen_features":[0.]*47,"dq_probability":.2,"actual_rank":1+i} for i in range(6)]
+          a=fingerprint(hs,np.ones(6)/6,np.ones(6)/6)
+          for h in hs:h["actual_rank"]=99;h["incident"]="DISQUALIFIE"
+          assert a==fingerprint(hs,np.ones(6)/6,np.ones(6)/6)
+          PY
+      - name: Build initial memory and day-forward exploratory comparison
+        if: github.event_name != 'workflow_run'
+        run: |
+          if [ ! -f reports/v4_error_analysis/pfi/memory.json ]; then
+            python -m scripts.pfi_prototype
+          fi
+      - name: Evaluate fixed prototype on newly verified original inputs
+        run: python -m scripts.pfi_prototype --future
+      - name: Preserve PFI research reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pfi-research-${{ github.run_id }}
+          path: reports/v4_error_analysis/pfi/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Archive PFI research reports only
+        if: success()
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f reports/v4_error_analysis/pfi/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive PFI research-only memory and comparison'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
