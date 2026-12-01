@@ -1,8 +1,12 @@
 name: Turf Lab V4 rolling race preparation
 on:
   schedule:
-    - cron: '5,35 6-20 * * *'
-      timezone: Europe/Paris
+    # UTC, offset from the independent cohort (:23) and daily refresh (:17).
+    - cron: '11,41 4-19 * * *'
+  workflow_run:
+    workflows: ["Turf Lab forward history-repair cohort"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
   push:
     branches: [main]
@@ -14,6 +18,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   prepare:
+    # The cohort completion provides another opportunity to prepare the cache.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
