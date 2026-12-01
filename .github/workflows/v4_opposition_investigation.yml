@@ -1,0 +1,73 @@
+name: Turf Lab V4 opposition investigation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/v4_opposition_investigation.yml'
+      - 'scripts/analyze_v4_opposition.py'
+  workflow_run:
+    workflows: ["Turf Lab forward history-repair cohort", "Refresh full-history daily results"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: turf-v4-opposition-investigation
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
+      - run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Check frozen perturbation and statistical invariants
+        run: |
+          python - <<'PY'
+          import numpy as np
+          from scripts.analyze_v4_opposition import scales, CANDIDATES, PROTOCOL, paired_interval
+          m=scales(CANDIDATES[PROTOCOL["primary"]])
+          assert np.count_nonzero(m!=1)==8
+          assert all(m[i]==m[i+47]==.25 for i in range(5,9))
+          assert paired_interval([]) is None
+          PY
+      - name: Explain four opposition variables on fixed 49 races
+        if: github.event_name != 'workflow_run'
+        run: python -m scripts.analyze_v4_opposition
+      - name: Compare predeclared perturbations on future original snapshots
+        if: success()
+        run: python -m scripts.analyze_v4_opposition --future
+      - name: Preserve investigation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v4-opposition-investigation-${{ github.run_id }}
+          path: reports/v4_error_analysis/phase3_*.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Archive only research reports
+        if: always()
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for path in reports/v4_error_analysis/phase3_*.json; do
+            if [ -f "$path" ]; then git add -f -- "$path"; fi
+          done
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive opposition investigation and fixed future comparison'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
