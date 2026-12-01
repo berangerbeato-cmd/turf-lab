@@ -1,0 +1,48 @@
+{
+  "protocol": {
+    "eligible_date_from": "2026-12-02",
+    "target_new_verified": 151,
+    "candidates": {
+      "primary_opposition_25": {
+        "5": 0.25,
+        "6": 0.25,
+        "7": 0.25,
+        "8": 0.25
+      },
+      "secondary_opposition_form_25": {
+        "5": 0.25,
+        "6": 0.25,
+        "7": 0.25,
+        "8": 0.25,
+        "45": 0.25
+      }
+    },
+    "primary": "primary_opposition_25",
+    "primary_endpoint": "paired final winner logloss",
+    "secondary_endpoints": [
+      "winner Brier",
+      "winner top1",
+      "unordered Top5 overlap",
+      "unordered Top5 exact",
+      "ordered conditional logloss"
+    ],
+    "no_tuning_on_future": true,
+    "no_automatic_promotion": true,
+    "analysis_type": "frozen counterfactual on original prestart inputs",
+    "research_only": true
+  },
+  "eligible": 0,
+  "evaluated": 0,
+  "errors": [],
+  "baseline": null,
+  "candidates": {
+    "primary_opposition_25": null,
+    "secondary_opposition_form_25": null
+  },
+  "primary_paired_mean_delta": null,
+  "primary_paired_day_bootstrap_95": null,
+  "target_reached": false,
+  "promotion_allowed": false,
+  "model_modified": false,
+  "note": "Retrospective deterministic replay of original prestart inputs using predeclared perturbations; not separately saved live candidate predictions."
+}
