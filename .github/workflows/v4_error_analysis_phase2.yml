@@ -1,0 +1,78 @@
+name: Turf Lab V4 error investigation phase 2
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/v4_error_analysis_phase2.yml'
+      - 'scripts/analyze_v4_errors_phase2.py'
+  workflow_run:
+    workflows: ["Turf Lab forward history-repair cohort", "Refresh full-history daily results"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: turf-v4-error-phase2
+  cancel-in-progress: false
+jobs:
+  investigate:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
+      - run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Test full subset joint search and label accounting
+        run: |
+          python - <<'PY'
+          import numpy as np
+          from scripts.analyze_v4_errors_phase2 import joint_best, rate
+          from turf_lab.stage_ranking import unordered
+          from itertools import combinations
+          rng=np.random.default_rng(77)
+          w=np.exp(rng.normal(size=(5,8)))
+          best,p=joint_best(w,8)
+          truth=max(unordered(w,list(c)) for c in combinations(range(8),5))
+          assert abs(p-truth)<1e-12
+          result=rate([{"dq_label":1,"dq_probability":.3},{"dq_label":None,"dq_probability":.1}])
+          assert result["known"]==1 and result["unknown"]==1
+          PY
+      - name: Explore fixed initial 49 race sensitivity grid
+        if: github.event_name != 'workflow_run'
+        run: python -m scripts.analyze_v4_errors_phase2
+      - name: Diagnose newly verified original forecasts without fitting candidates
+        if: success()
+        run: python -m scripts.analyze_v4_errors_phase2 --rolling
+      - name: Preserve diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v4-error-phase2-${{ github.run_id }}
+          path: reports/v4_error_analysis/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Archive only diagnostic outputs
+        if: always()
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for path in reports/v4_error_analysis/phase2_dq.json reports/v4_error_analysis/phase2_summary.json reports/v4_error_analysis/phase2_races.json reports/v4_error_analysis/rolling_summary.json reports/v4_error_analysis/rolling_original; do
+            if [ -e "$path" ]; then git add -f -- "$path"; fi
+          done
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive phase 2 V4 diagnostic evidence'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
