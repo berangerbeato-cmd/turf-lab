@@ -1,0 +1,122 @@
+{
+  "groups": {
+    "all": {
+      "n": 661,
+      "known": 650,
+      "unknown": 11,
+      "observed_dq": 125,
+      "observed_rate": 0.19230769230769232,
+      "expected_rate": 0.19440911321853135,
+      "brier": 0.14944304392135935
+    },
+    "selected": {
+      "n": 245,
+      "known": 243,
+      "unknown": 2,
+      "observed_dq": 41,
+      "observed_rate": 0.16872427983539096,
+      "expected_rate": 0.18235013703127695,
+      "brier": 0.13384607297419582
+    },
+    "not_selected": {
+      "n": 416,
+      "known": 407,
+      "unknown": 9,
+      "observed_dq": 84,
+      "observed_rate": 0.20638820638820637,
+      "expected_rate": 0.20160894420993877,
+      "brier": 0.15875524033453067
+    },
+    "favorite": {
+      "n": 49,
+      "known": 49,
+      "unknown": 0,
+      "observed_dq": 10,
+      "observed_rate": 0.20408163265306123,
+      "expected_rate": 0.18815587442056864,
+      "brier": 0.157090399456692
+    }
+  },
+  "calibration_bins": [
+    {
+      "range": [
+        0,
+        0.1
+      ],
+      "n": 0,
+      "known": 0,
+      "unknown": 0,
+      "observed_dq": 0,
+      "observed_rate": null,
+      "expected_rate": null,
+      "brier": null
+    },
+    {
+      "range": [
+        0.1,
+        0.2
+      ],
+      "n": 441,
+      "known": 433,
+      "unknown": 8,
+      "observed_dq": 62,
+      "observed_rate": 0.14318706697459585,
+      "expected_rate": 0.16280209411072954,
+      "brier": 0.1209423176667218
+    },
+    {
+      "range": [
+        0.2,
+        0.3
+      ],
+      "n": 190,
+      "known": 187,
+      "unknown": 3,
+      "observed_dq": 52,
+      "observed_rate": 0.27807486631016043,
+      "expected_rate": 0.24120205698318278,
+      "brier": 0.20076927338510922
+    },
+    {
+      "range": [
+        0.3,
+        0.4
+      ],
+      "n": 23,
+      "known": 23,
+      "unknown": 0,
+      "observed_dq": 9,
+      "observed_rate": 0.391304347826087,
+      "expected_rate": 0.33561211813118635,
+      "brier": 0.24532915851796586
+    },
+    {
+      "range": [
+        0.4,
+        0.5
+      ],
+      "n": 7,
+      "known": 7,
+      "unknown": 0,
+      "observed_dq": 2,
+      "observed_rate": 0.2857142857142857,
+      "expected_rate": 0.43553620988957464,
+      "brier": 0.22621860432348476
+    },
+    {
+      "range": [
+        0.5,
+        1.00001
+      ],
+      "n": 0,
+      "known": 0,
+      "unknown": 0,
+      "observed_dq": 0,
+      "observed_rate": null,
+      "expected_rate": null,
+      "brier": null
+    }
+  ],
+  "auc": 0.6671542857142857,
+  "note": "Known labels only; unknown outcomes separately counted."
+}
