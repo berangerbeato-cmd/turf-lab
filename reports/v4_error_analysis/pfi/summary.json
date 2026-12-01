@@ -1,0 +1,130 @@
+{
+  "protocol": {
+    "version": "pfi_prototype_1",
+    "actions": {
+      "unchanged": {},
+      "no_elo": {
+        "5": 0.0
+      }
+    },
+    "features": [
+      "field_size",
+      "elo_sd",
+      "mean_log_classified_starts",
+      "low_history_share",
+      "mean_data_reliability",
+      "mean_dq_probability",
+      "elo_form_correlation",
+      "baseline_entropy_normalized",
+      "baseline_margin",
+      "intervention_total_variation"
+    ],
+    "minimum_training_races": 12,
+    "minimum_training_days": 3,
+    "ridge_penalty": 10.0,
+    "neighbors": 8,
+    "minimum_predicted_gain": 0.02,
+    "future_date_from": "2026-12-02",
+    "future_target": 151,
+    "future_training": "fixed initial 49 only",
+    "no_future_refitting": true,
+    "primary_metric": "final winner logloss on paired races",
+    "research_only": true,
+    "model_modified": false
+  },
+  "memory_size": 49,
+  "exploratory_races": 36,
+  "warmup_excluded": 13,
+  "metrics": {
+    "unchanged": {
+      "winner_logloss": 2.298322946488532,
+      "winner_brier": 0.8680762243942959,
+      "winner_top1": 0.2222222222222222,
+      "top5_overlap": 2.5,
+      "top5_exact": 0.027777777777777776,
+      "ordered_logloss": 11.341258699433343,
+      "position_conditional_losses": [
+        2.3077629958897177,
+        2.354645022389171,
+        2.289839335917073,
+        2.228919439414672,
+        2.1600919058227084
+      ],
+      "races": 36
+    },
+    "no_elo": {
+      "winner_logloss": 2.242787977154551,
+      "winner_brier": 0.8575110435812756,
+      "winner_top1": 0.3055555555555556,
+      "top5_overlap": 2.5,
+      "top5_exact": 0.027777777777777776,
+      "ordered_logloss": 11.213371464838787,
+      "position_conditional_losses": [
+        2.253790310418773,
+        2.32386660224639,
+        2.2678673191580736,
+        2.2383476900379042,
+        2.1294995429776455
+      ],
+      "races": 36
+    },
+    "linear": {
+      "winner_logloss": 2.275975952257529,
+      "winner_brier": 0.8625076730076718,
+      "winner_top1": 0.3055555555555556,
+      "top5_overlap": 2.4722222222222223,
+      "top5_exact": 0,
+      "ordered_logloss": 11.286928919599804,
+      "position_conditional_losses": [
+        2.2853072128152667,
+        2.354264861045398,
+        2.2855036215450872,
+        2.24922328161853,
+        2.1126299425755217
+      ],
+      "races": 36,
+      "interventions": 17,
+      "correct_intervention_sign": 21
+    },
+    "pfi": {
+      "winner_logloss": 2.2705961236070147,
+      "winner_brier": 0.8605516192763223,
+      "winner_top1": 0.3055555555555556,
+      "top5_overlap": 2.5,
+      "top5_exact": 0,
+      "ordered_logloss": 11.27962284998827,
+      "position_conditional_losses": [
+        2.280121511623363,
+        2.3386833154423337,
+        2.2770729696684415,
+        2.2509721280290544,
+        2.1327729252250767
+      ],
+      "races": 36,
+      "interventions": 15,
+      "correct_intervention_sign": 21
+    },
+    "oracle": {
+      "winner_logloss": 2.1487276956461456,
+      "winner_brier": 0.8340516531064569,
+      "winner_top1": 0.3055555555555556,
+      "top5_overlap": 2.5277777777777777,
+      "top5_exact": 0.05555555555555555,
+      "ordered_logloss": 11.117123590025221,
+      "position_conditional_losses": [
+        2.158949001631232,
+        2.3114477520376204,
+        2.237001541176851,
+        2.250918869970229,
+        2.15880642520929
+      ],
+      "races": 36
+    }
+  },
+  "limitations": [
+    "All 49 races were previously inspected to choose the action and features; walk-forward scores remain exploratory.",
+    "Oracle uses observed outcomes and is not attainable prediction evidence.",
+    "Only two interventions studied; local memory is a prototype, not proof of novelty.",
+    "Future testing uses fixed initial memory, no adaptive retraining or live candidate capture."
+  ]
+}

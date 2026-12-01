@@ -1,0 +1,42 @@
+{
+  "protocol": {
+    "version": "pfi_prototype_1",
+    "actions": {
+      "unchanged": {},
+      "no_elo": {
+        "5": 0.0
+      }
+    },
+    "features": [
+      "field_size",
+      "elo_sd",
+      "mean_log_classified_starts",
+      "low_history_share",
+      "mean_data_reliability",
+      "mean_dq_probability",
+      "elo_form_correlation",
+      "baseline_entropy_normalized",
+      "baseline_margin",
+      "intervention_total_variation"
+    ],
+    "minimum_training_races": 12,
+    "minimum_training_days": 3,
+    "ridge_penalty": 10.0,
+    "neighbors": 8,
+    "minimum_predicted_gain": 0.02,
+    "future_date_from": "2026-12-02",
+    "future_target": 151,
+    "future_training": "fixed initial 49 only",
+    "no_future_refitting": true,
+    "primary_metric": "final winner logloss on paired races",
+    "research_only": true,
+    "model_modified": false
+  },
+  "evaluated": 0,
+  "errors": [],
+  "target_reached": false,
+  "metrics": null,
+  "promotion_allowed": false,
+  "model_modified": false,
+  "note": "Deterministic replay, prestart inputs, fixed initial memory; not independently archived live candidate forecasts."
+}
