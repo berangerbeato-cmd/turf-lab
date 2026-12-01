@@ -1,0 +1,65 @@
+name: Turf Lab V4 initial error analysis
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/v4_error_analysis.yml'
+      - 'scripts/analyze_v4_errors.py'
+permissions:
+  contents: write
+concurrency:
+  group: turf-v4-error-analysis
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
+      - name: Install frozen inference dependencies
+        run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Test attribution, group coverage and rank marginal invariants
+        run: |
+          python - <<'PY'
+          import numpy as np
+          from scripts.analyze_v4_errors import GROUPS, marginals, group_contributions
+          assert sorted(i for g in GROUPS.values() for i in g)==list(range(47))
+          p=marginals(np.ones((5,6)))
+          assert np.allclose(p,np.ones((5,6))/6)
+          a=np.arange(94); b=np.zeros(94); w=np.ones(94)
+          assert sum(group_contributions(a,b,w).values())==sum(a)
+          PY
+      - name: Reproduce and diagnose all 49 original races
+        run: python -m scripts.analyze_v4_errors
+      - name: Preserve diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v4-initial49-error-analysis-${{ github.run_id }}
+          path: reports/v4_error_analysis/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Archive only diagnostic outputs
+        if: always()
+        run: |
+          set -e
+          if [ ! -d reports/v4_error_analysis ]; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f reports/v4_error_analysis/initial49_summary.json reports/v4_error_analysis/initial49_races.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Record initial 49 race V4 error analysis'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
