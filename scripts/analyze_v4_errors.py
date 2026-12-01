@@ -23,6 +23,7 @@ from turf_lab.evidence import dump
 
 SOURCE = Path("reports/v4_integrated/prospective_scores.json")
 OUT = Path("reports/v4_error_analysis")
+INITIAL_RACES = ["2026-11-22_R10C1","2026-11-22_R12C3","2026-11-22_R1C1","2026-11-23_R1C8","2026-11-24_R4C3","2026-11-24_R4C4","2026-11-24_R4C5","2026-11-25_R4C6","2026-11-25_R4C8","2026-11-26_R1C6","2026-11-26_R1C7","2026-11-26_R4C1","2026-11-26_R4C2","2026-11-27_R1C1","2026-11-27_R1C2","2026-11-27_R1C3","2026-11-27_R5C1","2026-11-27_R5C2","2026-11-27_R5C3","2026-11-27_R5C4","2026-11-27_R5C5","2026-11-27_R6C3","2026-11-28_R1C1","2026-11-28_R1C2","2026-11-28_R1C3","2026-11-28_R1C4","2026-11-28_R1C5","2026-11-28_R6C1","2026-11-28_R6C2","2026-11-28_R6C4","2026-11-28_R6C5","2026-11-29_R13C7","2026-11-29_R13C8","2026-11-29_R14C10","2026-11-29_R15C7","2026-11-29_R16C7","2026-11-29_R16C8","2026-11-29_R8C8","2026-11-29_R8C9","2026-11-30_R1C1","2026-11-30_R1C3","2026-11-30_R1C5","2026-11-30_R6C1","2026-11-30_R6C2","2026-11-30_R6C3","2026-11-30_R6C5","2026-11-30_R6C6","2026-11-30_R6C7","2026-11-30_R6C8"]
 GROUPS = {
     "recent_history": list(range(5)), "opposition": list(range(5,9)),
     "driver": list(range(9,13)), "trainer": list(range(13,17)),
@@ -157,7 +158,8 @@ def diagnose(path, history, objects):
 
 def run():
     report=read(SOURCE)
-    selected=[r for r in report["scored"] if r["race_id"][:10]<="2026-11-30"]
+    by_id={r["race_id"]:r for r in report["scored"]}
+    selected=[by_id[rid] for rid in INITIAL_RACES]
     if len(selected)!=49: raise ValueError("Initial cohort expected exactly 49 verified races")
     if len({r["race_id"] for r in selected})!=49: raise ValueError("Duplicate initial race")
     objects,_=frozen(); hist=History(); cache={}; results=[]; errors=[]
@@ -181,6 +183,8 @@ def run():
              "winner_rank_distribution":dict(sorted(gaps.items())),
              "winner_missed":len(missed),
              "ordered_position_hits":{str(j+1):sum(r["positions"][j]["exact_match"] for r in results) for j in range(5)},
+             "position_true_prefix_neutralization_mean_loss_delta":{str(j+1):{k:mean(r["positions"][j]["true_prefix_neutralization_logloss_delta"][k] for r in results) for k in GROUPS} for j in range(5)} if results else {},
+             "position_true_prefix_group_gap_mean":{str(j+1):{k:mean(r["positions"][j]["true_prefix_group_logit_gap"][k] for r in results) for k in GROUPS} for j in range(5)} if results else {},
              "top5_missed_selected_horses":dict(top5_misses),
              "winner_missed_group_gap_mean":{k:mean(r["winner_group_logit_gap"][k] for r in missed) for k in GROUPS} if missed else {},
              "winner_raw_neutralization_mean_loss_delta":{k:mean(r["winner_raw_neutralizations"][k]["raw_winner_log_loss_delta"] for r in results) for k in GROUPS} if results else {},
