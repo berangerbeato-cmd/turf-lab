@@ -1,0 +1,88 @@
+name: Turf Lab simplification and Elo reliability research
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/v4_simplification_research.yml'
+      - 'scripts/v4_simplification_research.py'
+  workflow_run:
+    workflows: ["Turf Lab forward history-repair cohort", "Refresh full-history daily results"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: turf-v4-simplification-research
+  cancel-in-progress: false
+jobs:
+  research:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
+      - run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Test Elo shrinkage, contradiction gating and input isolation
+        run: |
+          python - <<'PY'
+          import math
+          import numpy as np
+          from scripts.v4_simplification_research import history_weights, changed_elo, contradiction, apply_value, STATIC, DYNAMIC, CUTOFF, INITIAL_RACES
+          hs=[{"frozen_features":[0.]*47} for _ in range(6)]
+          for i,h in enumerate(hs):
+              h["frozen_features"][5]=i-2.5
+              h["frozen_features"][6]=math.log1p(i*10)
+              h["frozen_features"][3]=math.log1p(180)
+          h,r=history_weights(hs)
+          assert np.isclose(h[0],0) and np.isclose(h[1],.5) and np.allclose(r,.5)
+          x=np.zeros((6,94));w=np.zeros(94)
+          x[:,5]=np.arange(6)-2.5;x[:,45]=-x[:,5];w[5]=w[45]=1
+          factor,conflict=contradiction(x,w)
+          assert conflict.sum()==4 and np.all(factor[conflict]==.25)
+          a,d=changed_elo({"horses":hs},x,w)
+          for item in hs:item["actual_rank"]=99;item["incident"]="DISQUALIFIE"
+          b,e=changed_elo({"horses":hs},x,w)
+          assert d==e and all(np.allclose(a[k],b[k]) and abs(a[k].mean())<1e-10 for k in DYNAMIC)
+          xx=apply_value(x,a[DYNAMIC[0]],np.zeros(47),np.ones(47))
+          assert np.allclose(xx[:,5],a[DYNAMIC[0]]) and np.allclose(x[:,5],np.arange(6)-2.5)
+          assert all(r[:10]<CUTOFF for r in INITIAL_RACES)
+          assert len(STATIC)==len(DYNAMIC)==4
+          PY
+      - name: Build exploratory comparison from the fixed initial 49
+        run: |
+          if [ ! -f reports/v4_error_analysis/simplification/exploratory_summary.json ]; then
+            python -m scripts.v4_simplification_research
+          fi
+      - name: Compare frozen candidates on later verified original prestart inputs
+        run: python -m scripts.v4_simplification_research --future
+      - name: Preserve research reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v4-simplification-${{ github.run_id }}
+          path: reports/v4_error_analysis/simplification/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Archive research outputs only
+        if: success()
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f reports/v4_error_analysis/simplification/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive fixed simplification and reliability Elo research'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
