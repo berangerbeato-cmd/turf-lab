@@ -1,0 +1,22 @@
+{
+  "protocol": {
+    "cutoff": "2026-12-03",
+    "research_only": true,
+    "model_modified": false,
+    "training": "fixed initial49 only for future replay; prior days only in exploratory evaluation",
+    "winner": "uniform mixture, ridge-weighted mixture and local-residual-weighted mixture; 50% baseline mass minimum",
+    "rank": "one individual ablation per stage, selected from prior mean conditional loss gains",
+    "threshold_winner": 0.02,
+    "threshold_rank": 0.01,
+    "no_automatic_promotion": true,
+    "no_future_refitting": true
+  },
+  "results": null,
+  "errors": [],
+  "limitations": [
+    "Initial 49 previously inspected; all initial results exploratory.",
+    "Position-specific true-prefix loss uses outcomes only for evaluation. Choices use previous races only.",
+    "Feature grid selection is high multiplicity and potentially overfit.",
+    "Fixed future counterfactual replay, not separately archived live predictions."
+  ]
+}

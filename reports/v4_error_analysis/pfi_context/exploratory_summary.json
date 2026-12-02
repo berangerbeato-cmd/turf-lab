@@ -1,0 +1,114 @@
+{
+  "protocol": {
+    "cutoff": "2026-12-03",
+    "research_only": true,
+    "model_modified": false,
+    "training": "fixed initial49 only for future replay; prior days only in exploratory evaluation",
+    "winner": "uniform mixture, ridge-weighted mixture and local-residual-weighted mixture; 50% baseline mass minimum",
+    "rank": "one individual ablation per stage, selected from prior mean conditional loss gains",
+    "threshold_winner": 0.02,
+    "threshold_rank": 0.01,
+    "no_automatic_promotion": true,
+    "no_future_refitting": true
+  },
+  "results": {
+    "races": 36,
+    "winner": {
+      "baseline": {
+        "logloss": 2.298322946488532,
+        "brier": 0.8680762243942959,
+        "top1": 0.2222222222222222
+      },
+      "no_elo": {
+        "logloss": 2.242787977154551,
+        "brier": 0.8575110435812756,
+        "top1": 0.3055555555555556
+      },
+      "uniform": {
+        "logloss": 2.2771958151498266,
+        "brier": 0.8645870422866979,
+        "top1": 0.2222222222222222
+      },
+      "linear_blend": {
+        "logloss": 2.2767554935838423,
+        "brier": 0.8655588666399873,
+        "top1": 0.25
+      },
+      "pfi_blend": {
+        "logloss": 2.2832630378939767,
+        "brier": 0.8655870542737045,
+        "top1": 0.2222222222222222
+      }
+    },
+    "rank": {
+      "baseline": {
+        "top5_overlap": 2.5,
+        "top5_exact": 0.027777777777777776,
+        "ordered_logloss": 11.341258699433343,
+        "position_losses": [
+          2.307762995889718,
+          2.3546450223891715,
+          2.2898393359170734,
+          2.228919439414672,
+          2.1600919058227084
+        ],
+        "greedy_position_hits": [
+          9,
+          6,
+          5,
+          4,
+          1
+        ]
+      },
+      "stage_specific": {
+        "top5_overlap": 2.388888888888889,
+        "top5_exact": 0,
+        "ordered_logloss": 11.371909818702822,
+        "position_losses": [
+          2.304056375206559,
+          2.3832553885243235,
+          2.3150494657476797,
+          2.2400490462466127,
+          2.129499542977646
+        ],
+        "greedy_position_hits": [
+          10,
+          3,
+          4,
+          3,
+          2
+        ]
+      }
+    },
+    "stage_choices": [
+      {
+        "weighted_form": 9,
+        "relative_elo": 27
+      },
+      {
+        "equipment_UNKNOWN": 9,
+        "relative_elo": 27
+      },
+      {
+        "tandem_residual": 9,
+        "log_rest": 17,
+        "relative_elo": 10
+      },
+      {
+        "win_rate": 9,
+        "relative_elo": 9,
+        "unchanged": 18
+      },
+      {
+        "relative_elo": 36
+      }
+    ]
+  },
+  "errors": [],
+  "limitations": [
+    "Initial 49 previously inspected; all initial results exploratory.",
+    "Position-specific true-prefix loss uses outcomes only for evaluation. Choices use previous races only.",
+    "Feature grid selection is high multiplicity and potentially overfit.",
+    "Fixed future counterfactual replay, not separately archived live predictions."
+  ]
+}
