@@ -1,8 +1,11 @@
 name: Prospective Top4 and Top5 shadow
 on:
-  schedule:
-    - cron: '15 10 * * *'
-      timezone: Europe/Paris
+  # Scheduled collection follows a completed, successful history refresh.
+  # The refresh workflow has redundant daily windows for recovery.
+  workflow_run:
+    workflows: ['Refresh full-history daily results']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
   push:
     branches: [main]
@@ -14,12 +17,14 @@ concurrency:
   cancel-in-progress: false
 jobs:
   shadow:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -41,6 +46,20 @@ jobs:
               for event in selections.values():
                   assert len(set(event['selection'])) == int(k)
                   assert all(0 < p < 1 for p in event['probabilities'].values())
+          PY
+      - name: Verify previous-day history before prospective collection
+        run: |
+          python - <<'PY'
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+          import json
+          from turf_lab.history_sync import History
+          day = (datetime.now(ZoneInfo('Europe/Paris')).date() - timedelta(days=1)).isoformat()
+          state = History().day(day)
+          report = json.load(open('reports/history_sync/status.json'))
+          if report.get('required_through') != day or state['programme'] is None or (state['expected'] and not state['records']):
+              raise SystemExit('Previous-day history not ready: ' + day)
+          print('Previous-day history verified:', day, len(state['records']))
           PY
       - name: Verify frozen models and process the prospective cohort
         env:
