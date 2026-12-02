@@ -1,0 +1,76 @@
+name: Turf Lab PFI multi intervention research
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pfi_multi_research.yml'
+      - 'scripts/pfi_multi_research.py'
+      - 'scripts/audit_v4_pending.py'
+  workflow_run:
+    workflows: ["Turf Lab forward history-repair cohort", "Refresh full-history daily results"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: turf-pfi-multi-research
+  cancel-in-progress: false
+jobs:
+  research:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
+      - run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Audit unresolved official outcomes without changing cohort rules
+        run: python -m scripts.audit_v4_pending
+      - name: Verify fixed intervention library and chronological separation
+        run: |
+          python - <<'PY'
+          from scripts.pfi_multi_research import ACTIONS, CUTOFF, INITIAL_RACES, PROTOCOL
+          assert len(ACTIONS)==8 and ACTIONS['unchanged']=={}
+          assert all(r[:10]<CUTOFF for r in INITIAL_RACES)
+          assert PROTOCOL['no_future_refitting'] and PROTOCOL['no_automatic_promotion']
+          assert all(0<=v<=1 for a in ACTIONS.values() for v in a.values())
+          PY
+      - name: Build multi intervention memory and exploratory comparison
+        run: |
+          if [ ! -f reports/v4_error_analysis/pfi_multi/memory.json ]; then
+            python -m scripts.pfi_multi_research
+          fi
+      - name: Compare fixed multi intervention research on later prestart inputs
+        run: python -m scripts.pfi_multi_research --future
+      - name: Preserve research reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pfi-multi-research-${{ github.run_id }}
+          path: |
+            reports/v4_error_analysis/pfi_multi/
+            reports/v4_error_analysis/pending_forensics.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Archive research outputs only
+        if: success()
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f reports/v4_error_analysis/pfi_multi/ reports/v4_error_analysis/pending_forensics.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive PFI multi intervention and outcome forensic research'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
