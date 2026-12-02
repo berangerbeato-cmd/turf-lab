@@ -1,0 +1,106 @@
+{
+  "protocol": {
+    "version": "pfi_multi_research_1",
+    "actions": {
+      "unchanged": {},
+      "no_elo": {
+        "5": 0.0
+      },
+      "opposition_25": {
+        "5": 0.25,
+        "6": 0.25,
+        "7": 0.25,
+        "8": 0.25
+      },
+      "form_25": {
+        "45": 0.25
+      },
+      "opposition_form_25": {
+        "5": 0.25,
+        "6": 0.25,
+        "7": 0.25,
+        "8": 0.25,
+        "45": 0.25
+      },
+      "gains_25": {
+        "43": 0.25
+      },
+      "class_25": {
+        "44": 0.25
+      },
+      "reliability_25": {
+        "46": 0.25
+      }
+    },
+    "cutoff": "2026-12-03",
+    "fixed_training_races": [
+      "2026-11-22_R10C1",
+      "2026-11-22_R12C3",
+      "2026-11-22_R1C1",
+      "2026-11-23_R1C8",
+      "2026-11-24_R4C3",
+      "2026-11-24_R4C4",
+      "2026-11-24_R4C5",
+      "2026-11-25_R4C6",
+      "2026-11-25_R4C8",
+      "2026-11-26_R1C6",
+      "2026-11-26_R1C7",
+      "2026-11-26_R4C1",
+      "2026-11-26_R4C2",
+      "2026-11-27_R1C1",
+      "2026-11-27_R1C2",
+      "2026-11-27_R1C3",
+      "2026-11-27_R5C1",
+      "2026-11-27_R5C2",
+      "2026-11-27_R5C3",
+      "2026-11-27_R5C4",
+      "2026-11-27_R5C5",
+      "2026-11-27_R6C3",
+      "2026-11-28_R1C1",
+      "2026-11-28_R1C2",
+      "2026-11-28_R1C3",
+      "2026-11-28_R1C4",
+      "2026-11-28_R1C5",
+      "2026-11-28_R6C1",
+      "2026-11-28_R6C2",
+      "2026-11-28_R6C4",
+      "2026-11-28_R6C5",
+      "2026-11-29_R13C7",
+      "2026-11-29_R13C8",
+      "2026-11-29_R14C10",
+      "2026-11-29_R15C7",
+      "2026-11-29_R16C7",
+      "2026-11-29_R16C8",
+      "2026-11-29_R8C8",
+      "2026-11-29_R8C9",
+      "2026-11-30_R1C1",
+      "2026-11-30_R1C3",
+      "2026-11-30_R1C5",
+      "2026-11-30_R6C1",
+      "2026-11-30_R6C2",
+      "2026-11-30_R6C3",
+      "2026-11-30_R6C5",
+      "2026-11-30_R6C6",
+      "2026-11-30_R6C7",
+      "2026-11-30_R6C8"
+    ],
+    "primary_endpoint": "paired winner logloss",
+    "secondary_endpoint": "paired ordered logloss",
+    "no_future_refitting": true,
+    "no_automatic_promotion": true,
+    "research_only": true,
+    "model_modified": false,
+    "selection_thresholds": {
+      "winner": 0.02,
+      "rank": 0.1
+    },
+    "selection": "regularized regression or local residual correction; choose largest predicted benefit if supported",
+    "comparison": "same race sample; static best learned on prior sample only; retrospective oracle not predictive",
+    "capture": "replay of immutable prestart inputs, not separate live candidate captures"
+  },
+  "evaluated": 0,
+  "errors": [],
+  "metrics": null,
+  "promotion_allowed": false,
+  "model_modified": false
+}
