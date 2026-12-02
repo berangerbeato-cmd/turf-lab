@@ -1,0 +1,111 @@
+{
+  "protocol": {
+    "version": "contextual_elo_1",
+    "cutoff_paris": "2026-12-04",
+    "target_verified": 151,
+    "axes": [
+      "distance",
+      "departure",
+      "venue",
+      "surface",
+      "going",
+      "direction"
+    ],
+    "candidates": [
+      "baseline",
+      "distance",
+      "departure",
+      "venue",
+      "surface",
+      "going",
+      "direction",
+      "core_combined",
+      "all_combined"
+    ],
+    "primary": "core_combined",
+    "primary_endpoint": "paired winner logloss",
+    "distance_buckets_m": [
+      2200,
+      2900
+    ],
+    "k": 32,
+    "scale": 400,
+    "context_support_prior": 5,
+    "global": "unchanged continuous pairwise Elo",
+    "context": "per-horse residual rating learned from pairwise results in explicitly known contexts, using global rating plus unshrunk residual in expected score",
+    "inference": "global plus residual times n/(n+5); combined averages known race axes, zero contribution for unseen horse/context; missing contexts never guessed",
+    "source_fields": {
+      "surface": [
+        "typePiste",
+        "naturePiste",
+        "surface"
+      ],
+      "going": [
+        "etatPiste",
+        "etatTerrain",
+        "terrain"
+      ],
+      "direction": [
+        "corde"
+      ]
+    },
+    "source": "explicit course fields only; unknown departure remains unknown",
+    "same_day_isolation": true,
+    "no_future_refitting": true,
+    "no_automatic_promotion": true,
+    "prospective": "separately archived predictions only before original scheduled start; strict original field and official outcome verification; no replacement",
+    "limitations": [
+      "Q4 historical comparison is exploratory and already inspected.",
+      "Historical target declarations may be retrospective; prospective candidates use original prestart snapshot.",
+      "Only Elo input to winner/ranker changes; existing DQ/context and dependent trainer/driver residuals stay frozen.",
+      "Surface and condition may be sparse; no venue-based imputation.",
+      "Shadow sample may be smaller than scientific cohort because late processing cannot be recovered.",
+      "No betting or profitability inference."
+    ]
+  },
+  "captured": 0,
+  "verified": 0,
+  "pending": [],
+  "errors": [],
+  "metrics": null,
+  "coverage": {
+    "distance": {
+      "known_races": 0,
+      "supported_runner_rows": 0,
+      "runner_rows": 0,
+      "values": {}
+    },
+    "departure": {
+      "known_races": 0,
+      "supported_runner_rows": 0,
+      "runner_rows": 0,
+      "values": {}
+    },
+    "venue": {
+      "known_races": 0,
+      "supported_runner_rows": 0,
+      "runner_rows": 0,
+      "values": {}
+    },
+    "surface": {
+      "known_races": 0,
+      "supported_runner_rows": 0,
+      "runner_rows": 0,
+      "values": {}
+    },
+    "going": {
+      "known_races": 0,
+      "supported_runner_rows": 0,
+      "runner_rows": 0,
+      "values": {}
+    },
+    "direction": {
+      "known_races": 0,
+      "supported_runner_rows": 0,
+      "runner_rows": 0,
+      "values": {}
+    }
+  },
+  "target_reached": false,
+  "promotion_allowed": false
+}

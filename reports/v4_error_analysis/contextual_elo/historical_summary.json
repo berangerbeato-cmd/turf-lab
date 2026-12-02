@@ -1,0 +1,487 @@
+{
+  "protocol": {
+    "version": "contextual_elo_1",
+    "cutoff_paris": "2026-12-04",
+    "target_verified": 151,
+    "axes": [
+      "distance",
+      "departure",
+      "venue",
+      "surface",
+      "going",
+      "direction"
+    ],
+    "candidates": [
+      "baseline",
+      "distance",
+      "departure",
+      "venue",
+      "surface",
+      "going",
+      "direction",
+      "core_combined",
+      "all_combined"
+    ],
+    "primary": "core_combined",
+    "primary_endpoint": "paired winner logloss",
+    "distance_buckets_m": [
+      2200,
+      2900
+    ],
+    "k": 32,
+    "scale": 400,
+    "context_support_prior": 5,
+    "global": "unchanged continuous pairwise Elo",
+    "context": "per-horse residual rating learned from pairwise results in explicitly known contexts, using global rating plus unshrunk residual in expected score",
+    "inference": "global plus residual times n/(n+5); combined averages known race axes, zero contribution for unseen horse/context; missing contexts never guessed",
+    "source_fields": {
+      "surface": [
+        "typePiste",
+        "naturePiste",
+        "surface"
+      ],
+      "going": [
+        "etatPiste",
+        "etatTerrain",
+        "terrain"
+      ],
+      "direction": [
+        "corde"
+      ]
+    },
+    "source": "explicit course fields only; unknown departure remains unknown",
+    "same_day_isolation": true,
+    "no_future_refitting": true,
+    "no_automatic_promotion": true,
+    "prospective": "separately archived predictions only before original scheduled start; strict original field and official outcome verification; no replacement",
+    "limitations": [
+      "Q4 historical comparison is exploratory and already inspected.",
+      "Historical target declarations may be retrospective; prospective candidates use original prestart snapshot.",
+      "Only Elo input to winner/ranker changes; existing DQ/context and dependent trainer/driver residuals stay frozen.",
+      "Surface and condition may be sparse; no venue-based imputation.",
+      "Shadow sample may be smaller than scientific cohort because late processing cannot be recovered.",
+      "No betting or profitability inference."
+    ]
+  },
+  "evaluated": 1000,
+  "metrics": {
+    "baseline": {
+      "winner_logloss": 2.255523408774063,
+      "winner_brier": 0.869410072444664,
+      "winner_top1": 0.239,
+      "top5_overlap": 2.684,
+      "top5_exact": 0.014,
+      "ordered_logloss": 11.187927318644462,
+      "position_conditional_losses": [
+        2.250083117677152,
+        2.2833509533561456,
+        2.2865358721830025,
+        2.2228214887538513,
+        2.1451358866743115
+      ],
+      "races": 1000,
+      "delta": 0.0,
+      "day_bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "distance": {
+      "winner_logloss": 2.2638596299374214,
+      "winner_brier": 0.8728466709928194,
+      "winner_top1": 0.238,
+      "top5_overlap": 2.68,
+      "top5_exact": 0.015,
+      "ordered_logloss": 11.215498009132462,
+      "position_conditional_losses": [
+        2.2576871316618385,
+        2.2961937281253366,
+        2.2909885746640692,
+        2.2241444328391964,
+        2.1464841418420217
+      ],
+      "races": 1000,
+      "delta": 0.008336221163358094,
+      "day_bootstrap_95": [
+        0.0014725613236401757,
+        0.015424502240018961
+      ]
+    },
+    "departure": {
+      "winner_logloss": 2.2555965432478002,
+      "winner_brier": 0.8698164574155873,
+      "winner_top1": 0.241,
+      "top5_overlap": 2.689,
+      "top5_exact": 0.015,
+      "ordered_logloss": 11.194183004714418,
+      "position_conditional_losses": [
+        2.2502663567700765,
+        2.2861904537579103,
+        2.2889193991978614,
+        2.2237914206361036,
+        2.1450153743524654
+      ],
+      "races": 1000,
+      "delta": 7.313447373707593e-05,
+      "day_bootstrap_95": [
+        -0.002931919328584672,
+        0.003458040370274293
+      ]
+    },
+    "venue": {
+      "winner_logloss": 2.2581876767698934,
+      "winner_brier": 0.8702769224411596,
+      "winner_top1": 0.239,
+      "top5_overlap": 2.689,
+      "top5_exact": 0.016,
+      "ordered_logloss": 11.194829938393621,
+      "position_conditional_losses": [
+        2.252769143626638,
+        2.284873941577489,
+        2.2876613032260082,
+        2.2253874319795828,
+        2.1441381179839034
+      ],
+      "races": 1000,
+      "delta": 0.002664267995830013,
+      "day_bootstrap_95": [
+        0.00030155481186777016,
+        0.005035406636534094
+      ]
+    },
+    "surface": {
+      "winner_logloss": 2.2554932728720085,
+      "winner_brier": 0.8694225172453655,
+      "winner_top1": 0.239,
+      "top5_overlap": 2.685,
+      "top5_exact": 0.014,
+      "ordered_logloss": 11.18775721391627,
+      "position_conditional_losses": [
+        2.250048162513482,
+        2.2833734645768313,
+        2.286786132670256,
+        2.2224728736904193,
+        2.145076580465282
+      ],
+      "races": 1000,
+      "delta": -3.0135902054780117e-05,
+      "day_bootstrap_95": [
+        -0.00039437846283119446,
+        0.0002989461646278913
+      ]
+    },
+    "going": {
+      "winner_logloss": 2.255523408774063,
+      "winner_brier": 0.869410072444664,
+      "winner_top1": 0.239,
+      "top5_overlap": 2.684,
+      "top5_exact": 0.014,
+      "ordered_logloss": 11.187927318644462,
+      "position_conditional_losses": [
+        2.250083117677152,
+        2.2833509533561456,
+        2.2865358721830025,
+        2.2228214887538513,
+        2.1451358866743115
+      ],
+      "races": 1000,
+      "delta": -4.3298697960381105e-18,
+      "day_bootstrap_95": [
+        -1.2815518170164535e-17,
+        4.789548500395763e-18
+      ]
+    },
+    "direction": {
+      "winner_logloss": 2.260932656758627,
+      "winner_brier": 0.8723363186190246,
+      "winner_top1": 0.235,
+      "top5_overlap": 2.714,
+      "top5_exact": 0.018,
+      "ordered_logloss": 11.2107306500647,
+      "position_conditional_losses": [
+        2.2546403631994334,
+        2.294380701147599,
+        2.2940063890479423,
+        2.2245448896300757,
+        2.143158307039651
+      ],
+      "races": 1000,
+      "delta": 0.005409247984563786,
+      "day_bootstrap_95": [
+        -0.0020409883573129796,
+        0.012663666698218234
+      ]
+    },
+    "core_combined": {
+      "winner_logloss": 2.2577848249133576,
+      "winner_brier": 0.8708493043976331,
+      "winner_top1": 0.238,
+      "top5_overlap": 2.694,
+      "top5_exact": 0.017,
+      "ordered_logloss": 11.197070820476831,
+      "position_conditional_losses": [
+        2.2519205394826045,
+        2.2887560211766447,
+        2.2884312709554173,
+        2.2236598069573583,
+        2.144303181904807
+      ],
+      "races": 1000,
+      "delta": 0.002261416139294275,
+      "day_bootstrap_95": [
+        -0.0015250050120277597,
+        0.006300721861278437
+      ]
+    },
+    "all_combined": {
+      "winner_logloss": 2.2575281813088988,
+      "winner_brier": 0.8710062203040624,
+      "winner_top1": 0.24,
+      "top5_overlap": 2.7,
+      "top5_exact": 0.017,
+      "ordered_logloss": 11.197350941689177,
+      "position_conditional_losses": [
+        2.251508033649259,
+        2.2894743541357685,
+        2.2894369662257286,
+        2.223254434319002,
+        2.143677153359418
+      ],
+      "races": 1000,
+      "delta": 0.0020047725348353346,
+      "day_bootstrap_95": [
+        -0.001954175867074731,
+        0.00624667241122597
+      ]
+    }
+  },
+  "coverage": {
+    "distance": {
+      "known_races": 1000,
+      "supported_runner_rows": 11523,
+      "runner_rows": 13633,
+      "values": {
+        "MIDDLE": 794,
+        "SHORT": 102,
+        "LONG": 104
+      }
+    },
+    "departure": {
+      "known_races": 297,
+      "supported_runner_rows": 3318,
+      "runner_rows": 13633,
+      "values": {
+        "AUTOSTART": 297,
+        "MISSING": 703
+      }
+    },
+    "venue": {
+      "known_races": 1000,
+      "supported_runner_rows": 6448,
+      "runner_rows": 13633,
+      "values": {
+        "CABOURG": 26,
+        "VINCENNES": 128,
+        "BORELY": 45,
+        "GRAIGNES": 47,
+        "BEAUMONT DE LOMAGNE": 23,
+        "LAVAL": 29,
+        "AMIENS": 23,
+        "AGEN LA GARENNE": 33,
+        "LYON-PARILLY": 33,
+        "NIMES": 3,
+        "CORDEMAIS": 9,
+        "ENGHIEN": 42,
+        "CAEN": 44,
+        "LA CAPELLE": 35,
+        "HYERES": 18,
+        "PONTCHATEAU": 7,
+        "REIMS": 35,
+        "CAVAILLON": 4,
+        "PARAY LE MONIAL": 3,
+        "LISIEUX": 17,
+        "LA CEPIERE": 28,
+        "RAMBOUILLET": 7,
+        "LE CROISE LAROCHE": 27,
+        "CHARTRES": 32,
+        "LE MANS": 6,
+        "ANGERS": 19,
+        "MAURE DE BRETAGNE": 8,
+        "LE BOUSCAT": 15,
+        "LES SABLES D OLONNE": 7,
+        "CHERBOURG": 25,
+        "STRASBOURG": 14,
+        "CHATEAUBRIANT": 24,
+        "SALON DE PROVENCE": 16,
+        "SAINT GALMIER": 22,
+        "NANTES": 23,
+        "CHATELAILLON": 13,
+        "LE MONT SAINT MICHEL": 9,
+        "MESLAY DU MAINE": 9,
+        "VIRE": 16,
+        "PONT DE VIVAUX": 15,
+        "ARGENTAN": 6,
+        "MAUQUENCHY": 23,
+        "LYON LA SOIE": 15,
+        "SAINT BRIEUC": 7,
+        "NANCY-BRABOIS": 10
+      }
+    },
+    "surface": {
+      "known_races": 28,
+      "supported_runner_rows": 227,
+      "runner_rows": 13633,
+      "values": {
+        "MISSING": 972,
+        "POUZZOLANE": 28
+      }
+    },
+    "going": {
+      "known_races": 0,
+      "supported_runner_rows": 0,
+      "runner_rows": 13633,
+      "values": {
+        "MISSING": 1000
+      }
+    },
+    "direction": {
+      "known_races": 1000,
+      "supported_runner_rows": 11683,
+      "runner_rows": 13633,
+      "values": {
+        "CORDE_DROITE": 439,
+        "CORDE_GAUCHE": 561
+      }
+    }
+  },
+  "segments_minimum_30": {
+    "distance": {
+      "MIDDLE": {
+        "races": 794,
+        "baseline_logloss": 2.238815401300739,
+        "axis_delta": 0.00858968954521365,
+        "combined_delta": 0.0005439030509638532
+      },
+      "SHORT": {
+        "races": 102,
+        "baseline_logloss": 2.3770627035202967,
+        "axis_delta": 0.00870913885674673,
+        "combined_delta": 0.010391843226969228
+      },
+      "LONG": {
+        "races": 104,
+        "baseline_logloss": 2.263880619059674,
+        "axis_delta": 0.006035341356445093,
+        "combined_delta": 0.007399895266135713
+      }
+    },
+    "departure": {
+      "AUTOSTART": {
+        "races": 297,
+        "baseline_logloss": 2.3213225970557794,
+        "axis_delta": 0.00024624401931675475,
+        "combined_delta": 0.006457276065550742
+      },
+      "MISSING": {
+        "races": 703,
+        "baseline_logloss": 2.227724889684917,
+        "axis_delta": -3.1585292307970316e-19,
+        "combined_delta": 0.0004887697693111019
+      }
+    },
+    "venue": {
+      "VINCENNES": {
+        "races": 128,
+        "baseline_logloss": 2.399250532536072,
+        "axis_delta": -0.0016800437009498884,
+        "combined_delta": 0.0018325471862381797
+      },
+      "BORELY": {
+        "races": 45,
+        "baseline_logloss": 2.214021673185272,
+        "axis_delta": 0.01650506715825909,
+        "combined_delta": 0.018147260008170348
+      },
+      "GRAIGNES": {
+        "races": 47,
+        "baseline_logloss": 2.2129340736636096,
+        "axis_delta": 0.01321002122369441,
+        "combined_delta": 0.01281705759978733
+      },
+      "AGEN LA GARENNE": {
+        "races": 33,
+        "baseline_logloss": 2.353796553464516,
+        "axis_delta": -0.004513221850235485,
+        "combined_delta": -0.003240413305763449
+      },
+      "LYON-PARILLY": {
+        "races": 33,
+        "baseline_logloss": 2.190153568574337,
+        "axis_delta": 0.006014428852114558,
+        "combined_delta": -0.006770377560514095
+      },
+      "ENGHIEN": {
+        "races": 42,
+        "baseline_logloss": 2.1270401906601473,
+        "axis_delta": 0.005630311759787028,
+        "combined_delta": 0.0017223397028755052
+      },
+      "CAEN": {
+        "races": 44,
+        "baseline_logloss": 2.3774385290631517,
+        "axis_delta": 0.0020627239760821984,
+        "combined_delta": 0.021480811752187676
+      },
+      "LA CAPELLE": {
+        "races": 35,
+        "baseline_logloss": 2.24432692184658,
+        "axis_delta": 0.002226756429695006,
+        "combined_delta": -0.004616643655925391
+      },
+      "REIMS": {
+        "races": 35,
+        "baseline_logloss": 2.4430576171608513,
+        "axis_delta": 0.0005264286447611757,
+        "combined_delta": 0.01351233415503043
+      },
+      "CHARTRES": {
+        "races": 32,
+        "baseline_logloss": 2.0886345279205383,
+        "axis_delta": -0.0025755557258339383,
+        "combined_delta": -0.007057248109322248
+      }
+    },
+    "surface": {
+      "MISSING": {
+        "races": 972,
+        "baseline_logloss": 2.2614490664265245,
+        "axis_delta": -5.13992141030165e-18,
+        "combined_delta": 0.002140318694766121
+      }
+    },
+    "going": {
+      "MISSING": {
+        "races": 1000,
+        "baseline_logloss": 2.255523408774063,
+        "axis_delta": -4.3298697960381105e-18,
+        "combined_delta": 0.002261416139294275
+      }
+    },
+    "direction": {
+      "CORDE_DROITE": {
+        "races": 439,
+        "baseline_logloss": 2.2707414387236047,
+        "axis_delta": 0.0020480061197946584,
+        "combined_delta": 0.00127919084271969
+      },
+      "CORDE_GAUCHE": {
+        "races": 561,
+        "baseline_logloss": 2.2436148256228177,
+        "axis_delta": 0.008039524595318951,
+        "combined_delta": 0.0030300380736904297
+      }
+    }
+  },
+  "research_only": true,
+  "promotion_allowed": false
+}
