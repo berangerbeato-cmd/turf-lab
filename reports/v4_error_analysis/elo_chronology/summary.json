@@ -1,0 +1,261 @@
+{
+  "protocol": {
+    "version": "elo_chronology_diagnostic_1",
+    "samples": [
+      "previously inspected Q4 1000",
+      "matched reconstructed initial 49",
+      "original captured initial 49"
+    ],
+    "half_lives_days": {
+      "original": null,
+      "decay_180": 180,
+      "decay_365": 365
+    },
+    "k": 32,
+    "scale": 400,
+    "update": "pairwise classified finishes; tied ranks count half; exclude DQ; accumulate all same-day deltas after emitting all target features",
+    "decay": "absolute rating decays toward zero from last classified update, before computing every expected pairwise outcome",
+    "no_fit_no_tuning": true,
+    "research_only": true,
+    "model_modified": false,
+    "no_automatic_promotion": true,
+    "limitations": [
+      "Both samples already inspected; descriptive diagnostic, not validation.",
+      "Target field, equipment and archive publication dates are retrospective. Archive-only History Repair differs from original live capture.",
+      "Only Elo input to winner and rank scores changes; dependent driver/trainer residual and DQ coefficients stay frozen.",
+      "Existing coefficient scale retained; no retraining or selected half-life for production.",
+      "No retrospective forecast counts toward prospective cohort."
+    ]
+  },
+  "historical": {
+    "original": {
+      "winner_logloss": 2.255523408774063,
+      "winner_brier": 0.869410072444664,
+      "winner_top1": 0.239,
+      "top5_overlap": 2.684,
+      "top5_exact": 0.014,
+      "ordered_logloss": 11.187927318644462,
+      "position_conditional_losses": [
+        2.250083117677152,
+        2.2833509533561456,
+        2.2865358721830025,
+        2.2228214887538513,
+        2.1451358866743115
+      ],
+      "races": 1000,
+      "delta": 0.0,
+      "day_bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "no_elo": {
+      "winner_logloss": 2.278760082022118,
+      "winner_brier": 0.8707559519835885,
+      "winner_top1": 0.241,
+      "top5_overlap": 2.625,
+      "top5_exact": 0.013,
+      "ordered_logloss": 11.261614652186712,
+      "position_conditional_losses": [
+        2.274746585772223,
+        2.2938368061605576,
+        2.294974568451992,
+        2.2399774901974716,
+        2.1580792016044668
+      ],
+      "races": 1000,
+      "delta": 0.02323667324805499,
+      "day_bootstrap_95": [
+        0.00902626612719775,
+        0.037251216296971076
+      ]
+    },
+    "decay_180": {
+      "winner_logloss": 2.2642947299163265,
+      "winner_brier": 0.8696114395521759,
+      "winner_top1": 0.24,
+      "top5_overlap": 2.673,
+      "top5_exact": 0.015,
+      "ordered_logloss": 11.203623335907192,
+      "position_conditional_losses": [
+        2.258974641261824,
+        2.2841376806568596,
+        2.283408184931442,
+        2.229464289799818,
+        2.1476385392572497
+      ],
+      "races": 1000,
+      "delta": 0.008771321142263453,
+      "day_bootstrap_95": [
+        -0.0009850929487838205,
+        0.018053639806272035
+      ]
+    },
+    "decay_365": {
+      "winner_logloss": 2.2590938856173244,
+      "winner_brier": 0.8691656315906385,
+      "winner_top1": 0.245,
+      "top5_overlap": 2.679,
+      "top5_exact": 0.013,
+      "ordered_logloss": 11.188339873449477,
+      "position_conditional_losses": [
+        2.25373800564884,
+        2.2820554032838904,
+        2.281013055447969,
+        2.226014495027981,
+        2.145518914040797
+      ],
+      "races": 1000,
+      "delta": 0.0035704768432611817,
+      "day_bootstrap_95": [
+        -0.0041376778506725595,
+        0.010856015230336642
+      ]
+    }
+  },
+  "matched_reconstructed": {
+    "original": {
+      "winner_logloss": 2.3231266596601126,
+      "winner_brier": 0.8812290738324249,
+      "winner_top1": 0.24489795918367346,
+      "top5_overlap": 2.5306122448979593,
+      "top5_exact": 0.02040816326530612,
+      "ordered_logloss": 11.360261413982196,
+      "position_conditional_losses": [
+        2.311081768773439,
+        2.359254433464418,
+        2.2862811096152607,
+        2.1985072965549035,
+        2.205136805574174
+      ],
+      "races": 49,
+      "delta": 0.0,
+      "day_bootstrap_95": null
+    },
+    "no_elo": {
+      "winner_logloss": 2.2806656856603538,
+      "winner_brier": 0.8733371954307569,
+      "winner_top1": 0.2653061224489796,
+      "top5_overlap": 2.5918367346938775,
+      "top5_exact": 0.02040816326530612,
+      "ordered_logloss": 11.250586011533692,
+      "position_conditional_losses": [
+        2.271053000336348,
+        2.3247793508173356,
+        2.272345916620501,
+        2.2107088074127725,
+        2.171698936346734
+      ],
+      "races": 49,
+      "delta": -0.042460973999758754,
+      "day_bootstrap_95": null
+    },
+    "decay_180": {
+      "winner_logloss": 2.2952130989342323,
+      "winner_brier": 0.8768958361295632,
+      "winner_top1": 0.22448979591836735,
+      "top5_overlap": 2.5918367346938775,
+      "top5_exact": 0.02040816326530612,
+      "ordered_logloss": 11.27603047038827,
+      "position_conditional_losses": [
+        2.284157282960496,
+        2.330768922159886,
+        2.280167602750704,
+        2.199736929753977,
+        2.181199732763205
+      ],
+      "races": 49,
+      "delta": -0.027913560725880335,
+      "day_bootstrap_95": null
+    },
+    "decay_365": {
+      "winner_logloss": 2.3061814834796603,
+      "winner_brier": 0.879089294002148,
+      "winner_top1": 0.24489795918367346,
+      "top5_overlap": 2.5918367346938775,
+      "top5_exact": 0.02040816326530612,
+      "ordered_logloss": 11.290777070323339,
+      "position_conditional_losses": [
+        2.2949916555323253,
+        2.3329146930347804,
+        2.2793718698668846,
+        2.1966824052545113,
+        2.186816446634838
+      ],
+      "races": 49,
+      "delta": -0.01694517618045248,
+      "day_bootstrap_95": null
+    }
+  },
+  "matched_original_vs_archive": {
+    "races": 49,
+    "original_mean_no_elo_delta": -0.03755140200908106,
+    "archive_mean_no_elo_delta": -0.042460973999758754,
+    "changed_horse_features_by_index": [
+      70,
+      154,
+      142,
+      49,
+      38,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      93,
+      0,
+      0,
+      46
+    ],
+    "matched_active_horses": 661
+  },
+  "context_means": {
+    "q4": {
+      "field_size": 13.633,
+      "elo_sd": 0.07524728008855126,
+      "mean_log_classified": 2.1489074645258706,
+      "mean_reliability": 0.7985803892194406
+    },
+    "matched": {
+      "field_size": 13.489795918367347,
+      "elo_sd": 0.07866560982762594,
+      "mean_log_classified": 2.4803886825212387,
+      "mean_reliability": 0.8783535645476971
+    }
+  },
+  "model_modified": false,
+  "promotion_allowed": false
+}
