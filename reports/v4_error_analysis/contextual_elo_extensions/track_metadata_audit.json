@@ -1,0 +1,1163 @@
+{
+  "reference_venues": 4,
+  "archive_venues": 105,
+  "target_venues": 45,
+  "target_races_with_reference": 240,
+  "target_races_with_explicit_reference_length": 112,
+  "departure_original": 297,
+  "departure_extended": 297,
+  "departure_source": {
+    "ORIGINAL": 297,
+    "MISSING": 703
+  },
+  "age_bands_runner_rows": {
+    "YOUNG": 6960,
+    "MATURE": 5305,
+    "OLDER": 1368
+  },
+  "metadata_coverage": {
+    "surface": {
+      "programme": 28,
+      "detail": 28,
+      "merged": 28,
+      "conflicts": 0
+    },
+    "going": {
+      "programme": 0,
+      "detail": 0,
+      "merged": 0,
+      "conflicts": 0
+    },
+    "direction": {
+      "programme": 1000,
+      "detail": 1000,
+      "merged": 1000,
+      "conflicts": 0
+    }
+  },
+  "venues": {
+    "VINCENNES": {
+      "archive_races": 4340,
+      "observed_direction": {
+        "CORDE_GAUCHE": 4332,
+        "MISSING": 8
+      },
+      "observed_surface": {
+        "MISSING": 4340
+      },
+      "reference": {
+        "surface": null,
+        "direction": null,
+        "length_m": null,
+        "configurations": [
+          {
+            "name": "Grande piste",
+            "length_m": 1975,
+            "surface": "CENDREE"
+          },
+          {
+            "name": "Petite piste",
+            "length_m": 1325,
+            "surface": null,
+            "profile": "PLAT"
+          }
+        ],
+        "sources": [
+          "https://www.tourisme-valdemarne.com/loisir/hippodrome-de-paris-vincennes/",
+          "https://www.vincennes-hippodrome.com/fr/histoire/"
+        ]
+      }
+    },
+    "LA CEPIERE": {
+      "archive_races": 846,
+      "observed_direction": {
+        "CORDE_DROITE": 834,
+        "MISSING": 12
+      },
+      "observed_surface": {
+        "MISSING": 846
+      },
+      "reference": null
+    },
+    "CAGNES/MER": {
+      "archive_races": 1715,
+      "observed_direction": {
+        "CORDE_GAUCHE": 1715
+      },
+      "observed_surface": {
+        "MISSING": 1715
+      },
+      "reference": null
+    },
+    "PONTCHATEAU": {
+      "archive_races": 289,
+      "observed_direction": {
+        "CORDE_GAUCHE": 282,
+        "CORDE_DROITE": 7
+      },
+      "observed_surface": {
+        "MISSING": 289
+      },
+      "reference": null
+    },
+    "MAUQUENCHY": {
+      "archive_races": 615,
+      "observed_direction": {
+        "CORDE_GAUCHE": 605,
+        "CORDE_DROITE": 10
+      },
+      "observed_surface": {
+        "MISSING": 615
+      },
+      "reference": null
+    },
+    "CABOURG": {
+      "archive_races": 813,
+      "observed_direction": {
+        "CORDE_DROITE": 813
+      },
+      "observed_surface": {
+        "MISSING": 813
+      },
+      "reference": {
+        "surface": "SABLE",
+        "direction": "CORDE_DROITE",
+        "length_m": 1275,
+        "sources": [
+          "https://www.hippodrome-cabourg.com/",
+          "https://www.normandie-cabourg-paysdauge-tourisme.fr/a-voir/cabourg/hippodrome-de-cabourg/"
+        ]
+      }
+    },
+    "NANTES": {
+      "archive_races": 541,
+      "observed_direction": {
+        "CORDE_GAUCHE": 541
+      },
+      "observed_surface": {
+        "MISSING": 541
+      },
+      "reference": null
+    },
+    "AGEN LA GARENNE": {
+      "archive_races": 735,
+      "observed_direction": {
+        "CORDE_DROITE": 735
+      },
+      "observed_surface": {
+        "MISSING": 735
+      },
+      "reference": null
+    },
+    "ARGENTAN": {
+      "archive_races": 484,
+      "observed_direction": {
+        "CORDE_DROITE": 484
+      },
+      "observed_surface": {
+        "MISSING": 484
+      },
+      "reference": null
+    },
+    "CHATEAUBRIANT": {
+      "archive_races": 333,
+      "observed_direction": {
+        "CORDE_DROITE": 333
+      },
+      "observed_surface": {
+        "MISSING": 333
+      },
+      "reference": null
+    },
+    "LE BOUSCAT": {
+      "archive_races": 470,
+      "observed_direction": {
+        "CORDE_DROITE": 467,
+        "MISSING": 3
+      },
+      "observed_surface": {
+        "MISSING": 470
+      },
+      "reference": null
+    },
+    "ANGERS": {
+      "archive_races": 411,
+      "observed_direction": {
+        "CORDE_DROITE": 411
+      },
+      "observed_surface": {
+        "MISSING": 411
+      },
+      "reference": null
+    },
+    "CORDEMAIS": {
+      "archive_races": 258,
+      "observed_direction": {
+        "CORDE_GAUCHE": 258
+      },
+      "observed_surface": {
+        "MISSING": 258
+      },
+      "reference": null
+    },
+    "SAINT GALMIER": {
+      "archive_races": 441,
+      "observed_direction": {
+        "CORDE_DROITE": 441
+      },
+      "observed_surface": {
+        "MISSING": 434,
+        "POUZZOLANE": 7
+      },
+      "reference": null
+    },
+    "LYON LA SOIE": {
+      "archive_races": 454,
+      "observed_direction": {
+        "CORDE_DROITE": 454
+      },
+      "observed_surface": {
+        "MISSING": 325,
+        "POUZZOLANE": 129
+      },
+      "reference": null
+    },
+    "PONT DE VIVAUX": {
+      "archive_races": 439,
+      "observed_direction": {
+        "CORDE_GAUCHE": 439
+      },
+      "observed_surface": {
+        "MISSING": 439
+      },
+      "reference": null
+    },
+    "SAINT BRIEUC": {
+      "archive_races": 214,
+      "observed_direction": {
+        "CORDE_DROITE": 212,
+        "MISSING": 2
+      },
+      "observed_surface": {
+        "MISSING": 214
+      },
+      "reference": null
+    },
+    "CHERBOURG": {
+      "archive_races": 368,
+      "observed_direction": {
+        "CORDE_GAUCHE": 368
+      },
+      "observed_surface": {
+        "MISSING": 368
+      },
+      "reference": null
+    },
+    "HYERES": {
+      "archive_races": 576,
+      "observed_direction": {
+        "CORDE_DROITE": 570,
+        "MISSING": 6
+      },
+      "observed_surface": {
+        "MISSING": 576
+      },
+      "reference": null
+    },
+    "GRAIGNES": {
+      "archive_races": 961,
+      "observed_direction": {
+        "CORDE_GAUCHE": 961
+      },
+      "observed_surface": {
+        "MISSING": 961
+      },
+      "reference": null
+    },
+    "VIRE": {
+      "archive_races": 472,
+      "observed_direction": {
+        "CORDE_DROITE": 468,
+        "MISSING": 4
+      },
+      "observed_surface": {
+        "MISSING": 472
+      },
+      "reference": null
+    },
+    "PARAY LE MONIAL": {
+      "archive_races": 40,
+      "observed_direction": {
+        "CORDE_DROITE": 40
+      },
+      "observed_surface": {
+        "MISSING": 40
+      },
+      "reference": null
+    },
+    "MAURE DE BRETAGNE": {
+      "archive_races": 242,
+      "observed_direction": {
+        "CORDE_GAUCHE": 242
+      },
+      "observed_surface": {
+        "MISSING": 242
+      },
+      "reference": null
+    },
+    "LAVAL": {
+      "archive_races": 802,
+      "observed_direction": {
+        "CORDE_GAUCHE": 802
+      },
+      "observed_surface": {
+        "MISSING": 802
+      },
+      "reference": null
+    },
+    "AMIENS": {
+      "archive_races": 686,
+      "observed_direction": {
+        "CORDE_DROITE": 681,
+        "MISSING": 5
+      },
+      "observed_surface": {
+        "MISSING": 686
+      },
+      "reference": null
+    },
+    "REIMS": {
+      "archive_races": 552,
+      "observed_direction": {
+        "CORDE_DROITE": 550,
+        "MISSING": 2
+      },
+      "observed_surface": {
+        "MISSING": 552
+      },
+      "reference": null
+    },
+    "NIMES": {
+      "archive_races": 38,
+      "observed_direction": {
+        "CORDE_DROITE": 36,
+        "CORDE_GAUCHE": 2
+      },
+      "observed_surface": {
+        "MISSING": 38
+      },
+      "reference": null
+    },
+    "LE CROISE LAROCHE": {
+      "archive_races": 687,
+      "observed_direction": {
+        "CORDE_GAUCHE": 687
+      },
+      "observed_surface": {
+        "MISSING": 687
+      },
+      "reference": null
+    },
+    "LA CAPELLE": {
+      "archive_races": 710,
+      "observed_direction": {
+        "CORDE_GAUCHE": 710
+      },
+      "observed_surface": {
+        "MISSING": 710
+      },
+      "reference": null
+    },
+    "CHARTRES": {
+      "archive_races": 455,
+      "observed_direction": {
+        "CORDE_GAUCHE": 455
+      },
+      "observed_surface": {
+        "MISSING": 455
+      },
+      "reference": null
+    },
+    "CHOLET": {
+      "archive_races": 285,
+      "observed_direction": {
+        "CORDE_DROITE": 285
+      },
+      "observed_surface": {
+        "MISSING": 285
+      },
+      "reference": null
+    },
+    "STRASBOURG": {
+      "archive_races": 245,
+      "observed_direction": {
+        "CORDE_DROITE": 245
+      },
+      "observed_surface": {
+        "MISSING": 245
+      },
+      "reference": null
+    },
+    "CHATILLON/CHALARONNE": {
+      "archive_races": 31,
+      "observed_direction": {
+        "CORDE_GAUCHE": 31
+      },
+      "observed_surface": {
+        "MISSING": 31
+      },
+      "reference": null
+    },
+    "CAEN": {
+      "archive_races": 776,
+      "observed_direction": {
+        "CORDE_DROITE": 768,
+        "MISSING": 8
+      },
+      "observed_surface": {
+        "MISSING": 776
+      },
+      "reference": {
+        "surface": "SABLE",
+        "direction": "CORDE_DROITE",
+        "length_m": 1954,
+        "sources": [
+          "https://www.calvados-attractivite.fr/loisir/hippodrome-de-caen/",
+          "https://atlas-social-de-caen.fr/index.php?id=890"
+        ]
+      }
+    },
+    "BORELY": {
+      "archive_races": 711,
+      "observed_direction": {
+        "CORDE_GAUCHE": 711
+      },
+      "observed_surface": {
+        "MISSING": 711
+      },
+      "reference": null
+    },
+    "ENGHIEN": {
+      "archive_races": 1263,
+      "observed_direction": {
+        "CORDE_GAUCHE": 1263
+      },
+      "observed_surface": {
+        "MISSING": 1263
+      },
+      "reference": {
+        "surface": "SABLE",
+        "direction": "CORDE_GAUCHE",
+        "length_m": 1300,
+        "sources": [
+          "https://www.soisy-sous-montmorency.fr/ma-ville/decouvrir-soisy-sous-montmorency/patrimoine/hippodrome-denghien-soisy/",
+          "https://regions.equidia.fr/federation/haute-normandie/hippodrome/enghien"
+        ]
+      }
+    },
+    "AVIGNON": {
+      "archive_races": 27,
+      "observed_direction": {
+        "CORDE_GAUCHE": 27
+      },
+      "observed_surface": {
+        "MISSING": 27
+      },
+      "reference": null
+    },
+    "MESLAY DU MAINE": {
+      "archive_races": 330,
+      "observed_direction": {
+        "CORDE_DROITE": 330
+      },
+      "observed_surface": {
+        "MISSING": 330
+      },
+      "reference": null
+    },
+    "NANCY-BRABOIS": {
+      "archive_races": 205,
+      "observed_direction": {
+        "CORDE_DROITE": 205
+      },
+      "observed_surface": {
+        "MISSING": 205
+      },
+      "reference": null
+    },
+    "FEURS": {
+      "archive_races": 326,
+      "observed_direction": {
+        "CORDE_GAUCHE": 326
+      },
+      "observed_surface": {
+        "MISSING": 151,
+        "SABLE": 92,
+        "HERBE": 3,
+        "POUZZOLANE": 80
+      },
+      "reference": null
+    },
+    "LISIEUX": {
+      "archive_races": 414,
+      "observed_direction": {
+        "CORDE_DROITE": 411,
+        "CORDE_GAUCHE": 3
+      },
+      "observed_surface": {
+        "MISSING": 414
+      },
+      "reference": null
+    },
+    "CHATELAILLON": {
+      "archive_races": 351,
+      "observed_direction": {
+        "CORDE_GAUCHE": 349,
+        "MISSING": 2
+      },
+      "observed_surface": {
+        "MISSING": 351
+      },
+      "reference": null
+    },
+    "CARPENTRAS": {
+      "archive_races": 27,
+      "observed_direction": {
+        "CORDE_DROITE": 27
+      },
+      "observed_surface": {
+        "MISSING": 27
+      },
+      "reference": null
+    },
+    "RAMBOUILLET": {
+      "archive_races": 351,
+      "observed_direction": {
+        "CORDE_GAUCHE": 351
+      },
+      "observed_surface": {
+        "MISSING": 351
+      },
+      "reference": null
+    },
+    "LYON-PARILLY": {
+      "archive_races": 636,
+      "observed_direction": {
+        "CORDE_GAUCHE": 636
+      },
+      "observed_surface": {
+        "MISSING": 311,
+        "POUZZOLANE": 325
+      },
+      "reference": null
+    },
+    "SALON DE PROVENCE": {
+      "archive_races": 285,
+      "observed_direction": {
+        "CORDE_DROITE": 281,
+        "MISSING": 4
+      },
+      "observed_surface": {
+        "MISSING": 285
+      },
+      "reference": null
+    },
+    "SAINT MALO": {
+      "archive_races": 285,
+      "observed_direction": {
+        "CORDE_DROITE": 285
+      },
+      "observed_surface": {
+        "MISSING": 285
+      },
+      "reference": null
+    },
+    "ISLE SUR SORGUE": {
+      "archive_races": 10,
+      "observed_direction": {
+        "CORDE_DROITE": 10
+      },
+      "observed_surface": {
+        "MISSING": 10
+      },
+      "reference": null
+    },
+    "LE MONT SAINT MICHEL": {
+      "archive_races": 350,
+      "observed_direction": {
+        "CORDE_DROITE": 350
+      },
+      "observed_surface": {
+        "MISSING": 350
+      },
+      "reference": null
+    },
+    "LE MANS": {
+      "archive_races": 211,
+      "observed_direction": {
+        "CORDE_GAUCHE": 211
+      },
+      "observed_surface": {
+        "MISSING": 211
+      },
+      "reference": null
+    },
+    "BEAUMONT DE LOMAGNE": {
+      "archive_races": 538,
+      "observed_direction": {
+        "CORDE_DROITE": 534,
+        "MISSING": 4
+      },
+      "observed_surface": {
+        "MISSING": 538
+      },
+      "reference": null
+    },
+    "ECOMMOY": {
+      "archive_races": 3,
+      "observed_direction": {
+        "CORDE_DROITE": 3
+      },
+      "observed_surface": {
+        "MISSING": 3
+      },
+      "reference": null
+    },
+    "CASTILLONNES": {
+      "archive_races": 5,
+      "observed_direction": {
+        "CORDE_DROITE": 5
+      },
+      "observed_surface": {
+        "MISSING": 5
+      },
+      "reference": null
+    },
+    "ORAISON": {
+      "archive_races": 22,
+      "observed_direction": {
+        "CORDE_DROITE": 22
+      },
+      "observed_surface": {
+        "MISSING": 22
+      },
+      "reference": null
+    },
+    "CAVAILLON": {
+      "archive_races": 199,
+      "observed_direction": {
+        "CORDE_DROITE": 199
+      },
+      "observed_surface": {
+        "MISSING": 199
+      },
+      "reference": null
+    },
+    "MOULINS": {
+      "archive_races": 42,
+      "observed_direction": {
+        "CORDE_DROITE": 42
+      },
+      "observed_surface": {
+        "MISSING": 42
+      },
+      "reference": null
+    },
+    "BERNAY": {
+      "archive_races": 3,
+      "observed_direction": {
+        "CORDE_DROITE": 3
+      },
+      "observed_surface": {
+        "MISSING": 3
+      },
+      "reference": null
+    },
+    "VICHY": {
+      "archive_races": 750,
+      "observed_direction": {
+        "CORDE_DROITE": 750
+      },
+      "observed_surface": {
+        "MISSING": 750
+      },
+      "reference": null
+    },
+    "MACON-CLUNY": {
+      "archive_races": 19,
+      "observed_direction": {
+        "CORDE_GAUCHE": 19
+      },
+      "observed_surface": {
+        "MISSING": 19
+      },
+      "reference": null
+    },
+    "EAUZE": {
+      "archive_races": 3,
+      "observed_direction": {
+        "CORDE_GAUCHE": 3
+      },
+      "observed_surface": {
+        "MISSING": 3
+      },
+      "reference": null
+    },
+    "LIGNIERES": {
+      "archive_races": 14,
+      "observed_direction": {
+        "CORDE_GAUCHE": 8,
+        "MISSING": 6
+      },
+      "observed_surface": {
+        "MISSING": 14
+      },
+      "reference": null
+    },
+    "LANDIVISIAU": {
+      "archive_races": 1,
+      "observed_direction": {
+        "CORDE_DROITE": 1
+      },
+      "observed_surface": {
+        "MISSING": 1
+      },
+      "reference": null
+    },
+    "BOLLENE": {
+      "archive_races": 11,
+      "observed_direction": {
+        "CORDE_DROITE": 11
+      },
+      "observed_surface": {
+        "MISSING": 11
+      },
+      "reference": null
+    },
+    "ALENCON": {
+      "archive_races": 2,
+      "observed_direction": {
+        "CORDE_GAUCHE": 2
+      },
+      "observed_surface": {
+        "MISSING": 2
+      },
+      "reference": null
+    },
+    "ERBRAY": {
+      "archive_races": 2,
+      "observed_direction": {
+        "CORDE_DROITE": 2
+      },
+      "observed_surface": {
+        "MISSING": 2
+      },
+      "reference": null
+    },
+    "MONTLUCON": {
+      "archive_races": 10,
+      "observed_direction": {
+        "CORDE_DROITE": 10
+      },
+      "observed_surface": {
+        "MISSING": 10
+      },
+      "reference": null
+    },
+    "CRAON": {
+      "archive_races": 107,
+      "observed_direction": {
+        "CORDE_DROITE": 107
+      },
+      "observed_surface": {
+        "MISSING": 107
+      },
+      "reference": null
+    },
+    "LE TOUQUET": {
+      "archive_races": 2,
+      "observed_direction": {
+        "CORDE_DROITE": 2
+      },
+      "observed_surface": {
+        "MISSING": 2
+      },
+      "reference": null
+    },
+    "SABLE SUR SARTHE": {
+      "archive_races": 3,
+      "observed_direction": {
+        "CORDE_GAUCHE": 3
+      },
+      "observed_surface": {
+        "MISSING": 3
+      },
+      "reference": null
+    },
+    "PORNICHET": {
+      "archive_races": 458,
+      "observed_direction": {
+        "CORDE_GAUCHE": 451,
+        "CORDE_DROITE": 7
+      },
+      "observed_surface": {
+        "MISSING": 458
+      },
+      "reference": null
+    },
+    "LES SABLES D OLONNE": {
+      "archive_races": 543,
+      "observed_direction": {
+        "CORDE_GAUCHE": 543
+      },
+      "observed_surface": {
+        "MISSING": 543
+      },
+      "reference": null
+    },
+    "CLAIREFONTAINE": {
+      "archive_races": 96,
+      "observed_direction": {
+        "CORDE_DROITE": 96
+      },
+      "observed_surface": {
+        "MISSING": 96
+      },
+      "reference": null
+    },
+    "ROYAN": {
+      "archive_races": 5,
+      "observed_direction": {
+        "CORDE_DROITE": 5
+      },
+      "observed_surface": {
+        "MISSING": 5
+      },
+      "reference": null
+    },
+    "AIX LES BAINS": {
+      "archive_races": 193,
+      "observed_direction": {
+        "CORDE_DROITE": 193
+      },
+      "observed_surface": {
+        "MISSING": 193
+      },
+      "reference": null
+    },
+    "BIARRITZ": {
+      "archive_races": 5,
+      "observed_direction": {
+        "CORDE_DROITE": 5
+      },
+      "observed_surface": {
+        "MISSING": 5
+      },
+      "reference": null
+    },
+    "COMPIEGNE": {
+      "archive_races": 55,
+      "observed_direction": {
+        "CORDE_GAUCHE": 55
+      },
+      "observed_surface": {
+        "MISSING": 55
+      },
+      "reference": null
+    },
+    "CARENTAN": {
+      "archive_races": 2,
+      "observed_direction": {
+        "CORDE_GAUCHE": 2
+      },
+      "observed_surface": {
+        "MISSING": 2
+      },
+      "reference": null
+    },
+    "LA CLAYETTE": {
+      "archive_races": 5,
+      "observed_direction": {
+        "CORDE_DROITE": 5
+      },
+      "observed_surface": {
+        "MISSING": 5
+      },
+      "reference": null
+    },
+    "VILLEREAL": {
+      "archive_races": 5,
+      "observed_direction": {
+        "CORDE_DROITE": 5
+      },
+      "observed_surface": {
+        "MISSING": 5
+      },
+      "reference": null
+    },
+    "DIEPPE": {
+      "archive_races": 110,
+      "observed_direction": {
+        "CORDE_DROITE": 110
+      },
+      "observed_surface": {
+        "MISSING": 110
+      },
+      "reference": null
+    },
+    "LANGON-LIBOURNE": {
+      "archive_races": 66,
+      "observed_direction": {
+        "CORDE_GAUCHE": 66
+      },
+      "observed_surface": {
+        "MISSING": 66
+      },
+      "reference": null
+    },
+    "DIVONNE LES BAINS": {
+      "archive_races": 137,
+      "observed_direction": {
+        "MISSING": 11,
+        "CORDE_GAUCHE": 126
+      },
+      "observed_surface": {
+        "MISSING": 136,
+        "SABLE": 1
+      },
+      "reference": null
+    },
+    "GRENADE SUR GARONNE": {
+      "archive_races": 5,
+      "observed_direction": {
+        "CORDE_GAUCHE": 5
+      },
+      "observed_surface": {
+        "MISSING": 5
+      },
+      "reference": null
+    },
+    "MONTIER EN DER": {
+      "archive_races": 5,
+      "observed_direction": {
+        "CORDE_DROITE": 5
+      },
+      "observed_surface": {
+        "MISSING": 5
+      },
+      "reference": null
+    },
+    "CASTERA-VERDUZAN": {
+      "archive_races": 5,
+      "observed_direction": {
+        "MISSING": 5
+      },
+      "observed_surface": {
+        "MISSING": 5
+      },
+      "reference": null
+    },
+    "JULLIANGES": {
+      "archive_races": 7,
+      "observed_direction": {
+        "CORDE_DROITE": 7
+      },
+      "observed_surface": {
+        "MISSING": 7
+      },
+      "reference": null
+    },
+    "CHATEAUROUX": {
+      "archive_races": 5,
+      "observed_direction": {
+        "CORDE_DROITE": 5
+      },
+      "observed_surface": {
+        "MISSING": 5
+      },
+      "reference": null
+    },
+    "TOURS": {
+      "archive_races": 2,
+      "observed_direction": {
+        "CORDE_DROITE": 2
+      },
+      "observed_surface": {
+        "MISSING": 2
+      },
+      "reference": null
+    },
+    "VANNES": {
+      "archive_races": 1,
+      "observed_direction": {
+        "CORDE_DROITE": 1
+      },
+      "observed_surface": {
+        "MISSING": 1
+      },
+      "reference": null
+    },
+    "VILLENEUVE SUR LOT": {
+      "archive_races": 2,
+      "observed_direction": {
+        "CORDE_DROITE": 2
+      },
+      "observed_surface": {
+        "MISSING": 2
+      },
+      "reference": null
+    },
+    "LA ROCHE-POSAY": {
+      "archive_races": 2,
+      "observed_direction": {
+        "CORDE_GAUCHE": 2
+      },
+      "observed_surface": {
+        "MISSING": 2
+      },
+      "reference": null
+    },
+    "ARRAS": {
+      "archive_races": 3,
+      "observed_direction": {
+        "CORDE_DROITE": 2,
+        "MISSING": 1
+      },
+      "observed_surface": {
+        "MISSING": 3
+      },
+      "reference": null
+    },
+    "AGON-COUTAINVILLE": {
+      "archive_races": 2,
+      "observed_direction": {
+        "CORDE_GAUCHE": 2
+      },
+      "observed_surface": {
+        "MISSING": 2
+      },
+      "reference": null
+    },
+    "ST JEAN DE MONTS": {
+      "archive_races": 1,
+      "observed_direction": {
+        "CORDE_DROITE": 1
+      },
+      "observed_surface": {
+        "MISSING": 1
+      },
+      "reference": null
+    },
+    "BREHAL": {
+      "archive_races": 2,
+      "observed_direction": {
+        "CORDE_DROITE": 2
+      },
+      "observed_surface": {
+        "MISSING": 2
+      },
+      "reference": null
+    },
+    "AUCH": {
+      "archive_races": 4,
+      "observed_direction": {
+        "CORDE_DROITE": 4
+      },
+      "observed_surface": {
+        "MISSING": 4
+      },
+      "reference": null
+    },
+    "FOUGERES": {
+      "archive_races": 1,
+      "observed_direction": {
+        "CORDE_DROITE": 1
+      },
+      "observed_surface": {
+        "MISSING": 1
+      },
+      "reference": null
+    },
+    "NIORT": {
+      "archive_races": 1,
+      "observed_direction": {
+        "CORDE_DROITE": 1
+      },
+      "observed_surface": {
+        "MISSING": 1
+      },
+      "reference": null
+    },
+    "GRANVILLE": {
+      "archive_races": 2,
+      "observed_direction": {
+        "CORDE_DROITE": 2
+      },
+      "observed_surface": {
+        "MISSING": 2
+      },
+      "reference": null
+    },
+    "CAGNES-SUR-MER GAZON": {
+      "archive_races": 6,
+      "observed_direction": {
+        "CORDE_GAUCHE": 6
+      },
+      "observed_surface": {
+        "MISSING": 6
+      },
+      "reference": null
+    },
+    "VITRE": {
+      "archive_races": 1,
+      "observed_direction": {
+        "CORDE_DROITE": 1
+      },
+      "observed_surface": {
+        "MISSING": 1
+      },
+      "reference": null
+    },
+    "NORT SUR ERDRE": {
+      "archive_races": 1,
+      "observed_direction": {
+        "CORDE_GAUCHE": 1
+      },
+      "observed_surface": {
+        "MISSING": 1
+      },
+      "reference": null
+    },
+    "MONTAUBAN": {
+      "archive_races": 1,
+      "observed_direction": {
+        "CORDE_DROITE": 1
+      },
+      "observed_surface": {
+        "MISSING": 1
+      },
+      "reference": null
+    },
+    "VITTEAUX": {
+      "archive_races": 1,
+      "observed_direction": {
+        "CORDE_DROITE": 1
+      },
+      "observed_surface": {
+        "MISSING": 1
+      },
+      "reference": null
+    },
+    "LA GACILLY": {
+      "archive_races": 1,
+      "observed_direction": {
+        "CORDE_DROITE": 1
+      },
+      "observed_surface": {
+        "MISSING": 1
+      },
+      "reference": null
+    }
+  },
+  "reference_used_as_model_input": false
+}

@@ -1,0 +1,286 @@
+{
+  "protocol": {
+    "version": "contextual_elo_extensions_1",
+    "axes": [
+      "maturity",
+      "distance_maturity",
+      "distance_direction",
+      "distance_departure",
+      "departure_extended",
+      "direction"
+    ],
+    "candidates": [
+      "baseline",
+      "maturity",
+      "distance_maturity",
+      "distance_direction",
+      "distance_departure",
+      "departure_extended",
+      "direction",
+      "combined"
+    ],
+    "age_bands": [
+      4,
+      7
+    ],
+    "prior": 5,
+    "k": 32,
+    "scale": 400,
+    "source": "explicit archived course and detail metadata; no inference from absence of autostart",
+    "track_reference": "audit only; no historical imputation without race-specific proof",
+    "primary": "distance_maturity",
+    "research_only": true,
+    "no_fit_no_tuning": true,
+    "limitations": [
+      "Q4 1000 previously inspected; exploratory only.",
+      "Age bands and interaction definitions fixed by investigator, not selected on results.",
+      "Race-day track condition not inferred from track surface. External track reference currently partial.",
+      "No independent validation or production change."
+    ]
+  },
+  "evaluated": 1000,
+  "metrics": {
+    "baseline": {
+      "winner_logloss": 2.255523408774063,
+      "winner_brier": 0.869410072444664,
+      "winner_top1": 0.239,
+      "top5_overlap": 2.684,
+      "top5_exact": 0.014,
+      "ordered_logloss": 11.187927318644462,
+      "position_conditional_losses": [
+        2.250083117677152,
+        2.2833509533561456,
+        2.2865358721830025,
+        2.2228214887538513,
+        2.1451358866743115
+      ],
+      "races": 1000,
+      "delta": 0.0,
+      "day_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "top5_overlap_delta": 0.0,
+      "position_loss_delta": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "maturity": {
+      "winner_logloss": 2.2665507659177173,
+      "winner_brier": 0.87346651654449,
+      "winner_top1": 0.237,
+      "top5_overlap": 2.673,
+      "top5_exact": 0.013,
+      "ordered_logloss": 11.21453261843767,
+      "position_conditional_losses": [
+        2.26067237684306,
+        2.295015431108908,
+        2.2920639921810824,
+        2.2242532449800625,
+        2.142527573324556
+      ],
+      "races": 1000,
+      "delta": 0.011027357143654189,
+      "day_bootstrap_95": [
+        0.004401014765003581,
+        0.018673935784939838
+      ],
+      "top5_overlap_delta": -0.01100000000000012,
+      "position_loss_delta": [
+        0.010589259165907805,
+        0.011664477752762359,
+        0.0055281199980798945,
+        0.0014317562262111672,
+        -0.00260831334975542
+      ]
+    },
+    "distance_maturity": {
+      "winner_logloss": 2.2588854734591473,
+      "winner_brier": 0.8714720165891924,
+      "winner_top1": 0.24,
+      "top5_overlap": 2.679,
+      "top5_exact": 0.016,
+      "ordered_logloss": 11.201858587605411,
+      "position_conditional_losses": [
+        2.2530630048830944,
+        2.2923137384974264,
+        2.2895124697177587,
+        2.2227893426815544,
+        2.144180031825577
+      ],
+      "races": 1000,
+      "delta": 0.0033620646850839953,
+      "day_bootstrap_95": [
+        -0.002003494194562307,
+        0.009220295248376875
+      ],
+      "top5_overlap_delta": -0.0050000000000003375,
+      "position_loss_delta": [
+        0.002979887205942333,
+        0.008962785141280794,
+        0.002976597534756209,
+        -3.2146072296956874e-05,
+        -0.0009558548487347274
+      ]
+    },
+    "distance_direction": {
+      "winner_logloss": 2.258051377917454,
+      "winner_brier": 0.8715386627863994,
+      "winner_top1": 0.241,
+      "top5_overlap": 2.697,
+      "top5_exact": 0.016,
+      "ordered_logloss": 11.200227814349914,
+      "position_conditional_losses": [
+        2.251999173486023,
+        2.292206040447636,
+        2.289262292072788,
+        2.2222462887575705,
+        2.144514019585895
+      ],
+      "races": 1000,
+      "delta": 0.002527969143390738,
+      "day_bootstrap_95": [
+        -0.0035970187813776614,
+        0.00918483350573431
+      ],
+      "top5_overlap_delta": 0.0129999999999999,
+      "position_loss_delta": [
+        0.0019160558088708868,
+        0.008855087091490521,
+        0.002726419889785614,
+        -0.0005751999962808618,
+        -0.0006218670884163835
+      ]
+    },
+    "distance_departure": {
+      "winner_logloss": 2.255968486094318,
+      "winner_brier": 0.8695459140400515,
+      "winner_top1": 0.24,
+      "top5_overlap": 2.689,
+      "top5_exact": 0.014,
+      "ordered_logloss": 11.194172771886269,
+      "position_conditional_losses": [
+        2.250655463610092,
+        2.286134859843949,
+        2.2878311695059548,
+        2.224254395902494,
+        2.1452968830237777
+      ],
+      "races": 1000,
+      "delta": 0.00044507732025450233,
+      "day_bootstrap_95": [
+        -0.001479120464320229,
+        0.0026620830998679763
+      ],
+      "top5_overlap_delta": 0.004999999999999893,
+      "position_loss_delta": [
+        0.0005723459329400882,
+        0.002783906487803467,
+        0.0012952973229523046,
+        0.001432907148642748,
+        0.00016099634946620256
+      ]
+    },
+    "departure_extended": {
+      "winner_logloss": 2.2555965432478002,
+      "winner_brier": 0.8698164574155873,
+      "winner_top1": 0.241,
+      "top5_overlap": 2.689,
+      "top5_exact": 0.015,
+      "ordered_logloss": 11.194183004714418,
+      "position_conditional_losses": [
+        2.2502663567700765,
+        2.2861904537579103,
+        2.2889193991978614,
+        2.2237914206361036,
+        2.1450153743524654
+      ],
+      "races": 1000,
+      "delta": 7.313447373707426e-05,
+      "day_bootstrap_95": [
+        -0.002931919328584671,
+        0.0034580403702742916
+      ],
+      "top5_overlap_delta": 0.004999999999999893,
+      "position_loss_delta": [
+        0.0001832390929243921,
+        0.0028395004017647274,
+        0.0023835270148588883,
+        0.0009699318822522507,
+        -0.00012051232184617788
+      ]
+    },
+    "direction": {
+      "winner_logloss": 2.260932656758627,
+      "winner_brier": 0.8723363186190246,
+      "winner_top1": 0.235,
+      "top5_overlap": 2.714,
+      "top5_exact": 0.018,
+      "ordered_logloss": 11.2107306500647,
+      "position_conditional_losses": [
+        2.2546403631994334,
+        2.294380701147599,
+        2.2940063890479423,
+        2.2245448896300757,
+        2.143158307039651
+      ],
+      "races": 1000,
+      "delta": 0.00540924798456379,
+      "day_bootstrap_95": [
+        -0.0020409883573129796,
+        0.01266366669821824
+      ],
+      "top5_overlap_delta": 0.029999999999999805,
+      "position_loss_delta": [
+        0.004557245522281317,
+        0.011029747791453381,
+        0.007470516864939825,
+        0.001723400876224357,
+        -0.001977579634660387
+      ]
+    },
+    "combined": {
+      "winner_logloss": 2.2568121435096336,
+      "winner_brier": 0.8705790420171146,
+      "winner_top1": 0.242,
+      "top5_overlap": 2.692,
+      "top5_exact": 0.015,
+      "ordered_logloss": 11.194044989883698,
+      "position_conditional_losses": [
+        2.2511047767142065,
+        2.288601363281824,
+        2.288162705428336,
+        2.2224907975431085,
+        2.1436853469162225
+      ],
+      "races": 1000,
+      "delta": 0.0012887347355703168,
+      "day_bootstrap_95": [
+        -0.001996252554543097,
+        0.004896172264911604
+      ],
+      "top5_overlap_delta": 0.008000000000000007,
+      "position_loss_delta": [
+        0.0010216590370544232,
+        0.00525040992567849,
+        0.0016268332453335255,
+        -0.00033069121074280616,
+        -0.0014505397580890644
+      ]
+    }
+  },
+  "supported_runner_rows": {
+    "maturity": 12342,
+    "distance_maturity": 11136,
+    "distance_direction": 10527,
+    "distance_departure": 3007,
+    "departure_extended": 3318,
+    "direction": 11683
+  },
+  "model_modified": false,
+  "promotion_allowed": false
+}
