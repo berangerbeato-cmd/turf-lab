@@ -1,0 +1,73 @@
+{
+  "protocol": {
+    "version": "simplification_research_1",
+    "cutoff_paris": "2026-12-04",
+    "target_new_verified": 151,
+    "fixed_static": {
+      "baseline": {},
+      "no_elo": {
+        "5": 0.0
+      },
+      "no_elo_form": {
+        "5": 0.0,
+        "45": 0.0
+      },
+      "simplified_seven": {
+        "5": 0.0,
+        "45": 0.0,
+        "10": 0.0,
+        "43": 0.0,
+        "32": 0.0,
+        "46": 0.0,
+        "44": 0.0
+      }
+    },
+    "fixed_dynamic": [
+      "elo_history_shrink",
+      "elo_history_recency",
+      "elo_contradiction",
+      "elo_shrink_contradiction"
+    ],
+    "primary": "no_elo",
+    "primary_endpoint": "paired final winner logloss",
+    "secondary": [
+      "Brier",
+      "top1",
+      "unordered top5 overlap",
+      "exact top5",
+      "ordered conditional logloss"
+    ],
+    "elo_history_prior_classified_starts": 10,
+    "rest_half_life_days": 180,
+    "missing_rest_multiplier": 0.5,
+    "contradiction_threshold_standard_deviations": 0.5,
+    "contradiction_multiplier": 0.25,
+    "contradiction_reference_indices": [
+      0,
+      1,
+      9,
+      13,
+      42,
+      45
+    ],
+    "no_future_refitting": true,
+    "no_automatic_promotion": true,
+    "research_only": true,
+    "capture": "deterministic counterfactual on originally captured prestart features, not independent live candidate forecasts",
+    "dq_context": "frozen residual DQ and context temperature unchanged in every candidate",
+    "limitations": [
+      "Individual ablations were selected using the same initial49, so all initial comparisons are exploratory.",
+      "Reliability-weighted Elo uses original relative Elo and counts, not a fully refitted chronological Elo rating.",
+      "Rest is days since last available historical start, not days since latest Elo update.",
+      "Relative Elo shrinkage is toward the race-relative mean (zero), not an absolute rating prior.",
+      "Only winner/rank logits are intervened on; DQ module remains frozen.",
+      "151 new verified races may not be reached within the original 200; no extension of cohort authorized here."
+    ]
+  },
+  "evaluated": 0,
+  "errors": [],
+  "results": null,
+  "target_reached": false,
+  "promotion_allowed": false,
+  "model_modified": false
+}
