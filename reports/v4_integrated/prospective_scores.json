@@ -6,7 +6,7 @@
   "daily_target_races": 10,
   "daily_execution_cap": 10,
   "per_execution_max": 10,
-  "planned_days": 10,
+  "planned_days": 11,
   "daily_capture_plans": [
     {
       "date": "2026-11-22",
@@ -77,16 +77,23 @@
       "attempted": 0,
       "v4_captured": 0,
       "missed_or_failed": 0
+    },
+    {
+      "date": "2026-12-02",
+      "selected": 5,
+      "attempted": 5,
+      "v4_captured": 5,
+      "missed_or_failed": 0
     }
   ],
-  "planned_slots": 69,
-  "attempted_slots": 61,
-  "captured_planned_slots": 55,
-  "original_captures": 55,
+  "planned_slots": 74,
+  "attempted_slots": 66,
+  "captured_planned_slots": 60,
+  "original_captures": 60,
   "verified_results": 49,
   "schedule_shift_verified_results": 20,
   "start_reconciliation_policy": "same_race_final_programme_shift_v1",
-  "pending_results": 6,
+  "pending_results": 11,
   "invalid_inputs": 0,
   "minimum_review_races": 200,
   "validation_ready": false,
@@ -2020,6 +2027,41 @@
         "status": "EXACT"
       },
       "prior_speed_coverage": 6
+    },
+    {
+      "race_id": "2026-12-02_R4C1",
+      "source": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-02/R4C1/v4_integrated.json",
+      "outcome": "AWAITING_VERIFIED_RESULT",
+      "start_reconciliation": {},
+      "prior_speed_coverage": 13
+    },
+    {
+      "race_id": "2026-12-02_R4C2",
+      "source": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-02/R4C2/v4_integrated.json",
+      "outcome": "AWAITING_VERIFIED_RESULT",
+      "start_reconciliation": {},
+      "prior_speed_coverage": 11
+    },
+    {
+      "race_id": "2026-12-02_R4C3",
+      "source": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-02/R4C3/v4_integrated.json",
+      "outcome": "AWAITING_VERIFIED_RESULT",
+      "start_reconciliation": {},
+      "prior_speed_coverage": 11
+    },
+    {
+      "race_id": "2026-12-02_R4C5",
+      "source": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-02/R4C5/v4_integrated.json",
+      "outcome": "AWAITING_VERIFIED_RESULT",
+      "start_reconciliation": {},
+      "prior_speed_coverage": 12
+    },
+    {
+      "race_id": "2026-12-02_R4C7",
+      "source": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-02/R4C7/v4_integrated.json",
+      "outcome": "AWAITING_VERIFIED_RESULT",
+      "start_reconciliation": {},
+      "prior_speed_coverage": 11
     }
   ],
   "invalid": [],
