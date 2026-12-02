@@ -1,0 +1,79 @@
+name: Turf Lab chronological Elo diagnostic
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/v4_elo_chronology_audit.yml'
+      - 'scripts/v4_elo_chronology_audit.py'
+permissions:
+  contents: write
+concurrency:
+  group: turf-v4-elo-chronology
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
+      - run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Test chronological decay, same-day isolation and reference rating
+        run: |
+          python - <<'PY'
+          from scripts.v4_elo_chronology_audit import chronological
+          import math
+          def race(day,number,reverse=False):
+              return {'date':day,'race_id':day+'_'+str(number),'participants':[
+                {'numPmu':1,'nom':'A','nomPere':'P','nomMere':'M','statut':'PARTANT','ordreArrivee':2 if reverse else 1},
+                {'numPmu':2,'nom':'B','nomPere':'P','nomMere':'M','statut':'PARTANT','ordreArrivee':1 if reverse else 2}]}
+          a=race('2025-01-01',1); b=race('2025-01-01',2); c=race('2025-06-30',1)
+          ids={b['race_id'],c['race_id']}
+          old=chronological([a,b,c],ids,None)
+          new=chronological([a,b,c],ids,180)
+          assert old[b['race_id']][1]['elo']==0 and old[b['race_id']][1]['classified_starts']==0
+          assert math.isclose(old[c['race_id']][1]['elo'],.08)
+          assert math.isclose(new[c['race_id']][1]['elo'],.04)
+          assert new[c['race_id']][1]['classified_starts']==2
+          c['participants'][0]['ordreArrivee']=2
+          c['participants'][1]['ordreArrivee']=1
+          assert chronological([a,b,c],ids,180)==new
+          PY
+      - name: Reconstruct dated ratings and compare matched archive versus capture
+        run: |
+          if [ ! -f reports/v4_error_analysis/elo_chronology/summary.json ]; then
+            python -m scripts.v4_elo_chronology_audit
+          fi
+      - name: Preserve diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v4-elo-chronology-${{ github.run_id }}
+          path: reports/v4_error_analysis/elo_chronology/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Archive diagnostic reports only
+        if: success()
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f reports/v4_error_analysis/elo_chronology/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive chronological Elo and matched-source diagnostics'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
