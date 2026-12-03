@@ -1,0 +1,2204 @@
+{
+  "protocol": {
+    "version": "specialization_audit_1",
+    "discovery": [
+      "2026-01-01",
+      "2026-06-30"
+    ],
+    "check": [
+      "2026-07-01",
+      "2026-09-30"
+    ],
+    "volume_definition": "historical 2022-2025 count; top ten versus remaining venues; previously unseen separate",
+    "selected_venues": "up to five highest mean winner gain over uniform on discovery with >=80 races; lock before check aggregation",
+    "primary": "winner logloss relative to uniform log(field size); compare paired baseline vs direction",
+    "ranking": "top5 overlap and exact, plus ordered loss relative to uniform without replacement",
+    "direction_switch": "last explicitly known prior start direction; no same-day outcomes or arbitrary fill; descriptive only",
+    "no_fit": true,
+    "no_automatic_promotion": true,
+    "research_only": true,
+    "limitations": [
+      "Historical 2026 dates were previously used in broad studies; no virgin holdout.",
+      "Final declarations and reconstructed history may differ from original prestart captures.",
+      "Relative-to-uniform skill adjusts for field size but not all differences in race composition.",
+      "Venue selection is exploratory, not a change to prospective cohort or production scope.",
+      "No odds, stakes or profitability inference."
+    ]
+  },
+  "evaluated": 4572,
+  "discovery": {
+    "groups": {
+      "all": {
+        "races": 3032,
+        "days": 180,
+        "mean_field": 12.683707124010555,
+        "baseline": {
+          "winner_logloss": 2.1027870554446753,
+          "winner_skill_vs_uniform": 0.41610210754243,
+          "top1": 0.26649076517150394,
+          "top5_overlap": 2.865435356200528,
+          "top5_exact": 72,
+          "ordered_skill_vs_uniform": 1.0013860936949068
+        },
+        "direction": {
+          "winner_logloss": 2.1061517063226636,
+          "winner_skill_vs_uniform": 0.4127374566644416,
+          "top1": 0.2687994722955145,
+          "top5_overlap": 2.8769788918205803,
+          "top5_exact": 76,
+          "ordered_skill_vs_uniform": 0.9821481775910625
+        },
+        "direction_delta": 0.0033646508779884145,
+        "direction_delta_ci": [
+          -0.001612727375751815,
+          0.008581152231672785
+        ]
+      },
+      "Vincennes": {
+        "races": 453,
+        "days": 73,
+        "mean_field": 12.701986754966887,
+        "baseline": {
+          "winner_logloss": 2.2058808762237323,
+          "winner_skill_vs_uniform": 0.3162045547810088,
+          "top1": 0.2229580573951435,
+          "top5_overlap": 2.794701986754967,
+          "top5_exact": 7,
+          "ordered_skill_vs_uniform": 0.8512069150314058
+        },
+        "direction": {
+          "winner_logloss": 2.20619770811261,
+          "winner_skill_vs_uniform": 0.31588772289213124,
+          "top1": 0.2251655629139073,
+          "top5_overlap": 2.792494481236203,
+          "top5_exact": 7,
+          "ordered_skill_vs_uniform": 0.8216718823696133
+        },
+        "direction_delta": 0.00031683188887755094,
+        "direction_delta_ci": [
+          -0.013422986847961496,
+          0.012961893966019794
+        ]
+      },
+      "top10_volume": {
+        "races": 1337,
+        "days": 146,
+        "mean_field": 12.530291697830965,
+        "baseline": {
+          "winner_logloss": 2.126588172681056,
+          "winner_skill_vs_uniform": 0.37986369177458595,
+          "top1": 0.25579655946148094,
+          "top5_overlap": 2.849663425579656,
+          "top5_exact": 37,
+          "ordered_skill_vs_uniform": 0.9381792083900179
+        },
+        "direction": {
+          "winner_logloss": 2.1305326461691614,
+          "winner_skill_vs_uniform": 0.3759192182864807,
+          "top1": 0.2550486163051608,
+          "top5_overlap": 2.8653702318623786,
+          "top5_exact": 39,
+          "ordered_skill_vs_uniform": 0.9103012231018717
+        },
+        "direction_delta": 0.003944473488105202,
+        "direction_delta_ci": [
+          -0.0034562566895657274,
+          0.011266160187515062
+        ]
+      },
+      "other_known_venues": {
+        "races": 1693,
+        "days": 141,
+        "mean_field": 12.804489072652096,
+        "baseline": {
+          "winner_logloss": 2.083594199119298,
+          "winner_skill_vs_uniform": 0.44507671282742883,
+          "top1": 0.2752510336680449,
+          "top5_overlap": 2.8789131718842293,
+          "top5_exact": 35,
+          "ordered_skill_vs_uniform": 1.052696324019725
+        },
+        "direction": {
+          "winner_logloss": 2.086546141415011,
+          "winner_skill_vs_uniform": 0.4421247705317159,
+          "top1": 0.27997637330183106,
+          "top5_overlap": 2.8865918487891316,
+          "top5_exact": 37,
+          "ordered_skill_vs_uniform": 1.0402594503874751
+        },
+        "direction_delta": 0.0029519422957129332,
+        "direction_delta_ci": [
+          -0.0035340963649877163,
+          0.009838833252964864
+        ]
+      },
+      "unseen_venues": {
+        "races": 2,
+        "days": 1,
+        "mean_field": 13,
+        "baseline": {
+          "winner_logloss": 2.4384930623555983,
+          "winner_skill_vs_uniform": 0.11447967459469188,
+          "top1": 0,
+          "top5_overlap": 2,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": -0.17892104994550806
+        },
+        "direction": {
+          "winner_logloss": 2.40360411326671,
+          "winner_skill_vs_uniform": 0.1493686236835805,
+          "top1": 0,
+          "top5_overlap": 2.5,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": -0.1793551685481365
+        },
+        "direction_delta": -0.03488894908888862,
+        "direction_delta_ci": null
+      },
+      "selected_discovery": {
+        "races": 564,
+        "days": 72,
+        "mean_field": 12.25177304964539,
+        "baseline": {
+          "winner_logloss": 1.9793140934326583,
+          "winner_skill_vs_uniform": 0.5003604136804763,
+          "top1": 0.3262411347517731,
+          "top5_overlap": 2.99822695035461,
+          "top5_exact": 15,
+          "ordered_skill_vs_uniform": 1.1762707239207995
+        },
+        "direction": {
+          "winner_logloss": 1.9781934341200869,
+          "winner_skill_vs_uniform": 0.5014810729930477,
+          "top1": 0.32269503546099293,
+          "top5_overlap": 3.0141843971631204,
+          "top5_exact": 19,
+          "ordered_skill_vs_uniform": 1.1641472669656499
+        },
+        "direction_delta": -0.0011206593125712872,
+        "direction_delta_ci": [
+          -0.012268021169423531,
+          0.011232874720813892
+        ]
+      },
+      "outside_selection": {
+        "races": 2468,
+        "days": 176,
+        "mean_field": 12.782414910858995,
+        "baseline": {
+          "winner_logloss": 2.13100372909734,
+          "winner_skill_vs_uniform": 0.3968469678901374,
+          "top1": 0.25283630470016205,
+          "top5_overlap": 2.8350891410048624,
+          "top5_exact": 57,
+          "ordered_skill_vs_uniform": 0.9614205623142733
+        },
+        "direction": {
+          "winner_logloss": 2.135393386031842,
+          "winner_skill_vs_uniform": 0.39245731095563535,
+          "top1": 0.25648298217179905,
+          "top5_overlap": 2.8456239870340356,
+          "top5_exact": 57,
+          "ordered_skill_vs_uniform": 0.940556813568669
+        },
+        "direction_delta": 0.004389656934502058,
+        "direction_delta_ci": [
+          -0.0015153487171649157,
+          0.010547510652544645
+        ]
+      },
+      "direction:CORDE_GAUCHE": {
+        "races": 1691,
+        "days": 161,
+        "mean_field": 12.608515671200474,
+        "baseline": {
+          "winner_logloss": 2.096998454432346,
+          "winner_skill_vs_uniform": 0.4162643432278944,
+          "top1": 0.2714370195150798,
+          "top5_overlap": 2.8704908338261386,
+          "top5_exact": 34,
+          "ordered_skill_vs_uniform": 1.000149697963204
+        },
+        "direction": {
+          "winner_logloss": 2.097827452270778,
+          "winner_skill_vs_uniform": 0.41543534538946236,
+          "top1": 0.2738024837374335,
+          "top5_overlap": 2.890005913660556,
+          "top5_exact": 38,
+          "ordered_skill_vs_uniform": 0.9863352331905909
+        },
+        "direction_delta": 0.0008289978384320746,
+        "direction_delta_ci": [
+          -0.005149892542966218,
+          0.006625542122266994
+        ]
+      },
+      "direction:CORDE_DROITE": {
+        "races": 1340,
+        "days": 131,
+        "mean_field": 12.778358208955224,
+        "baseline": {
+          "winner_logloss": 2.110421130485478,
+          "winner_skill_vs_uniform": 0.41553379636226406,
+          "top1": 0.26044776119402985,
+          "top5_overlap": 2.8597014925373134,
+          "top5_exact": 38,
+          "ordered_skill_vs_uniform": 1.0033079754493077
+        },
+        "direction": {
+          "winner_logloss": 2.116988135050607,
+          "winner_skill_vs_uniform": 0.4089667917971355,
+          "top1": 0.2626865671641791,
+          "top5_overlap": 2.861194029850746,
+          "top5_exact": 38,
+          "ordered_skill_vs_uniform": 0.9772116308997802
+        },
+        "direction_delta": 0.006567004565128534,
+        "direction_delta_ci": [
+          -0.000796949644444185,
+          0.01463334088927308
+        ]
+      },
+      "direction:UNKNOWN": {
+        "races": 1,
+        "days": 1,
+        "mean_field": 13,
+        "baseline": {
+          "winner_logloss": 1.661650812617086,
+          "winner_skill_vs_uniform": 0.9032985448444508,
+          "top1": 0,
+          "top5_overlap": 2,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.5168097251068584
+        },
+        "direction": {
+          "winner_logloss": 1.661650812617086,
+          "winner_skill_vs_uniform": 0.9032985448444508,
+          "top1": 0,
+          "top5_overlap": 2,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.5168097251068566
+        },
+        "direction_delta": 0.0,
+        "direction_delta_ci": null
+      },
+      "direction_distance:CORDE_GAUCHE|SHORT": {
+        "races": 280,
+        "days": 114,
+        "mean_field": 12.460714285714285,
+        "baseline": {
+          "winner_logloss": 2.1579392315651083,
+          "winner_skill_vs_uniform": 0.34411247975117554,
+          "top1": 0.22857142857142856,
+          "top5_overlap": 2.8035714285714284,
+          "top5_exact": 2,
+          "ordered_skill_vs_uniform": 0.8299860017771679
+        },
+        "direction": {
+          "winner_logloss": 2.146449232894357,
+          "winner_skill_vs_uniform": 0.35560247842192694,
+          "top1": 0.2357142857142857,
+          "top5_overlap": 2.85,
+          "top5_exact": 2,
+          "ordered_skill_vs_uniform": 0.828480374807113
+        },
+        "direction_delta": -0.011489998670751391,
+        "direction_delta_ci": [
+          -0.027739629573889917,
+          0.005296693259088198
+        ]
+      },
+      "direction_distance:CORDE_GAUCHE|MIDDLE": {
+        "races": 1194,
+        "days": 158,
+        "mean_field": 12.749581239530988,
+        "baseline": {
+          "winner_logloss": 2.103194403439576,
+          "winner_skill_vs_uniform": 0.42241447991645326,
+          "top1": 0.2780569514237856,
+          "top5_overlap": 2.8500837520938025,
+          "top5_exact": 28,
+          "ordered_skill_vs_uniform": 1.0118451946389695
+        },
+        "direction": {
+          "winner_logloss": 2.108515903464119,
+          "winner_skill_vs_uniform": 0.4170929798919099,
+          "top1": 0.27889447236180903,
+          "top5_overlap": 2.870184254606365,
+          "top5_exact": 29,
+          "ordered_skill_vs_uniform": 0.9965753147479419
+        },
+        "direction_delta": 0.005321500024543352,
+        "direction_delta_ci": [
+          -0.0016947760476385318,
+          0.012699302363823859
+        ]
+      },
+      "direction_distance:CORDE_DROITE|SHORT": {
+        "races": 110,
+        "days": 51,
+        "mean_field": 11.981818181818182,
+        "baseline": {
+          "winner_logloss": 2.162570752584067,
+          "winner_skill_vs_uniform": 0.2970977198456227,
+          "top1": 0.22727272727272727,
+          "top5_overlap": 2.7636363636363637,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.6040762553591444
+        },
+        "direction": {
+          "winner_logloss": 2.1655401273926547,
+          "winner_skill_vs_uniform": 0.29412834503703555,
+          "top1": 0.22727272727272727,
+          "top5_overlap": 2.827272727272727,
+          "top5_exact": 2,
+          "ordered_skill_vs_uniform": 0.5742460882503834
+        },
+        "direction_delta": 0.0029693748085871533,
+        "direction_delta_ci": [
+          -0.020099896267983103,
+          0.02865612926734873
+        ]
+      },
+      "direction_distance:CORDE_DROITE|MIDDLE": {
+        "races": 1026,
+        "days": 126,
+        "mean_field": 12.866471734892787,
+        "baseline": {
+          "winner_logloss": 2.102185205434275,
+          "winner_skill_vs_uniform": 0.43132782683760323,
+          "top1": 0.26900584795321636,
+          "top5_overlap": 2.857699805068226,
+          "top5_exact": 31,
+          "ordered_skill_vs_uniform": 1.034583456353309
+        },
+        "direction": {
+          "winner_logloss": 2.109503846322554,
+          "winner_skill_vs_uniform": 0.4240091859493241,
+          "top1": 0.2719298245614035,
+          "top5_overlap": 2.853801169590643,
+          "top5_exact": 28,
+          "ordered_skill_vs_uniform": 1.0100890173037116
+        },
+        "direction_delta": 0.007318640888279193,
+        "direction_delta_ci": [
+          -0.0010943568195462394,
+          0.01543010877045923
+        ]
+      },
+      "direction_distance:CORDE_GAUCHE|LONG": {
+        "races": 217,
+        "days": 48,
+        "mean_field": 12.023041474654377,
+        "baseline": {
+          "winner_logloss": 1.9842731976959114,
+          "winner_skill_vs_uniform": 0.47552359929859517,
+          "top1": 0.2903225806451613,
+          "top5_overlap": 3.0691244239631335,
+          "top5_exact": 4,
+          "ordered_skill_vs_uniform": 1.1553635776923565
+        },
+        "direction": {
+          "winner_logloss": 1.9762785614898941,
+          "winner_skill_vs_uniform": 0.48351823550461237,
+          "top1": 0.29493087557603687,
+          "top5_overlap": 3.0506912442396312,
+          "top5_exact": 7,
+          "ordered_skill_vs_uniform": 1.1336748782039399
+        },
+        "direction_delta": -0.007994636206017206,
+        "direction_delta_ci": [
+          -0.023879690200394082,
+          0.010188882495071506
+        ]
+      },
+      "direction_distance:CORDE_DROITE|LONG": {
+        "races": 204,
+        "days": 61,
+        "mean_field": 12.764705882352942,
+        "baseline": {
+          "winner_logloss": 2.1237230945623886,
+          "winner_skill_vs_uniform": 0.399961703956051,
+          "top1": 0.23529411764705882,
+          "top5_overlap": 2.9215686274509802,
+          "top5_exact": 6,
+          "ordered_skill_vs_uniform": 1.0612827097748603
+        },
+        "direction": {
+          "winner_logloss": 2.128449708959218,
+          "winner_skill_vs_uniform": 0.3952350895592216,
+          "top1": 0.23529411764705882,
+          "top5_overlap": 2.9166666666666665,
+          "top5_exact": 8,
+          "ordered_skill_vs_uniform": 1.0291430585517418
+        },
+        "direction_delta": 0.004726614396829393,
+        "direction_delta_ci": [
+          -0.01401109960947953,
+          0.02280111584870506
+        ]
+      }
+    },
+    "venues": {
+      "VINCENNES": {
+        "races": 453,
+        "days": 73,
+        "mean_field": 12.701986754966887,
+        "baseline": {
+          "winner_logloss": 2.2058808762237323,
+          "winner_skill_vs_uniform": 0.3162045547810088,
+          "top1": 0.2229580573951435,
+          "top5_overlap": 2.794701986754967,
+          "top5_exact": 7,
+          "ordered_skill_vs_uniform": 0.8512069150314058
+        },
+        "direction": {
+          "winner_logloss": 2.20619770811261,
+          "winner_skill_vs_uniform": 0.31588772289213124,
+          "top1": 0.2251655629139073,
+          "top5_overlap": 2.792494481236203,
+          "top5_exact": 7,
+          "ordered_skill_vs_uniform": 0.8216718823696133
+        },
+        "direction_delta": 0.00031683188887755094,
+        "direction_delta_ci": [
+          -0.013422986847961496,
+          0.012961893966019794
+        ]
+      },
+      "CAGNES/MER": {
+        "races": 166,
+        "days": 23,
+        "mean_field": 11.168674698795181,
+        "baseline": {
+          "winner_logloss": 1.8875032257435318,
+          "winner_skill_vs_uniform": 0.49925261171458385,
+          "top1": 0.35542168674698793,
+          "top5_overlap": 3.072289156626506,
+          "top5_exact": 3,
+          "ordered_skill_vs_uniform": 1.0429476487173546
+        },
+        "direction": {
+          "winner_logloss": 1.879138867917037,
+          "winner_skill_vs_uniform": 0.5076169695410787,
+          "top1": 0.3373493975903614,
+          "top5_overlap": 3.108433734939759,
+          "top5_exact": 6,
+          "ordered_skill_vs_uniform": 1.0296100181596426
+        },
+        "direction_delta": -0.008364357826494867,
+        "direction_delta_ci": [
+          -0.030407567071288343,
+          0.013695762394494949
+        ]
+      },
+      "LA CEPIERE": {
+        "races": 118,
+        "days": 17,
+        "mean_field": 12.033898305084746,
+        "baseline": {
+          "winner_logloss": 2.021964357066045,
+          "winner_skill_vs_uniform": 0.44156815856636694,
+          "top1": 0.2796610169491525,
+          "top5_overlap": 3.0254237288135593,
+          "top5_exact": 4,
+          "ordered_skill_vs_uniform": 1.011897273420023
+        },
+        "direction": {
+          "winner_logloss": 2.0076402645899494,
+          "winner_skill_vs_uniform": 0.45589225104246245,
+          "top1": 0.288135593220339,
+          "top5_overlap": 3.0677966101694913,
+          "top5_exact": 5,
+          "ordered_skill_vs_uniform": 1.0066535706100617
+        },
+        "direction_delta": -0.014324092476095503,
+        "direction_delta_ci": [
+          -0.03729148548219286,
+          0.008013444056565464
+        ]
+      },
+      "LE BOUSCAT": {
+        "races": 52,
+        "days": 8,
+        "mean_field": 12.73076923076923,
+        "baseline": {
+          "winner_logloss": 2.204792259305856,
+          "winner_skill_vs_uniform": 0.3221182058105852,
+          "top1": 0.23076923076923078,
+          "top5_overlap": 2.6923076923076925,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.7942601278597867
+        },
+        "direction": {
+          "winner_logloss": 2.2065478576527995,
+          "winner_skill_vs_uniform": 0.3203626074636416,
+          "top1": 0.21153846153846154,
+          "top5_overlap": 2.7115384615384617,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.8130995707705038
+        },
+        "direction_delta": 0.0017555983469435905,
+        "direction_delta_ci": null
+      },
+      "ARGENTAN": {
+        "races": 62,
+        "days": 9,
+        "mean_field": 14.209677419354838,
+        "baseline": {
+          "winner_logloss": 2.1489489624637774,
+          "winner_skill_vs_uniform": 0.4891901746795964,
+          "top1": 0.27419354838709675,
+          "top5_overlap": 2.661290322580645,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 1.032131939705019
+        },
+        "direction": {
+          "winner_logloss": 2.1442803199629004,
+          "winner_skill_vs_uniform": 0.4938588171804736,
+          "top1": 0.3064516129032258,
+          "top5_overlap": 2.661290322580645,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 1.0330846176599953
+        },
+        "direction_delta": -0.004668642500877192,
+        "direction_delta_ci": null
+      },
+      "LYON LA SOIE": {
+        "races": 68,
+        "days": 10,
+        "mean_field": 11.955882352941176,
+        "baseline": {
+          "winner_logloss": 1.9046472428792809,
+          "winner_skill_vs_uniform": 0.5480952800157174,
+          "top1": 0.3382352941176471,
+          "top5_overlap": 2.9411764705882355,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.9076853208741202
+        },
+        "direction": {
+          "winner_logloss": 1.9187194166810164,
+          "winner_skill_vs_uniform": 0.534023106213982,
+          "top1": 0.35294117647058826,
+          "top5_overlap": 2.9705882352941178,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.8798719054610563
+        },
+        "direction_delta": 0.014072173801735394,
+        "direction_delta_ci": [
+          -0.0282609437747658,
+          0.05791981202454671
+        ]
+      },
+      "ANGERS": {
+        "races": 47,
+        "days": 7,
+        "mean_field": 12.361702127659575,
+        "baseline": {
+          "winner_logloss": 2.0986472984094116,
+          "winner_skill_vs_uniform": 0.38314360059895447,
+          "top1": 0.23404255319148937,
+          "top5_overlap": 3.0851063829787235,
+          "top5_exact": 5,
+          "ordered_skill_vs_uniform": 0.9884241305645536
+        },
+        "direction": {
+          "winner_logloss": 2.0976200917737367,
+          "winner_skill_vs_uniform": 0.38417080723462926,
+          "top1": 0.23404255319148937,
+          "top5_overlap": 3,
+          "top5_exact": 6,
+          "ordered_skill_vs_uniform": 0.9612548683713967
+        },
+        "direction_delta": -0.0010272066356748382,
+        "direction_delta_ci": null
+      },
+      "GRAIGNES": {
+        "races": 111,
+        "days": 17,
+        "mean_field": 12.693693693693694,
+        "baseline": {
+          "winner_logloss": 2.185343005329197,
+          "winner_skill_vs_uniform": 0.34389268746229307,
+          "top1": 0.1891891891891892,
+          "top5_overlap": 2.720720720720721,
+          "top5_exact": 4,
+          "ordered_skill_vs_uniform": 0.7108882976979617
+        },
+        "direction": {
+          "winner_logloss": 2.190530738260145,
+          "winner_skill_vs_uniform": 0.3387049545313452,
+          "top1": 0.21621621621621623,
+          "top5_overlap": 2.7117117117117115,
+          "top5_exact": 4,
+          "ordered_skill_vs_uniform": 0.6818217323436154
+        },
+        "direction_delta": 0.005187732930947849,
+        "direction_delta_ci": [
+          -0.01643924264743716,
+          0.027451632089072708
+        ]
+      },
+      "AGEN LA GARENNE": {
+        "races": 110,
+        "days": 15,
+        "mean_field": 12.854545454545455,
+        "baseline": {
+          "winner_logloss": 2.2757122795912257,
+          "winner_skill_vs_uniform": 0.25666568540588647,
+          "top1": 0.18181818181818182,
+          "top5_overlap": 2.8636363636363638,
+          "top5_exact": 7,
+          "ordered_skill_vs_uniform": 0.932067359796018
+        },
+        "direction": {
+          "winner_logloss": 2.3190780525902426,
+          "winner_skill_vs_uniform": 0.21329991240686952,
+          "top1": 0.16363636363636364,
+          "top5_overlap": 2.8727272727272726,
+          "top5_exact": 5,
+          "ordered_skill_vs_uniform": 0.8580776729704738
+        },
+        "direction_delta": 0.04336577299901695,
+        "direction_delta_ci": [
+          0.003086778516524659,
+          0.08494318753143476
+        ]
+      },
+      "NANTES": {
+        "races": 56,
+        "days": 9,
+        "mean_field": 12.553571428571429,
+        "baseline": {
+          "winner_logloss": 2.097725483503956,
+          "winner_skill_vs_uniform": 0.4155440544866227,
+          "top1": 0.16071428571428573,
+          "top5_overlap": 2.9107142857142856,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 1.0895410853475953
+        },
+        "direction": {
+          "winner_logloss": 2.090292747693907,
+          "winner_skill_vs_uniform": 0.4229767902966717,
+          "top1": 0.14285714285714285,
+          "top5_overlap": 2.875,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 1.0427118414323902
+        },
+        "direction_delta": -0.007432735810048986,
+        "direction_delta_ci": null
+      },
+      "MAUQUENCHY": {
+        "races": 61,
+        "days": 9,
+        "mean_field": 12.836065573770492,
+        "baseline": {
+          "winner_logloss": 1.987931042438739,
+          "winner_skill_vs_uniform": 0.5387641708693898,
+          "top1": 0.3442622950819672,
+          "top5_overlap": 2.8852459016393444,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 1.3463684135202272
+        },
+        "direction": {
+          "winner_logloss": 1.9932311122400856,
+          "winner_skill_vs_uniform": 0.5334641010680433,
+          "top1": 0.32786885245901637,
+          "top5_overlap": 2.918032786885246,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 1.3691456647891174
+        },
+        "direction_delta": 0.00530006980134643,
+        "direction_delta_ci": null
+      },
+      "PONT DE VIVAUX": {
+        "races": 35,
+        "days": 5,
+        "mean_field": 10.885714285714286,
+        "baseline": {
+          "winner_logloss": 2.1235857073851943,
+          "winner_skill_vs_uniform": 0.23965286927236598,
+          "top1": 0.22857142857142856,
+          "top5_overlap": 2.8285714285714287,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.6362111027456151
+        },
+        "direction": {
+          "winner_logloss": 2.147983172893465,
+          "winner_skill_vs_uniform": 0.21525540376409535,
+          "top1": 0.2857142857142857,
+          "top5_overlap": 2.857142857142857,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.5333737766828787
+        },
+        "direction_delta": 0.024397465508270596,
+        "direction_delta_ci": null
+      },
+      "SAINT GALMIER": {
+        "races": 48,
+        "days": 7,
+        "mean_field": 12.229166666666666,
+        "baseline": {
+          "winner_logloss": 2.0157364568229714,
+          "winner_skill_vs_uniform": 0.4630828927110725,
+          "top1": 0.3125,
+          "top5_overlap": 2.875,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.8604150395403996
+        },
+        "direction": {
+          "winner_logloss": 2.0192561641582643,
+          "winner_skill_vs_uniform": 0.4595631853757797,
+          "top1": 0.3125,
+          "top5_overlap": 2.8541666666666665,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.8528294257407759
+        },
+        "direction_delta": 0.003519707335292801,
+        "direction_delta_ci": null
+      },
+      "CHERBOURG": {
+        "races": 41,
+        "days": 6,
+        "mean_field": 14.292682926829269,
+        "baseline": {
+          "winner_logloss": 1.8350359743552072,
+          "winner_skill_vs_uniform": 0.8084832239654123,
+          "top1": 0.36585365853658536,
+          "top5_overlap": 2.5121951219512195,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 1.4109792032986777
+        },
+        "direction": {
+          "winner_logloss": 1.8019695273762721,
+          "winner_skill_vs_uniform": 0.8415496709443472,
+          "top1": 0.4146341463414634,
+          "top5_overlap": 2.5365853658536586,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 1.4339129531493178
+        },
+        "direction_delta": -0.03306644697893498,
+        "direction_delta_ci": null
+      },
+      "MAURE DE BRETAGNE": {
+        "races": 33,
+        "days": 6,
+        "mean_field": 13.030303030303031,
+        "baseline": {
+          "winner_logloss": 2.161249105921606,
+          "winner_skill_vs_uniform": 0.38430944464436334,
+          "top1": 0.24242424242424243,
+          "top5_overlap": 2.909090909090909,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.9321959865644196
+        },
+        "direction": {
+          "winner_logloss": 2.1840379698402814,
+          "winner_skill_vs_uniform": 0.36152058072568755,
+          "top1": 0.18181818181818182,
+          "top5_overlap": 2.878787878787879,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.8133931337813447
+        },
+        "direction_delta": 0.02278886391867579,
+        "direction_delta_ci": null
+      },
+      "LAVAL": {
+        "races": 84,
+        "days": 13,
+        "mean_field": 13.404761904761905,
+        "baseline": {
+          "winner_logloss": 2.0809994596400365,
+          "winner_skill_vs_uniform": 0.4926442740529778,
+          "top1": 0.34523809523809523,
+          "top5_overlap": 2.9047619047619047,
+          "top5_exact": 4,
+          "ordered_skill_vs_uniform": 1.2677365478595153
+        },
+        "direction": {
+          "winner_logloss": 2.105481227043381,
+          "winner_skill_vs_uniform": 0.46816250664963344,
+          "top1": 0.3333333333333333,
+          "top5_overlap": 2.9523809523809526,
+          "top5_exact": 4,
+          "ordered_skill_vs_uniform": 1.2398532404813543
+        },
+        "direction_delta": 0.024481767403344352,
+        "direction_delta_ci": [
+          0.005955492289332265,
+          0.043732766523738885
+        ]
+      },
+      "HYERES": {
+        "races": 53,
+        "days": 9,
+        "mean_field": 10.867924528301886,
+        "baseline": {
+          "winner_logloss": 2.1075144158882826,
+          "winner_skill_vs_uniform": 0.2593449208245371,
+          "top1": 0.2641509433962264,
+          "top5_overlap": 2.9622641509433962,
+          "top5_exact": 5,
+          "ordered_skill_vs_uniform": 0.7557584213504465
+        },
+        "direction": {
+          "winner_logloss": 2.100681928938963,
+          "winner_skill_vs_uniform": 0.26617740777385646,
+          "top1": 0.22641509433962265,
+          "top5_overlap": 2.9245283018867925,
+          "top5_exact": 2,
+          "ordered_skill_vs_uniform": 0.7324204131376648
+        },
+        "direction_delta": -0.006832486949319391,
+        "direction_delta_ci": null
+      },
+      "VIRE": {
+        "races": 48,
+        "days": 7,
+        "mean_field": 14.145833333333334,
+        "baseline": {
+          "winner_logloss": 2.0599098407811365,
+          "winner_skill_vs_uniform": 0.5699631482780444,
+          "top1": 0.3125,
+          "top5_overlap": 2.6875,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 1.1509107134172707
+        },
+        "direction": {
+          "winner_logloss": 2.0743855570709964,
+          "winner_skill_vs_uniform": 0.5554874319881846,
+          "top1": 0.2708333333333333,
+          "top5_overlap": 2.6458333333333335,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 1.1513454356146267
+        },
+        "direction_delta": 0.014475716289859858,
+        "direction_delta_ci": null
+      },
+      "PONTCHATEAU": {
+        "races": 41,
+        "days": 6,
+        "mean_field": 13.658536585365853,
+        "baseline": {
+          "winner_logloss": 2.0907669339335406,
+          "winner_skill_vs_uniform": 0.5102471784298117,
+          "top1": 0.2682926829268293,
+          "top5_overlap": 2.7560975609756095,
+          "top5_exact": 2,
+          "ordered_skill_vs_uniform": 1.3461093899920804
+        },
+        "direction": {
+          "winner_logloss": 2.1073289949380833,
+          "winner_skill_vs_uniform": 0.49368511742526877,
+          "top1": 0.24390243902439024,
+          "top5_overlap": 2.8292682926829267,
+          "top5_exact": 2,
+          "ordered_skill_vs_uniform": 1.3846772069064601
+        },
+        "direction_delta": 0.016562061004542952,
+        "direction_delta_ci": null
+      },
+      "LE MONT SAINT MICHEL": {
+        "races": 43,
+        "days": 6,
+        "mean_field": 13.953488372093023,
+        "baseline": {
+          "winner_logloss": 2.1552250570140887,
+          "winner_skill_vs_uniform": 0.47114745856326806,
+          "top1": 0.23255813953488372,
+          "top5_overlap": 2.5813953488372094,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.9903660876807436
+        },
+        "direction": {
+          "winner_logloss": 2.150251250648103,
+          "winner_skill_vs_uniform": 0.4761212649292537,
+          "top1": 0.3023255813953488,
+          "top5_overlap": 2.5813953488372094,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.9418137627866737
+        },
+        "direction_delta": -0.004973806365985645,
+        "direction_delta_ci": null
+      },
+      "AMIENS": {
+        "races": 68,
+        "days": 10,
+        "mean_field": 12.705882352941176,
+        "baseline": {
+          "winner_logloss": 2.2564877853321867,
+          "winner_skill_vs_uniform": 0.27736661354939796,
+          "top1": 0.19117647058823528,
+          "top5_overlap": 2.7058823529411766,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.8252266655810863
+        },
+        "direction": {
+          "winner_logloss": 2.287366565356264,
+          "winner_skill_vs_uniform": 0.24648783352532072,
+          "top1": 0.19117647058823528,
+          "top5_overlap": 2.676470588235294,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.7524801304595654
+        },
+        "direction_delta": 0.030878780024077207,
+        "direction_delta_ci": [
+          0.009627446095651915,
+          0.051247305445803665
+        ]
+      },
+      "LE CROISE LAROCHE": {
+        "races": 72,
+        "days": 11,
+        "mean_field": 13.208333333333334,
+        "baseline": {
+          "winner_logloss": 2.275019263306436,
+          "winner_skill_vs_uniform": 0.286426913553299,
+          "top1": 0.2361111111111111,
+          "top5_overlap": 2.9305555555555554,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.9937344966282725
+        },
+        "direction": {
+          "winner_logloss": 2.2930699196173494,
+          "winner_skill_vs_uniform": 0.26837625724238595,
+          "top1": 0.2361111111111111,
+          "top5_overlap": 2.9722222222222223,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 1.002258643335344
+        },
+        "direction_delta": 0.01805065631091307,
+        "direction_delta_ci": [
+          -0.006849990778840553,
+          0.041218200694704776
+        ]
+      },
+      "REIMS": {
+        "races": 62,
+        "days": 10,
+        "mean_field": 11.370967741935484,
+        "baseline": {
+          "winner_logloss": 2.0264804043237223,
+          "winner_skill_vs_uniform": 0.3905247690669709,
+          "top1": 0.25806451612903225,
+          "top5_overlap": 3.161290322580645,
+          "top5_exact": 2,
+          "ordered_skill_vs_uniform": 1.0417672264627902
+        },
+        "direction": {
+          "winner_logloss": 2.018561289228758,
+          "winner_skill_vs_uniform": 0.3984438841619356,
+          "top1": 0.3064516129032258,
+          "top5_overlap": 3.161290322580645,
+          "top5_exact": 2,
+          "ordered_skill_vs_uniform": 1.0517398230363806
+        },
+        "direction_delta": -0.007919115094964709,
+        "direction_delta_ci": [
+          -0.030409309585037854,
+          0.013685940152296253
+        ]
+      },
+      "CHARTRES": {
+        "races": 50,
+        "days": 8,
+        "mean_field": 12.16,
+        "baseline": {
+          "winner_logloss": 1.9853080698651842,
+          "winner_skill_vs_uniform": 0.5006291196582311,
+          "top1": 0.36,
+          "top5_overlap": 2.98,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 1.0735634254443711
+        },
+        "direction": {
+          "winner_logloss": 2.0058357987822455,
+          "winner_skill_vs_uniform": 0.48010139074116986,
+          "top1": 0.36,
+          "top5_overlap": 3,
+          "top5_exact": 2,
+          "ordered_skill_vs_uniform": 1.0407949303716413
+        },
+        "direction_delta": 0.020527728917061235,
+        "direction_delta_ci": null
+      },
+      "CAEN": {
+        "races": 96,
+        "days": 18,
+        "mean_field": 13.791666666666666,
+        "baseline": {
+          "winner_logloss": 2.129115400437802,
+          "winner_skill_vs_uniform": 0.4805387117949873,
+          "top1": 0.2604166666666667,
+          "top5_overlap": 2.75,
+          "top5_exact": 3,
+          "ordered_skill_vs_uniform": 1.3090554621741635
+        },
+        "direction": {
+          "winner_logloss": 2.143483432604583,
+          "winner_skill_vs_uniform": 0.46617067962820635,
+          "top1": 0.2708333333333333,
+          "top5_overlap": 2.6875,
+          "top5_exact": 3,
+          "ordered_skill_vs_uniform": 1.2791487826642385
+        },
+        "direction_delta": 0.014368032166780917,
+        "direction_delta_ci": [
+          -0.01259097480792014,
+          0.04310513911918004
+        ]
+      },
+      "ENGHIEN": {
+        "races": 92,
+        "days": 15,
+        "mean_field": 12.706521739130435,
+        "baseline": {
+          "winner_logloss": 2.183147498799352,
+          "winner_skill_vs_uniform": 0.3399690956633502,
+          "top1": 0.25,
+          "top5_overlap": 2.641304347826087,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.6594981098905572
+        },
+        "direction": {
+          "winner_logloss": 2.1697941202811912,
+          "winner_skill_vs_uniform": 0.35332247418151097,
+          "top1": 0.2608695652173913,
+          "top5_overlap": 2.6956521739130435,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.6610307716345075
+        },
+        "direction_delta": -0.013353378518160808,
+        "direction_delta_ci": [
+          -0.0435933188315934,
+          0.020826700349789364
+        ]
+      },
+      "FEURS": {
+        "races": 30,
+        "days": 4,
+        "mean_field": 12.933333333333334,
+        "baseline": {
+          "winner_logloss": 2.023252324519431,
+          "winner_skill_vs_uniform": 0.521902648702091,
+          "top1": 0.3,
+          "top5_overlap": 3.066666666666667,
+          "top5_exact": 2,
+          "ordered_skill_vs_uniform": 1.2554005121535639
+        },
+        "direction": {
+          "winner_logloss": 2.0471199615261693,
+          "winner_skill_vs_uniform": 0.4980350116953529,
+          "top1": 0.3,
+          "top5_overlap": 3.033333333333333,
+          "top5_exact": 2,
+          "ordered_skill_vs_uniform": 1.238768470329394
+        },
+        "direction_delta": 0.023867637006738076,
+        "direction_delta_ci": null
+      },
+      "LA CAPELLE": {
+        "races": 61,
+        "days": 9,
+        "mean_field": 12.163934426229508,
+        "baseline": {
+          "winner_logloss": 2.0974061714417167,
+          "winner_skill_vs_uniform": 0.38889496555514336,
+          "top1": 0.29508196721311475,
+          "top5_overlap": 2.8688524590163933,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 1.1007981291530946
+        },
+        "direction": {
+          "winner_logloss": 2.0828137748698823,
+          "winner_skill_vs_uniform": 0.40348736212697744,
+          "top1": 0.29508196721311475,
+          "top5_overlap": 2.9836065573770494,
+          "top5_exact": 2,
+          "ordered_skill_vs_uniform": 1.1653391325541145
+        },
+        "direction_delta": -0.014592396571834122,
+        "direction_delta_ci": null
+      },
+      "BORELY": {
+        "races": 100,
+        "days": 14,
+        "mean_field": 11.86,
+        "baseline": {
+          "winner_logloss": 1.8521678603700755,
+          "winner_skill_vs_uniform": 0.5970846170756754,
+          "top1": 0.38,
+          "top5_overlap": 3.16,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 1.3872430595176835
+        },
+        "direction": {
+          "winner_logloss": 1.8422766094620286,
+          "winner_skill_vs_uniform": 0.6069758679837222,
+          "top1": 0.38,
+          "top5_overlap": 3.16,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 1.399327188859379
+        },
+        "direction_delta": -0.009891250908046824,
+        "direction_delta_ci": [
+          -0.03629852391924295,
+          0.020752920838097967
+        ]
+      },
+      "LISIEUX": {
+        "races": 41,
+        "days": 6,
+        "mean_field": 14.048780487804878,
+        "baseline": {
+          "winner_logloss": 2.124155330619728,
+          "winner_skill_vs_uniform": 0.5040538914144863,
+          "top1": 0.2682926829268293,
+          "top5_overlap": 2.8780487804878048,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 1.1909971666928085
+        },
+        "direction": {
+          "winner_logloss": 2.0987712451709446,
+          "winner_skill_vs_uniform": 0.5294379768632694,
+          "top1": 0.2682926829268293,
+          "top5_overlap": 2.8292682926829267,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 1.234204486685495
+        },
+        "direction_delta": -0.02538408544878307,
+        "direction_delta_ci": null
+      },
+      "MESLAY DU MAINE": {
+        "races": 38,
+        "days": 6,
+        "mean_field": 13.421052631578947,
+        "baseline": {
+          "winner_logloss": 2.275877670029424,
+          "winner_skill_vs_uniform": 0.2945337472183893,
+          "top1": 0.15789473684210525,
+          "top5_overlap": 2.8157894736842106,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 1.079871177824068
+        },
+        "direction": {
+          "winner_logloss": 2.2834295211330007,
+          "winner_skill_vs_uniform": 0.28698189611481284,
+          "top1": 0.18421052631578946,
+          "top5_overlap": 2.8421052631578947,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 1.0583436228967324
+        },
+        "direction_delta": 0.007551851103576462,
+        "direction_delta_ci": null
+      },
+      "CHOLET": {
+        "races": 33,
+        "days": 5,
+        "mean_field": 14.121212121212121,
+        "baseline": {
+          "winner_logloss": 1.9911212954749096,
+          "winner_skill_vs_uniform": 0.63879124371995,
+          "top1": 0.30303030303030304,
+          "top5_overlap": 3.272727272727273,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 1.6271595332073332
+        },
+        "direction": {
+          "winner_logloss": 1.9824069628608325,
+          "winner_skill_vs_uniform": 0.647505576334027,
+          "top1": 0.3333333333333333,
+          "top5_overlap": 3.303030303030303,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 1.5955313399903361
+        },
+        "direction_delta": -0.00871433261407702,
+        "direction_delta_ci": null
+      },
+      "RAMBOUILLET": {
+        "races": 34,
+        "days": 5,
+        "mean_field": 14.382352941176471,
+        "baseline": {
+          "winner_logloss": 2.214663070077085,
+          "winner_skill_vs_uniform": 0.4420913961826375,
+          "top1": 0.20588235294117646,
+          "top5_overlap": 2.823529411764706,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.9361117138077338
+        },
+        "direction": {
+          "winner_logloss": 2.2023808286652664,
+          "winner_skill_vs_uniform": 0.4543736375944559,
+          "top1": 0.23529411764705882,
+          "top5_overlap": 2.823529411764706,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.9357721597698712
+        },
+        "direction_delta": -0.012282241411818464,
+        "direction_delta_ci": null
+      },
+      "BEAUMONT DE LOMAGNE": {
+        "races": 46,
+        "days": 7,
+        "mean_field": 13.195652173913043,
+        "baseline": {
+          "winner_logloss": 2.2412504065829038,
+          "winner_skill_vs_uniform": 0.3166971322544874,
+          "top1": 0.1956521739130435,
+          "top5_overlap": 2.8260869565217392,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.9490693897951221
+        },
+        "direction": {
+          "winner_logloss": 2.2509115348069244,
+          "winner_skill_vs_uniform": 0.307036004030467,
+          "top1": 0.21739130434782608,
+          "top5_overlap": 2.717391304347826,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.9599428863823048
+        },
+        "direction_delta": 0.009661128224020455,
+        "direction_delta_ci": null
+      },
+      "CHATELAILLON": {
+        "races": 34,
+        "days": 5,
+        "mean_field": 11.882352941176471,
+        "baseline": {
+          "winner_logloss": 1.8164506279846704,
+          "winner_skill_vs_uniform": 0.6393940120150737,
+          "top1": 0.3235294117647059,
+          "top5_overlap": 2.9705882352941178,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 1.118799884586126
+        },
+        "direction": {
+          "winner_logloss": 1.8262684143144288,
+          "winner_skill_vs_uniform": 0.6295762256853152,
+          "top1": 0.38235294117647056,
+          "top5_overlap": 3,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 1.1084742626973125
+        },
+        "direction_delta": 0.009817786329758478,
+        "direction_delta_ci": null
+      },
+      "LYON-PARILLY": {
+        "races": 69,
+        "days": 10,
+        "mean_field": 12.666666666666666,
+        "baseline": {
+          "winner_logloss": 2.2708905675403157,
+          "winner_skill_vs_uniform": 0.25108927774052514,
+          "top1": 0.2318840579710145,
+          "top5_overlap": 2.9420289855072466,
+          "top5_exact": 2,
+          "ordered_skill_vs_uniform": 0.812836629714108
+        },
+        "direction": {
+          "winner_logloss": 2.2692873555609525,
+          "winner_skill_vs_uniform": 0.252692489719888,
+          "top1": 0.21739130434782608,
+          "top5_overlap": 2.9855072463768115,
+          "top5_exact": 2,
+          "ordered_skill_vs_uniform": 0.8132131923407268
+        },
+        "direction_delta": -0.0016032119793628716,
+        "direction_delta_ci": [
+          -0.02596361474025991,
+          0.02465643775577684
+        ]
+      },
+      "VICHY": {
+        "races": 101,
+        "days": 15,
+        "mean_field": 11.990099009900991,
+        "baseline": {
+          "winner_logloss": 2.058523047177014,
+          "winner_skill_vs_uniform": 0.4040008892131811,
+          "top1": 0.2871287128712871,
+          "top5_overlap": 2.8613861386138613,
+          "top5_exact": 4,
+          "ordered_skill_vs_uniform": 0.9058139298494472
+        },
+        "direction": {
+          "winner_logloss": 2.0635693638271184,
+          "winner_skill_vs_uniform": 0.39895457256307676,
+          "top1": 0.26732673267326734,
+          "top5_overlap": 2.9405940594059405,
+          "top5_exact": 5,
+          "ordered_skill_vs_uniform": 0.8616121695661343
+        },
+        "direction_delta": 0.0050463166501043604,
+        "direction_delta_ci": [
+          -0.01568309430634656,
+          0.02612797664572344
+        ]
+      }
+    },
+    "horse_switch": {
+      "SAME": {
+        "rows": 25887,
+        "win_rate": 0.08011743346081045,
+        "top5_rate": 0.40016224359717234,
+        "predicted_win_rate": 0.08006257853813083
+      },
+      "SWITCH": {
+        "rows": 10673,
+        "win_rate": 0.07476810643680315,
+        "top5_rate": 0.3812423873325213,
+        "predicted_win_rate": 0.0760024077962222
+      },
+      "UNKNOWN": {
+        "rows": 1897,
+        "win_rate": 0.08434370057986294,
+        "top5_rate": 0.385872430152873,
+        "predicted_win_rate": 0.07814777594851235
+      }
+    }
+  },
+  "check": {
+    "groups": {
+      "all": {
+        "races": 1540,
+        "days": 92,
+        "mean_field": 12.332467532467533,
+        "baseline": {
+          "winner_logloss": 2.107055308230747,
+          "winner_skill_vs_uniform": 0.3837900387729967,
+          "top1": 0.2636363636363636,
+          "top5_overlap": 2.814935064935065,
+          "top5_exact": 37,
+          "ordered_skill_vs_uniform": 0.8598338505153211
+        },
+        "direction": {
+          "winner_logloss": 2.1198621101934267,
+          "winner_skill_vs_uniform": 0.3709832368103172,
+          "top1": 0.2681818181818182,
+          "top5_overlap": 2.8292207792207793,
+          "top5_exact": 30,
+          "ordered_skill_vs_uniform": 0.8326603678693493
+        },
+        "direction_delta": 0.012806801962679509,
+        "direction_delta_ci": [
+          0.006126047814296962,
+          0.01975928244357066
+        ]
+      },
+      "Vincennes": {
+        "races": 118,
+        "days": 19,
+        "mean_field": 12.186440677966102,
+        "baseline": {
+          "winner_logloss": 2.1871667002985187,
+          "winner_skill_vs_uniform": 0.29023446234862826,
+          "top1": 0.23728813559322035,
+          "top5_overlap": 2.76271186440678,
+          "top5_exact": 3,
+          "ordered_skill_vs_uniform": 0.8553649748966452
+        },
+        "direction": {
+          "winner_logloss": 2.2147070714771524,
+          "winner_skill_vs_uniform": 0.2626940911699943,
+          "top1": 0.2288135593220339,
+          "top5_overlap": 2.73728813559322,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.8318086925582564
+        },
+        "direction_delta": 0.02754037117863392,
+        "direction_delta_ci": [
+          0.005261361574019448,
+          0.048326010299151866
+        ]
+      },
+      "top10_volume": {
+        "races": 651,
+        "days": 73,
+        "mean_field": 12.018433179723502,
+        "baseline": {
+          "winner_logloss": 2.0900702935986453,
+          "winner_skill_vs_uniform": 0.3732470026410427,
+          "top1": 0.271889400921659,
+          "top5_overlap": 2.812596006144393,
+          "top5_exact": 16,
+          "ordered_skill_vs_uniform": 0.7885711602735684
+        },
+        "direction": {
+          "winner_logloss": 2.1010898990083313,
+          "winner_skill_vs_uniform": 0.36222739723135644,
+          "top1": 0.271889400921659,
+          "top5_overlap": 2.837173579109063,
+          "top5_exact": 10,
+          "ordered_skill_vs_uniform": 0.7622026939391318
+        },
+        "direction_delta": 0.01101960540968627,
+        "direction_delta_ci": [
+          0.0008500704607224188,
+          0.020930506780898233
+        ]
+      },
+      "other_known_venues": {
+        "races": 888,
+        "days": 82,
+        "mean_field": 12.558558558558559,
+        "baseline": {
+          "winner_logloss": 2.1198880242090015,
+          "winner_skill_vs_uniform": 0.39082108143456706,
+          "top1": 0.25788288288288286,
+          "top5_overlap": 2.815315315315315,
+          "top5_exact": 21,
+          "ordered_skill_vs_uniform": 0.9093753069652484
+        },
+        "direction": {
+          "winner_logloss": 2.133807415148551,
+          "winner_skill_vs_uniform": 0.37690169049501726,
+          "top1": 0.26576576576576577,
+          "top5_overlap": 2.8220720720720722,
+          "top5_exact": 20,
+          "ordered_skill_vs_uniform": 0.8816720142479089
+        },
+        "direction_delta": 0.013919390939549792,
+        "direction_delta_ci": [
+          0.003945232904549415,
+          0.022876621947760852
+        ]
+      },
+      "unseen_venues": {
+        "races": 1,
+        "days": 1,
+        "mean_field": 16,
+        "baseline": {
+          "winner_logloss": 1.7688480450392103,
+          "winner_skill_vs_uniform": 1.0037406772005708,
+          "top1": 0,
+          "top5_overlap": 4,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 3.2590318703609196
+        },
+        "direction": {
+          "winner_logloss": 1.9571407915396783,
+          "winner_skill_vs_uniform": 0.8154479307001028,
+          "top1": 0,
+          "top5_overlap": 4,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 3.1782641122799618
+        },
+        "direction_delta": 0.188292746500468,
+        "direction_delta_ci": null
+      },
+      "selected_discovery": {
+        "races": 235,
+        "days": 34,
+        "mean_field": 11.829787234042554,
+        "baseline": {
+          "winner_logloss": 2.0791989877746597,
+          "winner_skill_vs_uniform": 0.36500555779456717,
+          "top1": 0.25957446808510637,
+          "top5_overlap": 2.876595744680851,
+          "top5_exact": 11,
+          "ordered_skill_vs_uniform": 0.7903525667651794
+        },
+        "direction": {
+          "winner_logloss": 2.0851251962178567,
+          "winner_skill_vs_uniform": 0.35907934935137026,
+          "top1": 0.2723404255319149,
+          "top5_overlap": 2.9106382978723406,
+          "top5_exact": 8,
+          "ordered_skill_vs_uniform": 0.7560058195423497
+        },
+        "direction_delta": 0.005926208443196907,
+        "direction_delta_ci": [
+          -0.006355132813810515,
+          0.019450600321384275
+        ]
+      },
+      "outside_selection": {
+        "races": 1305,
+        "days": 91,
+        "mean_field": 12.422988505747126,
+        "baseline": {
+          "winner_logloss": 2.112071580496786,
+          "winner_skill_vs_uniform": 0.3871726847729438,
+          "top1": 0.26436781609195403,
+          "top5_overlap": 2.803831417624521,
+          "top5_exact": 26,
+          "ordered_skill_vs_uniform": 0.8723458058266493
+        },
+        "direction": {
+          "winner_logloss": 2.126117416541518,
+          "winner_skill_vs_uniform": 0.37312684872821184,
+          "top1": 0.2674329501915709,
+          "top5_overlap": 2.81455938697318,
+          "top5_exact": 22,
+          "ordered_skill_vs_uniform": 0.8464640604799584
+        },
+        "direction_delta": 0.014045836044731932,
+        "direction_delta_ci": [
+          0.0067547725838876665,
+          0.021133862178774464
+        ]
+      },
+      "direction:CORDE_GAUCHE": {
+        "races": 902,
+        "days": 85,
+        "mean_field": 12.150776053215077,
+        "baseline": {
+          "winner_logloss": 2.0652917523319805,
+          "winner_skill_vs_uniform": 0.40998139145097345,
+          "top1": 0.26940133037694014,
+          "top5_overlap": 2.8569844789356984,
+          "top5_exact": 24,
+          "ordered_skill_vs_uniform": 0.9310337488634771
+        },
+        "direction": {
+          "winner_logloss": 2.078287972307754,
+          "winner_skill_vs_uniform": 0.3969851714752001,
+          "top1": 0.27605321507760533,
+          "top5_overlap": 2.882483370288248,
+          "top5_exact": 19,
+          "ordered_skill_vs_uniform": 0.9087684421201563
+        },
+        "direction_delta": 0.012996219975773321,
+        "direction_delta_ci": [
+          0.004619525093373377,
+          0.021508834132819895
+        ]
+      },
+      "direction:CORDE_DROITE": {
+        "races": 626,
+        "days": 68,
+        "mean_field": 12.541533546325878,
+        "baseline": {
+          "winner_logloss": 2.164250624565415,
+          "winner_skill_vs_uniform": 0.34491802417516243,
+          "top1": 0.25559105431309903,
+          "top5_overlap": 2.758785942492013,
+          "top5_exact": 12,
+          "ordered_skill_vs_uniform": 0.7610006798336885
+        },
+        "direction": {
+          "winner_logloss": 2.1770299929430172,
+          "winner_skill_vs_uniform": 0.33213865579756036,
+          "top1": 0.2571884984025559,
+          "top5_overlap": 2.757188498402556,
+          "top5_exact": 10,
+          "ordered_skill_vs_uniform": 0.7262341357564979
+        },
+        "direction_delta": 0.012779368377602091,
+        "direction_delta_ci": [
+          0.0013871682149965998,
+          0.02401599567042031
+        ]
+      },
+      "direction:UNKNOWN": {
+        "races": 12,
+        "days": 5,
+        "mean_field": 15.083333333333334,
+        "baseline": {
+          "winner_logloss": 2.2625935911628674,
+          "winner_skill_vs_uniform": 0.44289679066543075,
+          "top1": 0.25,
+          "top5_overlap": 2.5833333333333335,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.6637718952374319
+        },
+        "direction": {
+          "winner_logloss": 2.2625935911628674,
+          "winner_skill_vs_uniform": 0.44289679066543075,
+          "top1": 0.25,
+          "top5_overlap": 2.5833333333333335,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.6637718952374322
+        },
+        "direction_delta": 1.850371707708594e-17,
+        "direction_delta_ci": null
+      },
+      "direction_distance:CORDE_GAUCHE|SHORT": {
+        "races": 200,
+        "days": 65,
+        "mean_field": 11.825,
+        "baseline": {
+          "winner_logloss": 2.1011003211575456,
+          "winner_skill_vs_uniform": 0.3490782315010162,
+          "top1": 0.255,
+          "top5_overlap": 2.805,
+          "top5_exact": 6,
+          "ordered_skill_vs_uniform": 0.7909390684559193
+        },
+        "direction": {
+          "winner_logloss": 2.1096393234226025,
+          "winner_skill_vs_uniform": 0.340539229235959,
+          "top1": 0.255,
+          "top5_overlap": 2.83,
+          "top5_exact": 5,
+          "ordered_skill_vs_uniform": 0.7659118904273374
+        },
+        "direction_delta": 0.008539002265057218,
+        "direction_delta_ci": [
+          -0.006102484955808253,
+          0.024913547861673435
+        ]
+      },
+      "direction_distance:CORDE_GAUCHE|MIDDLE": {
+        "races": 605,
+        "days": 85,
+        "mean_field": 12.40495867768595,
+        "baseline": {
+          "winner_logloss": 2.0582737078179387,
+          "winner_skill_vs_uniform": 0.4380476812667445,
+          "top1": 0.27768595041322314,
+          "top5_overlap": 2.83801652892562,
+          "top5_exact": 13,
+          "ordered_skill_vs_uniform": 1.0014947771092724
+        },
+        "direction": {
+          "winner_logloss": 2.0739581880156854,
+          "winner_skill_vs_uniform": 0.42236320106899783,
+          "top1": 0.2892561983471074,
+          "top5_overlap": 2.8694214876033057,
+          "top5_exact": 11,
+          "ordered_skill_vs_uniform": 0.979466212107607
+        },
+        "direction_delta": 0.015684480197746653,
+        "direction_delta_ci": [
+          0.00500085402224054,
+          0.02657978727187662
+        ]
+      },
+      "direction_distance:CORDE_DROITE|SHORT": {
+        "races": 76,
+        "days": 31,
+        "mean_field": 11.802631578947368,
+        "baseline": {
+          "winner_logloss": 2.134818560438711,
+          "winner_skill_vs_uniform": 0.31683418229248705,
+          "top1": 0.2894736842105263,
+          "top5_overlap": 2.789473684210526,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.6296148460371932
+        },
+        "direction": {
+          "winner_logloss": 2.135627087888608,
+          "winner_skill_vs_uniform": 0.3160256548425904,
+          "top1": 0.2894736842105263,
+          "top5_overlap": 2.789473684210526,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.6129056532006182
+        },
+        "direction_delta": 0.000808527449896697,
+        "direction_delta_ci": [
+          -0.022705696737044773,
+          0.023791094039534236
+        ]
+      },
+      "direction_distance:CORDE_DROITE|MIDDLE": {
+        "races": 426,
+        "days": 63,
+        "mean_field": 12.704225352112676,
+        "baseline": {
+          "winner_logloss": 2.191575183918167,
+          "winner_skill_vs_uniform": 0.32939384863911225,
+          "top1": 0.24413145539906103,
+          "top5_overlap": 2.7300469483568075,
+          "top5_exact": 8,
+          "ordered_skill_vs_uniform": 0.7465954365590606
+        },
+        "direction": {
+          "winner_logloss": 2.2081317206992015,
+          "winner_skill_vs_uniform": 0.31283731185807806,
+          "top1": 0.2535211267605634,
+          "top5_overlap": 2.7253521126760565,
+          "top5_exact": 7,
+          "ordered_skill_vs_uniform": 0.713756595028852
+        },
+        "direction_delta": 0.01655653678103421,
+        "direction_delta_ci": [
+          0.0011788100248466078,
+          0.029578861183529984
+        ]
+      },
+      "direction_distance:CORDE_DROITE|LONG": {
+        "races": 124,
+        "days": 28,
+        "mean_field": 12.435483870967742,
+        "baseline": {
+          "winner_logloss": 2.0884165486731328,
+          "winner_skill_vs_uniform": 0.41546375612226494,
+          "top1": 0.27419354838709675,
+          "top5_overlap": 2.838709677419355,
+          "top5_exact": 4,
+          "ordered_skill_vs_uniform": 0.8910164621201812
+        },
+        "direction": {
+          "winner_logloss": 2.0955564829430213,
+          "winner_skill_vs_uniform": 0.4083238218523763,
+          "top1": 0.25,
+          "top5_overlap": 2.846774193548387,
+          "top5_exact": 3,
+          "ordered_skill_vs_uniform": 0.8385599182099172
+        },
+        "direction_delta": 0.007139934269888605,
+        "direction_delta_ci": [
+          -0.019913026371173797,
+          0.033294150244591765
+        ]
+      },
+      "direction_distance:CORDE_GAUCHE|LONG": {
+        "races": 97,
+        "days": 26,
+        "mean_field": 11.237113402061855,
+        "baseline": {
+          "winner_logloss": 2.035231991155509,
+          "winner_skill_vs_uniform": 0.36050228476489077,
+          "top1": 0.24742268041237114,
+          "top5_overlap": 3.082474226804124,
+          "top5_exact": 5,
+          "ordered_skill_vs_uniform": 0.7804153364181727
+        },
+        "direction": {
+          "winner_logloss": 2.0406513668823063,
+          "winner_skill_vs_uniform": 0.35508290903809314,
+          "top1": 0.23711340206185566,
+          "top5_overlap": 3.0721649484536084,
+          "top5_exact": 3,
+          "ordered_skill_vs_uniform": 0.7623680245547553
+        },
+        "direction_delta": 0.005419375726797588,
+        "direction_delta_ci": [
+          -0.023827042680360396,
+          0.032772280625802765
+        ]
+      }
+    },
+    "venues": {
+      "ENGHIEN": {
+        "races": 132,
+        "days": 20,
+        "mean_field": 11.704545454545455,
+        "baseline": {
+          "winner_logloss": 2.077551367373856,
+          "winner_skill_vs_uniform": 0.36344379561416784,
+          "top1": 0.25757575757575757,
+          "top5_overlap": 2.803030303030303,
+          "top5_exact": 2,
+          "ordered_skill_vs_uniform": 0.6782616326317432
+        },
+        "direction": {
+          "winner_logloss": 2.0809229649740266,
+          "winner_skill_vs_uniform": 0.3600721980139972,
+          "top1": 0.25757575757575757,
+          "top5_overlap": 2.8106060606060606,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.6602831790147082
+        },
+        "direction_delta": 0.0033715976001706363,
+        "direction_delta_ci": [
+          -0.020696575574331223,
+          0.0267623275817378
+        ]
+      },
+      "VICHY": {
+        "races": 46,
+        "days": 7,
+        "mean_field": 11.26086956521739,
+        "baseline": {
+          "winner_logloss": 1.9271799135431893,
+          "winner_skill_vs_uniform": 0.4721315468119774,
+          "top1": 0.3695652173913043,
+          "top5_overlap": 3.0869565217391304,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.966075866072346
+        },
+        "direction": {
+          "winner_logloss": 1.9192267913103427,
+          "winner_skill_vs_uniform": 0.48008466904482383,
+          "top1": 0.32608695652173914,
+          "top5_overlap": 3.152173913043478,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.9942313574807315
+        },
+        "direction_delta": -0.007953122232846494,
+        "direction_delta_ci": null
+      },
+      "LISIEUX": {
+        "races": 34,
+        "days": 5,
+        "mean_field": 12.705882352941176,
+        "baseline": {
+          "winner_logloss": 2.1078320622539577,
+          "winner_skill_vs_uniform": 0.4143835454963936,
+          "top1": 0.35294117647058826,
+          "top5_overlap": 2.7941176470588234,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.8439126109407145
+        },
+        "direction": {
+          "winner_logloss": 2.139903664931535,
+          "winner_skill_vs_uniform": 0.3823119428188164,
+          "top1": 0.35294117647058826,
+          "top5_overlap": 2.7941176470588234,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.8016326372153701
+        },
+        "direction_delta": 0.032071602677577186,
+        "direction_delta_ci": null
+      },
+      "PORNICHET": {
+        "races": 81,
+        "days": 12,
+        "mean_field": 12.962962962962964,
+        "baseline": {
+          "winner_logloss": 1.8434577730245307,
+          "winner_skill_vs_uniform": 0.7045232096696723,
+          "top1": 0.35802469135802467,
+          "top5_overlap": 2.876543209876543,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 1.212156294756025
+        },
+        "direction": {
+          "winner_logloss": 1.8449672116593705,
+          "winner_skill_vs_uniform": 0.7030137710348325,
+          "top1": 0.37037037037037035,
+          "top5_overlap": 2.8641975308641974,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 1.2104499031277194
+        },
+        "direction_delta": 0.0015094386348396675,
+        "direction_delta_ci": [
+          -0.026111760780382496,
+          0.02795975740953716
+        ]
+      },
+      "CABOURG": {
+        "races": 118,
+        "days": 20,
+        "mean_field": 12.940677966101696,
+        "baseline": {
+          "winner_logloss": 2.1679492107745397,
+          "winner_skill_vs_uniform": 0.37449839431123877,
+          "top1": 0.2542372881355932,
+          "top5_overlap": 2.7033898305084745,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.7928056608269253
+        },
+        "direction": {
+          "winner_logloss": 2.1824409847485153,
+          "winner_skill_vs_uniform": 0.360006620337263,
+          "top1": 0.2627118644067797,
+          "top5_overlap": 2.7288135593220337,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.7506883573464431
+        },
+        "direction_delta": 0.014491773973975795,
+        "direction_delta_ci": [
+          -0.009731582185278484,
+          0.03955184221955927
+        ]
+      },
+      "FEURS": {
+        "races": 35,
+        "days": 5,
+        "mean_field": 11.4,
+        "baseline": {
+          "winner_logloss": 1.9181564058344605,
+          "winner_skill_vs_uniform": 0.5003084793230916,
+          "top1": 0.2857142857142857,
+          "top5_overlap": 3.2285714285714286,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 1.3943843277496881
+        },
+        "direction": {
+          "winner_logloss": 1.8950716798908271,
+          "winner_skill_vs_uniform": 0.523393205266725,
+          "top1": 0.34285714285714286,
+          "top5_overlap": 3.342857142857143,
+          "top5_exact": 2,
+          "ordered_skill_vs_uniform": 1.455419679739996
+        },
+        "direction_delta": -0.023084725943633373,
+        "direction_delta_ci": null
+      },
+      "LAVAL": {
+        "races": 50,
+        "days": 8,
+        "mean_field": 13.74,
+        "baseline": {
+          "winner_logloss": 1.9415053420449482,
+          "winner_skill_vs_uniform": 0.6638827716119522,
+          "top1": 0.36,
+          "top5_overlap": 2.62,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 1.2933526865937384
+        },
+        "direction": {
+          "winner_logloss": 1.959948430963163,
+          "winner_skill_vs_uniform": 0.6454396826937375,
+          "top1": 0.34,
+          "top5_overlap": 2.72,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 1.2427425086587116
+        },
+        "direction_delta": 0.018443088918214647,
+        "direction_delta_ci": null
+      },
+      "HYERES": {
+        "races": 43,
+        "days": 7,
+        "mean_field": 10.976744186046512,
+        "baseline": {
+          "winner_logloss": 1.9057504945913277,
+          "winner_skill_vs_uniform": 0.46353665452963716,
+          "top1": 0.27906976744186046,
+          "top5_overlap": 2.86046511627907,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.8488273924381293
+        },
+        "direction": {
+          "winner_logloss": 1.9243527577300514,
+          "winner_skill_vs_uniform": 0.44493439139091345,
+          "top1": 0.32558139534883723,
+          "top5_overlap": 2.86046511627907,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.8220767185063602
+        },
+        "direction_delta": 0.018602263138723707,
+        "direction_delta_ci": null
+      },
+      "LES SABLES D OLONNE": {
+        "races": 91,
+        "days": 13,
+        "mean_field": 12.483516483516484,
+        "baseline": {
+          "winner_logloss": 2.0985395985334185,
+          "winner_skill_vs_uniform": 0.40902058218919346,
+          "top1": 0.23076923076923078,
+          "top5_overlap": 2.857142857142857,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.9962505489076406
+        },
+        "direction": {
+          "winner_logloss": 2.118424581148898,
+          "winner_skill_vs_uniform": 0.3891355995737143,
+          "top1": 0.23076923076923078,
+          "top5_overlap": 2.8351648351648353,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.9636822535061109
+        },
+        "direction_delta": 0.01988498261547918,
+        "direction_delta_ci": [
+          -0.00023135198501016802,
+          0.04103703451548636
+        ]
+      },
+      "CAGNES/MER": {
+        "races": 136,
+        "days": 21,
+        "mean_field": 10.683823529411764,
+        "baseline": {
+          "winner_logloss": 2.060180526037112,
+          "winner_skill_vs_uniform": 0.28898587258105046,
+          "top1": 0.23529411764705882,
+          "top5_overlap": 3.036764705882353,
+          "top5_exact": 8,
+          "ordered_skill_vs_uniform": 0.6153174040174071
+        },
+        "direction": {
+          "winner_logloss": 2.064522484016916,
+          "winner_skill_vs_uniform": 0.2846439146012461,
+          "top1": 0.25,
+          "top5_overlap": 3.051470588235294,
+          "top5_exact": 5,
+          "ordered_skill_vs_uniform": 0.5783503310167275
+        },
+        "direction_delta": 0.004341957979804353,
+        "direction_delta_ci": [
+          -0.013898173778029719,
+          0.02282995151137895
+        ]
+      },
+      "LA CAPELLE": {
+        "races": 50,
+        "days": 7,
+        "mean_field": 12.62,
+        "baseline": {
+          "winner_logloss": 1.9509977396485798,
+          "winner_skill_vs_uniform": 0.568137001355472,
+          "top1": 0.32,
+          "top5_overlap": 2.9,
+          "top5_exact": 2,
+          "ordered_skill_vs_uniform": 1.2232517673864094
+        },
+        "direction": {
+          "winner_logloss": 1.979752326437809,
+          "winner_skill_vs_uniform": 0.5393824145662429,
+          "top1": 0.38,
+          "top5_overlap": 3,
+          "top5_exact": 3,
+          "ordered_skill_vs_uniform": 1.2189125534803489
+        },
+        "direction_delta": 0.028754586789229066,
+        "direction_delta_ci": null
+      },
+      "SAINT MALO": {
+        "races": 35,
+        "days": 5,
+        "mean_field": 12.82857142857143,
+        "baseline": {
+          "winner_logloss": 2.244666675429167,
+          "winner_skill_vs_uniform": 0.3005048978450705,
+          "top1": 0.2,
+          "top5_overlap": 2.6285714285714286,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.7011698700828388
+        },
+        "direction": {
+          "winner_logloss": 2.267165546871376,
+          "winner_skill_vs_uniform": 0.27800602640286165,
+          "top1": 0.14285714285714285,
+          "top5_overlap": 2.6857142857142855,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.6079830907799263
+        },
+        "direction_delta": 0.022498871442208867,
+        "direction_delta_ci": null
+      },
+      "AMIENS": {
+        "races": 35,
+        "days": 5,
+        "mean_field": 12.028571428571428,
+        "baseline": {
+          "winner_logloss": 2.1991002299357505,
+          "winner_skill_vs_uniform": 0.27819574284113985,
+          "top1": 0.2571428571428571,
+          "top5_overlap": 2.8,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.7453351095313413
+        },
+        "direction": {
+          "winner_logloss": 2.2520623402164914,
+          "winner_skill_vs_uniform": 0.22523363256039888,
+          "top1": 0.2857142857142857,
+          "top5_overlap": 2.7714285714285714,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.6224953640550547
+        },
+        "direction_delta": 0.05296211028074097,
+        "direction_delta_ci": null
+      },
+      "AIX LES BAINS": {
+        "races": 35,
+        "days": 5,
+        "mean_field": 12.571428571428571,
+        "baseline": {
+          "winner_logloss": 2.4436156618175016,
+          "winner_skill_vs_uniform": 0.07577906826781731,
+          "top1": 0.17142857142857143,
+          "top5_overlap": 2.342857142857143,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.14652106263646952
+        },
+        "direction": {
+          "winner_logloss": 2.466026644238677,
+          "winner_skill_vs_uniform": 0.05336808584664205,
+          "top1": 0.2,
+          "top5_overlap": 2.342857142857143,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.06643657555654289
+        },
+        "direction_delta": 0.02241098242117526,
+        "direction_delta_ci": null
+      },
+      "DIVONNE LES BAINS": {
+        "races": 31,
+        "days": 7,
+        "mean_field": 12.548387096774194,
+        "baseline": {
+          "winner_logloss": 2.029290301040738,
+          "winner_skill_vs_uniform": 0.47783774566903714,
+          "top1": 0.25806451612903225,
+          "top5_overlap": 3.032258064516129,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.9886032547060316
+        },
+        "direction": {
+          "winner_logloss": 2.0813001008811307,
+          "winner_skill_vs_uniform": 0.4258279458286444,
+          "top1": 0.22580645161290322,
+          "top5_overlap": 3.096774193548387,
+          "top5_exact": 0,
+          "ordered_skill_vs_uniform": 0.9101063217443386
+        },
+        "direction_delta": 0.052009799840392695,
+        "direction_delta_ci": null
+      },
+      "VINCENNES": {
+        "races": 118,
+        "days": 19,
+        "mean_field": 12.186440677966102,
+        "baseline": {
+          "winner_logloss": 2.1871667002985187,
+          "winner_skill_vs_uniform": 0.29023446234862826,
+          "top1": 0.23728813559322035,
+          "top5_overlap": 2.76271186440678,
+          "top5_exact": 3,
+          "ordered_skill_vs_uniform": 0.8553649748966452
+        },
+        "direction": {
+          "winner_logloss": 2.2147070714771524,
+          "winner_skill_vs_uniform": 0.2626940911699943,
+          "top1": 0.2288135593220339,
+          "top5_overlap": 2.73728813559322,
+          "top5_exact": 1,
+          "ordered_skill_vs_uniform": 0.8318086925582564
+        },
+        "direction_delta": 0.02754037117863392,
+        "direction_delta_ci": [
+          0.005261361574019448,
+          0.048326010299151866
+        ]
+      }
+    },
+    "horse_switch": {
+      "SAME": {
+        "rows": 12031,
+        "win_rate": 0.08336796608760702,
+        "top5_rate": 0.4164242373867509,
+        "predicted_win_rate": 0.08406306003766527
+      },
+      "SWITCH": {
+        "rows": 5742,
+        "win_rate": 0.07628004179728318,
+        "top5_rate": 0.3897596656217346,
+        "predicted_win_rate": 0.0763378368472181
+      },
+      "UNKNOWN": {
+        "rows": 1219,
+        "win_rate": 0.081214109926169,
+        "top5_rate": 0.37079573420836753,
+        "predicted_win_rate": 0.074081595988616
+      }
+    }
+  },
+  "top10_volume": [
+    "AGEN LA GARENNE",
+    "CABOURG",
+    "CAEN",
+    "CAGNES/MER",
+    "ENGHIEN",
+    "GRAIGNES",
+    "LA CEPIERE",
+    "LAVAL",
+    "VICHY",
+    "VINCENNES"
+  ],
+  "selected_discovery_venues": [
+    "BORELY",
+    "CAGNES/MER",
+    "LAVAL",
+    "CAEN",
+    "LA CEPIERE"
+  ],
+  "model_modified": false,
+  "promotion_allowed": false
+}

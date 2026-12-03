@@ -1,0 +1,60 @@
+{
+  "protocol": {
+    "version": "specialization_audit_1",
+    "discovery": [
+      "2026-01-01",
+      "2026-06-30"
+    ],
+    "check": [
+      "2026-07-01",
+      "2026-09-30"
+    ],
+    "volume_definition": "historical 2022-2025 count; top ten versus remaining venues; previously unseen separate",
+    "selected_venues": "up to five highest mean winner gain over uniform on discovery with >=80 races; lock before check aggregation",
+    "primary": "winner logloss relative to uniform log(field size); compare paired baseline vs direction",
+    "ranking": "top5 overlap and exact, plus ordered loss relative to uniform without replacement",
+    "direction_switch": "last explicitly known prior start direction; no same-day outcomes or arbitrary fill; descriptive only",
+    "no_fit": true,
+    "no_automatic_promotion": true,
+    "research_only": true,
+    "limitations": [
+      "Historical 2026 dates were previously used in broad studies; no virgin holdout.",
+      "Final declarations and reconstructed history may differ from original prestart captures.",
+      "Relative-to-uniform skill adjusts for field size but not all differences in race composition.",
+      "Venue selection is exploratory, not a change to prospective cohort or production scope.",
+      "No odds, stakes or profitability inference."
+    ]
+  },
+  "top10_volume": [
+    "AGEN LA GARENNE",
+    "CABOURG",
+    "CAEN",
+    "CAGNES/MER",
+    "ENGHIEN",
+    "GRAIGNES",
+    "LA CEPIERE",
+    "LAVAL",
+    "VICHY",
+    "VINCENNES"
+  ],
+  "selected_discovery_venues": [
+    "BORELY",
+    "CAGNES/MER",
+    "LAVAL",
+    "CAEN",
+    "LA CEPIERE"
+  ],
+  "selection_skill": {
+    "VINCENNES": 0.3162045547810088,
+    "CAGNES/MER": 0.49925261171458385,
+    "LA CEPIERE": 0.44156815856636694,
+    "GRAIGNES": 0.34389268746229307,
+    "AGEN LA GARENNE": 0.25666568540588647,
+    "LAVAL": 0.4926442740529778,
+    "CAEN": 0.4805387117949873,
+    "ENGHIEN": 0.3399690956633502,
+    "BORELY": 0.5970846170756754,
+    "VICHY": 0.4040008892131811
+  },
+  "discovery_races": 3032
+}
