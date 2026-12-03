@@ -1,17 +1,138 @@
 {
   "research_only": true,
   "model_modified": false,
-  "additional_verified": 0,
-  "diagnosed": 0,
+  "additional_verified": 5,
+  "diagnosed": 5,
   "errors": [],
-  "dq": null,
-  "winner_hits": 0,
+  "dq": {
+    "groups": {
+      "all": {
+        "n": 71,
+        "known": 71,
+        "unknown": 0,
+        "observed_dq": 19,
+        "observed_rate": 0.2676056338028169,
+        "expected_rate": 0.21026918412406548,
+        "brier": 0.1958124207038348
+      },
+      "selected": {
+        "n": 25,
+        "known": 25,
+        "unknown": 0,
+        "observed_dq": 7,
+        "observed_rate": 0.28,
+        "expected_rate": 0.1941865991127797,
+        "brier": 0.2124691596109014
+      },
+      "not_selected": {
+        "n": 46,
+        "known": 46,
+        "unknown": 0,
+        "observed_dq": 12,
+        "observed_rate": 0.2608695652173913,
+        "expected_rate": 0.21900971945628603,
+        "brier": 0.18675984521086386
+      },
+      "favorite": {
+        "n": 5,
+        "known": 5,
+        "unknown": 0,
+        "observed_dq": 1,
+        "observed_rate": 0.2,
+        "expected_rate": 0.20743986747072204,
+        "brier": 0.1348554660892107
+      }
+    },
+    "calibration_bins": [
+      {
+        "range": [
+          0,
+          0.1
+        ],
+        "n": 0,
+        "known": 0,
+        "unknown": 0,
+        "observed_dq": 0,
+        "observed_rate": null,
+        "expected_rate": null,
+        "brier": null
+      },
+      {
+        "range": [
+          0.1,
+          0.2
+        ],
+        "n": 35,
+        "known": 35,
+        "unknown": 0,
+        "observed_dq": 10,
+        "observed_rate": 0.2857142857142857,
+        "expected_rate": 0.16973976003400018,
+        "brier": 0.21168172736615112
+      },
+      {
+        "range": [
+          0.2,
+          0.3
+        ],
+        "n": 33,
+        "known": 33,
+        "unknown": 0,
+        "observed_dq": 7,
+        "observed_rate": 0.21212121212121213,
+        "expected_rate": 0.23849444984409965,
+        "brier": 0.16424799275887503
+      },
+      {
+        "range": [
+          0.3,
+          0.4
+        ],
+        "n": 2,
+        "known": 2,
+        "unknown": 0,
+        "observed_dq": 2,
+        "observed_rate": 1,
+        "expected_rate": 0.3377263599540725,
+        "brier": 0.4389374230685551
+      },
+      {
+        "range": [
+          0.4,
+          0.5
+        ],
+        "n": 1,
+        "known": 1,
+        "unknown": 0,
+        "observed_dq": 0,
+        "observed_rate": 0,
+        "expected_rate": 0.44245090685520927,
+        "brier": 0.19576280497699708
+      },
+      {
+        "range": [
+          0.5,
+          1.00001
+        ],
+        "n": 0,
+        "known": 0,
+        "unknown": 0,
+        "observed_dq": 0,
+        "observed_rate": null,
+        "expected_rate": null,
+        "brier": null
+      }
+    ],
+    "auc": 0.5870445344129555,
+    "note": "Known labels only; unknown outcomes separately counted."
+  },
+  "winner_hits": 1,
   "position_hits": [
+    1,
+    1,
     0,
     0,
-    0,
-    0,
-    0
+    1
   ],
   "candidate_validation": false
 }
