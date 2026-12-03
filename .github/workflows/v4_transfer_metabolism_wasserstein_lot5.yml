@@ -1,0 +1,100 @@
+name: Turf Lab Lot 5 Transfer Metabolism Wasserstein
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/v4_transfer_metabolism_wasserstein_lot5.yml'
+      - 'scripts/v4_transfer_metabolism_wasserstein_lot5.py'
+permissions:
+  contents: write
+concurrency:
+  group: turf-v4-transfer-metabolism-wasserstein-lot5
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
+      - run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Validate temporal isolation, decay, transport invariance and local fitting
+        run: |
+          python - <<'PY'
+          import numpy as np
+          from scipy.optimize import check_grad
+          from scripts.v4_transfer_metabolism_wasserstein_lot5 import (
+              state_prior,update_state,signals,snapshot,profile,local_arrays,neighbor_step,fit_temporal,horse_features)
+          from scripts.v4_synergy_superposition_lot3 import Likelihood
+          from scripts.analyze_v4_errors import softmax
+          s=update_state(None,100,[(1.,2.)],[2.])
+          assert np.allclose(state_prior(s,107)[3],[1.,2.*2**(-7./45)])
+          assert signals(s,100,2.)[0][0]>signals(s,200,2.)[0][0]>0
+          assert np.allclose(signals(None,100,2.)[0],0.)
+          def race(day,num):
+              return {"date":day,"race_id":day+"_"+str(num),"distance_m":2500,
+                      "participants":[{"numPmu":i+1,"nom":x,"nomPere":"P","nomMere":"M"+x,
+                        "statut":"PARTANT","ordreArrivee":i+1} for i,x in enumerate("ABCDEF")]}
+          rr=[race("2025-01-01",1),race("2025-01-01",2),race("2025-01-02",1),race("2025-01-02",2)]
+          ids={r["race_id"] for r in rr};a,_=snapshot(rr,ids)
+          assert a[rr[0]["race_id"]]==a[rr[1]["race_id"]]
+          assert a[rr[2]["race_id"]]==a[rr[3]["race_id"]]
+          assert a[rr[2]["race_id"]]["x"][0][0]>0
+          assert a[rr[2]["race_id"]]["x"][0][4]>0
+          rr[2]["participants"][0]["ordreArrivee"]=6
+          rr[2]["participants"][5]["ordreArrivee"]=1
+          assert snapshot(rr,ids)[0]==a
+          rng=np.random.default_rng(42)
+          raw=np.zeros((6,94));raw[:,:47]=rng.normal(size=(6,47))
+          r={"raw":raw,"numbers":list(range(6)),"win":rng.normal(size=6),
+             "stage":rng.normal(size=(5,6)),"truth":[0,1,2,3,4]}
+          assert np.allclose(profile(r),profile(dict(r,raw=raw[::-1])))
+          assert len(profile(r))==90
+          z=horse_features(r);beta=np.array([.1,.2,-.1,.3])
+          for kind in ("winner","rank"):
+              l=Likelihood([r],z,kind)
+              g,h=local_arrays(r,beta,kind)
+              loss=lambda b:l.gradient(b,np.arange(3),np.zeros(4))[0]
+              assert check_grad(loss,lambda b:local_arrays(r,b,kind)[0],beta)<1e-5
+              assert np.all(np.linalg.eigvalsh(h)>-1e-10)
+              step=neighbor_step(beta,g[None,:],h[None,:,:],np.array([0.]))
+              assert np.linalg.norm(step-beta)<=.5000001
+              x=rng.normal(size=(6,6))
+              m=fit_temporal(Likelihood([r],x,kind),[4,5],True)
+              assert m["beta"][1]<=1e-12 and m["beta"][2]>=-1e-12
+          PY
+      - name: Fit temporal and transport controls and evaluate locked models
+        run: python -m scripts.v4_transfer_metabolism_wasserstein_lot5
+      - name: Preserve research reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: transfer-metabolism-wasserstein-lot5-${{ github.run_id }}
+          path: reports/v4_error_analysis/transfer_metabolism_wasserstein_lot5/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Archive Lot 5 research only
+        if: success()
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f reports/v4_error_analysis/transfer_metabolism_wasserstein_lot5/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive Lot 5 temporal and transport research'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
