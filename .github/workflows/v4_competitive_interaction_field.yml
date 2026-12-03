@@ -1,0 +1,87 @@
+name: Turf Lab competitive interaction field
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/v4_competitive_interaction_field.yml'
+      - 'scripts/v4_competitive_interaction_field.py'
+permissions:
+  contents: write
+concurrency:
+  group: turf-v4-competitive-interaction-field
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
+      - run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Test cycle decomposition, permutation invariance and day isolation
+        run: |
+          python - <<'PY'
+          import numpy as np
+          from scripts.v4_competitive_interaction_field import snapshot,decompose,field
+          n=3
+          w=np.ones((n,n))-np.eye(n)
+          e=np.array([[0,1,-1],[-1,0,1],[1,-1,0]],float)
+          g,c,d=decompose(e,w)
+          assert np.allclose(g,0) and np.allclose(c,e)
+          assert d["cycle_dimension"]==1 and abs(d["cycle_energy_fraction"]-1)<1e-10
+          x=np.array([.2,-.4,1.])
+          assert np.allclose(field(x,np.zeros((3,3))),x)
+          assert np.allclose(field(np.zeros(3),c),field(np.zeros(3),c)[0])
+          p=[2,0,1]
+          assert np.allclose(field(x[p],e[np.ix_(p,p)]),field(x,e)[p])
+          q=x[:,None]-x[None,:]
+          g,c,d=decompose(q,w)
+          assert np.allclose(g,q) and np.allclose(c,0)
+          g,c,d=decompose(np.zeros((3,3)),np.zeros((3,3)))
+          assert d["observed"]==0 and np.allclose(c,0)
+          def race(day,num):
+              return {"date":day,"race_id":day+"_"+str(num),"participants":[{"numPmu":i,"nom":str(i),"nomPere":"P","nomMere":"M","statut":"PARTANT","ordreArrivee":i} for i in [1,2,3]]}
+          a=race("2026-01-01",1);b=race("2026-01-01",2);c=race("2026-01-02",1)
+          rr=[a,b,c];targets={r["race_id"] for r in rr}
+          s=snapshot(rr,targets)
+          assert np.allclose(s[b["race_id"]]["counts"],0)
+          assert s[c["race_id"]]["counts"][0][1]==2
+          assert s[c["race_id"]]["edges"][0][1]>0
+          c["participants"][0]["ordreArrivee"]=3;c["participants"][2]["ordreArrivee"]=1
+          assert snapshot(rr,targets)==s
+          PY
+      - name: Evaluate competitive graph on historical controls
+        run: python -m scripts.v4_competitive_interaction_field
+      - name: Preserve research reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: competitive-interaction-field-${{ github.run_id }}
+          path: reports/v4_error_analysis/competitive_interaction_field/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Archive separate CIF research
+        if: success()
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f reports/v4_error_analysis/competitive_interaction_field/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive competitive interaction field research'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
