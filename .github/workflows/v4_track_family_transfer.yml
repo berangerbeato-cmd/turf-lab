@@ -1,0 +1,77 @@
+name: Turf Lab track family transfer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/v4_track_family_transfer.yml'
+      - 'scripts/v4_track_family_transfer.py'
+permissions:
+  contents: write
+concurrency:
+  group: turf-v4-track-family-transfer
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
+      - run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Test cross-venue exclusion and same-day isolation
+        run: |
+          python - <<'PY'
+          import numpy as np
+          from scripts.v4_track_family_transfer import snapshot
+          def race(day,num):
+              return {"date":day,"race_id":day+"_"+str(num),"participants":[{"numPmu":i,"nom":str(i),"nomPere":"P","nomMere":"M","statut":"PARTANT","ordreArrivee":i} for i in [1,2]]}
+          a=race("2025-01-01",1);b=race("2025-01-01",2);c=race("2025-01-02",1);d=race("2025-01-02",2);e=race("2025-01-02",3)
+          rr=[a,b,c,d,e];ctx={r["race_id"]:{"venue":v,"direction":di,"distance":"MIDDLE"} for r,v,di in zip(rr,["A","B","A","C","C"],["CORDE_GAUCHE","CORDE_GAUCHE","CORDE_GAUCHE","CORDE_GAUCHE","CORDE_DROITE"])}
+          targets={r["race_id"] for r in rr}
+          x=snapshot(rr,targets,ctx,{"A","B"})
+          assert x[a["race_id"]]["support"]["same_direction"]==[0,0]
+          assert x[b["race_id"]]["support"]["same_direction"]==[0,0]
+          assert x[c["race_id"]]["support"]["same_direction"]==[1,1]
+          assert x[c["race_id"]]["support"]["same_venue"]==[1,1]
+          assert x[d["race_id"]]["support"]["same_direction"]==[2,2]
+          assert x[d["race_id"]]["support"]["direction_volume"]==[0,0]
+          assert x[e["race_id"]]["support"]["same_direction"]==[0,0]
+          assert np.allclose(x[e["race_id"]]["ratings"]["same_direction"],x[e["race_id"]]["ratings"]["baseline"])
+          c["participants"][0]["ordreArrivee"]=2;c["participants"][1]["ordreArrivee"]=1
+          assert snapshot(rr,targets,ctx,{"A","B"})==x
+          PY
+      - name: Evaluate track family transfer on chronological historical splits
+        run: python -m scripts.v4_track_family_transfer
+      - name: Preserve reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v4-track-family-transfer-${{ github.run_id }}
+          path: reports/v4_error_analysis/track_family_transfer/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Archive separate transfer research
+        if: success()
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f reports/v4_error_analysis/track_family_transfer/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive historical track family transfer diagnostics'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
