@@ -1,0 +1,81 @@
+{
+  "protocol": {
+    "version": "pfi_historical_memory_1",
+    "memory_period": [
+      "2026-01-01",
+      "2026-06-30"
+    ],
+    "historical_checks": [
+      [
+        "2026-07-01",
+        "2026-09-30"
+      ],
+      [
+        "2026-10-01",
+        "2026-11-21"
+      ]
+    ],
+    "future_cutoff_paris": "2026-12-05",
+    "actions": {
+      "unchanged": {},
+      "no_elo": {
+        "5": 0.0
+      },
+      "opposition_25": {
+        "5": 0.25,
+        "6": 0.25,
+        "7": 0.25,
+        "8": 0.25
+      },
+      "form_25": {
+        "45": 0.25
+      },
+      "opposition_form_25": {
+        "5": 0.25,
+        "6": 0.25,
+        "7": 0.25,
+        "8": 0.25,
+        "45": 0.25
+      },
+      "gains_25": {
+        "43": 0.25
+      },
+      "class_25": {
+        "44": 0.25
+      },
+      "reliability_25": {
+        "46": 0.25
+      }
+    },
+    "objectives": {
+      "winner": "winner_logloss",
+      "rank": "ordered_logloss"
+    },
+    "thresholds": {
+      "winner": 0.02,
+      "rank": 0.1
+    },
+    "ridge": 10.0,
+    "neighbors": 32,
+    "local_shrinkage": 10.0,
+    "distance_limit": 2.0,
+    "no_future_refitting": true,
+    "no_automatic_promotion": true,
+    "training_rule": "V4 fixed; PFI memory uses 2026 H1 only, after V4 fitting years; older archives used for feature reconstruction only",
+    "capture": "separate timestamped prestart shadow evidence from verified original 47-feature inputs, no results accessible to selection",
+    "limitations": [
+      "Historical 2026 periods previously studied; both historical checks exploratory.",
+      "Archive-only history may differ from original live inputs; historical dates do not prove publication timestamps.",
+      "Interventions modify existing winner/ranking coefficients, not the DQ model; no causal explanation.",
+      "Fixed action library, regularization and thresholds selected before this execution but informed by earlier work.",
+      "Future shadow coverage may be smaller than original cohort; never reconstruct missed forecasts after departure.",
+      "No odds, stakes or profitability inference."
+    ]
+  },
+  "captured": 0,
+  "verified": 0,
+  "pending": [],
+  "errors": [],
+  "results": null,
+  "promotion_allowed": false
+}
