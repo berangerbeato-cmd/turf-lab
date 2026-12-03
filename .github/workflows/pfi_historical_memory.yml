@@ -1,0 +1,97 @@
+name: Turf Lab expanded PFI memory
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pfi_historical_memory.yml'
+      - 'scripts/pfi_historical_memory.py'
+  workflow_run:
+    workflows: ["Turf Lab forward history-repair cohort", "Refresh full-history daily results"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: turf-pfi-historical-memory
+  cancel-in-progress: false
+jobs:
+  research:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
+      - run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Test date isolation, learned policy and abstention
+        run: |
+          python - <<'PY'
+          from scripts.pfi_historical_memory import fit,choose,ALTS,OBJECTIVES
+          mem=[]
+          for i in range(120):
+              mem.append({"race_id":"2026-01-01_"+str(i),"fingerprints":{a:[float(i%2)]*16 for a in ALTS},
+                          "metrics":{"unchanged":{"winner_logloss":2.,"ordered_logloss":10.},
+                                     **{a:{"winner_logloss":1.8 if a==ALTS[0] else 2.2,
+                                           "ordered_logloss":9.5 if a==ALTS[1] else 10.5} for a in ALTS}}})
+          model=fit(mem);d=choose(model,{a:[0.]*16 for a in ALTS})
+          assert d["winner"]["pfi"]==ALTS[0]
+          assert d["rank"]["pfi"]==ALTS[1]
+          assert choose(model,{a:[100.]*16 for a in ALTS})["winner"]["pfi"]=="unchanged"
+          mem[0]["race_id"]="2026-07-01_X"
+          try:fit(mem)
+          except ValueError:pass
+          else:raise AssertionError("Future memory accepted")
+          PY
+      - name: Verify the expanded fingerprint and action replay on an original V4 capture
+        run: |
+          python - <<'PY'
+          from scripts.pfi_historical_memory import ROOT,original_forecast
+          from turf_lab.v4_multifeature_inference import frozen
+          from turf_lab.v4_active_final import activated
+          paths=sorted(ROOT.glob("*/*/v4_integrated.json"))
+          assert paths
+          o,_=frozen();a,b,_=activated()
+          saved,pred,forecast=original_forecast(paths[0],o,a,b)
+          assert len(forecast["fingerprints"])==7
+          assert all(len(x)==16 for x in forecast["fingerprints"].values())
+          print("Original V4 reproduced",saved["race_id"])
+          PY
+      - name: Build historical PFI memory and test on later chronological periods
+        run: python -m scripts.pfi_historical_memory historical
+      - name: Save independent prestart shadow evidence where timely
+        run: python -m scripts.pfi_historical_memory capture
+      - name: Score existing shadow forecasts
+        run: python -m scripts.pfi_historical_memory score
+      - name: Preserve research reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: expanded-pfi-memory-${{ github.run_id }}
+          path: reports/v4_error_analysis/pfi_historical_memory/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Archive PFI research only
+        if: success()
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f reports/v4_error_analysis/pfi_historical_memory/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive fixed historical PFI memory and shadow results'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
