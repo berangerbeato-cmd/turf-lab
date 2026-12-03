@@ -1,0 +1,1124 @@
+{
+  "protocol": {
+    "version": "synergy_superposition_lot3_1",
+    "fit_period": [
+      "2026-01-01",
+      "2026-06-30"
+    ],
+    "checks": [
+      [
+        "2026-07-01",
+        "2026-09-30"
+      ],
+      [
+        "2026-10-01",
+        "2026-11-21"
+      ]
+    ],
+    "features": "47 frozen winner-standardized values clipped +/-3; original 47 missing indicators; 47 squares; all 1081 distinct pair products; missing value products zero before centering",
+    "scale": "training-only column mean and std with floor .25; no target-period fitting",
+    "offset": "frozen V4 winner probabilities and stage logits, centered per race; temperature adjustment coefficient shared across rank stages",
+    "controls": "unmodified V4, temperature only, 94 additive terms, additive plus 47 squared terms",
+    "synergy": "64 pairs with largest absolute conditional likelihood gradient at fitted curvature model, selected using H1 only, separately for winner and rank",
+    "superposition": "all 1081 products, classical quadratic feature interaction, ridge regularized",
+    "fit": "separate winner and pooled five-stage conditional rank likelihood; rank stages share correction; true prefix used only in likelihood training and evaluation, never forecast",
+    "ridge": {
+      "temperature": 0.05,
+      "main_and_square": 0.05,
+      "pair": 0.2
+    },
+    "optimizer": {
+      "maxiter": 150,
+      "ftol": 1e-10,
+      "gtol": 1e-06
+    },
+    "primary": "synergy64 and superposition1081 versus curvature control, on both later periods; V4 comparison secondary",
+    "research_only": true,
+    "no_automatic_promotion": true,
+    "limitations": [
+      "All 2026 periods previously inspected by other research; not independent prospective validation.",
+      "Archive-only reconstructed features, final starter declarations, no proof of original publication time.",
+      "The frozen V4 uses separate winner and rank heads; this correction preserves that architecture.",
+      "Pair interaction terms are not partial information decomposition, proof of causality or quantum mechanics.",
+      "Fixed clipping, ridge, screening size and pooled rank correction are investigator choices; no search on checks.",
+      "Missingness indicators are additive only, not included in the 1081 interaction terms.",
+      "No odds, stakes or profitability inference."
+    ]
+  },
+  "train_races": 3032,
+  "evaluated": 2540,
+  "third_quarter": {
+    "races": 1540,
+    "metrics": {
+      "baseline": {
+        "winner_logloss": 2.107055308230747,
+        "winner_brier": 0.8407827688791869,
+        "winner_top1": 406,
+        "ordered_logloss": 10.601015921285192,
+        "top5_overlap": 2.814935064935065,
+        "top5_exact": 37,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "winner_logloss_vs_curvature": {
+          "delta": -0.009674737578737776,
+          "nominal_day_bootstrap_95": [
+            -0.01884247084544844,
+            -0.0010000883602105314
+          ]
+        },
+        "ordered_logloss_vs_curvature": {
+          "delta": -0.016455936815637166,
+          "nominal_day_bootstrap_95": [
+            -0.029430210755299016,
+            -0.004157348672451622
+          ]
+        }
+      },
+      "temperature": {
+        "winner_logloss": 2.10806431290764,
+        "winner_brier": 0.8414778776759457,
+        "winner_top1": 406,
+        "ordered_logloss": 10.601408772190428,
+        "top5_overlap": 2.8142857142857145,
+        "top5_exact": 37,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.0010090046768930106,
+          "nominal_day_bootstrap_95": [
+            0.00010082495923817563,
+            0.0019714765733581294
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": 0.0003928509052344988,
+          "nominal_day_bootstrap_95": [
+            0.00020065235031773882,
+            0.0005951375373861789
+          ]
+        },
+        "winner_logloss_vs_curvature": {
+          "delta": -0.008665732901844764,
+          "nominal_day_bootstrap_95": [
+            -0.018182643187968184,
+            -2.5171859590310927e-06
+          ]
+        },
+        "ordered_logloss_vs_curvature": {
+          "delta": -0.016063085910402668,
+          "nominal_day_bootstrap_95": [
+            -0.02910067098136382,
+            -0.00379046995924869
+          ]
+        }
+      },
+      "additive": {
+        "winner_logloss": 2.108559939534167,
+        "winner_brier": 0.8427362785528659,
+        "winner_top1": 416,
+        "ordered_logloss": 10.61590735651393,
+        "top5_overlap": 2.8305194805194804,
+        "top5_exact": 39,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.0015046313034197865,
+          "nominal_day_bootstrap_95": [
+            -0.005395850632264341,
+            0.008338712582917315
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": 0.014891435228736831,
+          "nominal_day_bootstrap_95": [
+            0.006125370487289404,
+            0.023618977460806365
+          ]
+        },
+        "winner_logloss_vs_curvature": {
+          "delta": -0.008170106275317989,
+          "nominal_day_bootstrap_95": [
+            -0.014486531602775823,
+            -0.0018619827609526168
+          ]
+        },
+        "ordered_logloss_vs_curvature": {
+          "delta": -0.0015645015869003363,
+          "nominal_day_bootstrap_95": [
+            -0.010566937541783365,
+            0.007618661575681281
+          ]
+        }
+      },
+      "curvature": {
+        "winner_logloss": 2.116730045809485,
+        "winner_brier": 0.8450353459755698,
+        "winner_top1": 402,
+        "ordered_logloss": 10.61747185810083,
+        "top5_overlap": 2.803896103896104,
+        "top5_exact": 37,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.009674737578737776,
+          "nominal_day_bootstrap_95": [
+            0.0010000883602105297,
+            0.01884247084544843
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": 0.016455936815637166,
+          "nominal_day_bootstrap_95": [
+            0.004157348672451622,
+            0.02943021075529901
+          ]
+        },
+        "winner_logloss_vs_curvature": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordered_logloss_vs_curvature": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "synergy64": {
+        "winner_logloss": 2.097771665378214,
+        "winner_brier": 0.840158917874671,
+        "winner_top1": 417,
+        "ordered_logloss": 10.570255185739116,
+        "top5_overlap": 2.840909090909091,
+        "top5_exact": 39,
+        "winner_logloss_vs_baseline": {
+          "delta": -0.009283642852533146,
+          "nominal_day_bootstrap_95": [
+            -0.022783923329013762,
+            0.004142461416015735
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.030760735546077347,
+          "nominal_day_bootstrap_95": [
+            -0.05074272388060134,
+            -0.011367138719004695
+          ]
+        },
+        "winner_logloss_vs_curvature": {
+          "delta": -0.018958380431270922,
+          "nominal_day_bootstrap_95": [
+            -0.02976231185582213,
+            -0.008464136020640443
+          ]
+        },
+        "ordered_logloss_vs_curvature": {
+          "delta": -0.047216672361714514,
+          "nominal_day_bootstrap_95": [
+            -0.06301928751480014,
+            -0.03168343707244284
+          ]
+        }
+      },
+      "superposition1081": {
+        "winner_logloss": 2.1259832237978618,
+        "winner_brier": 0.8470802757175302,
+        "winner_top1": 400,
+        "ordered_logloss": 10.590202408007965,
+        "top5_overlap": 2.833116883116883,
+        "top5_exact": 39,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.018927915567114515,
+          "nominal_day_bootstrap_95": [
+            -0.0053182298585385005,
+            0.04306977802774416
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.010813513277229006,
+          "nominal_day_bootstrap_95": [
+            -0.03512988168590339,
+            0.01355774429638502
+          ]
+        },
+        "winner_logloss_vs_curvature": {
+          "delta": 0.009253177988376741,
+          "nominal_day_bootstrap_95": [
+            -0.012775876183622598,
+            0.03021625056406858
+          ]
+        },
+        "ordered_logloss_vs_curvature": {
+          "delta": -0.027269450092866174,
+          "nominal_day_bootstrap_95": [
+            -0.050399479677187276,
+            -0.00498756058693106
+          ]
+        }
+      }
+    }
+  },
+  "october_november": {
+    "races": 1000,
+    "metrics": {
+      "baseline": {
+        "winner_logloss": 2.255523408774063,
+        "winner_brier": 0.869410072444664,
+        "winner_top1": 239,
+        "ordered_logloss": 11.187927318644462,
+        "top5_overlap": 2.684,
+        "top5_exact": 14,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "winner_logloss_vs_curvature": {
+          "delta": 0.0005764369181466889,
+          "nominal_day_bootstrap_95": [
+            -0.01385175605052771,
+            0.015108341460524592
+          ]
+        },
+        "ordered_logloss_vs_curvature": {
+          "delta": -0.004105702006439364,
+          "nominal_day_bootstrap_95": [
+            -0.021429080602889682,
+            0.013297436229896525
+          ]
+        }
+      },
+      "temperature": {
+        "winner_logloss": 2.2570832738669053,
+        "winner_brier": 0.8702531815379617,
+        "winner_top1": 239,
+        "ordered_logloss": 11.188052412302053,
+        "top5_overlap": 2.684,
+        "top5_exact": 14,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.0015598650928422956,
+          "nominal_day_bootstrap_95": [
+            0.00020833032431122258,
+            0.003011066615933364
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": 0.00012509365759088808,
+          "nominal_day_bootstrap_95": [
+            -7.711548499843884e-05,
+            0.00034281749224120497
+          ]
+        },
+        "winner_logloss_vs_curvature": {
+          "delta": 0.0021363020109889845,
+          "nominal_day_bootstrap_95": [
+            -0.012381056426416641,
+            0.016789304924766626
+          ]
+        },
+        "ordered_logloss_vs_curvature": {
+          "delta": -0.003980608348848475,
+          "nominal_day_bootstrap_95": [
+            -0.021286295894083356,
+            0.013405480607514805
+          ]
+        }
+      },
+      "additive": {
+        "winner_logloss": 2.261103754023063,
+        "winner_brier": 0.8702108753718215,
+        "winner_top1": 245,
+        "ordered_logloss": 11.190036247473921,
+        "top5_overlap": 2.688,
+        "top5_exact": 19,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.005580345248999782,
+          "nominal_day_bootstrap_95": [
+            -0.004684924768477027,
+            0.015475380146463063
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": 0.0021089288294582234,
+          "nominal_day_bootstrap_95": [
+            -0.010233849674156813,
+            0.014800835926408339
+          ]
+        },
+        "winner_logloss_vs_curvature": {
+          "delta": 0.0061567821671464715,
+          "nominal_day_bootstrap_95": [
+            -0.0022069819882433134,
+            0.01491790371872978
+          ]
+        },
+        "ordered_logloss_vs_curvature": {
+          "delta": -0.00199677317698114,
+          "nominal_day_bootstrap_95": [
+            -0.01169288249970651,
+            0.008533849428092054
+          ]
+        }
+      },
+      "curvature": {
+        "winner_logloss": 2.2549469718559165,
+        "winner_brier": 0.8686141133401918,
+        "winner_top1": 247,
+        "ordered_logloss": 11.192033020650902,
+        "top5_overlap": 2.658,
+        "top5_exact": 14,
+        "winner_logloss_vs_baseline": {
+          "delta": -0.0005764369181466889,
+          "nominal_day_bootstrap_95": [
+            -0.015108341460524597,
+            0.0138517560505277
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": 0.004105702006439364,
+          "nominal_day_bootstrap_95": [
+            -0.01329743622989655,
+            0.021429080602889682
+          ]
+        },
+        "winner_logloss_vs_curvature": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordered_logloss_vs_curvature": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "synergy64": {
+        "winner_logloss": 2.2549369973274085,
+        "winner_brier": 0.8668381442836308,
+        "winner_top1": 243,
+        "ordered_logloss": 11.150827119631572,
+        "top5_overlap": 2.697,
+        "top5_exact": 15,
+        "winner_logloss_vs_baseline": {
+          "delta": -0.0005864114466548339,
+          "nominal_day_bootstrap_95": [
+            -0.018013104439858648,
+            0.01606423696789464
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.037100199012891466,
+          "nominal_day_bootstrap_95": [
+            -0.059986063457507725,
+            -0.013100324398686464
+          ]
+        },
+        "winner_logloss_vs_curvature": {
+          "delta": -9.974528508145008e-06,
+          "nominal_day_bootstrap_95": [
+            -0.011063664296427933,
+            0.011017496707955833
+          ]
+        },
+        "ordered_logloss_vs_curvature": {
+          "delta": -0.04120590101933083,
+          "nominal_day_bootstrap_95": [
+            -0.057908120791241455,
+            -0.022657096673553447
+          ]
+        }
+      },
+      "superposition1081": {
+        "winner_logloss": 2.281176424733861,
+        "winner_brier": 0.8766376237074567,
+        "winner_top1": 240,
+        "ordered_logloss": 11.15229566218993,
+        "top5_overlap": 2.714,
+        "top5_exact": 14,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.025653015959797788,
+          "nominal_day_bootstrap_95": [
+            0.0017712378363397726,
+            0.047615463518680144
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.035631656454533256,
+          "nominal_day_bootstrap_95": [
+            -0.07403019545529685,
+            0.004894257105847425
+          ]
+        },
+        "winner_logloss_vs_curvature": {
+          "delta": 0.026229452877944478,
+          "nominal_day_bootstrap_95": [
+            0.006765701295565335,
+            0.04545074309149241
+          ]
+        },
+        "ordered_logloss_vs_curvature": {
+          "delta": -0.03973735846097262,
+          "nominal_day_bootstrap_95": [
+            -0.07270296530554912,
+            -0.005230001440474483
+          ]
+        }
+      }
+    }
+  },
+  "fit_diagnostics": {
+    "winner": {
+      "temperature": {
+        "status": "CONVERGED",
+        "iterations": 3,
+        "objective": 2.102585048444504,
+        "largest_pair_coefficients": []
+      },
+      "additive": {
+        "status": "CONVERGED",
+        "iterations": 38,
+        "objective": 2.0885171001310776,
+        "largest_pair_coefficients": []
+      },
+      "curvature": {
+        "status": "CONVERGED",
+        "iterations": 45,
+        "objective": 2.0783110843466925,
+        "largest_pair_coefficients": []
+      },
+      "synergy64": {
+        "status": "CONVERGED",
+        "iterations": 51,
+        "objective": 2.054152454169283,
+        "largest_pair_coefficients": [
+          {
+            "indices": [
+              5,
+              25
+            ],
+            "coefficient": 0.060361859296066946
+          },
+          {
+            "indices": [
+              17,
+              28
+            ],
+            "coefficient": 0.04933640647867372
+          },
+          {
+            "indices": [
+              25,
+              44
+            ],
+            "coefficient": 0.04358833648595515
+          },
+          {
+            "indices": [
+              18,
+              43
+            ],
+            "coefficient": 0.042769676780077745
+          },
+          {
+            "indices": [
+              22,
+              28
+            ],
+            "coefficient": 0.03697880892831829
+          },
+          {
+            "indices": [
+              1,
+              10
+            ],
+            "coefficient": -0.03538007718230918
+          },
+          {
+            "indices": [
+              13,
+              44
+            ],
+            "coefficient": -0.03399382195581591
+          },
+          {
+            "indices": [
+              25,
+              31
+            ],
+            "coefficient": 0.03362448219290919
+          },
+          {
+            "indices": [
+              10,
+              13
+            ],
+            "coefficient": -0.033257126379960464
+          },
+          {
+            "indices": [
+              9,
+              45
+            ],
+            "coefficient": -0.0327328186524332
+          },
+          {
+            "indices": [
+              12,
+              13
+            ],
+            "coefficient": -0.03109256108434613
+          },
+          {
+            "indices": [
+              12,
+              45
+            ],
+            "coefficient": 0.02949440277548452
+          },
+          {
+            "indices": [
+              17,
+              26
+            ],
+            "coefficient": -0.02749075632102074
+          },
+          {
+            "indices": [
+              4,
+              22
+            ],
+            "coefficient": 0.027231278248889153
+          },
+          {
+            "indices": [
+              1,
+              25
+            ],
+            "coefficient": 0.026034756232920567
+          },
+          {
+            "indices": [
+              0,
+              21
+            ],
+            "coefficient": 0.02481163814884561
+          },
+          {
+            "indices": [
+              22,
+              46
+            ],
+            "coefficient": 0.02443840273408882
+          },
+          {
+            "indices": [
+              0,
+              14
+            ],
+            "coefficient": -0.023736022752330752
+          },
+          {
+            "indices": [
+              9,
+              36
+            ],
+            "coefficient": 0.02257381309107361
+          },
+          {
+            "indices": [
+              0,
+              18
+            ],
+            "coefficient": -0.02246028327971968
+          }
+        ]
+      },
+      "superposition1081": {
+        "status": "CONVERGED",
+        "iterations": 93,
+        "objective": 1.986496510302454,
+        "largest_pair_coefficients": [
+          {
+            "indices": [
+              3,
+              43
+            ],
+            "coefficient": -0.05319904819335524
+          },
+          {
+            "indices": [
+              5,
+              25
+            ],
+            "coefficient": 0.0492872799112014
+          },
+          {
+            "indices": [
+              3,
+              25
+            ],
+            "coefficient": -0.04640909734430108
+          },
+          {
+            "indices": [
+              34,
+              46
+            ],
+            "coefficient": -0.04601596824857294
+          },
+          {
+            "indices": [
+              0,
+              4
+            ],
+            "coefficient": 0.04179428964657976
+          },
+          {
+            "indices": [
+              22,
+              34
+            ],
+            "coefficient": -0.03960256904777907
+          },
+          {
+            "indices": [
+              4,
+              27
+            ],
+            "coefficient": 0.0389529960857702
+          },
+          {
+            "indices": [
+              37,
+              43
+            ],
+            "coefficient": -0.03867281862260965
+          },
+          {
+            "indices": [
+              24,
+              44
+            ],
+            "coefficient": -0.03861500133637583
+          },
+          {
+            "indices": [
+              19,
+              44
+            ],
+            "coefficient": -0.03855879769321983
+          },
+          {
+            "indices": [
+              13,
+              44
+            ],
+            "coefficient": -0.038348110390217044
+          },
+          {
+            "indices": [
+              2,
+              17
+            ],
+            "coefficient": -0.038332566483873606
+          },
+          {
+            "indices": [
+              7,
+              25
+            ],
+            "coefficient": 0.03821242425124203
+          },
+          {
+            "indices": [
+              9,
+              46
+            ],
+            "coefficient": -0.03711410423823788
+          },
+          {
+            "indices": [
+              39,
+              43
+            ],
+            "coefficient": 0.0370738873685782
+          },
+          {
+            "indices": [
+              5,
+              40
+            ],
+            "coefficient": 0.03682704850312377
+          },
+          {
+            "indices": [
+              9,
+              36
+            ],
+            "coefficient": 0.03677897963246007
+          },
+          {
+            "indices": [
+              43,
+              44
+            ],
+            "coefficient": -0.036550727677145324
+          },
+          {
+            "indices": [
+              25,
+              44
+            ],
+            "coefficient": 0.03634087700856114
+          },
+          {
+            "indices": [
+              5,
+              43
+            ],
+            "coefficient": 0.03577626048210868
+          }
+        ]
+      }
+    },
+    "rank": {
+      "temperature": {
+        "status": "CONVERGED",
+        "iterations": 2,
+        "objective": 2.1261654069595197,
+        "largest_pair_coefficients": []
+      },
+      "additive": {
+        "status": "CONVERGED",
+        "iterations": 31,
+        "objective": 2.122539273037505,
+        "largest_pair_coefficients": []
+      },
+      "curvature": {
+        "status": "CONVERGED",
+        "iterations": 40,
+        "objective": 2.1187100123715057,
+        "largest_pair_coefficients": []
+      },
+      "synergy64": {
+        "status": "CONVERGED",
+        "iterations": 41,
+        "objective": 2.1072904697258172,
+        "largest_pair_coefficients": [
+          {
+            "indices": [
+              39,
+              43
+            ],
+            "coefficient": 0.061753074916820146
+          },
+          {
+            "indices": [
+              5,
+              25
+            ],
+            "coefficient": 0.04840867114554896
+          },
+          {
+            "indices": [
+              18,
+              26
+            ],
+            "coefficient": 0.02761099037861216
+          },
+          {
+            "indices": [
+              22,
+              42
+            ],
+            "coefficient": 0.024717182812416527
+          },
+          {
+            "indices": [
+              5,
+              9
+            ],
+            "coefficient": -0.024680000448472232
+          },
+          {
+            "indices": [
+              8,
+              25
+            ],
+            "coefficient": 0.02383698242931441
+          },
+          {
+            "indices": [
+              29,
+              31
+            ],
+            "coefficient": -0.02042096656321632
+          },
+          {
+            "indices": [
+              7,
+              25
+            ],
+            "coefficient": 0.01993294274101087
+          },
+          {
+            "indices": [
+              13,
+              46
+            ],
+            "coefficient": -0.019388606256212464
+          },
+          {
+            "indices": [
+              13,
+              43
+            ],
+            "coefficient": -0.01851339463285072
+          },
+          {
+            "indices": [
+              25,
+              39
+            ],
+            "coefficient": -0.017111538677612538
+          },
+          {
+            "indices": [
+              25,
+              31
+            ],
+            "coefficient": 0.01630024563103226
+          },
+          {
+            "indices": [
+              10,
+              44
+            ],
+            "coefficient": -0.016114963362793798
+          },
+          {
+            "indices": [
+              12,
+              37
+            ],
+            "coefficient": -0.015997914275138726
+          },
+          {
+            "indices": [
+              30,
+              31
+            ],
+            "coefficient": -0.01595632895719904
+          },
+          {
+            "indices": [
+              2,
+              18
+            ],
+            "coefficient": -0.01589260200336909
+          },
+          {
+            "indices": [
+              1,
+              13
+            ],
+            "coefficient": -0.014857281334812913
+          },
+          {
+            "indices": [
+              8,
+              18
+            ],
+            "coefficient": -0.01385073040206879
+          },
+          {
+            "indices": [
+              1,
+              18
+            ],
+            "coefficient": -0.013646566643509377
+          },
+          {
+            "indices": [
+              0,
+              14
+            ],
+            "coefficient": -0.01325917857711012
+          }
+        ]
+      },
+      "superposition1081": {
+        "status": "CONVERGED",
+        "iterations": 81,
+        "objective": 2.089267443351909,
+        "largest_pair_coefficients": [
+          {
+            "indices": [
+              5,
+              25
+            ],
+            "coefficient": 0.03643133169118067
+          },
+          {
+            "indices": [
+              39,
+              43
+            ],
+            "coefficient": 0.026916065153798543
+          },
+          {
+            "indices": [
+              5,
+              9
+            ],
+            "coefficient": -0.024921955400722715
+          },
+          {
+            "indices": [
+              8,
+              25
+            ],
+            "coefficient": 0.024834766277176533
+          },
+          {
+            "indices": [
+              36,
+              40
+            ],
+            "coefficient": 0.024460999695703752
+          },
+          {
+            "indices": [
+              3,
+              4
+            ],
+            "coefficient": -0.02401354100198244
+          },
+          {
+            "indices": [
+              0,
+              2
+            ],
+            "coefficient": -0.022375488191890457
+          },
+          {
+            "indices": [
+              7,
+              25
+            ],
+            "coefficient": 0.021868442416599337
+          },
+          {
+            "indices": [
+              1,
+              29
+            ],
+            "coefficient": 0.021770580252318955
+          },
+          {
+            "indices": [
+              43,
+              44
+            ],
+            "coefficient": -0.02161355770609787
+          },
+          {
+            "indices": [
+              4,
+              27
+            ],
+            "coefficient": 0.021322866459066937
+          },
+          {
+            "indices": [
+              6,
+              43
+            ],
+            "coefficient": 0.02090119560420698
+          },
+          {
+            "indices": [
+              9,
+              22
+            ],
+            "coefficient": 0.020863977194594725
+          },
+          {
+            "indices": [
+              8,
+              18
+            ],
+            "coefficient": -0.020700903576042675
+          },
+          {
+            "indices": [
+              11,
+              15
+            ],
+            "coefficient": 0.020394826713192163
+          },
+          {
+            "indices": [
+              23,
+              42
+            ],
+            "coefficient": -0.01995933770409877
+          },
+          {
+            "indices": [
+              13,
+              43
+            ],
+            "coefficient": -0.01942112120461902
+          },
+          {
+            "indices": [
+              8,
+              43
+            ],
+            "coefficient": -0.01932452348667758
+          },
+          {
+            "indices": [
+              22,
+              42
+            ],
+            "coefficient": 0.019237037391557132
+          },
+          {
+            "indices": [
+              29,
+              31
+            ],
+            "coefficient": -0.018990839341950314
+          }
+        ]
+      }
+    }
+  },
+  "model_modified": false,
+  "promotion_allowed": false
+}
