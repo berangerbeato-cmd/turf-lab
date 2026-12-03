@@ -1,0 +1,91 @@
+name: Turf Lab Lot 2 Dynamics Genesis
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/v4_dynamics_genesis_lot2.yml'
+      - 'scripts/v4_dynamics_genesis_lot2.py'
+permissions:
+  contents: write
+concurrency:
+  group: turf-v4-dynamics-genesis-lot2
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
+      - run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Validate state propagation, change detection, lineage and chronological isolation
+        run: |
+          python - <<'PY'
+          import math
+          import numpy as np
+          from scripts.v4_dynamics_genesis_lot2 import Families,state_prior,state_update,state_signals,snapshots,parent
+          s=state_update(None,100,1.)
+          assert math.isclose(s[2],.2) and math.isclose(s[3],.2)
+          p=state_prior(s,190)
+          assert math.isclose(p[2],.1) and p[3]>s[3]
+          assert state_signals(None,200)[1]==0
+          s=None
+          for i in range(5):s=state_update(s,100+i,1.5)
+          assert state_signals(s,104)[2]
+          assert not state_signals(s,195)[2]
+          f=Families();k=("sire","P")
+          f.update(k,"A",2.);f.update(k,"A",0.)
+          f.update(k,"B",.5);f.update(k,"C",-.5)
+          assert f.estimate(k,"A",2,5)==(0.,2)
+          assert f.estimate(k,"B",3,5)==(0.,2)
+          assert math.isclose(f.estimate(k,"Z",2,5)[0],1/8)
+          assert parent({"nomPere":" p  q "},"nomPere")=="P Q"
+          def race(day,num,names):
+              return {"date":day,"race_id":day+"_"+str(num),"participants":[{"numPmu":i+1,"nom":x,"nomPere":"P","nomMere":"M"+x,"statut":"PARTANT","ordreArrivee":i+1} for i,x in enumerate(names)]}
+          rr=[race("2025-01-01",1,"ABCDEF"),race("2025-01-01",2,"ABCDEF"),race("2025-01-02",1,"ABCDEF"),race("2025-01-02",2,"ABCDEF")]
+          ids={r["race_id"] for r in rr};a,_=snapshots(rr,ids)
+          assert a[rr[0]["race_id"]]["signals"]==a[rr[1]["race_id"]]["signals"]
+          c=a[rr[2]["race_id"]];d=a[rr[3]["race_id"]]
+          assert c==dict(d)
+          assert all(x["prior_classified_days"]==1 for x in c["support"])
+          assert all(x["sire_other_offspring"]==5 for x in c["support"])
+          assert c["signals"]["kalman"][0]>0
+          rr[2]["participants"][0]["ordreArrivee"]=6
+          rr[2]["participants"][-1]["ordreArrivee"]=1
+          assert snapshots(rr,ids)[0]==a
+          PY
+      - name: Run Lot 2 historical controls
+        run: python -m scripts.v4_dynamics_genesis_lot2
+      - name: Preserve research reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dynamics-genesis-lot2-${{ github.run_id }}
+          path: reports/v4_error_analysis/dynamics_genesis_lot2/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Archive Lot 2 research only
+        if: success()
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f reports/v4_error_analysis/dynamics_genesis_lot2/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive Lot 2 dynamics and lineage research'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
