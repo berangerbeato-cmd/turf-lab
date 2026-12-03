@@ -1,0 +1,91 @@
+name: Turf Lab NEPTUNE hidden interactions
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/v4_hidden_interaction_field.yml'
+      - 'scripts/v4_hidden_interaction_field.py'
+permissions:
+  contents: write
+concurrency:
+  group: turf-v4-hidden-interaction-field
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
+      - run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Test indirect evidence, antisymmetry, latent support and temporal isolation
+        run: |
+          python - <<'PY'
+          import numpy as np
+          from scripts.v4_hidden_interaction_field import path_estimate,latent_estimate,latent_fit,snapshot
+          a={"A":{"B":(1.,2)},"B":{"A":(-1.,2),"C":(1.,2)},"C":{"B":(-1.,2)}}
+          p,n=path_estimate(a,"A","C")
+          assert n==1 and p>0
+          assert np.isclose(path_estimate(a,"C","A")[0],-p)
+          assert path_estimate(a,"A","D")== (0.,0)
+          z=np.array([[[1.,0.],[0.,1.]],[[0.,1.],[1.,0.]]])
+          assert np.isclose(latent_estimate({"A":0,"B":1},z,"A","B")[0],-latent_estimate({"A":0,"B":1},z,"B","A")[0])
+          assert latent_estimate({"A":0},z,"A","C")== (0.,False)
+          ix,f,diag=latent_fit(a)
+          assert f is None
+          names=list("ABCDEFGH")
+          g={i:{} for i in names}
+          for i,x in enumerate(names):
+              for j,y in enumerate(names):
+                  if i!=j:g[x][y]=(3.*np.sin(i-j),10)
+          ix,z,diag=latent_fit(g,maxiter=10)
+          assert diag["nodes"]==8 and diag["edges"]==28
+          if z is not None:
+              assert diag["loss"]<diag["zero_loss"]
+              assert np.isclose(latent_estimate(ix,z,"A","B")[0],-latent_estimate(ix,z,"B","A")[0])
+          def race(day,num,names):
+              return {"date":day,"race_id":day+"_"+str(num),"participants":[{"numPmu":i+1,"nom":x,"nomPere":"P","nomMere":"M","statut":"PARTANT","ordreArrivee":i+1} for i,x in enumerate(names)]}
+          rr=[race("2025-01-01",1,"AB"),race("2025-01-01",2,"BC"),race("2025-01-02",1,"AC"),race("2025-01-02",2,"AC")]
+          ids={r["race_id"] for r in rr};s,_=snapshot(rr,ids)
+          assert s[rr[2]["race_id"]]["path_support"]==1
+          assert s[rr[2]["race_id"]]["counts"][0][1]==0
+          assert s[rr[2]["race_id"]]["paths"]==s[rr[3]["race_id"]]["paths"]
+          rr[2]["participants"][0]["ordreArrivee"]=2
+          rr[2]["participants"][1]["ordreArrivee"]=1
+          assert snapshot(rr,ids)[0]==s
+          PY
+      - name: Reconstruct hidden relations and compare on historical controls
+        run: python -m scripts.v4_hidden_interaction_field
+      - name: Preserve research reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: neptune-hidden-relations-${{ github.run_id }}
+          path: reports/v4_error_analysis/hidden_interaction_field/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Archive separate NEPTUNE research
+        if: success()
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f reports/v4_error_analysis/hidden_interaction_field/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive historical NEPTUNE hidden interaction research'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
