@@ -1,0 +1,759 @@
+{
+  "protocol": {
+    "version": "collective_lot4_1",
+    "fit": [
+      "2026-01-01",
+      "2026-06-30"
+    ],
+    "checks": [
+      [
+        "2026-07-01",
+        "2026-09-30"
+      ],
+      [
+        "2026-10-01",
+        "2026-11-21"
+      ]
+    ],
+    "set_distribution": "exact full-field subset dynamic programming on frozen five-stage ranker; no shortlist in any set metric",
+    "boltzmann": "P(S) proportional to frozen unordered P0(S) times exp(beta dot features(S)); same tilt for every order of S, normalized over all sets",
+    "gibbs_features": "three frozen standardized features (Elo, weighted form, reliability), centered within field and bounded; additive means and within-horse products (9 terms); six between-horse products",
+    "gibbs_controls": "unmodified baseline; additive Gibbs with identical ridge; winner head unchanged for both Gibbs variants",
+    "phase": "1,2,3 experts each with positive scale of frozen logits and three horse-feature shifts; gate uses field size and frozen winner entropy; fixed latent regime for entire ranking; separate winner and rank heads",
+    "phase_training": "maximize mixture likelihood of winner or full observed ordered five, never switch regime per rank; gate and experts learned on H1 only",
+    "ridge": 0.05,
+    "optimizer_maxiter": 120,
+    "primary": "paired ordered and unordered top5 logloss versus baseline and matching simpler controls; winner logloss for PHASE",
+    "limitations": [
+      "Retrospective archives with final declarations and previously inspected 2026 periods.",
+      "No evidence that fitted regimes correspond to actual tactics or physical phases.",
+      "Exact finite-set probabilities are mathematical model outputs, not proven real probabilities.",
+      "Fixed features, regularization, initializations and model families chosen in advance; nominal intervals, no multiplicity correction.",
+      "Full-field set selection differs from operational shortlist; baseline uses identical full-field rule here.",
+      "No odds, stakes, profitability or automatic promotion."
+    ],
+    "research_only": true
+  },
+  "train_races": 3032,
+  "evaluated": 2540,
+  "third_quarter": {
+    "races": 1540,
+    "metrics": {
+      "baseline": {
+        "winner_logloss": 2.107055308230747,
+        "winner_brier": 0.8407827688791869,
+        "winner_top1": 406,
+        "ordered_logloss": 10.601015921285192,
+        "unordered_logloss": 6.1204425437977275,
+        "top5_overlap": 2.814935064935065,
+        "top5_exact": 37,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "unordered_logloss_vs_baseline": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "gibbs_additive": {
+        "winner_logloss": 2.107055308230747,
+        "winner_brier": 0.8407827688791869,
+        "winner_top1": 406,
+        "ordered_logloss": 10.600142987397493,
+        "unordered_logloss": 6.119569609910028,
+        "top5_overlap": 2.8175324675324673,
+        "top5_exact": 37,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.0008729338876997256,
+          "nominal_day_bootstrap_95": [
+            -0.002116399413358894,
+            0.0003298500737906893
+          ]
+        },
+        "unordered_logloss_vs_baseline": {
+          "delta": -0.0008729338876997424,
+          "nominal_day_bootstrap_95": [
+            -0.0021163994133589405,
+            0.0003298500737906775
+          ]
+        }
+      },
+      "boltzmann": {
+        "winner_logloss": 2.107055308230747,
+        "winner_brier": 0.8407827688791869,
+        "winner_top1": 406,
+        "ordered_logloss": 10.599999312688869,
+        "unordered_logloss": 6.119425935201404,
+        "top5_overlap": 2.8136363636363635,
+        "top5_exact": 36,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.001016608596323346,
+          "nominal_day_bootstrap_95": [
+            -0.0022995832793736783,
+            0.00023174125674491405
+          ]
+        },
+        "unordered_logloss_vs_baseline": {
+          "delta": -0.001016608596323368,
+          "nominal_day_bootstrap_95": [
+            -0.0022995832793736705,
+            0.00023174125674491815
+          ]
+        },
+        "winner_logloss_vs_gibbs_additive": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordered_logloss_vs_gibbs_additive": {
+          "delta": -0.00014367470862362036,
+          "nominal_day_bootstrap_95": [
+            -0.0004278884197257529,
+            0.00013735171063478024
+          ]
+        },
+        "unordered_logloss_vs_gibbs_additive": {
+          "delta": -0.00014367470862362578,
+          "nominal_day_bootstrap_95": [
+            -0.00042788841972573113,
+            0.00013735171063477728
+          ]
+        }
+      },
+      "phase1": {
+        "winner_logloss": 2.1074519051419185,
+        "winner_brier": 0.8419672414341192,
+        "winner_top1": 415,
+        "ordered_logloss": 10.600137866439765,
+        "unordered_logloss": 6.1198906448172306,
+        "top5_overlap": 2.8136363636363635,
+        "top5_exact": 36,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.0003965969111712045,
+          "nominal_day_bootstrap_95": [
+            -0.002274363512476891,
+            0.003017790124329812
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.0008780548454285071,
+          "nominal_day_bootstrap_95": [
+            -0.0035019890505557628,
+            0.0015545712097922025
+          ]
+        },
+        "unordered_logloss_vs_baseline": {
+          "delta": -0.0005518989804968911,
+          "nominal_day_bootstrap_95": [
+            -0.003196050267407698,
+            0.001844352735669943
+          ]
+        }
+      },
+      "phase2": {
+        "winner_logloss": 2.10733040047118,
+        "winner_brier": 0.8417728210397077,
+        "winner_top1": 417,
+        "ordered_logloss": 10.600113851959422,
+        "unordered_logloss": 6.119797652423947,
+        "top5_overlap": 2.8123376623376624,
+        "top5_exact": 36,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.00027509224043265165,
+          "nominal_day_bootstrap_95": [
+            -0.0018696329606921976,
+            0.002403611241591392
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.0009020693257712618,
+          "nominal_day_bootstrap_95": [
+            -0.0029629760065669063,
+            0.0010051254843685509
+          ]
+        },
+        "unordered_logloss_vs_baseline": {
+          "delta": -0.0006448913737800795,
+          "nominal_day_bootstrap_95": [
+            -0.0027032863369297814,
+            0.001247720096049653
+          ]
+        },
+        "winner_logloss_vs_phase1": {
+          "delta": -0.00012150467073855287,
+          "nominal_day_bootstrap_95": [
+            -0.0006616394441742754,
+            0.0004101688019086208
+          ]
+        },
+        "ordered_logloss_vs_phase1": {
+          "delta": -2.4014480342754657e-05,
+          "nominal_day_bootstrap_95": [
+            -0.0005589647447143219,
+            0.0005547156652115119
+          ]
+        },
+        "unordered_logloss_vs_phase1": {
+          "delta": -9.29923932831883e-05,
+          "nominal_day_bootstrap_95": [
+            -0.0006182686851700489,
+            0.0004657128708496163
+          ]
+        }
+      },
+      "phase3": {
+        "winner_logloss": 2.107289880196186,
+        "winner_brier": 0.8416513514733365,
+        "winner_top1": 416,
+        "ordered_logloss": 10.600154552076148,
+        "unordered_logloss": 6.119794135623536,
+        "top5_overlap": 2.814935064935065,
+        "top5_exact": 36,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.0002345719654389697,
+          "nominal_day_bootstrap_95": [
+            -0.0015879946577341732,
+            0.002061986262457746
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.0008613692090441614,
+          "nominal_day_bootstrap_95": [
+            -0.002570792761811546,
+            0.0006981584492516069
+          ]
+        },
+        "unordered_logloss_vs_baseline": {
+          "delta": -0.0006484081741915374,
+          "nominal_day_bootstrap_95": [
+            -0.0023514756945440846,
+            0.0009273845643305866
+          ]
+        },
+        "winner_logloss_vs_phase1": {
+          "delta": -0.00016202494573223483,
+          "nominal_day_bootstrap_95": [
+            -0.0010549611555271323,
+            0.0007126418607610548
+          ]
+        },
+        "ordered_logloss_vs_phase1": {
+          "delta": 1.6685636384345774e-05,
+          "nominal_day_bootstrap_95": [
+            -0.0008611407045428677,
+            0.0009512063346043396
+          ]
+        },
+        "unordered_logloss_vs_phase1": {
+          "delta": -9.650919369464636e-05,
+          "nominal_day_bootstrap_95": [
+            -0.0009582196763345131,
+            0.0008166994367564539
+          ]
+        }
+      }
+    }
+  },
+  "october_november": {
+    "races": 1000,
+    "metrics": {
+      "baseline": {
+        "winner_logloss": 2.255523408774063,
+        "winner_brier": 0.869410072444664,
+        "winner_top1": 239,
+        "ordered_logloss": 11.187927318644462,
+        "unordered_logloss": 6.627954298737142,
+        "top5_overlap": 2.684,
+        "top5_exact": 14,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "unordered_logloss_vs_baseline": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "gibbs_additive": {
+        "winner_logloss": 2.255523408774063,
+        "winner_brier": 0.869410072444664,
+        "winner_top1": 239,
+        "ordered_logloss": 11.186611372125423,
+        "unordered_logloss": 6.626638352218103,
+        "top5_overlap": 2.677,
+        "top5_exact": 14,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.0013159465190388496,
+          "nominal_day_bootstrap_95": [
+            -0.0026950547304658806,
+            0.0001022716119794779
+          ]
+        },
+        "unordered_logloss_vs_baseline": {
+          "delta": -0.0013159465190388491,
+          "nominal_day_bootstrap_95": [
+            -0.002695054730465865,
+            0.00010227161197949143
+          ]
+        }
+      },
+      "boltzmann": {
+        "winner_logloss": 2.255523408774063,
+        "winner_brier": 0.869410072444664,
+        "winner_top1": 239,
+        "ordered_logloss": 11.186353817006285,
+        "unordered_logloss": 6.626380797098964,
+        "top5_overlap": 2.679,
+        "top5_exact": 14,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.0015735016381780813,
+          "nominal_day_bootstrap_95": [
+            -0.003122984586333373,
+            -1.6416879620103898e-06
+          ]
+        },
+        "unordered_logloss_vs_baseline": {
+          "delta": -0.0015735016381780956,
+          "nominal_day_bootstrap_95": [
+            -0.0031229845863333986,
+            -1.6416879620031032e-06
+          ]
+        },
+        "winner_logloss_vs_gibbs_additive": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordered_logloss_vs_gibbs_additive": {
+          "delta": -0.0002575551191392318,
+          "nominal_day_bootstrap_95": [
+            -0.0006944457890869619,
+            0.00018928054525297139
+          ]
+        },
+        "unordered_logloss_vs_gibbs_additive": {
+          "delta": -0.00025755511913924645,
+          "nominal_day_bootstrap_95": [
+            -0.0006944457890869152,
+            0.00018928054525295079
+          ]
+        }
+      },
+      "phase1": {
+        "winner_logloss": 2.2588489972463743,
+        "winner_brier": 0.870553173831944,
+        "winner_top1": 244,
+        "ordered_logloss": 11.187308126631699,
+        "unordered_logloss": 6.6274664455394445,
+        "top5_overlap": 2.672,
+        "top5_exact": 14,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.0033255884723111836,
+          "nominal_day_bootstrap_95": [
+            -0.00012005936205259007,
+            0.0069024505517680705
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.0006191920127640396,
+          "nominal_day_bootstrap_95": [
+            -0.003719200595355863,
+            0.002585550923197552
+          ]
+        },
+        "unordered_logloss_vs_baseline": {
+          "delta": -0.0004878531976973939,
+          "nominal_day_bootstrap_95": [
+            -0.00356448928047118,
+            0.0026988877402034338
+          ]
+        }
+      },
+      "phase2": {
+        "winner_logloss": 2.2581466727739934,
+        "winner_brier": 0.8703618077998728,
+        "winner_top1": 246,
+        "ordered_logloss": 11.18702269240116,
+        "unordered_logloss": 6.62717194329288,
+        "top5_overlap": 2.671,
+        "top5_exact": 13,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.002623263999930293,
+          "nominal_day_bootstrap_95": [
+            -0.00028915765715633354,
+            0.0055782486766610215
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.0009046262433029249,
+          "nominal_day_bootstrap_95": [
+            -0.003362268412089895,
+            0.001661381501988629
+          ]
+        },
+        "unordered_logloss_vs_baseline": {
+          "delta": -0.0007823554442616572,
+          "nominal_day_bootstrap_95": [
+            -0.003181207068471589,
+            0.0017306882453310725
+          ]
+        },
+        "winner_logloss_vs_phase1": {
+          "delta": -0.000702324472380891,
+          "nominal_day_bootstrap_95": [
+            -0.0013482717092360306,
+            -8.803574739254673e-05
+          ]
+        },
+        "ordered_logloss_vs_phase1": {
+          "delta": -0.0002854342305388853,
+          "nominal_day_bootstrap_95": [
+            -0.0010076655492347881,
+            0.0004214789666517189
+          ]
+        },
+        "unordered_logloss_vs_phase1": {
+          "delta": -0.0002945022465642633,
+          "nominal_day_bootstrap_95": [
+            -0.0010214431494248723,
+            0.0004067743579158382
+          ]
+        }
+      },
+      "phase3": {
+        "winner_logloss": 2.257736523069965,
+        "winner_brier": 0.8702482176911481,
+        "winner_top1": 243,
+        "ordered_logloss": 11.186967925152537,
+        "unordered_logloss": 6.627105683052643,
+        "top5_overlap": 2.675,
+        "top5_exact": 13,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.0022131142959018065,
+          "nominal_day_bootstrap_95": [
+            -0.00035163279632949274,
+            0.004812248234971288
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.0009593934919258106,
+          "nominal_day_bootstrap_95": [
+            -0.002972446853648199,
+            0.0011923718255147618
+          ]
+        },
+        "unordered_logloss_vs_baseline": {
+          "delta": -0.000848615684499026,
+          "nominal_day_bootstrap_95": [
+            -0.002831844678982393,
+            0.0012327861736318505
+          ]
+        },
+        "winner_logloss_vs_phase1": {
+          "delta": -0.0011124741764093774,
+          "nominal_day_bootstrap_95": [
+            -0.0021650035987372715,
+            -0.00010245506250054042
+          ]
+        },
+        "ordered_logloss_vs_phase1": {
+          "delta": -0.0003402014791617711,
+          "nominal_day_bootstrap_95": [
+            -0.0014975990436392288,
+            0.0007850900344101927
+          ]
+        },
+        "unordered_logloss_vs_phase1": {
+          "delta": -0.00036076248680163214,
+          "nominal_day_bootstrap_95": [
+            -0.0015352283583091651,
+            0.0007573835825546623
+          ]
+        }
+      }
+    }
+  },
+  "fits": {
+    "gibbs_additive": {
+      "beta": [
+        -0.049308692507013835,
+        0.11249526387684378,
+        -0.04545984579335502,
+        -0.11966691694240032,
+        -0.04468877012461568,
+        0.0034628019203124557,
+        -0.017208910783828493,
+        -0.003762714146940821,
+        0.0006040413268276731,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "status": "CONVERGED",
+      "iterations": 5,
+      "objective": 6.145271234465326,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+    },
+    "boltzmann": {
+      "beta": [
+        -0.059338255567496674,
+        0.10685184265198122,
+        -0.04618288969233973,
+        -0.11781404184358704,
+        -0.04433614255608825,
+        0.003424603755661037,
+        -0.01609535473487675,
+        -0.003582478879605801,
+        0.0007997339097489906,
+        0.04308201735655086,
+        0.04796597544761361,
+        -0.005143403451064599,
+        0.051185014611892114,
+        0.004430254470844875,
+        0.009486094310494676
+      ],
+      "status": "CONVERGED",
+      "iterations": 5,
+      "objective": 6.145074130674954,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+    },
+    "phase1": {
+      "winner": {
+        "beta": [
+          0.02727040571741365,
+          -0.0749717383444278,
+          0.09754600951471067,
+          -0.068996416965257
+        ],
+        "status": "CONVERGED",
+        "iterations": 9,
+        "objective": 2.1007488123344094,
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "regimes": 1,
+        "expert_scales": [
+          1.0272704057174136
+        ],
+        "mean_gate_weights": [
+          1.0
+        ]
+      },
+      "rank": {
+        "beta": [
+          0.007852648917425143,
+          -0.03890084256556776,
+          0.04642329282288072,
+          -0.03415236774730212
+        ],
+        "status": "CONVERGED",
+        "iterations": 6,
+        "objective": 2.1257289017463847,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "regimes": 1,
+        "expert_scales": [
+          1.007852648917425
+        ],
+        "mean_gate_weights": [
+          1.0
+        ]
+      }
+    },
+    "phase2": {
+      "winner": {
+        "beta": [
+          0.023759106805073822,
+          -0.05809616508866769,
+          0.07978213611284367,
+          -0.04876736554901729,
+          0.02376100052292815,
+          -0.058097625108302436,
+          0.07978315201487739,
+          -0.04876926187869204,
+          7.336314077768607e-08,
+          -2.7301524495224947e-06,
+          9.521666773922568e-07
+        ],
+        "status": "CONVERGED",
+        "iterations": 12,
+        "objective": 2.101152581619744,
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "regimes": 2,
+        "expert_scales": [
+          1.0237591068050738,
+          1.023761000522928
+        ],
+        "mean_gate_weights": [
+          0.4999998892952749,
+          0.5000001107047252
+        ]
+      },
+      "rank": {
+        "beta": [
+          0.0058038925391077,
+          -0.031098221220309467,
+          0.03712211401187803,
+          -0.023773450157583108,
+          0.0058138415727032825,
+          -0.031099912817667892,
+          0.0371164066914859,
+          -0.02377222079763152,
+          -6.226338696936116e-06,
+          6.4461007614327725e-06,
+          -2.6549215165529087e-06
+        ],
+        "status": "CONVERGED",
+        "iterations": 12,
+        "objective": 2.12582367938974,
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "regimes": 2,
+        "expert_scales": [
+          1.0058038925391077,
+          1.0058138415727034
+        ],
+        "mean_gate_weights": [
+          0.5000017956768623,
+          0.4999982043231378
+        ]
+      }
+    },
+    "phase3": {
+      "winner": {
+        "beta": [
+          0.021446058205712114,
+          -0.047200237962400006,
+          0.06758606854544524,
+          -0.03772439694555659,
+          0.021445394651202106,
+          -0.04719352942220353,
+          0.06758618622862454,
+          -0.03772211007763623,
+          0.021445524433459134,
+          -0.04719398118898411,
+          0.06758756815274061,
+          -0.037721375544674675,
+          -1.791254495991718e-06,
+          -1.2815376939144557e-06,
+          -2.3063905123184166e-06,
+          1.0107784543692662e-06,
+          -2.7713597222246006e-06,
+          9.907701000984255e-07
+        ],
+        "status": "CONVERGED",
+        "iterations": 10,
+        "objective": 2.1014146612778295,
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "regimes": 3,
+        "expert_scales": [
+          1.021446058205712,
+          1.021445394651202,
+          1.021445524433459
+        ],
+        "mean_gate_weights": [
+          0.33333342177158726,
+          0.3333326928504124,
+          0.33333388537799963
+        ]
+      },
+      "rank": {
+        "beta": [
+          0.004655426867720046,
+          -0.025984608011890106,
+          0.03087946414846568,
+          -0.01821603462737206,
+          0.004662612976327382,
+          -0.025983524399988474,
+          0.03088397199772285,
+          -0.01821467389278809,
+          0.004657679729889245,
+          -0.02599004239643972,
+          0.030879368452084617,
+          -0.01821601717814942,
+          -1.1778819117888038e-06,
+          1.2352071550035091e-06,
+          6.16399619934351e-07,
+          -9.432982929122356e-07,
+          1.5957966765122794e-06,
+          -8.006078188194735e-07
+        ],
+        "status": "CONVERGED",
+        "iterations": 10,
+        "objective": 2.1258840526138387,
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "regimes": 3,
+        "expert_scales": [
+          1.0046554268677201,
+          1.0046626129763274,
+          1.0046576797298892
+        ],
+        "mean_gate_weights": [
+          0.3333335931477454,
+          0.33333321693094126,
+          0.33333318992131244
+        ]
+      }
+    }
+  },
+  "model_modified": false,
+  "promotion_allowed": false
+}
