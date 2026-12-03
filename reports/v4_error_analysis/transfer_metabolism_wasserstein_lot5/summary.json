@@ -1,0 +1,781 @@
+{
+  "protocol": {
+    "version": "transfer_metabolism_wasserstein_lot5_1",
+    "fit_period": [
+      "2026-01-01",
+      "2026-06-30"
+    ],
+    "checks": [
+      [
+        "2026-07-01",
+        "2026-09-30"
+      ],
+      [
+        "2026-10-01",
+        "2026-11-21"
+      ]
+    ],
+    "transfer": "three exponentially decayed signed classified performance residual kernels (14,60,180 days); prior-day global Elo expectation; plus distance-dependent prior residual response using exponential 60-day memory and centered distance; shrink by support+2; fitted linear correction",
+    "metabolism": "scheduled race distance in km per active start, including DQ; fast 7-day and slow 45-day decay; coefficients constrained fast<=0 and slow>=0 in raw units; not measured training load or physiology",
+    "wasserstein": "approximate sliced W2 via nine fixed unit projections and ten equally spaced interior quantiles of three frozen horse features (Elo, form, reliability); no imputed physical observations; zero standardized value for missing",
+    "neighbor_controls": "global four-parameter correction; 128 nearest H1 races by field size and distance; same neighbor count using context plus sliced W2; one regularized local Newton update from global model; all ranks share correction; no later outcomes enter memory",
+    "neighbor_weights": "exp(-distance/median selected distance), normalized; local ridge .10; Euclidean step norm clipped at .5; no search on checks",
+    "fit": "separate winner and pooled five-stage ranking likelihood; temperature factor bounded .2 to 3; ridge .05; all standardization fitted only on H1; fixed frozen baseline",
+    "primary": "transfer and metabolism vs temperature, combined vs individual; wasserstein vs context_neighbors and global_context; winner and ordered logloss",
+    "limitations": [
+      "Archive-only retrospective final declarations, no proof of original publication time. All periods previously examined.",
+      "Temporal kernels are statistical response proxies, not identified physical transfer functions; no training or physiological measurements.",
+      "Distance scheduled, not distance actually completed; unknown distance skipped rather than imputed.",
+      "Sliced distance is approximate and depends on fixed axes and projections; only H1 reference library.",
+      "Local correction is a single damped Newton step, not a fully refitted local model.",
+      "Fixed half-lives, signs, regularization and neighborhood size; exploratory nominal intervals.",
+      "No odds, stakes, profitability or automatic promotion."
+    ],
+    "research_only": true
+  },
+  "train_races": 3032,
+  "evaluated": 2540,
+  "audit": {
+    "active_starts": 395488,
+    "known_distance_starts": 395488,
+    "historical_horses": 30283
+  },
+  "third_quarter": {
+    "races": 1540,
+    "metrics": {
+      "baseline": {
+        "winner_logloss": 2.107055308230747,
+        "winner_brier": 0.8407827688791869,
+        "ordered_logloss": 10.601015921285192,
+        "top5_overlap": 2.814935064935065,
+        "winner_top1": 406,
+        "top5_exact": 37,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "temperature": {
+        "winner_logloss": 2.10806431290764,
+        "winner_brier": 0.8414778776759457,
+        "ordered_logloss": 10.601408772190428,
+        "top5_overlap": 2.8142857142857145,
+        "winner_top1": 406,
+        "top5_exact": 37,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.0010090046768930104,
+          "nominal_day_bootstrap_95": [
+            0.00010082495923816982,
+            0.0019714765733581286
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": 0.00039285090523451287,
+          "nominal_day_bootstrap_95": [
+            0.0002006523503177225,
+            0.0005951375373861624
+          ]
+        }
+      },
+      "transfer": {
+        "winner_logloss": 2.1072402675426645,
+        "winner_brier": 0.8417159625903816,
+        "ordered_logloss": 10.600039973381408,
+        "top5_overlap": 2.8051948051948052,
+        "winner_top1": 409,
+        "top5_exact": 34,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.00018495931191736702,
+          "nominal_day_bootstrap_95": [
+            -0.0027844376088857303,
+            0.0031865581980211823
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.000975947903785573,
+          "nominal_day_bootstrap_95": [
+            -0.004600062406816215,
+            0.002627921962926942
+          ]
+        },
+        "winner_logloss_vs_temperature": {
+          "delta": -0.0008240453649756433,
+          "nominal_day_bootstrap_95": [
+            -0.0037474337800565516,
+            0.0019813046983367237
+          ]
+        },
+        "ordered_logloss_vs_temperature": {
+          "delta": -0.001368798809020086,
+          "nominal_day_bootstrap_95": [
+            -0.004976195060275182,
+            0.0022311686763283154
+          ]
+        }
+      },
+      "metabolism": {
+        "winner_logloss": 2.1090065058514953,
+        "winner_brier": 0.8421467027197072,
+        "ordered_logloss": 10.600820138792088,
+        "top5_overlap": 2.8344155844155843,
+        "winner_top1": 406,
+        "top5_exact": 35,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.0019511976207481996,
+          "nominal_day_bootstrap_95": [
+            -0.0003741286192698045,
+            0.004393856738375907
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.00019578249310468182,
+          "nominal_day_bootstrap_95": [
+            -0.004498378681038645,
+            0.00386712043341976
+          ]
+        },
+        "winner_logloss_vs_temperature": {
+          "delta": 0.0009421929438551893,
+          "nominal_day_bootstrap_95": [
+            -0.0011826324828916755,
+            0.003174953431428717
+          ]
+        },
+        "ordered_logloss_vs_temperature": {
+          "delta": -0.0005886333983391947,
+          "nominal_day_bootstrap_95": [
+            -0.004888656535566714,
+            0.0035290286289802234
+          ]
+        }
+      },
+      "temporal_combined": {
+        "winner_logloss": 2.107886634022293,
+        "winner_brier": 0.8423089754751094,
+        "ordered_logloss": 10.599248677124434,
+        "top5_overlap": 2.8207792207792206,
+        "winner_top1": 410,
+        "top5_exact": 33,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.000831325791546075,
+          "nominal_day_bootstrap_95": [
+            -0.0029042415458456067,
+            0.0048223902058317815
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.0017672441607591916,
+          "nominal_day_bootstrap_95": [
+            -0.007169799429507332,
+            0.0031769131281935903
+          ]
+        },
+        "winner_logloss_vs_metabolism": {
+          "delta": -0.0011198718292021244,
+          "nominal_day_bootstrap_95": [
+            -0.00402896733733056,
+            0.0016219280636376367
+          ]
+        },
+        "ordered_logloss_vs_metabolism": {
+          "delta": -0.00157146166765451,
+          "nominal_day_bootstrap_95": [
+            -0.00488832602233997,
+            0.00176440300775759
+          ]
+        },
+        "winner_logloss_vs_temperature": {
+          "delta": -0.00017767888534693518,
+          "nominal_day_bootstrap_95": [
+            -0.0038797147220498616,
+            0.003791306204370739
+          ]
+        },
+        "ordered_logloss_vs_temperature": {
+          "delta": -0.0021600950659937048,
+          "nominal_day_bootstrap_95": [
+            -0.007477421648720799,
+            0.0027298198017438146
+          ]
+        },
+        "winner_logloss_vs_transfer": {
+          "delta": 0.0006463664796287081,
+          "nominal_day_bootstrap_95": [
+            -0.0014926349898884599,
+            0.0028199436759279353
+          ]
+        },
+        "ordered_logloss_vs_transfer": {
+          "delta": -0.0007912962569736186,
+          "nominal_day_bootstrap_95": [
+            -0.0047724908247382325,
+            0.0030427982538678185
+          ]
+        }
+      },
+      "global_context": {
+        "winner_logloss": 2.10748785880148,
+        "winner_brier": 0.8419859911017313,
+        "ordered_logloss": 10.600155085880015,
+        "top5_overlap": 2.8136363636363635,
+        "winner_top1": 415,
+        "top5_exact": 36,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.00043255057073290806,
+          "nominal_day_bootstrap_95": [
+            -0.0022473530817893324,
+            0.00306406902089883
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.0008608354051772368,
+          "nominal_day_bootstrap_95": [
+            -0.0034768956894718926,
+            0.0015705455481442947
+          ]
+        }
+      },
+      "context_neighbors": {
+        "winner_logloss": 2.119185999307251,
+        "winner_brier": 0.8440851012372913,
+        "ordered_logloss": 10.606947729290722,
+        "top5_overlap": 2.824025974025974,
+        "winner_top1": 418,
+        "top5_exact": 37,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.012130691076503775,
+          "nominal_day_bootstrap_95": [
+            0.005408084436206612,
+            0.018738170441117644
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": 0.005931808005528304,
+          "nominal_day_bootstrap_95": [
+            -0.002755262422268624,
+            0.014312682052762114
+          ]
+        }
+      },
+      "wasserstein": {
+        "winner_logloss": 2.10968357407218,
+        "winner_brier": 0.8422011581343272,
+        "ordered_logloss": 10.598711069802219,
+        "top5_overlap": 2.8214285714285716,
+        "winner_top1": 421,
+        "top5_exact": 32,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.00262826584143271,
+          "nominal_day_bootstrap_95": [
+            -0.002778420672119919,
+            0.007825686737932921
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.0023048514829737076,
+          "nominal_day_bootstrap_95": [
+            -0.009268562588272248,
+            0.004461224271678881
+          ]
+        },
+        "winner_logloss_vs_context_neighbors": {
+          "delta": -0.009502425235071065,
+          "nominal_day_bootstrap_95": [
+            -0.01593716394799815,
+            -0.002564182769065545
+          ]
+        },
+        "ordered_logloss_vs_context_neighbors": {
+          "delta": -0.008236659488502012,
+          "nominal_day_bootstrap_95": [
+            -0.015709985022988676,
+            -0.0009045158230658804
+          ]
+        },
+        "winner_logloss_vs_global_context": {
+          "delta": 0.002195715270699802,
+          "nominal_day_bootstrap_95": [
+            -0.002450723327000098,
+            0.007433075250670061
+          ]
+        },
+        "ordered_logloss_vs_global_context": {
+          "delta": -0.0014440160777964707,
+          "nominal_day_bootstrap_95": [
+            -0.007606733691567719,
+            0.004346173387582191
+          ]
+        }
+      }
+    },
+    "runner_rows": 18992,
+    "prior_temporal_support": 17537
+  },
+  "october_november": {
+    "races": 1000,
+    "metrics": {
+      "baseline": {
+        "winner_logloss": 2.255523408774063,
+        "winner_brier": 0.869410072444664,
+        "ordered_logloss": 11.187927318644462,
+        "top5_overlap": 2.684,
+        "winner_top1": 239,
+        "top5_exact": 14,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": 0.0,
+          "nominal_day_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "temperature": {
+        "winner_logloss": 2.2570832738669053,
+        "winner_brier": 0.8702531815379617,
+        "ordered_logloss": 11.188052412302053,
+        "top5_overlap": 2.684,
+        "winner_top1": 239,
+        "top5_exact": 14,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.0015598650928422986,
+          "nominal_day_bootstrap_95": [
+            0.00020833032431122727,
+            0.0030110666159333666
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": 0.00012509365759096004,
+          "nominal_day_bootstrap_95": [
+            -7.711548499841203e-05,
+            0.00034281749224132705
+          ]
+        }
+      },
+      "transfer": {
+        "winner_logloss": 2.2560791676696828,
+        "winner_brier": 0.8702128399153995,
+        "ordered_logloss": 11.18322807165824,
+        "top5_overlap": 2.693,
+        "winner_top1": 243,
+        "top5_exact": 14,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.0005557588956194527,
+          "nominal_day_bootstrap_95": [
+            -0.003185794933704059,
+            0.004440985874051154
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.004699246986222156,
+          "nominal_day_bootstrap_95": [
+            -0.009810369670457541,
+            0.0004154002231669983
+          ]
+        },
+        "winner_logloss_vs_temperature": {
+          "delta": -0.001004106197222846,
+          "nominal_day_bootstrap_95": [
+            -0.004322037137703347,
+            0.002377833499661989
+          ]
+        },
+        "ordered_logloss_vs_temperature": {
+          "delta": -0.004824340643813116,
+          "nominal_day_bootstrap_95": [
+            -0.00989362640226778,
+            0.00023031710601092946
+          ]
+        }
+      },
+      "metabolism": {
+        "winner_logloss": 2.2524174385473312,
+        "winner_brier": 0.8694640552203867,
+        "ordered_logloss": 11.176726838983386,
+        "top5_overlap": 2.697,
+        "winner_top1": 243,
+        "top5_exact": 20,
+        "winner_logloss_vs_baseline": {
+          "delta": -0.003105970226731771,
+          "nominal_day_bootstrap_95": [
+            -0.006408031769191638,
+            0.00029287393422611923
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.011200479661076325,
+          "nominal_day_bootstrap_95": [
+            -0.016555891148023562,
+            -0.005501969980722838
+          ]
+        },
+        "winner_logloss_vs_temperature": {
+          "delta": -0.00466583531957407,
+          "nominal_day_bootstrap_95": [
+            -0.0072915482156981,
+            -0.0017905347933300083
+          ]
+        },
+        "ordered_logloss_vs_temperature": {
+          "delta": -0.011325573318667286,
+          "nominal_day_bootstrap_95": [
+            -0.01672292340613031,
+            -0.005708532306266468
+          ]
+        }
+      },
+      "temporal_combined": {
+        "winner_logloss": 2.2517816728280327,
+        "winner_brier": 0.8694082125208665,
+        "ordered_logloss": 11.173284610852493,
+        "top5_overlap": 2.7,
+        "winner_top1": 242,
+        "top5_exact": 17,
+        "winner_logloss_vs_baseline": {
+          "delta": -0.00374173594603067,
+          "nominal_day_bootstrap_95": [
+            -0.008075977121785616,
+            0.0010579057810359226
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.014642707791970017,
+          "nominal_day_bootstrap_95": [
+            -0.02136994996035253,
+            -0.007783732770794453
+          ]
+        },
+        "winner_logloss_vs_metabolism": {
+          "delta": -0.000635765719298899,
+          "nominal_day_bootstrap_95": [
+            -0.004078765425188146,
+            0.0029192225120125326
+          ]
+        },
+        "ordered_logloss_vs_metabolism": {
+          "delta": -0.0034422281308936916,
+          "nominal_day_bootstrap_95": [
+            -0.008096219599195827,
+            0.0012306141445710109
+          ]
+        },
+        "winner_logloss_vs_temperature": {
+          "delta": -0.005301601038872969,
+          "nominal_day_bootstrap_95": [
+            -0.00900310005600917,
+            -0.0010696247547076804
+          ]
+        },
+        "ordered_logloss_vs_temperature": {
+          "delta": -0.014767801449560978,
+          "nominal_day_bootstrap_95": [
+            -0.02145104943429317,
+            -0.007930344719817486
+          ]
+        },
+        "winner_logloss_vs_transfer": {
+          "delta": -0.004297494841650123,
+          "nominal_day_bootstrap_95": [
+            -0.006805664388477721,
+            -0.0015486128853513313
+          ]
+        },
+        "ordered_logloss_vs_transfer": {
+          "delta": -0.009943460805747862,
+          "nominal_day_bootstrap_95": [
+            -0.014958448617793111,
+            -0.004740746290195945
+          ]
+        }
+      },
+      "global_context": {
+        "winner_logloss": 2.258887444345924,
+        "winner_brier": 0.8705735284861258,
+        "ordered_logloss": 11.187301108727455,
+        "top5_overlap": 2.672,
+        "winner_top1": 244,
+        "top5_exact": 14,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.0033640355718607393,
+          "nominal_day_bootstrap_95": [
+            -9.186936811075836e-05,
+            0.006954881690517137
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.0006262099170071283,
+          "nominal_day_bootstrap_95": [
+            -0.0037485026630879703,
+            0.002578801437046791
+          ]
+        }
+      },
+      "context_neighbors": {
+        "winner_logloss": 2.2659660190238053,
+        "winner_brier": 0.8731049409415953,
+        "ordered_logloss": 11.192796949092095,
+        "top5_overlap": 2.679,
+        "winner_top1": 244,
+        "top5_exact": 14,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.010442610249741961,
+          "nominal_day_bootstrap_95": [
+            0.0005465793090195593,
+            0.020630943130827153
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": 0.004869630447631733,
+          "nominal_day_bootstrap_95": [
+            -0.007793325397292855,
+            0.017404801796362408
+          ]
+        }
+      },
+      "wasserstein": {
+        "winner_logloss": 2.260408662473661,
+        "winner_brier": 0.8711752155528822,
+        "ordered_logloss": 11.184793805052593,
+        "top5_overlap": 2.686,
+        "winner_top1": 244,
+        "top5_exact": 17,
+        "winner_logloss_vs_baseline": {
+          "delta": 0.004885253699597664,
+          "nominal_day_bootstrap_95": [
+            -0.0016003599073906411,
+            0.011232338425705883
+          ]
+        },
+        "ordered_logloss_vs_baseline": {
+          "delta": -0.0031335135918697946,
+          "nominal_day_bootstrap_95": [
+            -0.011923384877470144,
+            0.006269132435030118
+          ]
+        },
+        "winner_logloss_vs_context_neighbors": {
+          "delta": -0.005557356550144298,
+          "nominal_day_bootstrap_95": [
+            -0.013612586404033141,
+            0.002922878532012859
+          ]
+        },
+        "ordered_logloss_vs_context_neighbors": {
+          "delta": -0.008003144039501527,
+          "nominal_day_bootstrap_95": [
+            -0.01889413357134142,
+            0.003477240821193561
+          ]
+        },
+        "winner_logloss_vs_global_context": {
+          "delta": 0.0015212181277369245,
+          "nominal_day_bootstrap_95": [
+            -0.004240102836358847,
+            0.007135313918334215
+          ]
+        },
+        "ordered_logloss_vs_global_context": {
+          "delta": -0.0025073036748626664,
+          "nominal_day_bootstrap_95": [
+            -0.009998596338530506,
+            0.005497250472071009
+          ]
+        }
+      }
+    },
+    "runner_rows": 13633,
+    "prior_temporal_support": 12479
+  },
+  "fits": {
+    "winner": {
+      "temperature": {
+        "columns": [],
+        "beta": [
+          0.0238258774494927
+        ],
+        "status": "CONVERGED",
+        "iterations": 3,
+        "objective": 2.102585048444504,
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      "transfer": {
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "beta": [
+          -0.015651961231690402,
+          -0.0005391429682220432,
+          0.04792338343633811,
+          0.030649671661931,
+          -0.04039990904467364
+        ],
+        "status": "CONVERGED",
+        "iterations": 10,
+        "objective": 2.100834982253137,
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      "metabolism": {
+        "columns": [
+          4,
+          5
+        ],
+        "beta": [
+          0.025556914862179266,
+          -0.0733787236843298,
+          0.03654689861342192
+        ],
+        "status": "CONVERGED",
+        "iterations": 7,
+        "objective": 2.101210251656444,
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      "temporal_combined": {
+        "columns": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "beta": [
+          -0.011806591665464578,
+          0.01283645613207199,
+          0.036962923941564314,
+          0.027685891438375864,
+          -0.039960032282469374,
+          -0.06848636319276831,
+          0.02600506036372001
+        ],
+        "status": "CONVERGED",
+        "iterations": 13,
+        "objective": 2.099608111527962,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+      },
+      "global_context": {
+        "columns": [
+          0,
+          1,
+          2
+        ],
+        "beta": [
+          0.027307845724266387,
+          -0.07528088061848628,
+          0.09783027522086378,
+          -0.06889590487107514
+        ],
+        "status": "CONVERGED",
+        "iterations": 9,
+        "objective": 2.1007339295169687,
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      }
+    },
+    "rank": {
+      "temperature": {
+        "columns": [],
+        "beta": [
+          0.0028853621474717807
+        ],
+        "status": "CONVERGED",
+        "iterations": 2,
+        "objective": 2.1261654069595197,
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      "transfer": {
+        "columns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "beta": [
+          -0.02191082277336626,
+          0.009942860005992359,
+          0.041888153744474015,
+          -0.004993840689778073,
+          0.02012871755081045
+        ],
+        "status": "CONVERGED",
+        "iterations": 8,
+        "objective": 2.1253558793714755,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+      },
+      "metabolism": {
+        "columns": [
+          4,
+          5
+        ],
+        "beta": [
+          -0.0001940346926702934,
+          -0.05658784823006632,
+          0.056346951257768986
+        ],
+        "status": "CONVERGED",
+        "iterations": 7,
+        "objective": 2.12520529200384,
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      "temporal_combined": {
+        "columns": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "beta": [
+          -0.02243378421547777,
+          0.012538200203756065,
+          0.03311400238944174,
+          -0.0024287548047964647,
+          0.019901425155238458,
+          -0.0525376504255454,
+          0.05151646425924834
+        ],
+        "status": "CONVERGED",
+        "iterations": 13,
+        "objective": 2.1245492862019533,
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      "global_context": {
+        "columns": [
+          0,
+          1,
+          2
+        ],
+        "beta": [
+          0.007879106564717249,
+          -0.038879332094571666,
+          0.04638297932067153,
+          -0.03413007705512505
+        ],
+        "status": "CONVERGED",
+        "iterations": 6,
+        "objective": 2.125728558451005,
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      }
+    }
+  },
+  "model_modified": false,
+  "promotion_allowed": false
+}
