@@ -1,0 +1,99 @@
+name: Turf Lab Lot 4 Boltzmann Phase
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/v4_collective_lot4.yml'
+      - 'scripts/v4_collective_lot4.py'
+permissions:
+  contents: write
+concurrency:
+  group: turf-v4-collective-lot4
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
+      - run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Validate exact set normalization, Gibbs controls and mixture gradients
+        run: |
+          python - <<'PY'
+          import numpy as np
+          from itertools import permutations
+          from scipy.optimize import check_grad
+          from turf_lab.stage_ranking import strengths,ordered,unordered
+          from scripts.v4_collective_lot4 import layout,set_probs,set_design,phase_data,phase_objective,phase_fit,gibbs_data,gibbs_fit,score
+          rng=np.random.default_rng(42)
+          races=[]
+          for n in (6,7,8):
+              stage=rng.normal(size=(5,n));win=rng.normal(size=n)
+              p=np.exp(win-win.max());p/=p.sum()
+              raw=np.zeros((n,94));raw[:,:47]=rng.normal(size=(n,47))
+              r={"numbers":list(range(n)),"stage":stage,"win":win,"base":p,"raw":raw,"truth":list(range(5))}
+              races.append(r)
+              sets,_=layout(n);q=set_probs(stage);w=strengths(stage,[1]*5)
+              assert np.allclose(q,[unordered(w,list(s)) for s in sets],atol=1e-12)
+              assert abs(q.sum()-1)<1e-12
+              assert set_design(r).shape==(len(sets),15)
+              assert abs(q[0]-sum(ordered(w,list(s)) for s in permutations(sets[0])))<1e-12
+          data=gibbs_data(races)
+          models={"gibbs_additive":gibbs_fit(data,False),"boltzmann":gibbs_fit(data,True)}
+          assert np.allclose(models["gibbs_additive"]["beta"][9:],0.)
+          for kind in ("winner","rank"):
+              data=phase_data(races,kind)
+              for m in (1,2,3):
+                  b=rng.normal(size=4*m+3*(m-1))*.1
+                  err=check_grad(lambda z:phase_objective(z,data,m)[0],lambda z:phase_objective(z,data,m)[1],b)
+                  assert err<1e-5,err
+                  models.setdefault("phase"+str(m),{})[kind]=phase_fit(data,m)
+          result=score(races[0],models)
+          assert result["baseline"]["winner_logloss"]==result["boltzmann"]["winner_logloss"]
+          assert all(x["ordered_logloss"]+1e-10>=x["unordered_logloss"] for x in result.values())
+          # Identical experts reproduce the single-regime baseline.
+          for m in (1,2,3):
+              for kind in ("winner","rank"):
+                  models["phase"+str(m)][kind]={"regimes":m,"beta":[0.]*(4*m+3*(m-1))}
+          for name in ("gibbs_additive","boltzmann"):models[name]={"beta":[0.]*15}
+          result=score(races[0],models)
+          for v in result.values():
+              for k in ("winner_logloss","ordered_logloss","unordered_logloss"):
+                  assert abs(v[k]-result["baseline"][k])<1e-10
+          PY
+      - name: Fit locked collective models and score historical checks
+        run: python -m scripts.v4_collective_lot4
+      - name: Preserve research reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: collective-lot4-${{ github.run_id }}
+          path: reports/v4_error_analysis/collective_lot4/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Archive Lot 4 research only
+        if: success()
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f reports/v4_error_analysis/collective_lot4/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive Lot 4 collective Boltzmann and phase research'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
