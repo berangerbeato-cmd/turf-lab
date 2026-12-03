@@ -32,10 +32,95 @@
     "research_only": true,
     "model_modified": false
   },
-  "evaluated": 0,
+  "evaluated": 5,
   "errors": [],
   "target_reached": false,
-  "metrics": null,
+  "metrics": {
+    "unchanged": {
+      "winner_logloss": 2.3219091399553116,
+      "winner_brier": 0.8839481878270417,
+      "winner_top1": 0.2,
+      "top5_overlap": 1.6,
+      "top5_exact": 0,
+      "ordered_logloss": 12.292173070699606,
+      "position_conditional_losses": [
+        2.303708957736682,
+        2.4611192555092054,
+        2.649282579716405,
+        2.4128302152449796,
+        2.4652320624923347
+      ],
+      "races": 5
+    },
+    "no_elo": {
+      "winner_logloss": 2.3525426586588836,
+      "winner_brier": 0.8757338632229327,
+      "winner_top1": 0.2,
+      "top5_overlap": 2,
+      "top5_exact": 0,
+      "ordered_logloss": 12.158828181194465,
+      "position_conditional_losses": [
+        2.3336993458945265,
+        2.317224617401741,
+        2.5241497414269203,
+        2.451517515692835,
+        2.5322369607784423
+      ],
+      "races": 5
+    },
+    "linear": {
+      "winner_logloss": 2.365712853875509,
+      "winner_brier": 0.8845775365746515,
+      "winner_top1": 0.2,
+      "top5_overlap": 1.8,
+      "top5_exact": 0,
+      "ordered_logloss": 12.249237198621655,
+      "position_conditional_losses": [
+        2.346976320069247,
+        2.4424510930318366,
+        2.611775600066116,
+        2.3766499041706077,
+        2.471384281283848
+      ],
+      "races": 5,
+      "interventions": 1,
+      "correct_intervention_sign": 2
+    },
+    "pfi": {
+      "winner_logloss": 2.3456246942077827,
+      "winner_brier": 0.8877722186447591,
+      "winner_top1": 0.2,
+      "top5_overlap": 1.6,
+      "top5_exact": 0,
+      "ordered_logloss": 12.232503299375262,
+      "position_conditional_losses": [
+        2.3279895530536763,
+        2.385425069908921,
+        2.535057309231728,
+        2.4654510517241355,
+        2.5185803154568016
+      ],
+      "races": 5,
+      "interventions": 1,
+      "correct_intervention_sign": 2
+    },
+    "oracle": {
+      "winner_logloss": 2.261317399289246,
+      "winner_brier": 0.8664091295583566,
+      "winner_top1": 0.2,
+      "top5_overlap": 1.8,
+      "top5_exact": 0,
+      "ordered_logloss": 12.204717126136622,
+      "position_conditional_losses": [
+        2.2424434423660204,
+        2.426252600061522,
+        2.6486721400107647,
+        2.430611583818465,
+        2.4567373598798503
+      ],
+      "races": 5
+    }
+  },
   "promotion_allowed": false,
   "model_modified": false,
   "note": "Deterministic replay, prestart inputs, fixed initial memory; not independently archived live candidate forecasts."
