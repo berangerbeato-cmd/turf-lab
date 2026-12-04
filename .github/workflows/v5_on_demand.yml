@@ -13,6 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   inference:
+    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Turf Lab batch: ')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -152,3 +153,270 @@ jobs:
           name: v5-on-demand-${{ github.run_id }}
           path: reports/v5_on_demand/
           if-no-files-found: warn
+  batch_plan:
+    if: github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Turf Lab batch: ')
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        env:
+          REQUEST_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          python - <<'PY'
+          import json,os,re
+          from datetime import date
+          req=json.loads(os.environ["REQUEST_MESSAGE"].splitlines()[0].removeprefix("Turf Lab batch: "))
+          day=req["date"]
+          assert date.fromisoformat(day).isoformat()==day
+          races=req["races"]
+          assert len(races)==len(set(races)) and 0<len(races)<=40
+          matrix=[]
+          for race in races:
+              m=re.fullmatch(r"R([1-9][0-9]?)C([1-9][0-9]?)",race)
+              assert m
+              matrix.append({"date":day,"reunion":int(m[1]),"course":int(m[2]),"race":race})
+          with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+              print("matrix="+json.dumps({"include":matrix},separators=(",",":")),file=out)
+          PY
+  batch_inference:
+    name: Batch V4 + V5 ${{ matrix.race }}
+    needs: batch_plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.batch_plan.outputs.matrix) }}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      DAY: ${{ matrix.date }}
+      MEETING: ${{ matrix.reunion }}
+      COURSE: ${{ matrix.course }}
+      RACE: ${{ matrix.race }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
+      - run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Verify previous-day history
+        run: |
+          python - <<'PY'
+          from datetime import datetime,timedelta
+          from zoneinfo import ZoneInfo
+          from turf_lab.history_sync import History,Collector
+          day=(datetime.now(ZoneInfo("Europe/Paris")).date()-timedelta(days=1)).isoformat()
+          state=History().day(day)
+          if state["programme"] is None or (state["expected"] and not state["records"]):
+              Collector(80).repair(state)
+              state=History().day(day)
+          if state["programme"] is None or (state["expected"] and not state["records"]):
+              raise SystemExit("Previous-day history unavailable; frozen gate retained")
+          PY
+      - name: Isolate request and execute integrated V4
+        run: |
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          e=os.environ
+          request={"date":e["DAY"],"reunion":int(e["MEETING"]),"course":int(e["COURSE"]),"request_id":"batch-"+e["GITHUB_RUN_ID"]+"-"+e["GITHUB_RUN_ATTEMPT"]+"-"+e["RACE"]}
+          Path("config/prediction_request.json").write_text(json.dumps(request))
+          PY
+          python -m scripts.run_prediction_request
+      - name: Run frozen V5 outside the scientific cohort
+        run: |
+          python - <<'PY'
+          from scripts.v5_prospective import *
+          from pathlib import Path
+          request=read("config/prediction_request.json")
+          status=read("reports/operational/request_status.json")
+          if status["request_id"]!=request["request_id"] or status["status"]!="SUCCESS":
+              raise ValueError("Matching completed V4 request required")
+          rid=status["race_id"]
+          requested=Path(status["v4_report"])
+          live=read(requested)
+          p=Path(live["evidence"]["original"]).parent/"v4_integrated.json"
+          from scripts.score_v4_integrated_prospective import assert_reproduced
+          from scripts.score_history_repair_prospective import CANDIDATE_VERSION
+          from turf_lab.v4_multifeature_inference import run as reproduce_v4
+          saved=read(p)
+          original=read(p.parent/FILES[0])
+          sidecar=read(p.parent/FILES[1])
+          speed=read(p.parent/FILES[2])
+          if (sidecar["status"]!="PRESTART_HISTORY_REPAIR_SHADOW"
+              or sidecar["candidate"]!=CANDIDATE_VERSION
+              or sidecar["recommendations_allowed"] is not False
+              or original["status"]!="PRESTART_RESEARCH"
+              or saved["version"]!="turf_lab_v4_fully_integrated_1"
+              or saved["model"]!="TURF_LAB_V4"
+              or saved["freshness"]!="PRESTART_RESEARCH"
+              or saved["recommendations_allowed"] is not False
+              or saved["decision"]!="NO BET"):
+              raise ValueError("Unapproved source or risk policy")
+          if (sidecar["source_prediction"]!=(p.parent/FILES[0]).as_posix()
+              or saved["evidence"]["original"]!=(p.parent/FILES[0]).as_posix()
+              or saved["evidence"]["history_repair"]!=(p.parent/FILES[1]).as_posix()
+              or saved["evidence"]["speed_context"]!=(p.parent/FILES[2]).as_posix()
+              or saved["evidence"]["aux_context"]!=(p.parent/FILES[3]).as_posix()
+              or saved["evidence"]["quotes"] is not None
+              or not all(x==rid for x in (original["race_id"],sidecar["race_id"],saved["race_id"],original["target_snapshot"]["race_id"]))
+              or original["predicted_at"]!=sidecar["original_predicted_at"]
+              or original["scheduled_start"]!=sidecar["scheduled_start"]
+              or not stamp(original["predicted_at"])<=stamp(sidecar["shadow_calculated_at"])<=stamp(saved["generated_at"])<stamp(original["scheduled_start"])
+              or not stamp(speed["captured_at"])<=stamp(saved["generated_at"])):
+              raise ValueError("Inconsistent original prestart evidence")
+          active_v3=original["models"]["available_history_v3"]
+          if active_v3["model_sha256"]!=sidecar["frozen_v3_model_sha256"]:
+              raise ValueError("V3 hash mismatch")
+          active_nums={x["numPmu"] for x in original["target_snapshot"]["participants"] if x["statut"]=="PARTANT"}
+          all_nums={x["numPmu"] for x in original["target_snapshot"]["participants"]}
+          for key in ("v3_baseline","research_candidate"):
+              probs={int(n):float(v) for n,v in sidecar[key]["probabilities"].items()}
+              if set(probs)!=all_nums or any(not math.isfinite(v) or not 0<=v<=1 for v in probs.values()) or abs(sum(probs.values())-1)>1e-8 or any(probs[n]!=0 for n in all_nums-active_nums):
+                  raise ValueError("Invalid history repair probabilities")
+          if any(abs(float(v)-float(sidecar["v3_baseline"]["probabilities"][str(n)]))>1e-9 for n,v in active_v3["probabilities"].items()):
+              raise ValueError("V3 probability parity failure")
+          reproduced=reproduce_v4(p.parent/FILES[0],p.parent/FILES[1],p.parent/FILES[2],p.parent/FILES[3],now=stamp(saved["generated_at"]))
+          for key in ("gagnant","winner_ranking","top5","history_repair","context_speed","model_sha256","relative_class_and_gains","weighted_recent_form","reliability_R","research_improvements","ze5","model_activation_sha256"):
+              assert_reproduced(saved[key],reproduced[key],key)
+          p4={int(x["number"]):float(x["probability"]) for x in reproduced["winner_ranking"]}
+          if set(p4)!=active_nums or not np.isclose(sum(p4.values()),1):
+              raise ValueError("Invalid reproduced V4 field")
+          print("V4 independently reproduced outside scientific cohort",flush=True)
+          start=stamp(original["scheduled_start"])
+          if not stamp(live["generated_at"])<now()<start or saved["race_id"]!=rid:
+              raise ValueError("Not a matching prestart request")
+          if live["top5"]["numbers"]!=saved["top5"]["numbers"] or any(abs(x["probability"]-p4[x["number"]])>1e-12 for x in live["winner_ranking"]):
+              raise ValueError("Requested V4 differs from archived V4")
+          ix,z,lock=load_factors()
+          if not stamp(lock["fit_completed_at"])<=archived_at(LOCK)<=now():
+              raise ValueError("Invalid graph archive")
+          day=rid[:10]
+          today=now().astimezone(ZoneInfo("Europe/Paris")).date()
+          history,_=load_history(today,day)
+          policy=read("config/full_history_protocol.json")
+          history=[r for r in history if r["date"]<day and r["date"][:7] not in policy["excluded_months"] and r["race_id"] not in policy["excluded_races"]]
+          history_sha=digest(history)
+          if original["history_sha256"]!=history_sha:
+              raise ValueError("Prior history differs from original V4")
+          targets={rid:None}
+          records=history+[original["target_snapshot"]]
+          a=graph(records,targets,ix,z)
+          b,_=l2.snapshots(records,targets)
+          e,_=eq.snapshots(records,targets)
+          del records,history
+          gc.collect()
+          objects,base=frozen()
+          activation,bundle,_=activated()
+          if base["three_new_models_sha256"]!=lock["v4_model_hashes"]:
+              raise ValueError("V4 base changed")
+          _,synergy=load_synergy(base)
+          equipment=load_equipment(base)
+          runners,_,_,_,_=enhanced_frame(original,read(p.parent/FILES[1]),read(p.parent/FILES[2]),read(p.parent/FILES[3]),p.parent/FILES[0],stamp(saved["generated_at"]))
+          row={**original["target_snapshot"],"runners":runners}
+          r=l3.pack(row,[],objects,activation,bundle)
+          if not np.allclose(r["base"],[p4[n] for n in r["numbers"]],atol=1e-12,rtol=0):
+              raise ValueError("V4 probability parity failure")
+          pred=compose(r,row,a[rid],b[rid],e[rid],synergy,equipment,bundle,saved)
+          finished=now()
+          if finished>=start:
+              raise ValueError("Late completion")
+          out=Path("reports/v5_on_demand")/day/(rid.split("_")[1]+"_"+request["request_id"]+".json")
+          result={"race_id":rid,"request_id":request["request_id"],"status":"PRESTART_RESEARCH_OUTSIDE_COHORT","generated_at":finished.isoformat(),"scheduled_start":start.isoformat(),"source":str(p),"source_sha256":evidence(p),"history_sha256":history_sha,"protocol_sha256":sha(CONFIG),"factor_sha256":lock["factor_sha256"],"research_only":True,"recommendations_allowed":False,**pred}
+          dump(out,result)
+          print(json.dumps(result,ensure_ascii=False),flush=True)
+          PY
+      - name: Verify and package per-race comparison
+        if: always()
+        run: |
+          python - <<'PY'
+          import os,json,math
+          from pathlib import Path
+          from datetime import datetime,timezone
+          e=os.environ
+          rid=e["DAY"]+"_"+e["RACE"]
+          req="batch-"+e["GITHUB_RUN_ID"]+"-"+e["GITHUB_RUN_ATTEMPT"]+"-"+e["RACE"]
+          base=Path("reports/daily_preparation")/e["DAY"]/e["RACE"]/req
+          base.mkdir(parents=True,exist_ok=True)
+          def read(p):
+              try: return json.loads(Path(p).read_text())
+              except (OSError,ValueError): return {}
+          status=read("reports/operational/request_status.json")
+          if status.get("request_id")!=req or status.get("race_id")!=rid: status={}
+          p4=Path(status["v4_report"]) if status.get("v4_report") else None
+          p5=Path("reports/v5_on_demand")/e["DAY"]/(e["RACE"]+"_"+req+".json")
+          a=read(p4) if p4 else {}
+          b=read(p5)
+          ok4=status.get("status")=="SUCCESS" and a.get("race_id")==rid and a.get("version")=="turf_lab_v4_fully_integrated_1" and a.get("freshness")=="PRESTART_RESEARCH" and a.get("recommendations_allowed") is False
+          ok5=b.get("request_id")==req and b.get("race_id")==rid and b.get("status")=="PRESTART_RESEARCH_OUTSIDE_COHORT" and b.get("recommendations_allowed") is False
+          r={"race_id":rid,"request_id":req,"checked_at":datetime.now(timezone.utc).isoformat(),"v4_status":"VERIFIED" if ok4 else "FAILED_OR_MISSING","v5_status":"VERIFIED" if ok5 else "FAILED_OR_MISSING","global_status":"NOT_READY","v4_report":str(p4) if p4 else None,"v5_report":str(p5) if ok5 else None,"v4_request_status":status,"recommendations_allowed":False,"research_only":True}
+          try:
+              if ok4 and ok5:
+                  x={int(row["number"]):row for row in a["winner_ranking"]}
+                  nums=b["numbers"]; p=b["predictions"]["v5"]["p"]; p0=b["predictions"]["baseline"]["p"]
+                  assert len(nums)==len(p)==len(p0)==len(x) and set(nums)==set(x)
+                  assert all(math.isfinite(q) and 0<=q<=1 for q in p) and abs(sum(p)-1)<1e-8
+                  assert all(abs(x[n]["probability"]-q)<1e-9 for n,q in zip(nums,p0))
+                  rows=[{"number":n,"v4_probability":x[n]["probability"],"v5_probability":q,"v4_fair_odds":x[n]["fair_odds"],"v5_fair_odds":1/q if q>0 else None,"delta":q-x[n]["probability"],"v4_reliability":x[n].get("reliability_R")} for n,q in zip(nums,p)]
+                  def tops(pred): return {str(k):[row["number"] for row in sorted(rows,key=lambda row:-row[pred])[:k]] for k in (3,4,5)}
+                  r.update(global_status="COMPUTED_AWAITING_ARCHIVE",comparison=rows,winner_probability_top_v4=tops("v4_probability"),winner_probability_top_v5=tops("v5_probability"),ranking_top5_v4=a["top5"],ranking_top5_v5=b["predictions"]["v5"]["top5"],v4_limits=a.get("limits"),v4_model_status=a.get("status"),v4_generated_at=a.get("generated_at"),v5_generated_at=b.get("generated_at"))
+          except (AssertionError,KeyError,ValueError,TypeError) as err:
+              r["comparison_error"]=repr(err)
+          (base/"status.json").write_text(json.dumps(r,indent=2,ensure_ascii=False))
+          PY
+          set -e
+          out="$RUNNER_TEMP/turf-batch"
+          mkdir -p "$out"
+          req="batch-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$RACE"
+          status="reports/daily_preparation/$DAY/$RACE/$req"
+          git add -f -- "$status"
+          cp "$status/status.json" "$out/status.json"
+          for p in predictions_operational/"$DAY"/"${DAY}_${RACE}"_*; do
+            if [ -d "$p" ]; then git add -f -- "$p"; fi
+          done
+          p="reports/v5_on_demand/$DAY/${RACE}_${req}.json"
+          if [ -f "$p" ]; then git add -f -- "$p"; fi
+          git diff --cached --binary > "$out/immutable.patch"
+          git diff --binary -- data/history_updates > "$out/local-history-overlay.patch"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: turf-batch-${{ matrix.race }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/turf-batch/
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Archive isolated outputs on main
+        if: always()
+        run: |
+          set -e
+          out="$RUNNER_TEMP/turf-batch"
+          test -f "$out/immutable.patch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5 6 7 8; do
+            git fetch origin main
+            git reset --hard origin/main
+            if [ -s "$out/immutable.patch" ]; then git apply --index --3way "$out/immutable.patch"; fi
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Archive batch research $DAY $RACE $GITHUB_RUN_ID"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$((attempt * 2))"
+          done
+          exit 1
+      - name: Require both independently verified reports
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads((Path(os.environ["RUNNER_TEMP"])/"turf-batch/status.json").read_text())
+          if r["global_status"]!="COMPUTED_AWAITING_ARCHIVE":
+              raise SystemExit("Both frozen reports not verified: "+str(r.get("v4_status"))+" / "+str(r.get("v5_status")))
+          PY
