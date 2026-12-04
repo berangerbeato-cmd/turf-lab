@@ -2,9 +2,9 @@
   "research_only": true,
   "model_modified": false,
   "protocol_modified": false,
-  "races": 20,
+  "races": 24,
   "status_counts": {
-    "HORSE_IDENTITY_OR_STARTER_MISMATCH": 8,
+    "HORSE_IDENTITY_OR_STARTER_MISMATCH": 12,
     "DUPLICATE_FINISH": 2,
     "AWAITING_VERIFIED_RESULT": 10
   },
@@ -776,70 +776,376 @@
       "explanation": "AMBIGUOUS_FINISH"
     },
     {
-      "race_id": "2026-12-04_R3C1",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-04_R3C3",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
       "race_id": "2026-12-04_R3C4",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-04_R3C5",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+      "reported_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "current_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "timing": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796385000000,
+        "official_start_ms": 1796385000000,
+        "shift_seconds": 0.0,
+        "status": "EXACT"
+      },
+      "changes": [
+        {
+          "number": 4,
+          "name_before": "METISSE DES LANDES",
+          "name_after": "METISSE DES LANDES",
+          "identity_matches": true,
+          "status_before": "PARTANT",
+          "status_after": "NON_PARTANT",
+          "id_before": "METISSE DES LANDES-PALOMA DES LANDES-EXCELLENT",
+          "id_after": "METISSE DES LANDES-PALOMA DES LANDES-EXCELLENT",
+          "mother_before": "PALOMA DES LANDES",
+          "mother_after": "PALOMA DES LANDES",
+          "father_before": "EXCELLENT",
+          "father_after": "EXCELLENT"
+        }
+      ],
+      "duplicate_positions": {},
+      "official_top5_slots": {
+        "5": [
+          {
+            "number": 2,
+            "name": "MELISSE D'ELOGES",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "1": [
+          {
+            "number": 3,
+            "name": "MARY BEE",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "4": [
+          {
+            "number": 6,
+            "name": "MISSFRANCE JENILAT",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "2": [
+          {
+            "number": 9,
+            "name": "MAHANA GES",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "3": [
+          {
+            "number": 15,
+            "name": "MELODIE BECO",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ]
+      },
+      "disposition": "KEEP_EXCLUDED_UNDER_FROZEN_PROTOCOL",
+      "explanation": "FIELD_OR_STATUS_CHANGE"
     },
     {
       "race_id": "2026-12-04_R3C6",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-04_R3C7",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+      "reported_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "current_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "timing": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796389200000,
+        "official_start_ms": 1796389200000,
+        "shift_seconds": 0.0,
+        "status": "EXACT"
+      },
+      "changes": [
+        {
+          "number": 9,
+          "name_before": "LADY DE LA NOE",
+          "name_after": "LADY DE LA NOE",
+          "identity_matches": true,
+          "status_before": "PARTANT",
+          "status_after": "NON_PARTANT",
+          "id_before": "LADY DE LA NOE-USHUAIA DE LA NOE-ROLLING D'HERIPRE",
+          "id_after": "LADY DE LA NOE-USHUAIA DE LA NOE-ROLLING D'HERIPRE",
+          "mother_before": "USHUAIA DE LA NOE",
+          "mother_after": "USHUAIA DE LA NOE",
+          "father_before": "ROLLING D'HERIPRE",
+          "father_after": "ROLLING D'HERIPRE"
+        }
+      ],
+      "duplicate_positions": {},
+      "official_top5_slots": {
+        "1": [
+          {
+            "number": 3,
+            "name": "LOLA DU MESNIL",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "4": [
+          {
+            "number": 12,
+            "name": "LALDO LOUZEEN",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "5": [
+          {
+            "number": 15,
+            "name": "LEWIS D'ALEXIANE",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "2": [
+          {
+            "number": 17,
+            "name": "LA TRINITE NEMO",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "3": [
+          {
+            "number": 18,
+            "name": "L'ANGE DE BOUERE",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ]
+      },
+      "disposition": "KEEP_EXCLUDED_UNDER_FROZEN_PROTOCOL",
+      "explanation": "FIELD_OR_STATUS_CHANGE"
     },
     {
       "race_id": "2026-12-04_R3C8",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-04_R5C1",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-04_R5C2",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+      "reported_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "current_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "timing": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796393400000,
+        "official_start_ms": 1796393400000,
+        "shift_seconds": 0.0,
+        "status": "EXACT"
+      },
+      "changes": [
+        {
+          "number": 3,
+          "name_before": "ILLICO FLIGNY",
+          "name_after": "ILLICO FLIGNY",
+          "identity_matches": true,
+          "status_before": "PARTANT",
+          "status_after": "NON_PARTANT",
+          "id_before": "ILLICO FLIGNY-LAZIO DU BOURG-RODRIGO JET",
+          "id_after": "ILLICO FLIGNY-LAZIO DU BOURG-RODRIGO JET",
+          "mother_before": "LAZIO DU BOURG",
+          "mother_after": "LAZIO DU BOURG",
+          "father_before": "RODRIGO JET",
+          "father_after": "RODRIGO JET"
+        }
+      ],
+      "duplicate_positions": {},
+      "official_top5_slots": {
+        "3": [
+          {
+            "number": 6,
+            "name": "INTRIGUE DE VIETTE",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "1": [
+          {
+            "number": 8,
+            "name": "JOKER CASTILUANNE",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "5": [
+          {
+            "number": 11,
+            "name": "HOTESSE NAY",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "4": [
+          {
+            "number": 17,
+            "name": "JAZERANE",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "2": [
+          {
+            "number": 18,
+            "name": "IMPERIALE MIVENCE",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ]
+      },
+      "disposition": "KEEP_EXCLUDED_UNDER_FROZEN_PROTOCOL",
+      "explanation": "FIELD_OR_STATUS_CHANGE"
     },
     {
       "race_id": "2026-12-04_R5C3",
+      "reported_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "current_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "timing": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796399700000,
+        "official_start_ms": 1796399700000,
+        "shift_seconds": 0.0,
+        "status": "EXACT"
+      },
+      "changes": [
+        {
+          "number": 3,
+          "name_before": "RINGO ADORE",
+          "name_after": "RINGO ADORE",
+          "identity_matches": true,
+          "status_before": "PARTANT",
+          "status_after": "NON_PARTANT",
+          "id_before": "RINGO ADORE-A GIFT TO YOU-TRIXTON",
+          "id_after": "RINGO ADORE-A GIFT TO YOU-TRIXTON",
+          "mother_before": "A GIFT TO YOU",
+          "mother_after": "A GIFT TO YOU",
+          "father_before": "TRIXTON",
+          "father_after": "TRIXTON"
+        },
+        {
+          "number": 5,
+          "name_before": "JUST VERY NICE",
+          "name_after": "JUST VERY NICE",
+          "identity_matches": true,
+          "status_before": "PARTANT",
+          "status_after": "NON_PARTANT",
+          "id_before": "JUST VERY NICE-BAIKA JACK-VERY NICE MARCEAUX",
+          "id_after": "JUST VERY NICE-BAIKA JACK-VERY NICE MARCEAUX",
+          "mother_before": "BAIKA JACK",
+          "mother_after": "BAIKA JACK",
+          "father_before": "VERY NICE MARCEAUX",
+          "father_after": "VERY NICE MARCEAUX"
+        }
+      ],
+      "duplicate_positions": {},
+      "official_top5_slots": {
+        "3": [
+          {
+            "number": 1,
+            "name": "HOLLYWOOD TRICK",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "1": [
+          {
+            "number": 2,
+            "name": "MOSES BOKO",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "5": [
+          {
+            "number": 4,
+            "name": "THAT'S IT",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "2": [
+          {
+            "number": 6,
+            "name": "REDBULL PELLINI",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "4": [
+          {
+            "number": 16,
+            "name": "IDREAMIS",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ]
+      },
+      "disposition": "KEEP_EXCLUDED_UNDER_FROZEN_PROTOCOL",
+      "explanation": "FIELD_OR_STATUS_CHANGE"
+    },
+    {
+      "race_id": "2026-12-05_R1C2",
+      "reported_status": "AWAITING_VERIFIED_RESULT",
+      "current_status": "AWAITING_VERIFIED_RESULT",
+      "timing": {},
+      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+    },
+    {
+      "race_id": "2026-12-05_R1C4",
+      "reported_status": "AWAITING_VERIFIED_RESULT",
+      "current_status": "AWAITING_VERIFIED_RESULT",
+      "timing": {},
+      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+    },
+    {
+      "race_id": "2026-12-05_R1C5",
+      "reported_status": "AWAITING_VERIFIED_RESULT",
+      "current_status": "AWAITING_VERIFIED_RESULT",
+      "timing": {},
+      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+    },
+    {
+      "race_id": "2026-12-05_R1C6",
+      "reported_status": "AWAITING_VERIFIED_RESULT",
+      "current_status": "AWAITING_VERIFIED_RESULT",
+      "timing": {},
+      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+    },
+    {
+      "race_id": "2026-12-05_R6C1",
+      "reported_status": "AWAITING_VERIFIED_RESULT",
+      "current_status": "AWAITING_VERIFIED_RESULT",
+      "timing": {},
+      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+    },
+    {
+      "race_id": "2026-12-05_R6C2",
+      "reported_status": "AWAITING_VERIFIED_RESULT",
+      "current_status": "AWAITING_VERIFIED_RESULT",
+      "timing": {},
+      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+    },
+    {
+      "race_id": "2026-12-05_R6C3",
+      "reported_status": "AWAITING_VERIFIED_RESULT",
+      "current_status": "AWAITING_VERIFIED_RESULT",
+      "timing": {},
+      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+    },
+    {
+      "race_id": "2026-12-05_R6C4",
+      "reported_status": "AWAITING_VERIFIED_RESULT",
+      "current_status": "AWAITING_VERIFIED_RESULT",
+      "timing": {},
+      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+    },
+    {
+      "race_id": "2026-12-05_R6C6",
+      "reported_status": "AWAITING_VERIFIED_RESULT",
+      "current_status": "AWAITING_VERIFIED_RESULT",
+      "timing": {},
+      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+    },
+    {
+      "race_id": "2026-12-05_R6C7",
       "reported_status": "AWAITING_VERIFIED_RESULT",
       "current_status": "AWAITING_VERIFIED_RESULT",
       "timing": {},
