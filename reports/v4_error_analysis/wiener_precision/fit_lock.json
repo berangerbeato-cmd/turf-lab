@@ -1,0 +1,71 @@
+{
+  "protocol": {
+    "version": "wiener_precision_1",
+    "status": "research_only",
+    "models": "Freeze original 63-grid selection from WIENER 1. No latent mean correction.",
+    "draws": 1024,
+    "sensitivity": "First 100 races each period: 2048 independent scrambled antithetic Sobol draws; record mean absolute and signed loss differences.",
+    "controls": "H1-fitted separate winner and rank temperature, and within-race constant variance equal to mean individual variance.",
+    "endpoints": "Winner logloss, Brier, top1 and ordered top5 likelihood. Unordered full-field subset marginal not computed here to limit computational cost.",
+    "limits": [
+      "Historical checks reused.",
+      "No physiology measured; independent Gaussian perturbations.",
+      "High-precision check estimates numerical sensitivity, not formal error bound.",
+      "No V5 combination or automatic promotion."
+    ]
+  },
+  "selected": {
+    "brownian": {
+      "kind": "brownian",
+      "q": 0.003,
+      "r": 1.5,
+      "half": null,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6297118970171731
+    },
+    "ou": {
+      "kind": "ou",
+      "q": 0.03,
+      "r": 1.5,
+      "half": 180.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6204254832289984
+    },
+    "adaptive_ou": {
+      "kind": "adaptive_ou",
+      "q": 0.03,
+      "r": 1.5,
+      "half": 180.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6202234285270252
+    }
+  },
+  "temperature": {
+    "winner": {
+      "columns": [],
+      "beta": [
+        0.023825877449492664
+      ],
+      "status": "CONVERGED",
+      "iterations": 3,
+      "objective": 2.102585048444504,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+    },
+    "rank": {
+      "columns": [],
+      "beta": [
+        0.002885362147471829
+      ],
+      "status": "CONVERGED",
+      "iterations": 2,
+      "objective": 2.1261654069595197,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+    }
+  },
+  "train_races": 3032,
+  "v4_model_hashes": {
+    "winner.json": "925845345c264d584bc290c9ff6a0dbd5c430e7accdb4c120ab680324d4eaabc",
+    "ranking.json": "94a8cf7628d6561e05bf315d0250654793085f088bef83f96ccf1f0f0fedd7ba",
+    "market.json": "a2a8b0294281746cc09cde69a9f9cf79f13d7c244bccc60b1ad57454ef925f87"
+  }
+}
