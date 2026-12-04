@@ -1,0 +1,67 @@
+{
+  "version": "turf_lab_v5_prospective_1",
+  "status": "SHADOW_ONLY",
+  "first_eligible_date": "2026-12-05",
+  "last_eligible_date": "2027-03-22",
+  "target_verified_pairs": 200,
+  "checkpoints": [
+    50,
+    100,
+    200
+  ],
+  "cohort": "Same predeclared daily V4 cohort; no retrospective capture, no replacement of late or failed pairs.",
+  "winner": [
+    "v4_47",
+    "neptune_rank2_converged",
+    "genesis_sparse",
+    "equipment_all"
+  ],
+  "rank": [
+    "v4_47",
+    "neptune_rank2_converged",
+    "synergy64_rank"
+  ],
+  "neptune": {
+    "factor_pair_rank": 1,
+    "maxiter": 1000,
+    "seed": 20261203,
+    "fit_through": "2026-11-21",
+    "fixed_for_entire_cohort": true,
+    "require_solver_convergence": true,
+    "only_previously_unobserved_pairs": true
+  },
+  "genesis": "Exact lot2 sparse prior-day rules.",
+  "equipment": {
+    "path": "reports/v4_error_analysis/equipment_career/fit_lock.json",
+    "git_blob_sha": "260b44cec3c9cef0df43e8514c968375ffc45237",
+    "head": "winner",
+    "model": "all",
+    "unknown_not_shod": true
+  },
+  "synergy": {
+    "path": "reports/v4_error_analysis/synergy_superposition_lot3/fit_lock.json",
+    "git_blob_sha": "8367702b486a8cd063e93fb6b98232fd888e74ca",
+    "head": "rank",
+    "model": "synergy64"
+  },
+  "primary_endpoints": [
+    "paired winner log loss",
+    "paired ordered Top5 log loss"
+  ],
+  "secondary_endpoints": [
+    "winner Brier",
+    "winner top1",
+    "top5 exact",
+    "top5 overlap"
+  ],
+  "no_model_changes_during_cohort": true,
+  "no_automatic_promotion": true,
+  "research_only": true,
+  "recommendations_allowed": false,
+  "limitations": [
+    "Historical selection reused check periods; prospective cohort only provides new evidence.",
+    "Fixed November 21 factor training cutoff chosen to reuse verified archive; live prior-day observed encounters and family/equipment histories may evolve.",
+    "Independent shadow workflow may miss early departures; report all missing pairs, no replacements.",
+    "No verified profitability or betting outcomes."
+  ]
+}
