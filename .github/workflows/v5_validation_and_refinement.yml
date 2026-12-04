@@ -1,0 +1,108 @@
+name: Turf Lab V5 validation and refinements
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/v5_validation_and_refinement.yml'
+      - 'config/v5_experimental_architecture.json'
+      - 'scripts/v5_experimental_validation.py'
+      - 'scripts/v4_equipment_research.py'
+      - 'scripts/v4_wiener_precision.py'
+permissions:
+  contents: write
+concurrency:
+  group: turf-v5-validation-and-refinements
+  cancel-in-progress: false
+jobs:
+  research:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - module: v5_experimental_validation
+            report: v5_experimental_validation
+          - module: v4_equipment_research
+            report: equipment_career
+          - module: v4_wiener_precision
+            report: wiener_precision
+    name: ${{ matrix.module }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
+      - run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Validate lock and numerical or equipment invariants
+        run: |
+          python - <<'PY'
+          import numpy as np
+          from turf_lab.v4_multifeature_inference import frozen
+          from scripts.v5_experimental_validation import load_synergy
+          from scripts.v4_equipment_research import cfg,feature,snapshots,D4,KNOWN,rawkey
+          from scripts.v4_wiener_precision import normals,probabilities
+          _,lock=frozen()
+          c,_=load_synergy(lock)
+          assert c["winner"]==["neptune_rank2","genesis_sparse"] and c["ranking"]==["neptune_rank2","synergy64_rank"]
+          assert not c["prospective_enabled"]
+          assert cfg(None)==cfg("")==cfg("UNKNOWN")=="UNKNOWN"
+          assert cfg("FERRE")=="FERRE" and cfg(D4)==D4
+          assert rawkey({})!=rawkey({"deferre":None})
+          f,p=feature([],D4,"2026-01-01")
+          assert p=="UNKNOWN" and len(f)==len(KNOWN)+12
+          hist=[("2025-12-01","FERRE",.2,0,"UNKNOWN")]
+          f,p=feature(hist,D4,"2026-01-01")
+          assert p=="FERRE" and f[-6]==1 and f[-5]==1
+          def race(day,num):
+              return {"date":day,"race_id":day+"_"+str(num),"participants":[
+                  {"numPmu":i+1,"nom":x,"nomPere":"P","nomMere":"M"+x,
+                   "statut":"PARTANT","ordreArrivee":i+1,"deferre":D4 if i==0 else None} for i,x in enumerate("ABCDEF")]}
+          rr=[race("2025-01-01",1),race("2025-01-01",2),race("2025-01-02",1),race("2025-01-02",2)]
+          ids={r["race_id"] for r in rr};a,_=snapshots(rr,ids)
+          assert a[rr[0]["race_id"]]==a[rr[1]["race_id"]]
+          assert a[rr[2]["race_id"]]==a[rr[3]["race_id"]]
+          rr[2]["participants"][0]["ordreArrivee"]=6
+          rr[2]["participants"][5]["ordreArrivee"]=1
+          assert snapshots(rr,ids)[0]==a
+          z=normals(6,10,20261204)
+          assert z.shape==(1024,6) and np.allclose(z[::2],-z[1::2])
+          r={"win":np.zeros(6),"stage":np.zeros((5,6)),"truth":list(range(5))}
+          p,o=probabilities(r,np.zeros(6))
+          assert np.allclose(p,1/6) and np.isclose(o,1/720)
+          p,o=probabilities(r,np.full(6,.1))
+          assert np.isclose(p.sum(),1.) and 0<o<1
+          PY
+      - name: Run independent research validation
+        run: python -m scripts.${{ matrix.module }}
+      - name: Preserve reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.report }}-${{ github.run_id }}
+          path: reports/v4_error_analysis/${{ matrix.report }}/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Archive independent research only
+        if: success()
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f reports/v4_error_analysis/${{ matrix.report }}/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive research ${{ matrix.report }}'
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
