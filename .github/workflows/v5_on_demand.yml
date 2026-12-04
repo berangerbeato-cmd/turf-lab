@@ -303,11 +303,22 @@ jobs:
           day=rid[:10]
           today=now().astimezone(ZoneInfo("Europe/Paris")).date()
           history,_=load_history(today,day)
+          raw_history_sha=digest(history)
           policy=read("config/full_history_protocol.json")
           history=[r for r in history if r["date"]<day and r["date"][:7] not in policy["excluded_months"] and r["race_id"] not in policy["excluded_races"]]
           history_sha=digest(history)
-          if original["history_sha256"]!=history_sha:
+          # The operational producer signs the unfiltered loader output;
+          # the warm/cohort producer signs the protocol-filtered output.
+          # Both primary V3/Classic paths and V5 apply identical frozen exclusions.
+          source_sha=original["history_sha256"]
+          if source_sha==history_sha:
+              history_scope="PROTOCOL_FILTERED"
+          elif (original.get("history_loader")=="scripts.predict_operational.load_history"
+                and source_sha==raw_history_sha):
+              history_scope="VERIFIED_OPERATIONAL_RAW_THEN_FROZEN_FILTER"
+          else:
               raise ValueError("Prior history differs from original V4")
+          print("Verified history scope:",history_scope,flush=True)
           targets={rid:None}
           records=history+[original["target_snapshot"]]
           a=graph(records,targets,ix,z)
@@ -331,7 +342,7 @@ jobs:
           if finished>=start:
               raise ValueError("Late completion")
           out=Path("reports/v5_on_demand")/day/(rid.split("_")[1]+"_"+request["request_id"]+".json")
-          result={"race_id":rid,"request_id":request["request_id"],"status":"PRESTART_RESEARCH_OUTSIDE_COHORT","generated_at":finished.isoformat(),"scheduled_start":start.isoformat(),"source":str(p),"source_sha256":evidence(p),"history_sha256":history_sha,"protocol_sha256":sha(CONFIG),"factor_sha256":lock["factor_sha256"],"research_only":True,"recommendations_allowed":False,**pred}
+          result={"race_id":rid,"request_id":request["request_id"],"status":"PRESTART_RESEARCH_OUTSIDE_COHORT","generated_at":finished.isoformat(),"scheduled_start":start.isoformat(),"source":str(p),"source_sha256":evidence(p),"history_sha256":history_sha,"v4_source_history_sha256":source_sha,"raw_history_sha256":raw_history_sha,"history_scope":history_scope,"protocol_sha256":sha(CONFIG),"factor_sha256":lock["factor_sha256"],"research_only":True,"recommendations_allowed":False,**pred}
           dump(out,result)
           print(json.dumps(result,ensure_ascii=False),flush=True)
           PY
