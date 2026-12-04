@@ -21,6 +21,9 @@ on:
       - 'config/prediction_request.json'
       - 'config/daily_preparation_request.json'
       - 'scripts/daily_preparation_plan.py'
+      - 'scripts/operational_topk.py'
+      - 'scripts/operational_routine.py'
+      - 'config/operational_daily_protocol.json'
 permissions:
   contents: write
 concurrency:
@@ -42,6 +45,7 @@ jobs:
         run: |
           python -m scripts.daily_preparation_plan --self-test
           python -m scripts.operational_topk --self-test
+          python -m scripts.operational_routine --self-test
       - id: route
         env:
           BEFORE: ${{ github.event.before }}
@@ -186,6 +190,8 @@ jobs:
           from scripts.operational_topk import archive as archive_topk
           topk_path,_=archive_topk(out)
           print("Independent Top3/4 archived:",topk_path,flush=True)
+          from scripts.operational_routine import verify_topk
+          verify_topk(out,topk_path,require_prestart=True)
           PY
       - name: Archive independent research result
         run: |
@@ -411,6 +417,8 @@ jobs:
           from scripts.operational_topk import archive as archive_topk
           topk_path,_=archive_topk(out)
           print("Independent Top3/4 archived:",topk_path,flush=True)
+          from scripts.operational_routine import verify_topk
+          verify_topk(out,topk_path,require_prestart=True)
           PY
       - name: Verify and package per-race comparison
         if: always()
@@ -431,13 +439,18 @@ jobs:
           if status.get("request_id")!=req or status.get("race_id")!=rid: status={}
           p4=Path(status["v4_report"]) if status.get("v4_report") else None
           p5=Path("reports/v5_on_demand")/e["DAY"]/(e["RACE"]+"_"+req+".json")
+          pk=Path("reports/operational_topk")/e["DAY"]/e["RACE"]/(req+".json")
           a=read(p4) if p4 else {}
           b=read(p5)
           ok4=status.get("status")=="SUCCESS" and a.get("race_id")==rid and a.get("version")=="turf_lab_v4_fully_integrated_1" and a.get("freshness")=="PRESTART_RESEARCH" and a.get("recommendations_allowed") is False
           ok5=b.get("request_id")==req and b.get("race_id")==rid and b.get("status")=="PRESTART_RESEARCH_OUTSIDE_COHORT" and b.get("recommendations_allowed") is False
           r={"race_id":rid,"request_id":req,"checked_at":datetime.now(timezone.utc).isoformat(),"v4_status":"VERIFIED" if ok4 else "FAILED_OR_MISSING","v5_status":"VERIFIED" if ok5 else "FAILED_OR_MISSING","global_status":"NOT_READY","v4_report":str(p4) if p4 else None,"v5_report":str(p5) if ok5 else None,"v4_request_status":status,"recommendations_allowed":False,"research_only":True}
+          r.update(routine_version="TURF_LAB_DAILY_V4_V5_1",topk_status="FAILED_OR_MISSING",topk_report=str(pk))
           try:
               if ok4 and ok5:
+                  from scripts.operational_routine import verify_topk
+                  topk=verify_topk(p5,pk,require_prestart=True)
+                  r.update(topk_status="VERIFIED",ranking_combinations=topk["models"])
                   x={int(row["number"]):row for row in a["winner_ranking"]}
                   nums=b["numbers"]; p=b["predictions"]["v5"]["p"]; p0=b["predictions"]["baseline"]["p"]
                   assert len(nums)==len(p)==len(p0)==len(x) and set(nums)==set(x)
@@ -446,7 +459,7 @@ jobs:
                   rows=[{"number":n,"v4_probability":x[n]["probability"],"v5_probability":q,"v4_fair_odds":x[n]["fair_odds"],"v5_fair_odds":1/q if q>0 else None,"delta":q-x[n]["probability"],"v4_reliability":x[n].get("reliability_R")} for n,q in zip(nums,p)]
                   def tops(pred): return {str(k):[row["number"] for row in sorted(rows,key=lambda row:-row[pred])[:k]] for k in (3,4,5)}
                   r.update(global_status="COMPUTED_AWAITING_ARCHIVE",comparison=rows,winner_probability_top_v4=tops("v4_probability"),winner_probability_top_v5=tops("v5_probability"),ranking_top5_v4=a["top5"],ranking_top5_v5=b["predictions"]["v5"]["top5"],v4_limits=a.get("limits"),v4_model_status=a.get("status"),v4_generated_at=a.get("generated_at"),v5_generated_at=b.get("generated_at"))
-          except (AssertionError,KeyError,ValueError,TypeError) as err:
+          except (AssertionError,KeyError,ValueError,TypeError,OSError) as err:
               r["comparison_error"]=repr(err)
           (base/"status.json").write_text(json.dumps(r,indent=2,ensure_ascii=False))
           PY
@@ -491,13 +504,26 @@ jobs:
             sleep "$((attempt * 2))"
           done
           exit 1
-      - name: Require both independently verified reports
+      - name: Require all eight independently verified outputs and remote archive
         if: always()
         run: |
           python - <<'PY'
-          import json,os
+          import json,os,subprocess
           from pathlib import Path
-          r=json.loads((Path(os.environ["RUNNER_TEMP"])/"turf-batch/status.json").read_text())
-          if r["global_status"]!="COMPUTED_AWAITING_ARCHIVE":
-              raise SystemExit("Both frozen reports not verified: "+str(r.get("v4_status"))+" / "+str(r.get("v5_status")))
+          from scripts.operational_routine import verify_topk,stamp
+          local=Path(os.environ["RUNNER_TEMP"])/"turf-batch/status.json"
+          r=json.loads(local.read_text())
+          if r["global_status"]!="COMPUTED_AWAITING_ARCHIVE" or r.get("topk_status")!="VERIFIED":
+              raise SystemExit("Incomplete daily outputs: "+str(r.get("comparison_error",r.get("topk_status"))))
+          subprocess.run(["git","fetch","origin","main"],check=True)
+          day,race=r["race_id"].split("_")
+          status_path=f"reports/daily_preparation/{day}/{race}/{r['request_id']}/status.json"
+          for path in (status_path,r["v4_report"],r["v5_report"],r["topk_report"]):
+              archived=subprocess.check_output(["git","show","origin/main:"+path])
+              if archived!=Path(path).read_bytes(): raise ValueError("Remote archive mismatch: "+path)
+              if path==status_path and archived!=local.read_bytes(): raise ValueError("Remote status differs from verified status")
+          verified=verify_topk(r["v5_report"],r["topk_report"],require_prestart=True)
+          archived_at=subprocess.check_output(["git","log","-1","--format=%cI","origin/main","--",status_path],text=True).strip()
+          if not stamp(archived_at)<stamp(verified["scheduled_start"]): raise ValueError("Archive was not committed before departure")
+          print("READY: V4 + V5 winner, Top3, Top4, Top5 verified and archived",flush=True)
           PY
