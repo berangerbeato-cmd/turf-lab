@@ -42,7 +42,53 @@ jobs:
           requested=Path(status["v4_report"])
           live=read(requested)
           p=Path(live["evidence"]["original"]).parent/"v4_integrated.json"
-          saved,original,p4,_=confirm(p)
+          from scripts.score_v4_integrated_prospective import assert_reproduced
+          from scripts.score_history_repair_prospective import CANDIDATE_VERSION
+          from turf_lab.v4_multifeature_inference import run as reproduce_v4
+          saved=read(p)
+          original=read(p.parent/FILES[0])
+          sidecar=read(p.parent/FILES[1])
+          speed=read(p.parent/FILES[2])
+          if (sidecar["status"]!="PRESTART_HISTORY_REPAIR_SHADOW"
+              or sidecar["candidate"]!=CANDIDATE_VERSION
+              or sidecar["recommendations_allowed"] is not False
+              or original["status"]!="PRESTART_RESEARCH"
+              or saved["version"]!="turf_lab_v4_fully_integrated_1"
+              or saved["model"]!="TURF_LAB_V4"
+              or saved["freshness"]!="PRESTART_RESEARCH"
+              or saved["recommendations_allowed"] is not False
+              or saved["decision"]!="NO BET"):
+              raise ValueError("Unapproved source or risk policy")
+          if (sidecar["source_prediction"]!=(p.parent/FILES[0]).as_posix()
+              or saved["evidence"]["original"]!=(p.parent/FILES[0]).as_posix()
+              or saved["evidence"]["history_repair"]!=(p.parent/FILES[1]).as_posix()
+              or saved["evidence"]["speed_context"]!=(p.parent/FILES[2]).as_posix()
+              or saved["evidence"]["aux_context"]!=(p.parent/FILES[3]).as_posix()
+              or saved["evidence"]["quotes"] is not None
+              or not all(x==rid for x in (original["race_id"],sidecar["race_id"],saved["race_id"],original["target_snapshot"]["race_id"]))
+              or original["predicted_at"]!=sidecar["original_predicted_at"]
+              or original["scheduled_start"]!=sidecar["scheduled_start"]
+              or not stamp(original["predicted_at"])<=stamp(sidecar["shadow_calculated_at"])<=stamp(saved["generated_at"])<stamp(original["scheduled_start"])
+              or not stamp(speed["captured_at"])<=stamp(saved["generated_at"])):
+              raise ValueError("Inconsistent original prestart evidence")
+          active_v3=original["models"]["available_history_v3"]
+          if active_v3["model_sha256"]!=sidecar["frozen_v3_model_sha256"]:
+              raise ValueError("V3 hash mismatch")
+          active_nums={x["numPmu"] for x in original["target_snapshot"]["participants"] if x["statut"]=="PARTANT"}
+          all_nums={x["numPmu"] for x in original["target_snapshot"]["participants"]}
+          for key in ("v3_baseline","research_candidate"):
+              probs={int(n):float(v) for n,v in sidecar[key]["probabilities"].items()}
+              if set(probs)!=all_nums or any(not math.isfinite(v) or not 0<=v<=1 for v in probs.values()) or abs(sum(probs.values())-1)>1e-8 or any(probs[n]!=0 for n in all_nums-active_nums):
+                  raise ValueError("Invalid history repair probabilities")
+          if any(abs(float(v)-float(sidecar["v3_baseline"]["probabilities"][str(n)]))>1e-9 for n,v in active_v3["probabilities"].items()):
+              raise ValueError("V3 probability parity failure")
+          reproduced=reproduce_v4(p.parent/FILES[0],p.parent/FILES[1],p.parent/FILES[2],p.parent/FILES[3],now=stamp(saved["generated_at"]))
+          for key in ("gagnant","winner_ranking","top5","history_repair","context_speed","model_sha256","relative_class_and_gains","weighted_recent_form","reliability_R","research_improvements","ze5","model_activation_sha256"):
+              assert_reproduced(saved[key],reproduced[key],key)
+          p4={int(x["number"]):float(x["probability"]) for x in reproduced["winner_ranking"]}
+          if set(p4)!=active_nums or not np.isclose(sum(p4.values()),1):
+              raise ValueError("Invalid reproduced V4 field")
+          print("V4 independently reproduced outside scientific cohort",flush=True)
           start=stamp(original["scheduled_start"])
           if not stamp(live["generated_at"])<now()<start or saved["race_id"]!=rid:
               raise ValueError("Not a matching prestart request")
