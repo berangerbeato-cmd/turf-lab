@@ -1,0 +1,69 @@
+{
+  "version": "TURF_LAB_DAILY_V4_V5_1",
+  "status": "FROZEN_OPERATIONAL_ROUTINE",
+  "scope": "FRA_TROT_ATTELE_ONLY",
+  "workflow": ".github/workflows/v5_on_demand.yml",
+  "request": "config/daily_preparation_request.json",
+  "models": [
+    "v4",
+    "v5"
+  ],
+  "required_outputs": [
+    "winner",
+    "top3",
+    "top4",
+    "top5"
+  ],
+  "ranking": {
+    "top3": "EXACT_FULL_FIELD_UNORDERED_DP",
+    "top4": "EXACT_FULL_FIELD_UNORDERED_DP",
+    "top5": "FROZEN_EXISTING_UNORDERED_SELECTION"
+  },
+  "v5_modules": [
+    "NEPTUNE",
+    "GENESIS",
+    "SYNERGY_64",
+    "ENRICHED_EQUIPMENT"
+  ],
+  "required_evidence": [
+    "race_and_request_identity",
+    "prestart_source_and_derivation_times",
+    "matching_V4_V5_history",
+    "winner_probabilities_and_fair_odds",
+    "position_scores",
+    "joint_probabilities",
+    "V4_V5_comparison",
+    "V4_reliability_and_limits",
+    "immutable_source_digest",
+    "remote_archive_confirmation"
+  ],
+  "odds_update": "Reuse archived sporting predictions; verify current runners and equipment before comparing timestamped odds. No automatic stake recommendation.",
+  "recommendations_allowed": false,
+  "scientific_cohort": "UNCHANGED; Top3/4 operational research sidecars only",
+  "parallel_jobs": 8,
+  "history_policy": "Fresh V4 for batch; exact verified raw or protocol-filtered digest for V5; no outcome leakage",
+  "failure_policy": "Missing or invalid required output is NOT_READY; never substitute manual estimates. Investigate logs and retry only eligible races before departure.",
+  "request_examples": [
+    {
+      "date": "YYYY-MM-DD",
+      "venues": [
+        "Vincennes"
+      ],
+      "dry_run": false
+    },
+    {
+      "date": "YYYY-MM-DD",
+      "races": [
+        "R1C1",
+        "R1C2"
+      ],
+      "dry_run": false
+    }
+  ],
+  "report_paths": [
+    "reports/daily_preparation/<date>/<race>/<request>/status.json",
+    "reports/v5_on_demand/<date>/<race>_<request>.json",
+    "reports/operational_topk/<date>/<race>/<request>.json"
+  ],
+  "validation_note": "Mathematical exactness of Top3/4 is not predictive validation. Top5 retains the existing frozen shortlist rule; new Top3/4 require separate empirical evaluation."
+}
