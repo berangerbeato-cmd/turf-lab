@@ -73,7 +73,7 @@ def resolve_quote_race(data, values, evidence_root):
         raise ValueError('No verified programme for race mapping')
     candidates = [(m,c) for m,c in races(programme) if c['numOrdre']==cn
                   and datetime.fromtimestamp(c['heureDepart']/1000,timezone.utc)>now
-                  and 0 < (datetime.fromtimestamp(c['heureDepart']/1000,timezone.utc)-observed).total_seconds() <= 3600]
+                  and 0 < (datetime.fromtimestamp(c['heureDepart']/1000,timezone.utc)-observed).total_seconds()]  # Identity matching is independent of quote freshness; downstream gates remain unchanged.
     candidates.sort(key=lambda mc: mc[0]['numOfficiel'] != rn)
     matches = []
     for m,c in candidates:
