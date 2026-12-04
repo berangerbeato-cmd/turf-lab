@@ -44,6 +44,9 @@ def stamp(s):
     return t
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def digest(x):return hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+def implementation_hashes():
+    paths=("scripts/v5_prospective.py","scripts/v4_hidden_interaction_field.py","scripts/v4_interactions_lot1.py","scripts/v4_dynamics_genesis_lot2.py","scripts/v4_equipment_research.py","scripts/v4_synergy_superposition_lot3.py","scripts/v5_equipment_neptune_final.py","scripts/v5_experimental_validation.py","scripts/v4_contextual_elo.py","scripts/v5_consolidation_research.py","scripts/analyze_v4_errors_phase2.py","turf_lab/v4_active_final.py","turf_lab/v4_multifeature_inference.py","turf_lab/stage_ranking.py","turf_lab/pilot.py")
+    return {p:sha(p) for p in paths}
 def config():
     c=read(CONFIG)
     if c["status"]!="SHADOW_ONLY" or c["recommendations_allowed"] is not False or c["winner"]!=["v4_47","neptune_rank2_converged","genesis_sparse","equipment_all"] or c["rank"]!=["v4_47","neptune_rank2_converged","synergy64_rank"]:
@@ -112,11 +115,12 @@ def bootstrap():
     _,base=frozen();load_synergy(base);load_equipment(base)
     dump(LOCK,{"protocol_sha256":sha(CONFIG),"factor_sha256":sha(FACTORS),"fit_completed_at":now().isoformat(),
        "fit_through":c["neptune"]["fit_through"],"source_sha256":source,"history_races":n,"audit":audit,
-       "v4_model_hashes":base["three_new_models_sha256"],"fixed_for_entire_cohort":True})
+       "v4_model_hashes":base["three_new_models_sha256"],"implementation_sha256":implementation_hashes(),"fixed_for_entire_cohort":True})
     print("Frozen prospective NEPTUNE",audit,flush=True)
 def load_factors():
     lock=read(LOCK);c=config()
     if lock["protocol_sha256"]!=sha(CONFIG) or lock["factor_sha256"]!=sha(FACTORS) or lock["fit_through"]!=c["neptune"]["fit_through"] or lock["audit"]["status"]!="CONVERGED":raise ValueError("Frozen graph changed")
+    if lock["implementation_sha256"]!=implementation_hashes():raise ValueError("Frozen V5 implementation changed")
     raw=json.loads(gzip.decompress(FACTORS.read_bytes()));z=np.asarray(raw["factors"],float);ix=raw["index"]
     if z.shape!=(2,len(ix),1) or set(ix.values())!=set(range(len(ix))) or not np.isfinite(z).all():raise ValueError("Invalid factors")
     return ix,z,lock
@@ -125,9 +129,12 @@ def evidence(path):return {f:sha(path.parent/f) for f in FILES}
 def archived_at(path):
     # First addition to main, not latest modification. Git commit timestamps
     # are runner-clock evidence, not an external trusted timestamp service.
-    t=subprocess.check_output(["git","log","--diff-filter=A","--format=%cI","--",str(path)],text=True).splitlines()
+    t=subprocess.check_output(["git","log","--diff-filter=A","--format=%H %cI","--",str(path)],text=True).splitlines()
     if not t:raise ValueError("Forecast not yet committed")
-    return stamp(t[-1])
+    commit,ts=t[-1].split(" ",1)
+    original=subprocess.check_output(["git","show",commit+":"+str(path)])
+    if hashlib.sha256(original).hexdigest()!=sha(path):raise ValueError("First archived evidence changed")
+    return stamp(ts)
 def compose(r,row,a,b,e,synergy,equipment,bundle,saved):
     ia=aligned(r,row,a);ib=aligned(r,row,b);ie=aligned(r,row,e);n=len(ia)
     mat=np.asarray(a["latent"])[np.ix_(ia,ia)];counts=np.asarray(a["counts"])[np.ix_(ia,ia)]
@@ -148,6 +155,7 @@ def capture():
     c=config();day=now().astimezone(ZoneInfo("Europe/Paris")).date().isoformat()
     if not c["first_eligible_date"]<=day<=c["last_eligible_date"]:return
     ix,z,lock=load_factors()
+    if (ROOT/"summary.json").exists() and read(ROOT/"summary.json").get("validation_ready"):return
     locked_at=archived_at(LOCK)
     if locked_at>now() or locked_at<stamp(lock["fit_completed_at"]):raise ValueError("Graph archive timestamp invalid")
     paths=[];skips=[]
