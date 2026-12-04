@@ -1,0 +1,116 @@
+name: Turf Lab frozen V5 paired prospective cohort
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/v5_prospective.yml'
+      - 'config/v5_prospective.json'
+      - 'scripts/v5_prospective.py'
+  workflow_run:
+    workflows: ["Turf Lab forward history-repair cohort"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '47 5,7,9,11,13,15,17,19 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: turf-v5-paired-prospective
+  cancel-in-progress: false
+jobs:
+  shadow:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
+      - run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Validate frozen protocol and prior-day pair masking
+        run: |
+          python - <<'PY'
+          import numpy as np
+          from scripts.v5_prospective import config,graph
+          from turf_lab.month_history import identity
+          c=config()
+          assert c["target_verified_pairs"]==200 and c["checkpoints"]==[50,100,200]
+          def race(day,num,finished):
+              return {"date":day,"race_id":day+"_R1C"+str(num),"participants":[
+                  {"numPmu":i+1,"nom":x,"nomPere":"P","nomMere":"M"+x,
+                   "statut":"PARTANT","ordreArrivee":i+1 if finished else None}
+                  for i,x in enumerate("ABCDEF")]}
+          old=race("2026-01-01",1,True)
+          one=race("2026-01-02",1,False);two=race("2026-01-02",2,False)
+          ix={identity(p):i for i,p in enumerate(old["participants"])}
+          z=np.arange(12,dtype=float).reshape(2,6,1)/10
+          a=graph([old,one,two],{one["race_id"]:None,two["race_id"]:None},ix,z)
+          s,t=a[one["race_id"]],a[two["race_id"]]
+          assert s==t and np.allclose(s["latent"],0)
+          assert np.all(np.asarray(s["counts"])[np.triu_indices(6,1)]==1)
+          b=graph([one],{one["race_id"]:None},ix,z)[one["race_id"]]
+          assert np.allclose(np.asarray(b["latent"]),-np.asarray(b["latent"]).T)
+          assert np.allclose(b["counts"],0)
+          PY
+      - name: Freeze converged NEPTUNE factors once
+        run: python -m scripts.v5_prospective bootstrap
+      - name: Publish graph lock before capturing any V5 forecasts
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f reports/v5_prospective/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Freeze V5 prospective graph and source provenance'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main || exit 1
+              if git push origin HEAD:main; then exit 0; fi
+            done
+            exit 1
+          fi
+      - name: Calculate paired V5 shadows strictly before scheduled departure
+        run: python -m scripts.v5_prospective capture
+      - name: Archive immutable forecasts before scoring
+        run: |
+          set -e
+          git add -f reports/v5_prospective/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Archive original V5 shadow forecasts'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main || exit 1
+              if git push origin HEAD:main; then exit 0; fi
+            done
+            exit 1
+          fi
+      - name: Score only committed verified paired prestart forecasts
+        run: python -m scripts.v5_prospective score
+      - name: Archive prospective scorecard
+        run: |
+          set -e
+          git add -f reports/v5_prospective/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Archive V5 paired prospective scorecard'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main || exit 1
+              if git push origin HEAD:main; then exit 0; fi
+            done
+            exit 1
+          fi
+      - name: Preserve shadow evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v5-paired-${{ github.run_id }}
+          path: reports/v5_prospective/
+          if-no-files-found: warn
+          retention-days: 30
