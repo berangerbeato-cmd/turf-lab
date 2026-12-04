@@ -1,0 +1,1648 @@
+{
+  "protocol": {
+    "version": "v5_consolidation_1_1",
+    "blocks": [
+      "cif",
+      "neptune",
+      "genesis",
+      "synergy_rank",
+      "temporal"
+    ],
+    "subsets": [
+      "baseline",
+      "cif",
+      "neptune",
+      "genesis",
+      "synergy_rank",
+      "temporal",
+      "cif+neptune",
+      "cif+genesis",
+      "cif+synergy_rank",
+      "cif+temporal",
+      "neptune+genesis",
+      "neptune+synergy_rank",
+      "neptune+temporal",
+      "genesis+synergy_rank",
+      "genesis+temporal",
+      "synergy_rank+temporal",
+      "cif+neptune+genesis",
+      "cif+neptune+synergy_rank",
+      "cif+neptune+temporal",
+      "cif+genesis+synergy_rank",
+      "cif+genesis+temporal",
+      "cif+synergy_rank+temporal",
+      "neptune+genesis+synergy_rank",
+      "neptune+genesis+temporal",
+      "neptune+synergy_rank+temporal",
+      "genesis+synergy_rank+temporal",
+      "cif+neptune+genesis+synergy_rank",
+      "cif+neptune+genesis+temporal",
+      "cif+neptune+synergy_rank+temporal",
+      "cif+genesis+synergy_rank+temporal",
+      "neptune+genesis+synergy_rank+temporal",
+      "cif+neptune+genesis+synergy_rank+temporal"
+    ],
+    "check_periods": [
+      [
+        "2026-07-01",
+        "2026-09-30"
+      ],
+      [
+        "2026-10-01",
+        "2026-11-21"
+      ]
+    ],
+    "combination": "Add original fixed log-score corrections, always computed relative to frozen V4. No sequential rescaling or refitting; DQ and context modules unchanged.",
+    "cif_neptune": "direct observed edges and rank-at-most-2 latent missing edges, same fit/seed/100 iteration cap as lot1; no overlap",
+    "genesis": "lot2 genesis_sparse, at most five prior classified days",
+    "synergy_rank": "frozen lot3 synergy64 rank head only; winner head unchanged",
+    "temporal": "frozen lot5 temporal_combined, both heads; secondary candidate",
+    "primary": "core four blocks versus V4, plus versus full five blocks; leave-one-out ablations and all subsets exploratory",
+    "reference_reproduction": "Absolute tolerance 1e-8 for deterministic references, 1e-6 only for iteratively reconstructed NEPTUNE aggregate losses; record actual differences and fail beyond tolerance.",
+    "validation": "No candidate selection or automatic promotion. Nominal paired day-bootstrap 95% intervals; all checks previously inspected.",
+    "limitations": [
+      "Archive reconstruction with final declarations, not original prestart captures.",
+      "NEPTUNE optimizer may stop at iteration cap; no convergence claim.",
+      "Lots 3 and 5 trained on H1; checks reused across experiments, not independent holdout.",
+      "Fixed additive composition may double-count signals; ablations explicitly test this.",
+      "SYNERGY restricted to ranking because winner improvement was inconclusive.",
+      "No odds, stakes, profitability or production changes."
+    ],
+    "research_only": true
+  },
+  "evaluated": 2540,
+  "configurations": 32,
+  "neptune_fits": [
+    {
+      "name": "rank2",
+      "cutoff": "2026-07-01",
+      "fitted_before": "2026-07-01",
+      "rank_pairs": 1,
+      "recent": false,
+      "nodes": 26216,
+      "edges": 1134046,
+      "status": "ITERATION_LIMIT_OR_STOP",
+      "iterations": 100,
+      "loss": 69573.5709417619,
+      "zero_loss": 85887.93833799133,
+      "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    },
+    {
+      "name": "rank2",
+      "cutoff": "2026-10-01",
+      "fitted_before": "2026-10-01",
+      "rank_pairs": 1,
+      "recent": false,
+      "nodes": 27256,
+      "edges": 1191108,
+      "status": "ITERATION_LIMIT_OR_STOP",
+      "iterations": 100,
+      "loss": 73288.05775264242,
+      "zero_loss": 90201.16510307153,
+      "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    }
+  ],
+  "lineage_audit": {
+    "historical_horses_with_state": 28090,
+    "parent_groups": 16673,
+    "offspring_parent_links": 56168,
+    "conflicting_parent_names": {}
+  },
+  "temporal_audit": {
+    "active_starts": 395488,
+    "known_distance_starts": 395488,
+    "historical_horses": 30283
+  },
+  "third_quarter": {
+    "races": 1540,
+    "metrics": {
+      "baseline": {
+        "winner_logloss": 2.107055308230747,
+        "winner_brier": 0.8407827688791869,
+        "ordered_logloss": 10.601015921285192,
+        "top5_overlap": 2.814935064935065,
+        "winner_top1": 406,
+        "top5_exact": 37,
+        "winner_logloss_delta": 0.0,
+        "winner_logloss_ci95": [
+          0.0,
+          0.0
+        ],
+        "ordered_logloss_delta": 0.0,
+        "ordered_logloss_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "cif": {
+        "winner_logloss": 2.1050944617348963,
+        "winner_brier": 0.8406195052314172,
+        "ordered_logloss": 10.602089437492483,
+        "top5_overlap": 2.8194805194805195,
+        "winner_top1": 414,
+        "top5_exact": 34,
+        "winner_logloss_delta": -0.001960846495850596,
+        "winner_logloss_ci95": [
+          -0.004219840792490652,
+          0.0004206880403471072
+        ],
+        "ordered_logloss_delta": 0.001073516207289347,
+        "ordered_logloss_ci95": [
+          -0.005082928844972257,
+          0.00729351782851937
+        ]
+      },
+      "neptune": {
+        "winner_logloss": 2.1037378015405737,
+        "winner_brier": 0.8404040242461067,
+        "ordered_logloss": 10.588991407197126,
+        "top5_overlap": 2.8110389610389612,
+        "winner_top1": 411,
+        "top5_exact": 32,
+        "winner_logloss_delta": -0.0033175066901732298,
+        "winner_logloss_ci95": [
+          -0.005188838922415266,
+          -0.0014481113204633047
+        ],
+        "ordered_logloss_delta": -0.012024514088067572,
+        "ordered_logloss_ci95": [
+          -0.01627285367191243,
+          -0.007946693472195924
+        ]
+      },
+      "genesis": {
+        "winner_logloss": 2.0999512221407755,
+        "winner_brier": 0.8394259604636531,
+        "ordered_logloss": 10.595069633648398,
+        "top5_overlap": 2.8305194805194804,
+        "winner_top1": 402,
+        "top5_exact": 36,
+        "winner_logloss_delta": -0.007104086089971837,
+        "winner_logloss_ci95": [
+          -0.012327045311228574,
+          -0.0017852382729640487
+        ],
+        "ordered_logloss_delta": -0.005946287636795496,
+        "ordered_logloss_ci95": [
+          -0.01560246230569435,
+          0.003508571524345719
+        ]
+      },
+      "synergy_rank": {
+        "winner_logloss": 2.107055308230747,
+        "winner_brier": 0.8407827688791869,
+        "ordered_logloss": 10.570255185739116,
+        "top5_overlap": 2.840909090909091,
+        "winner_top1": 406,
+        "top5_exact": 39,
+        "winner_logloss_delta": 0.0,
+        "winner_logloss_ci95": [
+          0.0,
+          0.0
+        ],
+        "ordered_logloss_delta": -0.030760735546077344,
+        "ordered_logloss_ci95": [
+          -0.05074272388060134,
+          -0.011367138719004695
+        ]
+      },
+      "temporal": {
+        "winner_logloss": 2.107886634022293,
+        "winner_brier": 0.8423089754751094,
+        "ordered_logloss": 10.599248677124434,
+        "top5_overlap": 2.8207792207792206,
+        "winner_top1": 410,
+        "top5_exact": 33,
+        "winner_logloss_delta": 0.0008313257915460671,
+        "winner_logloss_ci95": [
+          -0.0029042415458456184,
+          0.004822390205831781
+        ],
+        "ordered_logloss_delta": -0.0017672441607591964,
+        "ordered_logloss_ci95": [
+          -0.007169799429507334,
+          0.003176913128193594
+        ]
+      },
+      "cif+neptune": {
+        "winner_logloss": 2.1020280957034627,
+        "winner_brier": 0.8402988543831725,
+        "ordered_logloss": 10.591349667978655,
+        "top5_overlap": 2.831818181818182,
+        "winner_top1": 414,
+        "top5_exact": 33,
+        "winner_logloss_delta": -0.0050272125272845586,
+        "winner_logloss_ci95": [
+          -0.008159944296714286,
+          -0.001597571689729278
+        ],
+        "ordered_logloss_delta": -0.0096662533065381,
+        "ordered_logloss_ci95": [
+          -0.018095161999305706,
+          -0.0010723899236149321
+        ]
+      },
+      "cif+genesis": {
+        "winner_logloss": 2.0980774886056834,
+        "winner_brier": 0.8392936555165867,
+        "ordered_logloss": 10.596532560954964,
+        "top5_overlap": 2.835064935064935,
+        "winner_top1": 409,
+        "top5_exact": 34,
+        "winner_logloss_delta": -0.008977819625063676,
+        "winner_logloss_ci95": [
+          -0.014520332741042568,
+          -0.003279483642263296
+        ],
+        "ordered_logloss_delta": -0.0044833603302292975,
+        "ordered_logloss_ci95": [
+          -0.015281177181300008,
+          0.006843394019491968
+        ]
+      },
+      "cif+synergy_rank": {
+        "winner_logloss": 2.1050944617348963,
+        "winner_brier": 0.8406195052314172,
+        "ordered_logloss": 10.57072846812731,
+        "top5_overlap": 2.8461038961038962,
+        "winner_top1": 414,
+        "top5_exact": 37,
+        "winner_logloss_delta": -0.001960846495850596,
+        "winner_logloss_ci95": [
+          -0.004219840792490652,
+          0.0004206880403471072
+        ],
+        "ordered_logloss_delta": -0.030287453157882307,
+        "ordered_logloss_ci95": [
+          -0.050515788404059944,
+          -0.01078989454585095
+        ]
+      },
+      "cif+temporal": {
+        "winner_logloss": 2.1064650281007604,
+        "winner_brier": 0.8423014608330573,
+        "ordered_logloss": 10.60175074554927,
+        "top5_overlap": 2.8214285714285716,
+        "winner_top1": 413,
+        "top5_exact": 30,
+        "winner_logloss_delta": -0.0005902801299867492,
+        "winner_logloss_ci95": [
+          -0.005517926267430966,
+          0.0044524231897603034
+        ],
+        "ordered_logloss_delta": 0.0007348242640760511,
+        "ordered_logloss_ci95": [
+          -0.007166393072210013,
+          0.008560916358644637
+        ]
+      },
+      "neptune+genesis": {
+        "winner_logloss": 2.096843454315751,
+        "winner_brier": 0.8391136920151656,
+        "ordered_logloss": 10.58409116525467,
+        "top5_overlap": 2.835064935064935,
+        "winner_top1": 406,
+        "top5_exact": 34,
+        "winner_logloss_delta": -0.010211853914995912,
+        "winner_logloss_ci95": [
+          -0.016082791714024734,
+          -0.004130546453790115
+        ],
+        "ordered_logloss_delta": -0.016924756030523992,
+        "ordered_logloss_ci95": [
+          -0.027433416788329452,
+          -0.006384108263391566
+        ]
+      },
+      "neptune+synergy_rank": {
+        "winner_logloss": 2.1037378015405737,
+        "winner_brier": 0.8404040242461067,
+        "ordered_logloss": 10.558386253404484,
+        "top5_overlap": 2.840909090909091,
+        "winner_top1": 411,
+        "top5_exact": 35,
+        "winner_logloss_delta": -0.0033175066901732298,
+        "winner_logloss_ci95": [
+          -0.005188838922415266,
+          -0.0014481113204633047
+        ],
+        "ordered_logloss_delta": -0.04262966788070956,
+        "ordered_logloss_ci95": [
+          -0.06204914301295922,
+          -0.023216839567784888
+        ]
+      },
+      "neptune+temporal": {
+        "winner_logloss": 2.1049033620044795,
+        "winner_brier": 0.8420314615998614,
+        "ordered_logloss": 10.587179670320252,
+        "top5_overlap": 2.825974025974026,
+        "winner_top1": 409,
+        "top5_exact": 33,
+        "winner_logloss_delta": -0.0021519462262674562,
+        "winner_logloss_ci95": [
+          -0.006667758684119151,
+          0.0024275991526549953
+        ],
+        "ordered_logloss_delta": -0.013836250964940861,
+        "ordered_logloss_ci95": [
+          -0.020453886303242096,
+          -0.007439227086353565
+        ]
+      },
+      "genesis+synergy_rank": {
+        "winner_logloss": 2.0999512221407755,
+        "winner_brier": 0.8394259604636531,
+        "ordered_logloss": 10.56950953083126,
+        "top5_overlap": 2.8506493506493507,
+        "winner_top1": 402,
+        "top5_exact": 37,
+        "winner_logloss_delta": -0.007104086089971837,
+        "winner_logloss_ci95": [
+          -0.012327045311228574,
+          -0.0017852382729640487
+        ],
+        "ordered_logloss_delta": -0.03150639045393257,
+        "ordered_logloss_ci95": [
+          -0.054546478528597495,
+          -0.010553487110682404
+        ]
+      },
+      "genesis+temporal": {
+        "winner_logloss": 2.1009707177529755,
+        "winner_brier": 0.841059045818531,
+        "ordered_logloss": 10.59411225291069,
+        "top5_overlap": 2.838311688311688,
+        "winner_top1": 407,
+        "top5_exact": 34,
+        "winner_logloss_delta": -0.006084590477771816,
+        "winner_logloss_ci95": [
+          -0.012014401649080835,
+          -0.00012106791411714846
+        ],
+        "ordered_logloss_delta": -0.006903668374503034,
+        "ordered_logloss_ci95": [
+          -0.017756571378917316,
+          0.004447771749701023
+        ]
+      },
+      "synergy_rank+temporal": {
+        "winner_logloss": 2.107886634022293,
+        "winner_brier": 0.8423089754751094,
+        "ordered_logloss": 10.57325460327344,
+        "top5_overlap": 2.8344155844155843,
+        "winner_top1": 410,
+        "top5_exact": 38,
+        "winner_logloss_delta": 0.0008313257915460671,
+        "winner_logloss_ci95": [
+          -0.0029042415458456184,
+          0.004822390205831781
+        ],
+        "ordered_logloss_delta": -0.02776131801175196,
+        "ordered_logloss_ci95": [
+          -0.048695678634084916,
+          -0.00677196694841277
+        ]
+      },
+      "cif+neptune+genesis": {
+        "winner_logloss": 2.0952208384608686,
+        "winner_brier": 0.8390403551322324,
+        "ordered_logloss": 10.586838513942956,
+        "top5_overlap": 2.853896103896104,
+        "winner_top1": 408,
+        "top5_exact": 35,
+        "winner_logloss_delta": -0.011834469769878444,
+        "winner_logloss_ci95": [
+          -0.0181188518772156,
+          -0.005366751098950683
+        ],
+        "ordered_logloss_delta": -0.014177407342237823,
+        "ordered_logloss_ci95": [
+          -0.02661050163636117,
+          -0.0009914944331952972
+        ]
+      },
+      "cif+neptune+synergy_rank": {
+        "winner_logloss": 2.1020280957034627,
+        "winner_brier": 0.8402988543831725,
+        "ordered_logloss": 10.560097077174346,
+        "top5_overlap": 2.8402597402597403,
+        "winner_top1": 414,
+        "top5_exact": 36,
+        "winner_logloss_delta": -0.0050272125272845586,
+        "winner_logloss_ci95": [
+          -0.008159944296714286,
+          -0.001597571689729278
+        ],
+        "ordered_logloss_delta": -0.04091884411084797,
+        "ordered_logloss_ci95": [
+          -0.061095034947829814,
+          -0.02106788451651619
+        ]
+      },
+      "cif+neptune+temporal": {
+        "winner_logloss": 2.1037293742417087,
+        "winner_brier": 0.8420805314663965,
+        "ordered_logloss": 10.590966512851711,
+        "top5_overlap": 2.837012987012987,
+        "winner_top1": 416,
+        "top5_exact": 29,
+        "winner_logloss_delta": -0.0033259339890382928,
+        "winner_logloss_ci95": [
+          -0.008923446127962833,
+          0.0026142427591532846
+        ],
+        "ordered_logloss_delta": -0.010049408433482569,
+        "ordered_logloss_ci95": [
+          -0.019869352811704554,
+          -0.00032731980553748775
+        ]
+      },
+      "cif+genesis+synergy_rank": {
+        "winner_logloss": 2.0980774886056834,
+        "winner_brier": 0.8392936555165867,
+        "ordered_logloss": 10.570373191475609,
+        "top5_overlap": 2.855194805194805,
+        "winner_top1": 409,
+        "top5_exact": 35,
+        "winner_logloss_delta": -0.008977819625063676,
+        "winner_logloss_ci95": [
+          -0.014520332741042568,
+          -0.003279483642263296
+        ],
+        "ordered_logloss_delta": -0.030642729809584084,
+        "ordered_logloss_ci95": [
+          -0.05302702310038938,
+          -0.009179863197346916
+        ]
+      },
+      "cif+genesis+temporal": {
+        "winner_logloss": 2.0996344203902813,
+        "winner_brier": 0.8410784162112371,
+        "ordered_logloss": 10.597004027506248,
+        "top5_overlap": 2.8396103896103897,
+        "winner_top1": 411,
+        "top5_exact": 30,
+        "winner_logloss_delta": -0.007420887840466009,
+        "winner_logloss_ci95": [
+          -0.01428887847176237,
+          -0.000662604102910433
+        ],
+        "ordered_logloss_delta": -0.004011893778944389,
+        "ordered_logloss_ci95": [
+          -0.015725592864571713,
+          0.008646475484953776
+        ]
+      },
+      "cif+synergy_rank+temporal": {
+        "winner_logloss": 2.1064650281007604,
+        "winner_brier": 0.8423014608330573,
+        "ordered_logloss": 10.575161152289564,
+        "top5_overlap": 2.8422077922077924,
+        "winner_top1": 413,
+        "top5_exact": 34,
+        "winner_logloss_delta": -0.0005902801299867492,
+        "winner_logloss_ci95": [
+          -0.005517926267430966,
+          0.0044524231897603034
+        ],
+        "ordered_logloss_delta": -0.025854768995629402,
+        "ordered_logloss_ci95": [
+          -0.04660453340284746,
+          -0.004924833524890317
+        ]
+      },
+      "neptune+genesis+synergy_rank": {
+        "winner_logloss": 2.096843454315751,
+        "winner_brier": 0.8391136920151656,
+        "ordered_logloss": 10.5586608342542,
+        "top5_overlap": 2.852597402597403,
+        "winner_top1": 406,
+        "top5_exact": 35,
+        "winner_logloss_delta": -0.010211853914995912,
+        "winner_logloss_ci95": [
+          -0.016082791714024734,
+          -0.004130546453790115
+        ],
+        "ordered_logloss_delta": -0.04235508703099436,
+        "ordered_logloss_ci95": [
+          -0.06458300875436093,
+          -0.02086592065778932
+        ]
+      },
+      "neptune+genesis+temporal": {
+        "winner_logloss": 2.0981930691204527,
+        "winner_brier": 0.8408473302707693,
+        "ordered_logloss": 10.583082076087836,
+        "top5_overlap": 2.8474025974025974,
+        "winner_top1": 407,
+        "top5_exact": 33,
+        "winner_logloss_delta": -0.00886223911029422,
+        "winner_logloss_ci95": [
+          -0.015621134115342748,
+          -0.002004226264636619
+        ],
+        "ordered_logloss_delta": -0.017933845197357946,
+        "ordered_logloss_ci95": [
+          -0.02976072610842194,
+          -0.005452047117634628
+        ]
+      },
+      "neptune+synergy_rank+temporal": {
+        "winner_logloss": 2.1049033620044795,
+        "winner_brier": 0.8420314615998614,
+        "ordered_logloss": 10.561303064150223,
+        "top5_overlap": 2.8402597402597403,
+        "winner_top1": 409,
+        "top5_exact": 36,
+        "winner_logloss_delta": -0.0021519462262674562,
+        "winner_logloss_ci95": [
+          -0.006667758684119151,
+          0.0024275991526549953
+        ],
+        "ordered_logloss_delta": -0.039712857134969276,
+        "ordered_logloss_ci95": [
+          -0.06012614622611926,
+          -0.018751187879420202
+        ]
+      },
+      "genesis+synergy_rank+temporal": {
+        "winner_logloss": 2.1009707177529755,
+        "winner_brier": 0.841059045818531,
+        "ordered_logloss": 10.573278070027625,
+        "top5_overlap": 2.8454545454545452,
+        "winner_top1": 407,
+        "top5_exact": 35,
+        "winner_logloss_delta": -0.006084590477771816,
+        "winner_logloss_ci95": [
+          -0.012014401649080835,
+          -0.00012106791411714846
+        ],
+        "ordered_logloss_delta": -0.027737851257568374,
+        "ordered_logloss_ci95": [
+          -0.05168278369698857,
+          -0.004835966417834622
+        ]
+      },
+      "cif+neptune+genesis+synergy_rank": {
+        "winner_logloss": 2.0952208384608686,
+        "winner_brier": 0.8390403551322324,
+        "ordered_logloss": 10.560761936541622,
+        "top5_overlap": 2.8487012987012985,
+        "winner_top1": 408,
+        "top5_exact": 34,
+        "winner_logloss_delta": -0.011834469769878444,
+        "winner_logloss_ci95": [
+          -0.0181188518772156,
+          -0.005366751098950683
+        ],
+        "ordered_logloss_delta": -0.040253984743570274,
+        "ordered_logloss_ci95": [
+          -0.06210188128957823,
+          -0.018657188668492863
+        ]
+      },
+      "cif+neptune+genesis+temporal": {
+        "winner_logloss": 2.0971043296994063,
+        "winner_brier": 0.840924125185005,
+        "ordered_logloss": 10.587258313288226,
+        "top5_overlap": 2.853896103896104,
+        "winner_top1": 415,
+        "top5_exact": 30,
+        "winner_logloss_delta": -0.009950978531340743,
+        "winner_logloss_ci95": [
+          -0.017335416858831238,
+          -0.0021619062086563725
+        ],
+        "ordered_logloss_delta": -0.013757607996966919,
+        "ordered_logloss_ci95": [
+          -0.027142677340440336,
+          0.0006244292614383903
+        ]
+      },
+      "cif+neptune+synergy_rank+temporal": {
+        "winner_logloss": 2.1037293742417087,
+        "winner_brier": 0.8420805314663965,
+        "ordered_logloss": 10.56444791678933,
+        "top5_overlap": 2.8448051948051947,
+        "winner_top1": 416,
+        "top5_exact": 30,
+        "winner_logloss_delta": -0.0033259339890382928,
+        "winner_logloss_ci95": [
+          -0.008923446127962833,
+          0.0026142427591532846
+        ],
+        "ordered_logloss_delta": -0.03656800449586333,
+        "ordered_logloss_ci95": [
+          -0.057444398759458476,
+          -0.015485078734197561
+        ]
+      },
+      "cif+genesis+synergy_rank+temporal": {
+        "winner_logloss": 2.0996344203902813,
+        "winner_brier": 0.8410784162112371,
+        "ordered_logloss": 10.57557487637828,
+        "top5_overlap": 2.857142857142857,
+        "winner_top1": 411,
+        "top5_exact": 30,
+        "winner_logloss_delta": -0.007420887840466009,
+        "winner_logloss_ci95": [
+          -0.01428887847176237,
+          -0.000662604102910433
+        ],
+        "ordered_logloss_delta": -0.025441044906912843,
+        "ordered_logloss_ci95": [
+          -0.048477515126546564,
+          -0.0026014219221481187
+        ]
+      },
+      "neptune+genesis+synergy_rank+temporal": {
+        "winner_logloss": 2.0981930691204527,
+        "winner_brier": 0.8408473302707693,
+        "ordered_logloss": 10.56233960399674,
+        "top5_overlap": 2.8506493506493507,
+        "winner_top1": 407,
+        "top5_exact": 35,
+        "winner_logloss_delta": -0.00886223911029422,
+        "winner_logloss_ci95": [
+          -0.015621134115342748,
+          -0.002004226264636619
+        ],
+        "ordered_logloss_delta": -0.03867631728845311,
+        "ordered_logloss_ci95": [
+          -0.062303216138311045,
+          -0.01566404385363273
+        ]
+      },
+      "cif+neptune+genesis+synergy_rank+temporal": {
+        "winner_logloss": 2.0971043296994063,
+        "winner_brier": 0.840924125185005,
+        "ordered_logloss": 10.5658746205948,
+        "top5_overlap": 2.8584415584415583,
+        "winner_top1": 415,
+        "top5_exact": 27,
+        "winner_logloss_delta": -0.009950978531340743,
+        "winner_logloss_ci95": [
+          -0.017335416858831238,
+          -0.0021619062086563725
+        ],
+        "ordered_logloss_delta": -0.03514130069039323,
+        "ordered_logloss_ci95": [
+          -0.05846582106179485,
+          -0.011765732058181506
+        ]
+      }
+    },
+    "incremental_temporal": {
+      "winner_logloss": 2.0971043296994063,
+      "winner_brier": 0.840924125185005,
+      "ordered_logloss": 10.5658746205948,
+      "top5_overlap": 2.8584415584415583,
+      "winner_top1": 415,
+      "top5_exact": 27,
+      "winner_logloss_delta": 0.0018834912385377,
+      "winner_logloss_ci95": [
+        -0.001830036599708136,
+        0.005863929873089926
+      ],
+      "ordered_logloss_delta": 0.005112684053177046,
+      "ordered_logloss_ci95": [
+        -0.0002614357438116509,
+        0.010094361615979609
+      ]
+    },
+    "ablation_core": {
+      "cif": {
+        "winner_logloss": 2.0952208384608686,
+        "winner_brier": 0.8390403551322324,
+        "ordered_logloss": 10.560761936541622,
+        "top5_overlap": 2.8487012987012985,
+        "winner_top1": 408,
+        "top5_exact": 34,
+        "winner_logloss_delta": -0.001622615854882532,
+        "winner_logloss_ci95": [
+          -0.003873668701219431,
+          0.0007303380272825139
+        ],
+        "ordered_logloss_delta": 0.0021011022874240807,
+        "ordered_logloss_ci95": [
+          -0.004116422537575166,
+          0.008211196361260996
+        ]
+      },
+      "neptune": {
+        "winner_logloss": 2.0952208384608686,
+        "winner_brier": 0.8390403551322324,
+        "ordered_logloss": 10.560761936541622,
+        "top5_overlap": 2.8487012987012985,
+        "winner_top1": 408,
+        "top5_exact": 34,
+        "winner_logloss_delta": -0.0028566501448147675,
+        "winner_logloss_ci95": [
+          -0.00470264512883724,
+          -0.0010208386460219708
+        ],
+        "ordered_logloss_delta": -0.009611254933986192,
+        "ordered_logloss_ci95": [
+          -0.013830293904406,
+          -0.005557074815649238
+        ]
+      },
+      "genesis": {
+        "winner_logloss": 2.0952208384608686,
+        "winner_brier": 0.8390403551322324,
+        "ordered_logloss": 10.560761936541622,
+        "top5_overlap": 2.8487012987012985,
+        "winner_top1": 408,
+        "top5_exact": 34,
+        "winner_logloss_delta": -0.006807257242593886,
+        "winner_logloss_ci95": [
+          -0.012035161804129207,
+          -0.0015587875689388852
+        ],
+        "ordered_logloss_delta": 0.0006648593672776995,
+        "ordered_logloss_ci95": [
+          -0.008970089432328812,
+          0.010041838210030794
+        ]
+      },
+      "synergy_rank": {
+        "winner_logloss": 2.0952208384608686,
+        "winner_brier": 0.8390403551322324,
+        "ordered_logloss": 10.560761936541622,
+        "top5_overlap": 2.8487012987012985,
+        "winner_top1": 408,
+        "top5_exact": 34,
+        "winner_logloss_delta": 0.0,
+        "winner_logloss_ci95": [
+          0.0,
+          0.0
+        ],
+        "ordered_logloss_delta": -0.026076577401332453,
+        "ordered_logloss_ci95": [
+          -0.045963521803813044,
+          -0.00641567150151229
+        ]
+      }
+    },
+    "ablation_full": {
+      "cif": {
+        "winner_logloss": 2.0971043296994063,
+        "winner_brier": 0.840924125185005,
+        "ordered_logloss": 10.5658746205948,
+        "top5_overlap": 2.8584415584415583,
+        "winner_top1": 415,
+        "top5_exact": 27,
+        "winner_logloss_delta": -0.0010887394210465232,
+        "winner_logloss_ci95": [
+          -0.003348440177846504,
+          0.001255847138288395
+        ],
+        "ordered_logloss_delta": 0.0035350165980598774,
+        "ordered_logloss_ci95": [
+          -0.002618558716507761,
+          0.009572770008138
+        ]
+      },
+      "neptune": {
+        "winner_logloss": 2.0971043296994063,
+        "winner_brier": 0.840924125185005,
+        "ordered_logloss": 10.5658746205948,
+        "top5_overlap": 2.8584415584415583,
+        "winner_top1": 415,
+        "top5_exact": 27,
+        "winner_logloss_delta": -0.002530090690874734,
+        "winner_logloss_ci95": [
+          -0.0043561388630900194,
+          -0.0006945388603806522
+        ],
+        "ordered_logloss_delta": -0.009700255783480388,
+        "ordered_logloss_ci95": [
+          -0.01386070915499003,
+          -0.0056383546247165016
+        ]
+      },
+      "genesis": {
+        "winner_logloss": 2.0971043296994063,
+        "winner_brier": 0.840924125185005,
+        "ordered_logloss": 10.5658746205948,
+        "top5_overlap": 2.8584415584415583,
+        "winner_top1": 415,
+        "top5_exact": 27,
+        "winner_logloss_delta": -0.006625044542302451,
+        "winner_logloss_ci95": [
+          -0.01177597736439223,
+          -0.0013750967091690357
+        ],
+        "ordered_logloss_delta": 0.0014267038054700987,
+        "ordered_logloss_ci95": [
+          -0.008078911184665525,
+          0.010872529579580846
+        ]
+      },
+      "synergy_rank": {
+        "winner_logloss": 2.0971043296994063,
+        "winner_brier": 0.840924125185005,
+        "ordered_logloss": 10.5658746205948,
+        "top5_overlap": 2.8584415584415583,
+        "winner_top1": 415,
+        "top5_exact": 27,
+        "winner_logloss_delta": 0.0,
+        "winner_logloss_ci95": [
+          0.0,
+          0.0
+        ],
+        "ordered_logloss_delta": -0.021383692693426312,
+        "ordered_logloss_ci95": [
+          -0.041120583152869455,
+          -0.001755115878272925
+        ]
+      },
+      "temporal": {
+        "winner_logloss": 2.0971043296994063,
+        "winner_brier": 0.840924125185005,
+        "ordered_logloss": 10.5658746205948,
+        "top5_overlap": 2.8584415584415583,
+        "winner_top1": 415,
+        "top5_exact": 27,
+        "winner_logloss_delta": 0.0018834912385377,
+        "winner_logloss_ci95": [
+          -0.001830036599708136,
+          0.005863929873089926
+        ],
+        "ordered_logloss_delta": 0.005112684053177046,
+        "ordered_logloss_ci95": [
+          -0.0002614357438116509,
+          0.010094361615979609
+        ]
+      }
+    }
+  },
+  "october_november": {
+    "races": 1000,
+    "metrics": {
+      "baseline": {
+        "winner_logloss": 2.255523408774063,
+        "winner_brier": 0.869410072444664,
+        "ordered_logloss": 11.187927318644462,
+        "top5_overlap": 2.684,
+        "winner_top1": 239,
+        "top5_exact": 14,
+        "winner_logloss_delta": 0.0,
+        "winner_logloss_ci95": [
+          0.0,
+          0.0
+        ],
+        "ordered_logloss_delta": 0.0,
+        "ordered_logloss_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "cif": {
+        "winner_logloss": 2.2547200414750574,
+        "winner_brier": 0.8695046994062805,
+        "ordered_logloss": 11.184893079903754,
+        "top5_overlap": 2.691,
+        "winner_top1": 243,
+        "top5_exact": 17,
+        "winner_logloss_delta": -0.0008033672990057036,
+        "winner_logloss_ci95": [
+          -0.003621936451322338,
+          0.002210282707503541
+        ],
+        "ordered_logloss_delta": -0.0030342387407099416,
+        "ordered_logloss_ci95": [
+          -0.00943402909045635,
+          0.0034522753533887955
+        ]
+      },
+      "neptune": {
+        "winner_logloss": 2.2510868423635193,
+        "winner_brier": 0.8690875337678903,
+        "ordered_logloss": 11.177270439253386,
+        "top5_overlap": 2.697,
+        "winner_top1": 239,
+        "top5_exact": 15,
+        "winner_logloss_delta": -0.004436566410543861,
+        "winner_logloss_ci95": [
+          -0.006383189523059799,
+          -0.0025149316157376833
+        ],
+        "ordered_logloss_delta": -0.010656879391077166,
+        "ordered_logloss_ci95": [
+          -0.016889125607212264,
+          -0.004989364318119304
+        ]
+      },
+      "genesis": {
+        "winner_logloss": 2.246895774327523,
+        "winner_brier": 0.8681509103759246,
+        "ordered_logloss": 11.174191810871665,
+        "top5_overlap": 2.694,
+        "winner_top1": 240,
+        "top5_exact": 13,
+        "winner_logloss_delta": -0.008627634446540354,
+        "winner_logloss_ci95": [
+          -0.014253348097739505,
+          -0.0018009486228897174
+        ],
+        "ordered_logloss_delta": -0.013735507772796484,
+        "ordered_logloss_ci95": [
+          -0.026369405220868735,
+          -0.0003326865375543811
+        ]
+      },
+      "synergy_rank": {
+        "winner_logloss": 2.255523408774063,
+        "winner_brier": 0.869410072444664,
+        "ordered_logloss": 11.150827119631572,
+        "top5_overlap": 2.697,
+        "winner_top1": 239,
+        "top5_exact": 15,
+        "winner_logloss_delta": 0.0,
+        "winner_logloss_ci95": [
+          0.0,
+          0.0
+        ],
+        "ordered_logloss_delta": -0.037100199012891466,
+        "ordered_logloss_ci95": [
+          -0.059986063457507725,
+          -0.013100324398686471
+        ]
+      },
+      "temporal": {
+        "winner_logloss": 2.2517816728280327,
+        "winner_brier": 0.8694082125208665,
+        "ordered_logloss": 11.173284610852493,
+        "top5_overlap": 2.7,
+        "winner_top1": 242,
+        "top5_exact": 17,
+        "winner_logloss_delta": -0.0037417359460306682,
+        "winner_logloss_ci95": [
+          -0.00807597712178562,
+          0.0010579057810359168
+        ],
+        "ordered_logloss_delta": -0.01464270779197015,
+        "ordered_logloss_ci95": [
+          -0.021369949960352703,
+          -0.007783732770794553
+        ]
+      },
+      "cif+neptune": {
+        "winner_logloss": 2.2504956587445935,
+        "winner_brier": 0.869214590806987,
+        "ordered_logloss": 11.175395192967004,
+        "top5_overlap": 2.713,
+        "winner_top1": 239,
+        "top5_exact": 18,
+        "winner_logloss_delta": -0.005027750029469772,
+        "winner_logloss_ci95": [
+          -0.008777582293867029,
+          -0.0010949980095228064
+        ],
+        "ordered_logloss_delta": -0.012532125677458619,
+        "ordered_logloss_ci95": [
+          -0.022291882372580663,
+          -0.0033920706640182385
+        ]
+      },
+      "cif+genesis": {
+        "winner_logloss": 2.2461074485492207,
+        "winner_brier": 0.8682152715224138,
+        "ordered_logloss": 11.171418563843373,
+        "top5_overlap": 2.697,
+        "winner_top1": 245,
+        "top5_exact": 15,
+        "winner_logloss_delta": -0.00941596022484231,
+        "winner_logloss_ci95": [
+          -0.01573287222267465,
+          -0.001927595257230056
+        ],
+        "ordered_logloss_delta": -0.016508754801089168,
+        "ordered_logloss_ci95": [
+          -0.031893038422076615,
+          -0.0010529071799028702
+        ]
+      },
+      "cif+synergy_rank": {
+        "winner_logloss": 2.2547200414750574,
+        "winner_brier": 0.8695046994062805,
+        "ordered_logloss": 11.14808287773843,
+        "top5_overlap": 2.695,
+        "winner_top1": 243,
+        "top5_exact": 18,
+        "winner_logloss_delta": -0.0008033672990057036,
+        "winner_logloss_ci95": [
+          -0.003621936451322338,
+          0.002210282707503541
+        ],
+        "ordered_logloss_delta": -0.03984444090603322,
+        "ordered_logloss_ci95": [
+          -0.06427694651024211,
+          -0.015046552113504249
+        ]
+      },
+      "cif+temporal": {
+        "winner_logloss": 2.2516765448836664,
+        "winner_brier": 0.8697006149259959,
+        "ordered_logloss": 11.172197034095555,
+        "top5_overlap": 2.69,
+        "winner_top1": 242,
+        "top5_exact": 17,
+        "winner_logloss_delta": -0.0038468638903967167,
+        "winner_logloss_ci95": [
+          -0.009503975862173053,
+          0.0026943571701173517
+        ],
+        "ordered_logloss_delta": -0.015730284548906587,
+        "ordered_logloss_ci95": [
+          -0.02578117742406144,
+          -0.006002851418242915
+        ]
+      },
+      "neptune+genesis": {
+        "winner_logloss": 2.242723433315774,
+        "winner_brier": 0.867883392554638,
+        "ordered_logloss": 11.164844488163581,
+        "top5_overlap": 2.695,
+        "winner_top1": 245,
+        "top5_exact": 15,
+        "winner_logloss_delta": -0.012799975458288934,
+        "winner_logloss_ci95": [
+          -0.018745736830357553,
+          -0.0061726708091373525
+        ],
+        "ordered_logloss_delta": -0.023082830480881753,
+        "ordered_logloss_ci95": [
+          -0.03866303453685909,
+          -0.007546185367283424
+        ]
+      },
+      "neptune+synergy_rank": {
+        "winner_logloss": 2.2510868423635193,
+        "winner_brier": 0.8690875337678903,
+        "ordered_logloss": 11.140075709377962,
+        "top5_overlap": 2.706,
+        "winner_top1": 239,
+        "top5_exact": 18,
+        "winner_logloss_delta": -0.004436566410543861,
+        "winner_logloss_ci95": [
+          -0.006383189523059799,
+          -0.0025149316157376833
+        ],
+        "ordered_logloss_delta": -0.04785160926650124,
+        "ordered_logloss_ci95": [
+          -0.07104705151999516,
+          -0.024340603371184228
+        ]
+      },
+      "neptune+temporal": {
+        "winner_logloss": 2.2478164022924814,
+        "winner_brier": 0.8691967273688482,
+        "ordered_logloss": 11.162966838562284,
+        "top5_overlap": 2.706,
+        "winner_top1": 245,
+        "top5_exact": 16,
+        "winner_logloss_delta": -0.007707006481581687,
+        "winner_logloss_ci95": [
+          -0.012651367343561717,
+          -0.0020144199206773455
+        ],
+        "ordered_logloss_delta": -0.02496048008217991,
+        "ordered_logloss_ci95": [
+          -0.03460077010671254,
+          -0.015614617575591414
+        ]
+      },
+      "genesis+synergy_rank": {
+        "winner_logloss": 2.246895774327523,
+        "winner_brier": 0.8681509103759246,
+        "ordered_logloss": 11.141832254354041,
+        "top5_overlap": 2.722,
+        "winner_top1": 240,
+        "top5_exact": 16,
+        "winner_logloss_delta": -0.008627634446540354,
+        "winner_logloss_ci95": [
+          -0.014253348097739505,
+          -0.0018009486228897174
+        ],
+        "ordered_logloss_delta": -0.04609506429042226,
+        "ordered_logloss_ci95": [
+          -0.07547103407309134,
+          -0.014987577591604672
+        ]
+      },
+      "genesis+temporal": {
+        "winner_logloss": 2.2433620372886804,
+        "winner_brier": 0.868202475735645,
+        "ordered_logloss": 11.160806532348273,
+        "top5_overlap": 2.696,
+        "winner_top1": 249,
+        "top5_exact": 14,
+        "winner_logloss_delta": -0.012161371485382832,
+        "winner_logloss_ci95": [
+          -0.019070679353375516,
+          -0.0042003398184527006
+        ],
+        "ordered_logloss_delta": -0.027120786296188856,
+        "ordered_logloss_ci95": [
+          -0.04266027010011931,
+          -0.010524375294648643
+        ]
+      },
+      "synergy_rank+temporal": {
+        "winner_logloss": 2.2517816728280327,
+        "winner_brier": 0.8694082125208665,
+        "ordered_logloss": 11.141141231524525,
+        "top5_overlap": 2.703,
+        "winner_top1": 242,
+        "top5_exact": 17,
+        "winner_logloss_delta": -0.0037417359460306682,
+        "winner_logloss_ci95": [
+          -0.00807597712178562,
+          0.0010579057810359168
+        ],
+        "ordered_logloss_delta": -0.046786087119938195,
+        "ordered_logloss_ci95": [
+          -0.07241955931460999,
+          -0.02104527462808878
+        ]
+      },
+      "cif+neptune+genesis": {
+        "winner_logloss": 2.2421452501068586,
+        "winner_brier": 0.867979576899622,
+        "ordered_logloss": 11.163223659144215,
+        "top5_overlap": 2.704,
+        "winner_top1": 246,
+        "top5_exact": 16,
+        "winner_logloss_delta": -0.013378158667204714,
+        "winner_logloss_ci95": [
+          -0.020128963159693092,
+          -0.005816980543500876
+        ],
+        "ordered_logloss_delta": -0.024703659500248085,
+        "ordered_logloss_ci95": [
+          -0.0435664850327462,
+          -0.006664454706493452
+        ]
+      },
+      "cif+neptune+synergy_rank": {
+        "winner_logloss": 2.2504956587445935,
+        "winner_brier": 0.869214590806987,
+        "ordered_logloss": 11.138470254878253,
+        "top5_overlap": 2.706,
+        "winner_top1": 239,
+        "top5_exact": 17,
+        "winner_logloss_delta": -0.005027750029469772,
+        "winner_logloss_ci95": [
+          -0.008777582293867029,
+          -0.0010949980095228064
+        ],
+        "ordered_logloss_delta": -0.04945706376620871,
+        "ordered_logloss_ci95": [
+          -0.07365504261436476,
+          -0.02498458729970708
+        ]
+      },
+      "cif+neptune+temporal": {
+        "winner_logloss": 2.247917129571089,
+        "winner_brier": 0.86952004051692,
+        "ordered_logloss": 11.163038222459843,
+        "top5_overlap": 2.713,
+        "winner_top1": 243,
+        "top5_exact": 18,
+        "winner_logloss_delta": -0.00760627920297405,
+        "winner_logloss_ci95": [
+          -0.013871959563317202,
+          -0.0003005249893746547
+        ],
+        "ordered_logloss_delta": -0.024889096184620242,
+        "ordered_logloss_ci95": [
+          -0.03819013557078704,
+          -0.012569724904764448
+        ]
+      },
+      "cif+genesis+synergy_rank": {
+        "winner_logloss": 2.2461074485492207,
+        "winner_brier": 0.8682152715224138,
+        "ordered_logloss": 11.13938904174623,
+        "top5_overlap": 2.712,
+        "winner_top1": 245,
+        "top5_exact": 20,
+        "winner_logloss_delta": -0.00941596022484231,
+        "winner_logloss_ci95": [
+          -0.01573287222267465,
+          -0.001927595257230056
+        ],
+        "ordered_logloss_delta": -0.04853827689823305,
+        "ordered_logloss_ci95": [
+          -0.0791627200958944,
+          -0.016639613098358257
+        ]
+      },
+      "cif+genesis+temporal": {
+        "winner_logloss": 2.2432684202065047,
+        "winner_brier": 0.8684636610826082,
+        "ordered_logloss": 11.15997951618296,
+        "top5_overlap": 2.691,
+        "winner_top1": 247,
+        "top5_exact": 16,
+        "winner_logloss_delta": -0.012254988567558474,
+        "winner_logloss_ci95": [
+          -0.020177339798513508,
+          -0.00267701380939996
+        ],
+        "ordered_logloss_delta": -0.027947802461503923,
+        "ordered_logloss_ci95": [
+          -0.046070143393435424,
+          -0.009484767625007298
+        ]
+      },
+      "cif+synergy_rank+temporal": {
+        "winner_logloss": 2.2516765448836664,
+        "winner_brier": 0.8697006149259959,
+        "ordered_logloss": 11.140305404116566,
+        "top5_overlap": 2.71,
+        "winner_top1": 242,
+        "top5_exact": 17,
+        "winner_logloss_delta": -0.0038468638903967167,
+        "winner_logloss_ci95": [
+          -0.009503975862173053,
+          0.0026943571701173517
+        ],
+        "ordered_logloss_delta": -0.04762191452789697,
+        "ordered_logloss_ci95": [
+          -0.0734987711608984,
+          -0.020680139990234634
+        ]
+      },
+      "neptune+genesis+synergy_rank": {
+        "winner_logloss": 2.242723433315774,
+        "winner_brier": 0.867883392554638,
+        "ordered_logloss": 11.132378203035806,
+        "top5_overlap": 2.721,
+        "winner_top1": 245,
+        "top5_exact": 19,
+        "winner_logloss_delta": -0.012799975458288934,
+        "winner_logloss_ci95": [
+          -0.018745736830357553,
+          -0.0061726708091373525
+        ],
+        "ordered_logloss_delta": -0.05554911560865632,
+        "ordered_logloss_ci95": [
+          -0.08560994703472521,
+          -0.02436741330227841
+        ]
+      },
+      "neptune+genesis+temporal": {
+        "winner_logloss": 2.23965607781213,
+        "winner_brier": 0.8680459904008633,
+        "ordered_logloss": 11.151782465871177,
+        "top5_overlap": 2.695,
+        "winner_top1": 250,
+        "top5_exact": 18,
+        "winner_logloss_delta": -0.01586733096193309,
+        "winner_logloss_ci95": [
+          -0.02320907906300343,
+          -0.007486863491802467
+        ],
+        "ordered_logloss_delta": -0.03614485277328497,
+        "ordered_logloss_ci95": [
+          -0.05390315045823056,
+          -0.01753655396375822
+        ]
+      },
+      "neptune+synergy_rank+temporal": {
+        "winner_logloss": 2.2478164022924814,
+        "winner_brier": 0.8691967273688482,
+        "ordered_logloss": 11.13069296047134,
+        "top5_overlap": 2.702,
+        "winner_top1": 245,
+        "top5_exact": 17,
+        "winner_logloss_delta": -0.007707006481581687,
+        "winner_logloss_ci95": [
+          -0.012651367343561717,
+          -0.0020144199206773455
+        ],
+        "ordered_logloss_delta": -0.05723435817312394,
+        "ordered_logloss_ci95": [
+          -0.08225715148155593,
+          -0.031763766866633486
+        ]
+      },
+      "genesis+synergy_rank+temporal": {
+        "winner_logloss": 2.2433620372886804,
+        "winner_brier": 0.868202475735645,
+        "ordered_logloss": 11.133326131805413,
+        "top5_overlap": 2.713,
+        "winner_top1": 249,
+        "top5_exact": 16,
+        "winner_logloss_delta": -0.012161371485382832,
+        "winner_logloss_ci95": [
+          -0.019070679353375516,
+          -0.0042003398184527006
+        ],
+        "ordered_logloss_delta": -0.05460118683904905,
+        "ordered_logloss_ci95": [
+          -0.08595330278591562,
+          -0.020708544979588038
+        ]
+      },
+      "cif+neptune+genesis+synergy_rank": {
+        "winner_logloss": 2.2421452501068586,
+        "winner_brier": 0.867979576899622,
+        "ordered_logloss": 11.131066730245673,
+        "top5_overlap": 2.71,
+        "winner_top1": 246,
+        "top5_exact": 18,
+        "winner_logloss_delta": -0.013378158667204714,
+        "winner_logloss_ci95": [
+          -0.020128963159693092,
+          -0.005816980543500876
+        ],
+        "ordered_logloss_delta": -0.05686058839879094,
+        "ordered_logloss_ci95": [
+          -0.0885171158986523,
+          -0.024855477396080138
+        ]
+      },
+      "cif+neptune+genesis+temporal": {
+        "winner_logloss": 2.239766230224894,
+        "winner_brier": 0.868337374035548,
+        "ordered_logloss": 11.152107497882701,
+        "top5_overlap": 2.701,
+        "winner_top1": 246,
+        "top5_exact": 19,
+        "winner_logloss_delta": -0.015757178549169245,
+        "winner_logloss_ci95": [
+          -0.024227525831689075,
+          -0.005822698576944075
+        ],
+        "ordered_logloss_delta": -0.03581982076176064,
+        "ordered_logloss_ci95": [
+          -0.05718346101914478,
+          -0.015457730175303963
+        ]
+      },
+      "cif+neptune+synergy_rank+temporal": {
+        "winner_logloss": 2.247917129571089,
+        "winner_brier": 0.86952004051692,
+        "ordered_logloss": 11.130996116654089,
+        "top5_overlap": 2.707,
+        "winner_top1": 243,
+        "top5_exact": 18,
+        "winner_logloss_delta": -0.00760627920297405,
+        "winner_logloss_ci95": [
+          -0.013871959563317202,
+          -0.0003005249893746547
+        ],
+        "ordered_logloss_delta": -0.05693120199037431,
+        "ordered_logloss_ci95": [
+          -0.083291324385958,
+          -0.030040754209356646
+        ]
+      },
+      "cif+genesis+synergy_rank+temporal": {
+        "winner_logloss": 2.2432684202065047,
+        "winner_brier": 0.8684636610826082,
+        "ordered_logloss": 11.132789968417756,
+        "top5_overlap": 2.709,
+        "winner_top1": 247,
+        "top5_exact": 18,
+        "winner_logloss_delta": -0.012254988567558474,
+        "winner_logloss_ci95": [
+          -0.020177339798513508,
+          -0.00267701380939996
+        ],
+        "ordered_logloss_delta": -0.05513735022670747,
+        "ordered_logloss_ci95": [
+          -0.08753518215186532,
+          -0.020191895614660636
+        ]
+      },
+      "neptune+genesis+synergy_rank+temporal": {
+        "winner_logloss": 2.23965607781213,
+        "winner_brier": 0.8680459904008633,
+        "ordered_logloss": 11.124160152839108,
+        "top5_overlap": 2.712,
+        "winner_top1": 250,
+        "top5_exact": 17,
+        "winner_logloss_delta": -0.01586733096193309,
+        "winner_logloss_ci95": [
+          -0.02320907906300343,
+          -0.007486863491802467
+        ],
+        "ordered_logloss_delta": -0.06376716580535512,
+        "ordered_logloss_ci95": [
+          -0.09616365865814813,
+          -0.029780288689368814
+        ]
+      },
+      "cif+neptune+genesis+synergy_rank+temporal": {
+        "winner_logloss": 2.239766230224894,
+        "winner_brier": 0.868337374035548,
+        "ordered_logloss": 11.124755546757317,
+        "top5_overlap": 2.708,
+        "winner_top1": 246,
+        "top5_exact": 18,
+        "winner_logloss_delta": -0.015757178549169245,
+        "winner_logloss_ci95": [
+          -0.024227525831689075,
+          -0.005822698576944075
+        ],
+        "ordered_logloss_delta": -0.06317177188714584,
+        "ordered_logloss_ci95": [
+          -0.09675407619893331,
+          -0.02734546612091691
+        ]
+      }
+    },
+    "incremental_temporal": {
+      "winner_logloss": 2.239766230224894,
+      "winner_brier": 0.868337374035548,
+      "ordered_logloss": 11.124755546757317,
+      "top5_overlap": 2.708,
+      "winner_top1": 246,
+      "top5_exact": 18,
+      "winner_logloss_delta": -0.00237901988196453,
+      "winner_logloss_ci95": [
+        -0.0066338330134750705,
+        0.0023529411122390443
+      ],
+      "ordered_logloss_delta": -0.006311183488354898,
+      "ordered_logloss_ci95": [
+        -0.01279985796769626,
+        0.0004952676887965714
+      ]
+    },
+    "ablation_core": {
+      "cif": {
+        "winner_logloss": 2.2421452501068586,
+        "winner_brier": 0.867979576899622,
+        "ordered_logloss": 11.131066730245673,
+        "top5_overlap": 2.71,
+        "winner_top1": 246,
+        "top5_exact": 18,
+        "winner_logloss_delta": -0.0005781832089157813,
+        "winner_logloss_ci95": [
+          -0.003379267046014519,
+          0.002417178168933261
+        ],
+        "ordered_logloss_delta": -0.001311472790134622,
+        "ordered_logloss_ci95": [
+          -0.007668496187735208,
+          0.004964647852128954
+        ]
+      },
+      "neptune": {
+        "winner_logloss": 2.2421452501068586,
+        "winner_brier": 0.867979576899622,
+        "ordered_logloss": 11.131066730245673,
+        "top5_overlap": 2.71,
+        "winner_top1": 246,
+        "top5_exact": 18,
+        "winner_logloss_delta": -0.003962198442362404,
+        "winner_logloss_ci95": [
+          -0.005865697386927424,
+          -0.0020858695764518166
+        ],
+        "ordered_logloss_delta": -0.008322311500557896,
+        "ordered_logloss_ci95": [
+          -0.014751699139464511,
+          -0.0027748229264627066
+        ]
+      },
+      "genesis": {
+        "winner_logloss": 2.2421452501068586,
+        "winner_brier": 0.867979576899622,
+        "ordered_logloss": 11.131066730245673,
+        "top5_overlap": 2.71,
+        "winner_top1": 246,
+        "top5_exact": 18,
+        "winner_logloss_delta": -0.008350408637734943,
+        "winner_logloss_ci95": [
+          -0.014021750683157473,
+          -0.0014888140484091866
+        ],
+        "ordered_logloss_delta": -0.007403524632582231,
+        "ordered_logloss_ci95": [
+          -0.020321546796121113,
+          0.006354153390143218
+        ]
+      },
+      "synergy_rank": {
+        "winner_logloss": 2.2421452501068586,
+        "winner_brier": 0.867979576899622,
+        "ordered_logloss": 11.131066730245673,
+        "top5_overlap": 2.71,
+        "winner_top1": 246,
+        "top5_exact": 18,
+        "winner_logloss_delta": 0.0,
+        "winner_logloss_ci95": [
+          0.0,
+          0.0
+        ],
+        "ordered_logloss_delta": -0.03215692889854286,
+        "ordered_logloss_ci95": [
+          -0.05519535354198838,
+          -0.008671817022957919
+        ]
+      }
+    },
+    "ablation_full": {
+      "cif": {
+        "winner_logloss": 2.239766230224894,
+        "winner_brier": 0.868337374035548,
+        "ordered_logloss": 11.124755546757317,
+        "top5_overlap": 2.708,
+        "winner_top1": 246,
+        "top5_exact": 18,
+        "winner_logloss_delta": 0.00011015241276384529,
+        "winner_logloss_ci95": [
+          -0.0026021301332807356,
+          0.0031102453724568256
+        ],
+        "ordered_logloss_delta": 0.0005953939182092798,
+        "ordered_logloss_ci95": [
+          -0.005750220307766602,
+          0.007109333782025914
+        ]
+      },
+      "neptune": {
+        "winner_logloss": 2.239766230224894,
+        "winner_brier": 0.868337374035548,
+        "ordered_logloss": 11.124755546757317,
+        "top5_overlap": 2.708,
+        "winner_top1": 246,
+        "top5_exact": 18,
+        "winner_logloss_delta": -0.0035021899816107716,
+        "winner_logloss_ci95": [
+          -0.005395105799334118,
+          -0.0016470160996421288
+        ],
+        "ordered_logloss_delta": -0.008034421660438374,
+        "ordered_logloss_ci95": [
+          -0.014573572700094803,
+          -0.002438797518709321
+        ]
+      },
+      "genesis": {
+        "winner_logloss": 2.239766230224894,
+        "winner_brier": 0.868337374035548,
+        "ordered_logloss": 11.124755546757317,
+        "top5_overlap": 2.708,
+        "winner_top1": 246,
+        "top5_exact": 18,
+        "winner_logloss_delta": -0.008150899346195195,
+        "winner_logloss_ci95": [
+          -0.013850540816780726,
+          -0.0012867994190155754
+        ],
+        "ordered_logloss_delta": -0.00624056989677153,
+        "ordered_logloss_ci95": [
+          -0.019095294215532566,
+          0.007774576568185254
+        ]
+      },
+      "synergy_rank": {
+        "winner_logloss": 2.239766230224894,
+        "winner_brier": 0.868337374035548,
+        "ordered_logloss": 11.124755546757317,
+        "top5_overlap": 2.708,
+        "winner_top1": 246,
+        "top5_exact": 18,
+        "winner_logloss_delta": 0.0,
+        "winner_logloss_ci95": [
+          0.0,
+          0.0
+        ],
+        "ordered_logloss_delta": -0.0273519511253852,
+        "ordered_logloss_ci95": [
+          -0.050255329644299775,
+          -0.003918617227945192
+        ]
+      },
+      "temporal": {
+        "winner_logloss": 2.239766230224894,
+        "winner_brier": 0.868337374035548,
+        "ordered_logloss": 11.124755546757317,
+        "top5_overlap": 2.708,
+        "winner_top1": 246,
+        "top5_exact": 18,
+        "winner_logloss_delta": -0.00237901988196453,
+        "winner_logloss_ci95": [
+          -0.0066338330134750705,
+          0.0023529411122390443
+        ],
+        "ordered_logloss_delta": -0.006311183488354898,
+        "ordered_logloss_ci95": [
+          -0.01279985796769626,
+          0.0004952676887965714
+        ]
+      }
+    }
+  },
+  "model_modified": false,
+  "promotion_allowed": false
+}
