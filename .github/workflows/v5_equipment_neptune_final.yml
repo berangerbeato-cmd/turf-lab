@@ -1,0 +1,78 @@
+name: Turf Lab V5 equipment and NEPTUNE convergence
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/v5_equipment_neptune_final.yml'
+      - 'scripts/v5_equipment_neptune_final.py'
+permissions:
+  contents: write
+concurrency:
+  group: turf-v5-equipment-neptune-final
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
+      - run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Validate immutable inputs and composition
+        run: |
+          python - <<'PY'
+          import numpy as np
+          from turf_lab.v4_multifeature_inference import frozen
+          from scripts.v5_experimental_validation import load_synergy
+          from scripts.v5_equipment_neptune_final import load_equipment,predict,equipment_delta,NAMES
+          from scripts.analyze_v4_errors import softmax
+          _,lock=frozen()
+          cfg,_=load_synergy(lock);eq=load_equipment(lock)
+          assert not cfg["prospective_enabled"]
+          n=7;w=np.linspace(-.5,.5,n);s=np.tile(w,(5,1))
+          r={"numbers":list(range(n)),"win":w,"stage":s,"base":softmax(w)}
+          h=np.linspace(.1,-.1,n);g=np.linspace(-.05,.05,n);rank=np.tile(h*.2,(5,1))
+          x=np.zeros((n,len(eq["mean"])))
+          ds={"none":(np.zeros(n),np.zeros_like(s))}
+          for name in ("career","all"):ds[name]=equipment_delta(r,x,eq,name)
+          p=predict(r,{100:h,1000:h*2},g,rank,ds,{"quinte":{"shortlist_limit":7}})["predictions"]
+          assert set(p)==set(NAMES) and len(p)==9
+          assert np.allclose(p["v5_100_none"]["p"],softmax(w+h+g))
+          assert np.allclose(p["v5_1000_all"]["stage"],s+2*h+rank+ds["all"][1])
+          for m in p.values():assert np.isclose(sum(m["p"]),1.) and len(set(m["top5"]))==5
+          PY
+      - name: Evaluate nine V4 and V5 configurations on fixed historical checks
+        run: python -m scripts.v5_equipment_neptune_final
+      - name: Preserve reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v5-equipment-neptune-${{ github.run_id }}
+          path: reports/v4_error_analysis/v5_equipment_neptune_final/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Archive research only
+        if: success()
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f reports/v4_error_analysis/v5_equipment_neptune_final/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive V5 equipment complementarity and NEPTUNE convergence'
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
