@@ -31,60 +31,60 @@
     "analysis_type": "frozen counterfactual on original prestart inputs",
     "research_only": true
   },
-  "eligible": 5,
-  "evaluated": 5,
+  "eligible": 11,
+  "evaluated": 11,
   "errors": [],
   "baseline": {
-    "winner_logloss": 2.3219091399553116,
-    "winner_brier": 0.8839481878270417,
-    "winner_top1": 0.2,
-    "top5_overlap": 1.6,
+    "winner_logloss": 1.9097691912456285,
+    "winner_brier": 0.7595591608992109,
+    "winner_top1": 0.36363636363636365,
+    "top5_overlap": 2.4545454545454546,
     "top5_exact": 0,
-    "ordered_logloss": 12.292173070699606,
+    "ordered_logloss": 11.318589308905077,
     "position_conditional_losses": [
-      2.303708957736682,
-      2.4611192555092054,
-      2.649282579716405,
-      2.4128302152449796,
-      2.4652320624923347
+      1.907692202243927,
+      2.5033238036518703,
+      2.4974714913268303,
+      2.14733021789173,
+      2.262771593790719
     ],
-    "races": 5
+    "races": 11
   },
   "candidates": {
     "primary_opposition_25": {
-      "winner_logloss": 2.2888509313309506,
-      "winner_brier": 0.86404108027516,
-      "winner_top1": 0.2,
-      "top5_overlap": 2,
+      "winner_logloss": 1.9102830563936768,
+      "winner_brier": 0.761233931808977,
+      "winner_top1": 0.45454545454545453,
+      "top5_overlap": 2.6363636363636362,
       "top5_exact": 0,
-      "ordered_logloss": 12.058008959639265,
+      "ordered_logloss": 11.152831451292757,
       "position_conditional_losses": [
-        2.2581265177572676,
-        2.3508439123776816,
-        2.5490764144537534,
-        2.4418020951030073,
-        2.458160019947554
+        1.8895244982000952,
+        2.3740935917769566,
+        2.434429138236438,
+        2.2116258921020067,
+        2.24315833097726
       ],
-      "races": 5
+      "races": 11
     },
     "secondary_opposition_form_25": {
-      "winner_logloss": 2.332903298535803,
-      "winner_brier": 0.8746286872220477,
-      "winner_top1": 0.2,
-      "top5_overlap": 2,
+      "winner_logloss": 1.932437333433841,
+      "winner_brier": 0.7722237266034448,
+      "winner_top1": 0.45454545454545453,
+      "top5_overlap": 2.5454545454545454,
       "top5_exact": 0,
-      "ordered_logloss": 12.050876608348439,
+      "ordered_logloss": 11.182010938760605,
       "position_conditional_losses": [
-        2.3324175726367473,
-        2.317413974798967,
-        2.547067485409687,
-        2.446875210943882,
-        2.407102364559156
+        1.929046741195116,
+        2.386979274322,
+        2.440687598016578,
+        2.216395824948911,
+        2.2089015002780004
       ],
-      "races": 5
+      "races": 11
     }
   },
-  "primary_paired_mean_delta": -0.03305820862436111,
+  "primary_paired_mean_delta": 0.0005138651480483082,
   "primary_paired_day_bootstrap_95": null,
   "target_reached": false,
   "promotion_allowed": false,
