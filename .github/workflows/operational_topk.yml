@@ -1,0 +1,42 @@
+name: Turf Lab operational Top3 Top4 replay
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        required: true
+        type: string
+  push:
+    branches: [main]
+    paths: ['.github/workflows/operational_topk.yml']
+permissions:
+  contents: write
+jobs:
+  derive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m scripts.operational_topk --self-test
+      - name: Replay immutable operational scores
+        env:
+          REQUEST_DATE: ${{ inputs.date }}
+        run: |
+          day="${REQUEST_DATE:-$(TZ=Europe/Paris date +%F)}"
+          python -m scripts.operational_topk --date "$day"
+      - name: Archive derived combinations separately
+        run: |
+          set -e
+          git add -f reports/operational_topk/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Archive operational Top3 and Top4 replay'
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
