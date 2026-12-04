@@ -1,0 +1,108 @@
+name: Turf Lab V5 on-demand research
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/v5_on_demand.yml'
+      - 'config/prediction_request.json'
+permissions:
+  contents: write
+concurrency:
+  group: turf-v5-on-demand
+  cancel-in-progress: false
+jobs:
+  inference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
+      - run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Run frozen V5 outside the scientific cohort
+        run: |
+          python - <<'PY'
+          from scripts.v5_prospective import *
+          from pathlib import Path
+          request=read("config/prediction_request.json")
+          status=read("reports/operational/request_status.json")
+          if status["request_id"]!=request["request_id"] or status["status"]!="SUCCESS":
+              raise ValueError("Matching completed V4 request required")
+          rid=status["race_id"]
+          requested=Path(status["v4_report"])
+          live=read(requested)
+          p=Path(live["evidence"]["original"]).parent/"v4_integrated.json"
+          saved,original,p4,_=confirm(p)
+          start=stamp(original["scheduled_start"])
+          if not stamp(live["generated_at"])<now()<start or saved["race_id"]!=rid:
+              raise ValueError("Not a matching prestart request")
+          if live["top5"]["numbers"]!=saved["top5"]["numbers"] or any(abs(x["probability"]-p4[x["number"]])>1e-12 for x in live["winner_ranking"]):
+              raise ValueError("Requested V4 differs from archived V4")
+          ix,z,lock=load_factors()
+          if not stamp(lock["fit_completed_at"])<=archived_at(LOCK)<=now():
+              raise ValueError("Invalid graph archive")
+          day=rid[:10]
+          today=now().astimezone(ZoneInfo("Europe/Paris")).date()
+          history,_=load_history(today,day)
+          policy=read("config/full_history_protocol.json")
+          history=[r for r in history if r["date"]<day and r["date"][:7] not in policy["excluded_months"] and r["race_id"] not in policy["excluded_races"]]
+          history_sha=digest(history)
+          if original["history_sha256"]!=history_sha:
+              raise ValueError("Prior history differs from original V4")
+          targets={rid:None}
+          records=history+[original["target_snapshot"]]
+          a=graph(records,targets,ix,z)
+          b,_=l2.snapshots(records,targets)
+          e,_=eq.snapshots(records,targets)
+          del records,history
+          gc.collect()
+          objects,base=frozen()
+          activation,bundle,_=activated()
+          if base["three_new_models_sha256"]!=lock["v4_model_hashes"]:
+              raise ValueError("V4 base changed")
+          _,synergy=load_synergy(base)
+          equipment=load_equipment(base)
+          runners,_,_,_,_=enhanced_frame(original,read(p.parent/FILES[1]),read(p.parent/FILES[2]),read(p.parent/FILES[3]),p.parent/FILES[0],stamp(saved["generated_at"]))
+          row={**original["target_snapshot"],"runners":runners}
+          r=l3.pack(row,[],objects,activation,bundle)
+          if not np.allclose(r["base"],[p4[n] for n in r["numbers"]],atol=1e-12,rtol=0):
+              raise ValueError("V4 probability parity failure")
+          pred=compose(r,row,a[rid],b[rid],e[rid],synergy,equipment,bundle,saved)
+          finished=now()
+          if finished>=start:
+              raise ValueError("Late completion")
+          out=Path("reports/v5_on_demand")/day/(rid.split("_")[1]+"_"+request["request_id"]+".json")
+          result={"race_id":rid,"request_id":request["request_id"],"status":"PRESTART_RESEARCH_OUTSIDE_COHORT","generated_at":finished.isoformat(),"scheduled_start":start.isoformat(),"source":str(p),"source_sha256":evidence(p),"history_sha256":history_sha,"protocol_sha256":sha(CONFIG),"factor_sha256":lock["factor_sha256"],"research_only":True,"recommendations_allowed":False,**pred}
+          dump(out,result)
+          print(json.dumps(result,ensure_ascii=False),flush=True)
+          PY
+      - name: Archive independent research result
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f reports/v5_on_demand/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Archive on-demand V5 research forecast'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main || exit 1
+              if git push origin HEAD:main; then exit 0; fi
+            done
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v5-on-demand-${{ github.run_id }}
+          path: reports/v5_on_demand/
+          if-no-files-found: warn
