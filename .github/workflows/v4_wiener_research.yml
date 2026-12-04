@@ -1,0 +1,111 @@
+name: Turf Lab WIENER diffusion research
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/v4_wiener_research.yml'
+      - 'scripts/v4_wiener_research.py'
+permissions:
+  contents: write
+concurrency:
+  group: turf-v4-wiener-research
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
+      - run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Validate diffusion transitions, chronology and mixture probabilities
+        run: |
+          python - <<'PY'
+          import numpy as np
+          import math
+          from scripts.v4_wiener_research import Filter,timeline,forecast_states,normal_draws,integrate,joint_set_average,evaluate
+          from scripts.v4_collective_lot4 import set_probs
+          from turf_lab.stage_ranking import ordered,strengths
+          ix=np.array([0])
+          f=Filter(1,"brownian",.03,.75)
+          assert np.allclose(f.predict(ix,100)[1],.25)
+          f.update(ix,100,np.array([1.]))
+          m,v,_=f.predict(ix,100)
+          assert np.allclose(m,.25) and np.allclose(v,.1875)
+          assert np.allclose(f.predict(ix,130)[1],v+.03)
+          f=Filter(1,"ou",.03,.75,30.)
+          f.update(ix,100,np.array([1.]))
+          m,v,_=f.predict(ix,100)
+          mm,vv,_=f.predict(ix,130)
+          assert np.allclose(mm,.5*m)
+          assert np.allclose(vv,.25*v+.75*.03/(2*math.log(2)))
+          f=Filter(1,"adaptive_ou",.03,.25,30.)
+          f.update(ix,100,np.array([3.]))
+          assert f.predict(ix,130)[2][0]>1.
+          def race(day,num):
+              return {"date":day,"race_id":day+"_"+str(num),"participants":[
+                  {"numPmu":i+1,"nom":x,"nomPere":"P","nomMere":"M"+x,
+                   "statut":"PARTANT","ordreArrivee":i+1} for i,x in enumerate("ABCDEF")]}
+          rr=[race("2025-01-01",1),race("2025-01-01",2),race("2025-01-02",1),race("2025-01-02",2)]
+          ids={r["race_id"] for r in rr}
+          selected={"brownian":{"q":.03,"r":.75,"half":None},"ou":{"q":.03,"r":.75,"half":30.},
+                    "adaptive_ou":{"q":.03,"r":.75,"half":30.}}
+          d,s,n,_=timeline(rr,ids);a=forecast_states(d,s,n,selected)
+          assert a[rr[0]["race_id"]]==a[rr[1]["race_id"]]
+          assert a[rr[2]["race_id"]]==a[rr[3]["race_id"]]
+          assert a[rr[2]["race_id"]]["brownian"]["mean"][0]>0
+          rr[2]["participants"][0]["ordreArrivee"]=6
+          rr[2]["participants"][5]["ordreArrivee"]=1
+          d,s,n,_=timeline(rr,ids)
+          assert a==forecast_states(d,s,n,selected)
+          rng=np.random.default_rng(42)
+          for n in (6,8):
+              w=rng.normal(size=n);stage=rng.normal(size=(5,n))
+              base=np.exp(w-w.max());base/=base.sum()
+              r={"numbers":list(range(n)),"win":w,"stage":stage,"base":base,"truth":list(range(5))}
+              p,q,o=integrate(r,np.zeros(n),np.zeros(n))
+              assert np.allclose(p,base)
+              assert np.allclose(q,set_probs(stage),atol=1e-12)
+              assert np.allclose(o,ordered(strengths(stage,[1]*5),r["truth"]),atol=1e-12)
+              zz=normal_draws(n)
+              assert zz.shape==(64,n) and np.allclose(zz[::2],-zz[1::2])
+              stages=stage[None,:,:]+zz[:32,None,:]*.2
+              assert np.allclose(joint_set_average(stages),np.mean([set_probs(s) for s in stages],axis=0),atol=1e-12)
+              p,q,o=integrate(r,np.zeros(n),np.full(n,.04))
+              assert np.isclose(p.sum(),1.) and np.isclose(q.sum(),1.) and 0<o<=1.
+          PY
+      - name: Fit frozen diffusion parameters and evaluate uncertainty models
+        run: python -m scripts.v4_wiener_research
+      - name: Preserve WIENER reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wiener-${{ github.run_id }}
+          path: reports/v4_error_analysis/wiener/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Archive research without altering active V4
+        if: success()
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f reports/v4_error_analysis/wiener/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive WIENER diffusion and uncertainty research'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
