@@ -1,0 +1,591 @@
+{
+  "protocol": {
+    "version": "wiener_diffusion_1",
+    "observation": "four times prior-day Elo pairwise residual, daily averaged, classified runs only; identical historical residual to lot2",
+    "brownian": "zero-drift Gaussian random walk, process variance q per 30 days; cold prior mean 0 variance .25",
+    "ou": "zero-centered mean-reverting diffusion, exact irregular-day transition; cold variance q/(2*theta), theta per 30 days",
+    "adaptive_ou": "OU process variance multiplied by shrinkage-adjusted past squared normalized innovations, clipped [.25,4]; proxy for individual volatility, not identifiable physiological volatility",
+    "parameter_grid": {
+      "q_per_30_days": [
+        0.003,
+        0.03,
+        0.15
+      ],
+      "measurement_variance": [
+        0.25,
+        0.75,
+        1.5
+      ],
+      "ou_half_life_days": [
+        30.0,
+        90.0,
+        180.0
+      ]
+    },
+    "fit": "minimize Gaussian one-step observation negative log likelihood in H1 2026, states initialized from earlier archived days; one frozen setting per family; all 63 fits evaluated before checks",
+    "checks": [
+      [
+        "2026-07-01",
+        "2026-09-30"
+      ],
+      [
+        "2026-10-01",
+        "2026-11-21"
+      ]
+    ],
+    "forecast": "add latent mean or integrate Gaussian latent log-score noise, unit gain fixed; independent horse perturbations, same draw shared across five ranking positions; average joint probabilities, not conditional rank products after marginalization",
+    "controls": "mean only, uncertainty only, joint mean and uncertainty, mean with common within-field variance; baseline V4",
+    "integration": "32 antithetic scrambled Sobol normal draws, fixed seed by field size; compare nested 64 draws for winner and ordered loss on first 100 races of each check",
+    "top5": "full-field exact subset probability conditional on each draw, then average across draws; identical full-field baseline",
+    "primary": "joint versus mean-only and V4, also joint versus homogeneous to isolate individual heterogeneity; two check periods; nominal intervals",
+    "limitations": [
+      "Archive-only retrospective final declarations, no proof of original publication time. Check periods previously examined.",
+      "Latent residual is not measured physical performance. Gaussian assumptions are proxies; observations bounded and dependent across horses.",
+      "No independent training, health or physiological measurements. Adaptive innovation scale mixes process and observation noise.",
+      "No Brownian drift fitted; OU mean fixed zero; grid, unit gain and independent horse shocks chosen by investigator.",
+      "Quasi-Monte Carlo approximates the marginal distribution; 64-draw diagnostic does not establish exact integration accuracy.",
+      "Same-day outcomes isolated; uncertainty and corrections applied to frozen V4 only, not consolidated V5.",
+      "No odds, stakes, profitability or automatic promotion."
+    ],
+    "research_only": true
+  },
+  "selected": {
+    "brownian": {
+      "kind": "brownian",
+      "q": 0.003,
+      "r": 1.5,
+      "half": null,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6297118970171731
+    },
+    "ou": {
+      "kind": "ou",
+      "q": 0.03,
+      "r": 1.5,
+      "half": 180.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6204254832289984
+    },
+    "adaptive_ou": {
+      "kind": "adaptive_ou",
+      "q": 0.03,
+      "r": 1.5,
+      "half": 180.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6202234285270252
+    }
+  },
+  "grid": [
+    {
+      "kind": "brownian",
+      "q": 0.003,
+      "r": 0.25,
+      "half": null,
+      "fit_observations": 30108,
+      "innovation_nll": 2.875082717798825
+    },
+    {
+      "kind": "brownian",
+      "q": 0.003,
+      "r": 0.75,
+      "half": null,
+      "fit_observations": 30108,
+      "innovation_nll": 1.7399287814159798
+    },
+    {
+      "kind": "brownian",
+      "q": 0.003,
+      "r": 1.5,
+      "half": null,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6297118970171731
+    },
+    {
+      "kind": "brownian",
+      "q": 0.03,
+      "r": 0.25,
+      "half": null,
+      "fit_observations": 30108,
+      "innovation_nll": 2.5320117638327577
+    },
+    {
+      "kind": "brownian",
+      "q": 0.03,
+      "r": 0.75,
+      "half": null,
+      "fit_observations": 30108,
+      "innovation_nll": 1.7064971692826794
+    },
+    {
+      "kind": "brownian",
+      "q": 0.03,
+      "r": 1.5,
+      "half": null,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6393585765229481
+    },
+    {
+      "kind": "brownian",
+      "q": 0.15,
+      "r": 0.25,
+      "half": null,
+      "fit_observations": 30108,
+      "innovation_nll": 2.213218885439362
+    },
+    {
+      "kind": "brownian",
+      "q": 0.15,
+      "r": 0.75,
+      "half": null,
+      "fit_observations": 30108,
+      "innovation_nll": 1.7056791987031221
+    },
+    {
+      "kind": "brownian",
+      "q": 0.15,
+      "r": 1.5,
+      "half": null,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6826063315772846
+    },
+    {
+      "kind": "ou",
+      "q": 0.003,
+      "r": 0.25,
+      "half": 30.0,
+      "fit_observations": 30108,
+      "innovation_nll": 3.2609776813231774
+    },
+    {
+      "kind": "ou",
+      "q": 0.003,
+      "r": 0.25,
+      "half": 90.0,
+      "fit_observations": 30108,
+      "innovation_nll": 3.1972883993520114
+    },
+    {
+      "kind": "ou",
+      "q": 0.003,
+      "r": 0.25,
+      "half": 180.0,
+      "fit_observations": 30108,
+      "innovation_nll": 3.1171277578125576
+    },
+    {
+      "kind": "ou",
+      "q": 0.003,
+      "r": 0.75,
+      "half": 30.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.793906377615831
+    },
+    {
+      "kind": "ou",
+      "q": 0.003,
+      "r": 0.75,
+      "half": 90.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.7880922061604752
+    },
+    {
+      "kind": "ou",
+      "q": 0.003,
+      "r": 0.75,
+      "half": 180.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.7792045055465717
+    },
+    {
+      "kind": "ou",
+      "q": 0.003,
+      "r": 1.5,
+      "half": 30.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6319729390995465
+    },
+    {
+      "kind": "ou",
+      "q": 0.003,
+      "r": 1.5,
+      "half": 90.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.631194719996593
+    },
+    {
+      "kind": "ou",
+      "q": 0.003,
+      "r": 1.5,
+      "half": 180.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6298100878183799
+    },
+    {
+      "kind": "ou",
+      "q": 0.03,
+      "r": 0.25,
+      "half": 30.0,
+      "fit_observations": 30108,
+      "innovation_nll": 3.049228500681396
+    },
+    {
+      "kind": "ou",
+      "q": 0.03,
+      "r": 0.25,
+      "half": 90.0,
+      "fit_observations": 30108,
+      "innovation_nll": 2.7519818580380853
+    },
+    {
+      "kind": "ou",
+      "q": 0.03,
+      "r": 0.25,
+      "half": 180.0,
+      "fit_observations": 30108,
+      "innovation_nll": 2.601447743998114
+    },
+    {
+      "kind": "ou",
+      "q": 0.03,
+      "r": 0.75,
+      "half": 30.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.7758915521962093
+    },
+    {
+      "kind": "ou",
+      "q": 0.03,
+      "r": 0.75,
+      "half": 90.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.7369744521911539
+    },
+    {
+      "kind": "ou",
+      "q": 0.03,
+      "r": 0.75,
+      "half": 180.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.7071759502280959
+    },
+    {
+      "kind": "ou",
+      "q": 0.03,
+      "r": 1.5,
+      "half": 30.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.63048550722405
+    },
+    {
+      "kind": "ou",
+      "q": 0.03,
+      "r": 1.5,
+      "half": 90.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6250737032176368
+    },
+    {
+      "kind": "ou",
+      "q": 0.03,
+      "r": 1.5,
+      "half": 180.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6204254832289984
+    },
+    {
+      "kind": "ou",
+      "q": 0.15,
+      "r": 0.25,
+      "half": 30.0,
+      "fit_observations": 30108,
+      "innovation_nll": 2.519267502669015
+    },
+    {
+      "kind": "ou",
+      "q": 0.15,
+      "r": 0.25,
+      "half": 90.0,
+      "fit_observations": 30108,
+      "innovation_nll": 2.202121958982724
+    },
+    {
+      "kind": "ou",
+      "q": 0.15,
+      "r": 0.25,
+      "half": 180.0,
+      "fit_observations": 30108,
+      "innovation_nll": 2.150131856041408
+    },
+    {
+      "kind": "ou",
+      "q": 0.15,
+      "r": 0.75,
+      "half": 30.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.7179368944810514
+    },
+    {
+      "kind": "ou",
+      "q": 0.15,
+      "r": 0.75,
+      "half": 90.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6574313956878313
+    },
+    {
+      "kind": "ou",
+      "q": 0.15,
+      "r": 0.75,
+      "half": 180.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6527816327302083
+    },
+    {
+      "kind": "ou",
+      "q": 0.15,
+      "r": 1.5,
+      "half": 30.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6264275229550897
+    },
+    {
+      "kind": "ou",
+      "q": 0.15,
+      "r": 1.5,
+      "half": 90.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.622262202985099
+    },
+    {
+      "kind": "ou",
+      "q": 0.15,
+      "r": 1.5,
+      "half": 180.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6327712097845501
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.003,
+      "r": 0.25,
+      "half": 30.0,
+      "fit_observations": 30108,
+      "innovation_nll": 3.218135272493224
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.003,
+      "r": 0.25,
+      "half": 90.0,
+      "fit_observations": 30108,
+      "innovation_nll": 3.093337854168807
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.003,
+      "r": 0.25,
+      "half": 180.0,
+      "fit_observations": 30108,
+      "innovation_nll": 2.9879645693008823
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.003,
+      "r": 0.75,
+      "half": 30.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.7931039404634745
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.003,
+      "r": 0.75,
+      "half": 90.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.7855010812724152
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.003,
+      "r": 0.75,
+      "half": 180.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.7748741904883627
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.003,
+      "r": 1.5,
+      "half": 30.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6319617025403537
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.003,
+      "r": 1.5,
+      "half": 90.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.631155099608452
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.003,
+      "r": 1.5,
+      "half": 180.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6297356195234143
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.03,
+      "r": 0.25,
+      "half": 30.0,
+      "fit_observations": 30108,
+      "innovation_nll": 2.8244657868408467
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.03,
+      "r": 0.25,
+      "half": 90.0,
+      "fit_observations": 30108,
+      "innovation_nll": 2.530726602852348
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.03,
+      "r": 0.25,
+      "half": 180.0,
+      "fit_observations": 30108,
+      "innovation_nll": 2.4269922823765127
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.03,
+      "r": 0.75,
+      "half": 30.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.7696541263292223
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.03,
+      "r": 0.75,
+      "half": 90.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.7267915574937533
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.03,
+      "r": 0.75,
+      "half": 180.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6993380804655198
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.03,
+      "r": 1.5,
+      "half": 30.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6303913421068668
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.03,
+      "r": 1.5,
+      "half": 90.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6248888796620136
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.03,
+      "r": 1.5,
+      "half": 180.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6202234285270252
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.15,
+      "r": 0.25,
+      "half": 30.0,
+      "fit_observations": 30108,
+      "innovation_nll": 2.25465138881793
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.15,
+      "r": 0.25,
+      "half": 90.0,
+      "fit_observations": 30108,
+      "innovation_nll": 2.05802324766012
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.15,
+      "r": 0.25,
+      "half": 180.0,
+      "fit_observations": 30108,
+      "innovation_nll": 2.0412857839061416
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.15,
+      "r": 0.75,
+      "half": 30.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.7052413244093207
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.15,
+      "r": 0.75,
+      "half": 90.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6521462752024099
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.15,
+      "r": 0.75,
+      "half": 180.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6515408306115387
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.15,
+      "r": 1.5,
+      "half": 30.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6261381348834874
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.15,
+      "r": 1.5,
+      "half": 90.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6213031709682009
+    },
+    {
+      "kind": "adaptive_ou",
+      "q": 0.15,
+      "r": 1.5,
+      "half": 180.0,
+      "fit_observations": 30108,
+      "innovation_nll": 1.6304312037698325
+    }
+  ],
+  "audit": {
+    "active_starts": 395488,
+    "classified_starts": 305921,
+    "classified_horse_days": 305921,
+    "historical_horses": 30283
+  },
+  "fit_before_check_scoring": true
+}
