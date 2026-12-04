@@ -228,7 +228,7 @@ jobs:
           import os,json
           from pathlib import Path
           e=os.environ
-          request={"date":e["DAY"],"reunion":int(e["MEETING"]),"course":int(e["COURSE"]),"request_id":"batch-"+e["GITHUB_RUN_ID"]+"-"+e["GITHUB_RUN_ATTEMPT"]+"-"+e["RACE"]}
+          request={"force_fresh":True,"date":e["DAY"],"reunion":int(e["MEETING"]),"course":int(e["COURSE"]),"request_id":"batch-"+e["GITHUB_RUN_ID"]+"-"+e["GITHUB_RUN_ATTEMPT"]+"-"+e["RACE"]}
           Path("config/prediction_request.json").write_text(json.dumps(request))
           PY
           python -m scripts.run_prediction_request
