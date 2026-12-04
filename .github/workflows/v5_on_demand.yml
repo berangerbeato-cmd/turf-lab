@@ -13,7 +13,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   inference:
-    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Turf Lab batch: ')
+    if: >-
+      github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Turf Lab batch: ')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -154,7 +155,8 @@ jobs:
           path: reports/v5_on_demand/
           if-no-files-found: warn
   batch_plan:
-    if: github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Turf Lab batch: ')
+    if: >-
+      github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Turf Lab batch: ')
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
