@@ -1,20 +1,70 @@
 name: Turf Lab V5 on-demand research
 on:
   workflow_dispatch:
+    inputs:
+      date:
+        description: 'Batch date YYYY-MM-DD (blank = legacy single request)'
+        required: false
+        type: string
+      venues:
+        description: 'French hippodromes, comma-separated'
+        required: false
+        type: string
+      dry_run:
+        description: 'Verify plan only, no calculations'
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
       - '.github/workflows/v5_on_demand.yml'
       - 'config/prediction_request.json'
+      - 'config/daily_preparation_request.json'
+      - 'scripts/daily_preparation_plan.py'
 permissions:
   contents: write
 concurrency:
   group: turf-v5-on-demand
   cancel-in-progress: false
 jobs:
+  route:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.route.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test history parity and programme selection
+        run: python -m scripts.daily_preparation_plan --self-test
+      - id: route
+        env:
+          BEFORE: ${{ github.event.before }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+          MANUAL_DATE: ${{ inputs.date }}
+        run: |
+          set -e
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            if [ -n "$MANUAL_DATE" ]; then mode=batch; else mode=single; fi
+          elif [[ "$MESSAGE" == "Turf Lab batch: "* ]]; then
+            mode=batch
+          else
+            changed=$(git diff --name-only "$BEFORE" "$GITHUB_SHA")
+            if grep -Fxq 'config/daily_preparation_request.json' <<< "$changed"; then
+              mode=batch
+            elif grep -Fxq 'config/prediction_request.json' <<< "$changed"; then
+              mode=single
+            else
+              mode=preflight
+            fi
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
   inference:
-    if: >-
-      github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Turf Lab batch: ')
+    needs: route
+    if: needs.route.outputs.mode == 'single'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -101,12 +151,10 @@ jobs:
               raise ValueError("Invalid graph archive")
           day=rid[:10]
           today=now().astimezone(ZoneInfo("Europe/Paris")).date()
+          from scripts.daily_preparation_plan import verified_history
           history,_=load_history(today,day)
-          policy=read("config/full_history_protocol.json")
-          history=[r for r in history if r["date"]<day and r["date"][:7] not in policy["excluded_months"] and r["race_id"] not in policy["excluded_races"]]
-          history_sha=digest(history)
-          if original["history_sha256"]!=history_sha:
-              raise ValueError("Prior history differs from original V4")
+          history,raw_history_sha,history_sha,source_sha,history_scope=verified_history(original,history,read("config/full_history_protocol.json"),day)
+          print("Verified history scope:",history_scope,flush=True)
           targets={rid:None}
           records=history+[original["target_snapshot"]]
           a=graph(records,targets,ix,z)
@@ -130,7 +178,7 @@ jobs:
           if finished>=start:
               raise ValueError("Late completion")
           out=Path("reports/v5_on_demand")/day/(rid.split("_")[1]+"_"+request["request_id"]+".json")
-          result={"race_id":rid,"request_id":request["request_id"],"status":"PRESTART_RESEARCH_OUTSIDE_COHORT","generated_at":finished.isoformat(),"scheduled_start":start.isoformat(),"source":str(p),"source_sha256":evidence(p),"history_sha256":history_sha,"protocol_sha256":sha(CONFIG),"factor_sha256":lock["factor_sha256"],"research_only":True,"recommendations_allowed":False,**pred}
+          result={"race_id":rid,"request_id":request["request_id"],"status":"PRESTART_RESEARCH_OUTSIDE_COHORT","generated_at":finished.isoformat(),"scheduled_start":start.isoformat(),"source":str(p),"source_sha256":evidence(p),"history_sha256":history_sha,"v4_source_history_sha256":source_sha,"raw_history_sha256":raw_history_sha,"history_scope":history_scope,"protocol_sha256":sha(CONFIG),"factor_sha256":lock["factor_sha256"],"research_only":True,"recommendations_allowed":False,**pred}
           dump(out,result)
           print(json.dumps(result,ensure_ascii=False),flush=True)
           PY
@@ -155,35 +203,58 @@ jobs:
           path: reports/v5_on_demand/
           if-no-files-found: warn
   batch_plan:
-    if: >-
-      github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Turf Lab batch: ')
+    needs: route
+    if: needs.route.outputs.mode == 'batch'
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
+      execute: ${{ steps.plan.outputs.execute }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - id: plan
         env:
           REQUEST_MESSAGE: ${{ github.event.head_commit.message }}
+          MANUAL_DATE: ${{ inputs.date }}
+          MANUAL_VENUES: ${{ inputs.venues }}
+          MANUAL_DRY_RUN: ${{ inputs.dry_run }}
         run: |
           python - <<'PY'
-          import json,os,re
-          from datetime import date
-          req=json.loads(os.environ["REQUEST_MESSAGE"].splitlines()[0].removeprefix("Turf Lab batch: "))
-          day=req["date"]
-          assert date.fromisoformat(day).isoformat()==day
-          races=req["races"]
-          assert len(races)==len(set(races)) and 0<len(races)<=40
-          matrix=[]
-          for race in races:
-              m=re.fullmatch(r"R([1-9][0-9]?)C([1-9][0-9]?)",race)
-              assert m
-              matrix.append({"date":day,"reunion":int(m[1]),"course":int(m[2]),"race":race})
-          with open(os.environ["GITHUB_OUTPUT"],"a") as out:
-              print("matrix="+json.dumps({"include":matrix},separators=(",",":")),file=out)
+          import json,os
+          from pathlib import Path
+          e=os.environ
+          if e["GITHUB_EVENT_NAME"]=="workflow_dispatch":
+              req={"date":e["MANUAL_DATE"],"venues":[v.strip() for v in e["MANUAL_VENUES"].split(",") if v.strip()],"dry_run":e["MANUAL_DRY_RUN"]=="true"}
+          elif e["REQUEST_MESSAGE"].startswith("Turf Lab batch: "):
+              req=json.loads(e["REQUEST_MESSAGE"].splitlines()[0].removeprefix("Turf Lab batch: "))
+          else:
+              req=json.loads(Path("config/daily_preparation_request.json").read_text())
+          Path("batch-request.json").write_text(json.dumps(req))
           PY
+          python -m scripts.daily_preparation_plan --request batch-request.json --output batch-plan.json
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          plan=json.loads(Path("batch-plan.json").read_text())
+          req=json.loads(Path("batch-request.json").read_text())
+          with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+              print("matrix="+json.dumps({"include":plan["include"]},separators=(",",":")),file=out)
+              print("execute="+str(not req.get("dry_run",False)).lower(),file=out)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: daily-plan-${{ github.run_id }}
+          path: |
+            batch-request.json
+            batch-plan.json
   batch_inference:
     name: Batch V4 + V5 ${{ matrix.race }}
     needs: batch_plan
+    if: needs.batch_plan.outputs.execute == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -302,22 +373,9 @@ jobs:
               raise ValueError("Invalid graph archive")
           day=rid[:10]
           today=now().astimezone(ZoneInfo("Europe/Paris")).date()
+          from scripts.daily_preparation_plan import verified_history
           history,_=load_history(today,day)
-          raw_history_sha=digest(history)
-          policy=read("config/full_history_protocol.json")
-          history=[r for r in history if r["date"]<day and r["date"][:7] not in policy["excluded_months"] and r["race_id"] not in policy["excluded_races"]]
-          history_sha=digest(history)
-          # The operational producer signs the unfiltered loader output;
-          # the warm/cohort producer signs the protocol-filtered output.
-          # Both primary V3/Classic paths and V5 apply identical frozen exclusions.
-          source_sha=original["history_sha256"]
-          if source_sha==history_sha:
-              history_scope="PROTOCOL_FILTERED"
-          elif (original.get("history_loader")=="scripts.predict_operational.load_history"
-                and source_sha==raw_history_sha):
-              history_scope="VERIFIED_OPERATIONAL_RAW_THEN_FROZEN_FILTER"
-          else:
-              raise ValueError("Prior history differs from original V4")
+          history,raw_history_sha,history_sha,source_sha,history_scope=verified_history(original,history,read("config/full_history_protocol.json"),day)
           print("Verified history scope:",history_scope,flush=True)
           targets={rid:None}
           records=history+[original["target_snapshot"]]
