@@ -39,7 +39,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Test history parity and programme selection
-        run: python -m scripts.daily_preparation_plan --self-test
+        run: |
+          python -m scripts.daily_preparation_plan --self-test
+          python -m scripts.operational_topk --self-test
       - id: route
         env:
           BEFORE: ${{ github.event.before }}
@@ -181,13 +183,16 @@ jobs:
           result={"race_id":rid,"request_id":request["request_id"],"status":"PRESTART_RESEARCH_OUTSIDE_COHORT","generated_at":finished.isoformat(),"scheduled_start":start.isoformat(),"source":str(p),"source_sha256":evidence(p),"history_sha256":history_sha,"v4_source_history_sha256":source_sha,"raw_history_sha256":raw_history_sha,"history_scope":history_scope,"protocol_sha256":sha(CONFIG),"factor_sha256":lock["factor_sha256"],"research_only":True,"recommendations_allowed":False,**pred}
           dump(out,result)
           print(json.dumps(result,ensure_ascii=False),flush=True)
+          from scripts.operational_topk import archive as archive_topk
+          topk_path,_=archive_topk(out)
+          print("Independent Top3/4 archived:",topk_path,flush=True)
           PY
       - name: Archive independent research result
         run: |
           set -e
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f reports/v5_on_demand/
+          git add -f reports/v5_on_demand/ reports/operational_topk/
           if ! git diff --cached --quiet; then
             git commit -m 'Archive on-demand V5 research forecast'
             for attempt in 1 2 3 4 5; do
@@ -403,6 +408,9 @@ jobs:
           result={"race_id":rid,"request_id":request["request_id"],"status":"PRESTART_RESEARCH_OUTSIDE_COHORT","generated_at":finished.isoformat(),"scheduled_start":start.isoformat(),"source":str(p),"source_sha256":evidence(p),"history_sha256":history_sha,"v4_source_history_sha256":source_sha,"raw_history_sha256":raw_history_sha,"history_scope":history_scope,"protocol_sha256":sha(CONFIG),"factor_sha256":lock["factor_sha256"],"research_only":True,"recommendations_allowed":False,**pred}
           dump(out,result)
           print(json.dumps(result,ensure_ascii=False),flush=True)
+          from scripts.operational_topk import archive as archive_topk
+          topk_path,_=archive_topk(out)
+          print("Independent Top3/4 archived:",topk_path,flush=True)
           PY
       - name: Verify and package per-race comparison
         if: always()
@@ -453,6 +461,8 @@ jobs:
             if [ -d "$p" ]; then git add -f -- "$p"; fi
           done
           p="reports/v5_on_demand/$DAY/${RACE}_${req}.json"
+          if [ -f "$p" ]; then git add -f -- "$p"; fi
+          p="reports/operational_topk/$DAY/$RACE/$req.json"
           if [ -f "$p" ]; then git add -f -- "$p"; fi
           git diff --cached --binary > "$out/immutable.patch"
           git diff --binary -- data/history_updates > "$out/local-history-overlay.patch"
