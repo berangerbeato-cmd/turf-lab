@@ -28,7 +28,7 @@ SUBSETS=[tuple(c) for n in range(6) for c in combinations(BLOCKS,n)]
 def label(s):return "+".join(s) if s else "baseline"
 NAMES=[label(s) for s in SUBSETS]
 CORE=("cif","neptune","genesis","synergy_rank")
-PROTOCOL={"version":"v5_consolidation_1","blocks":BLOCKS,"subsets":NAMES,
+PROTOCOL={"version":"v5_consolidation_1_1","blocks":BLOCKS,"subsets":NAMES,
  "check_periods":[["2026-07-01","2026-09-30"],["2026-10-01","2026-11-21"]],
  "combination":"Add original fixed log-score corrections, always computed relative to frozen V4. No sequential rescaling or refitting; DQ and context modules unchanged.",
  "cif_neptune":"direct observed edges and rank-at-most-2 latent missing edges, same fit/seed/100 iteration cap as lot1; no overlap",
@@ -36,6 +36,7 @@ PROTOCOL={"version":"v5_consolidation_1","blocks":BLOCKS,"subsets":NAMES,
  "synergy_rank":"frozen lot3 synergy64 rank head only; winner head unchanged",
  "temporal":"frozen lot5 temporal_combined, both heads; secondary candidate",
  "primary":"core four blocks versus V4, plus versus full five blocks; leave-one-out ablations and all subsets exploratory",
+ "reference_reproduction":"Absolute tolerance 1e-8 for deterministic references, 1e-6 only for iteratively reconstructed NEPTUNE aggregate losses; record actual differences and fail beyond tolerance.",
  "validation":"No candidate selection or automatic promotion. Nominal paired day-bootstrap 95% intervals; all checks previously inspected.",
  "limitations":["Archive reconstruction with final declarations, not original prestart captures.",
  "NEPTUNE optimizer may stop at iteration cap; no convergence claim.",
@@ -111,12 +112,14 @@ def verify_references(rs,key):
           ("dynamics_genesis_lot2","genesis","genesis_sparse",("winner_logloss","ordered_logloss")),
           ("synergy_superposition_lot3","synergy_rank","synergy64",("ordered_logloss",)),
           ("transfer_metabolism_wasserstein_lot5","temporal","temporal_combined",("winner_logloss","ordered_logloss"))]
+    audit=[]
     for folder,name,ref,ks in refs:
         old=read(OUT/folder/"summary.json")[key]["metrics"][ref]
         for k in ks:
             value=mean(r["metrics"][name][k] for r in rs)
-            if not math.isclose(value,old[k],rel_tol=0,abs_tol=1e-8):
-                raise ValueError("Reference mismatch "+str((name,k,value,old[k])))
+            tol=1e-6 if name=="cif+neptune" else 1e-8
+            audit.append({"module":name,"metric":k,"observed":value,"reference":old[k],"difference":value-old[k],"tolerance":tol,"passed":math.isclose(value,old[k],rel_tol=0,abs_tol=tol)})
+    return audit
 
 def run():
     if (DEST/"summary.json").exists():return
@@ -158,8 +161,11 @@ def run():
         scored.append({"race_id":rid,"metrics":ce.metrics(pred,check[rid])})
         if (i+1)%100==0:print("Consolidation evaluated",i+1,flush=True)
     third=[r for r in scored if r["race_id"][:10]<cif.SECOND];fourth=[r for r in scored if r["race_id"] in q4_ids]
-    for rs,k in [(third,"third_quarter"),(fourth,"october_november")]:verify_references(rs,k)
     dump(DEST/"rows.json",scored)
+    checks={k:verify_references(rs,k) for rs,k in [(third,"third_quarter"),(fourth,"october_november")]}
+    dump(DEST/"reference_audit.json",checks)
+    if not all(x["passed"] for group in checks.values() for x in group):
+        raise ValueError("Reference reproduction failed: "+str([x for group in checks.values() for x in group if not x["passed"]]))
     dump(DEST/"summary.json",{"protocol":PROTOCOL,"evaluated":len(scored),"configurations":len(NAMES),
          "neptune_fits":fits,"lineage_audit":audit,"temporal_audit":audit5,
          "third_quarter":report(third),"october_november":report(fourth),
