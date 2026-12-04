@@ -142,6 +142,9 @@ def main():
         if data.get('reuse_prestart_evidence'):
             candidates.insert(0,Path(data['reuse_prestart_evidence']))
         fields=('prediction.json','history_repair_shadow_v1_1.json','v4_speed_context.json','v4_aux_context.json','v4_integrated.json')
+        if data.get('force_fresh') is True:
+            candidates=[]
+            state['reuse_reason']='FORCED_FRESH_HISTORY_PARITY'
         for original_path in dict.fromkeys(candidates):
             base=original_path.parent
             if not all((base/f).is_file() for f in fields):
