@@ -1,0 +1,187 @@
+{
+  "config": {
+    "version": "turf_lab_v5_experimental_1",
+    "status": "RESEARCH_ONLY_NOT_ACTIVATED",
+    "base": "turf_lab_v4_fully_integrated_1",
+    "winner": [
+      "neptune_rank2",
+      "genesis_sparse"
+    ],
+    "ranking": [
+      "neptune_rank2",
+      "synergy64_rank"
+    ],
+    "composition": "Add corrections to frozen V4 log scores independently for the two heads; normalize winner; retain V4 rank shortlist selector.",
+    "neptune": {
+      "factor_pair_rank": 1,
+      "maxiter": 100,
+      "seed": 20261203,
+      "policy": "Fit exclusively on classified prior-day records; no direct observed edge correction. Historical validation uses July 1 and October 1 boundaries; prospective first lock must precede first capture. No automatic refit."
+    },
+    "genesis": {
+      "policy": "Exact lot2 genesis_sparse rule; maximum five prior classified days; same-day isolated."
+    },
+    "synergy": {
+      "path": "reports/v4_error_analysis/synergy_superposition_lot3/fit_lock.json",
+      "git_blob_sha": "8367702b486a8cd063e93fb6b98232fd888e74ca",
+      "head": "rank",
+      "model": "synergy64"
+    },
+    "source": "reports/v4_error_analysis/v5_consolidation/summary.json",
+    "historical_validation": "Separate winner and rank choices selected on reused checks; prospective comparison required.",
+    "prospective_enabled": false,
+    "recommendations_allowed": false,
+    "limits": [
+      "NEPTUNE reached iteration cap in earlier fits.",
+      "No claim of profitability or independent validation."
+    ]
+  },
+  "evaluated": 2540,
+  "fits": [
+    {
+      "name": "rank2",
+      "cutoff": "2026-07-01",
+      "fitted_before": "2026-07-01",
+      "rank_pairs": 1,
+      "recent": false,
+      "nodes": 26216,
+      "edges": 1134046,
+      "status": "ITERATION_LIMIT_OR_STOP",
+      "iterations": 100,
+      "loss": 69573.56920319542,
+      "zero_loss": 85887.93833799093,
+      "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    },
+    {
+      "name": "rank2",
+      "cutoff": "2026-10-01",
+      "fitted_before": "2026-10-01",
+      "rank_pairs": 1,
+      "recent": false,
+      "nodes": 27256,
+      "edges": 1191108,
+      "status": "ITERATION_LIMIT_OR_STOP",
+      "iterations": 100,
+      "loss": 73288.05775262219,
+      "zero_loss": 90201.1651030712,
+      "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    }
+  ],
+  "lineage": {
+    "historical_horses_with_state": 28090,
+    "parent_groups": 16673,
+    "offspring_parent_links": 56168,
+    "conflicting_parent_names": {}
+  },
+  "reproduction": [
+    {
+      "period": "third_quarter",
+      "metric": "winner_logloss",
+      "difference": -1.0589718879572274e-08,
+      "tolerance": 1e-06
+    },
+    {
+      "period": "third_quarter",
+      "metric": "ordered_logloss",
+      "difference": -4.911898443538121e-09,
+      "tolerance": 1e-06
+    },
+    {
+      "period": "october_november",
+      "metric": "winner_logloss",
+      "difference": 8.535838702528054e-12,
+      "tolerance": 1e-06
+    },
+    {
+      "period": "october_november",
+      "metric": "ordered_logloss",
+      "difference": 5.6346038945775945e-12,
+      "tolerance": 1e-06
+    }
+  ],
+  "v4_model_hashes": {
+    "winner.json": "925845345c264d584bc290c9ff6a0dbd5c430e7accdb4c120ab680324d4eaabc",
+    "ranking.json": "94a8cf7628d6561e05bf315d0250654793085f088bef83f96ccf1f0f0fedd7ba",
+    "market.json": "a2a8b0294281746cc09cde69a9f9cf79f13d7c244bccc60b1ad57454ef925f87"
+  },
+  "third_quarter": {
+    "races": 1540,
+    "baseline": {
+      "winner_logloss": 2.107055308230747,
+      "winner_brier": 0.8407827688791869,
+      "ordered_logloss": 10.601015921285192,
+      "top5_overlap": 2.814935064935065,
+      "winner_top1": 406,
+      "top5_exact": 37,
+      "winner_logloss_delta": 0.0,
+      "winner_logloss_ci95": [
+        0.0,
+        0.0
+      ],
+      "ordered_logloss_delta": 0.0,
+      "ordered_logloss_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "v5": {
+      "winner_logloss": 2.096843443726032,
+      "winner_brier": 0.8391136918220916,
+      "ordered_logloss": 10.558386248492585,
+      "top5_overlap": 2.840909090909091,
+      "winner_top1": 406,
+      "top5_exact": 35,
+      "winner_logloss_delta": -0.01021186450471517,
+      "winner_logloss_ci95": [
+        -0.016082792715923933,
+        -0.004130550218032917
+      ],
+      "ordered_logloss_delta": -0.042629672792607876,
+      "ordered_logloss_ci95": [
+        -0.06204920308240006,
+        -0.023216826122472403
+      ]
+    }
+  },
+  "october_november": {
+    "races": 1000,
+    "baseline": {
+      "winner_logloss": 2.255523408774063,
+      "winner_brier": 0.869410072444664,
+      "ordered_logloss": 11.187927318644462,
+      "top5_overlap": 2.684,
+      "winner_top1": 239,
+      "top5_exact": 14,
+      "winner_logloss_delta": 0.0,
+      "winner_logloss_ci95": [
+        0.0,
+        0.0
+      ],
+      "ordered_logloss_delta": 0.0,
+      "ordered_logloss_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "v5": {
+      "winner_logloss": 2.24272343332431,
+      "winner_brier": 0.8678833925551892,
+      "ordered_logloss": 11.140075709383597,
+      "top5_overlap": 2.706,
+      "winner_top1": 245,
+      "top5_exact": 18,
+      "winner_logloss_delta": -0.012799975449753177,
+      "winner_logloss_ci95": [
+        -0.018745736824094878,
+        -0.006172670796763155
+      ],
+      "ordered_logloss_delta": -0.047851609260865326,
+      "ordered_logloss_ci95": [
+        -0.07104705152221137,
+        -0.024340603360319922
+      ]
+    }
+  },
+  "prospective_enabled": false,
+  "model_modified": false
+}
