@@ -93,7 +93,18 @@ def snapshots(records,targets):
     return out,{"raw_counts":dict(raw),"target_raw_counts":dict(targetraw),"normalized_counts":dict(coverage),"horses":len(hist)}
 def run():
     if (DEST/"summary.json").exists():return
-    q4.DEST=DEST/"reconstruction";records,targets=q4.load();q4_ids=set(targets)
+    # The standard compact archive representation collapses absent keys to null.
+    # Preserve that distinction for this audit only, leaving the V4 encoder unchanged.
+    compact=q4.compact
+    def equipment_compact(record):
+        result=compact(record)
+        for original,p in zip(record["participants"],result["participants"]):
+            if "deferre" not in original:p.pop("deferre",None)
+        return result
+    q4.compact=equipment_compact
+    try:
+        q4.DEST=DEST/"reconstruction";records,targets=q4.load();q4_ids=set(targets)
+    finally:q4.compact=compact
     for r in records:
         if cif.START<=r["date"]<cif.SECOND and sum(p.get("statut")=="PARTANT" for p in r["participants"])>=6:
             t=q4.truth(r)
