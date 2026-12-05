@@ -69,8 +69,25 @@ jobs:
           git add -f reports/v4_error_analysis/pfi/
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Archive PFI research-only memory and comparison'
-          for attempt in 1 2 3; do
-            git pull --rebase origin main || exit 1
-            if git push origin HEAD:main; then exit 0; fi
+          # Other scheduled research jobs also archive to main.
+          # Retry contention without overwriting another job's evidence.
+          for attempt in $(seq 1 12); do
+            if git fetch origin main; then
+              if ! git rebase origin/main; then
+                git rebase --abort || true
+                echo "::error::Actual archive merge conflict; preserved artifact must be reviewed"
+                exit 1
+              fi
+              if git push origin HEAD:main; then
+                echo "PFI archive published on attempt $attempt"
+                exit 0
+              fi
+            fi
+            if [ "$attempt" -lt 12 ]; then
+              delay=$(( 2 * attempt + RANDOM % 9 ))
+              echo "Archive contention or transient transport failure; retry $attempt after ${delay}s"
+              sleep "$delay"
+            fi
           done
+          echo "::error::PFI archive still unavailable after 12 attempts; research artifact retained"
           exit 1
