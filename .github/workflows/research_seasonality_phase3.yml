@@ -1,0 +1,42 @@
+name: Isolated seasonality phase 3
+on:
+  push:
+    branches: ['research/seasonality-2026-12']
+    paths:
+      - 'research/seasonality/phase3.py'
+      - '.github/workflows/research_seasonality_phase3.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: isolated-seasonality-phase3
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/research/seasonality-2026-12'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run subgroup tests and retrospective audit
+        run: |
+          python -m research.seasonality.phase3 --self-test
+          python -m research.seasonality.phase3
+      - name: Publish aggregate research report
+        run: |
+          set -e
+          test "$(git branch --show-current)" = 'research/seasonality-2026-12'
+          git diff --exit-code
+          git add -f research/seasonality/phase3_results.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Archive aggregate seasonality subgroup audit'
+          git push origin HEAD:refs/heads/research/seasonality-2026-12
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seasonality-phase3
+          path: research/seasonality/phase3_results.json
