@@ -43,7 +43,7 @@ jobs:
           day=(datetime.now(ZoneInfo('Europe/Paris')).date()-timedelta(days=1)).isoformat()
           state=History().day(day)
           report=json.load(open('reports/history_sync/status.json'))
-          if report.get('required_through') != day or state['programme'] is None or (state['expected'] and not state['records']):
+          if report.get('required_through') != day or state['programme'] is None or state['status'] != 'OK' or state['pending'] or state['issues'] or len(state['records'])+len(state['cancellations']) != state['expected']:
               raise SystemExit('Previous-day history not ready: '+day)
           print('Previous-day verified history available:',day,len(state['records']))
           PY
