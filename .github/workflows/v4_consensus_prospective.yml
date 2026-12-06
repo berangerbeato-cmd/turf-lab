@@ -1,80 +1,14 @@
-name: Turf Lab independent consensus prospective cohort
+# Closed by user decision on 2026-12-06.
+# No scheduled runs, workflow_run triggers, or automatic pushes.
+# Original research implementation and reports are retained in Git history.
+name: Turf Lab independent consensus prospective cohort (closed)
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/v4_consensus_prospective.yml'
-      - 'scripts/v4_consensus_prospective.py'
-  workflow_run:
-    workflows: ["Turf Lab frozen V5 paired prospective cohort"]
-    types: [completed]
-    branches: [main]
-  schedule:
-    - cron: '10 1,4,6,8,10,12,14,16,18,20,22 * * *'
 permissions:
-  contents: write
-concurrency:
-  group: turf-consensus-prospective
-  cancel-in-progress: false
+  contents: read
 jobs:
-  shadow:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+  closed:
+    if: ${{ false }}
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-    env:
-      OPENBLAS_NUM_THREADS: '1'
-      OMP_NUM_THREADS: '1'
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-          cache: pip
-          cache-dependency-path: requirements-v5.txt
-      - run: pip install -r requirements-v5.txt scipy==1.17.0
-      - name: Verify frozen graph and independent consensus protocol
-        run: |
-          python -m scripts.v4_consensus_prospective self-test
-          python -c 'from scripts.v5_prospective import load_factors; load_factors()'
-      - name: Capture only before race start
-        run: python -m scripts.v4_consensus_prospective capture
-      - name: Archive immutable experimental captures
-        run: |
-          set -e
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          if [ ! -d reports/v4_consensus_prospective ]; then exit 0; fi
-          git add -f reports/v4_consensus_prospective/
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Archive independent prospective consensus forecasts'
-          for attempt in 1 2 3 4 5; do
-            git pull --rebase origin main || exit 1
-            if git push origin HEAD:main; then exit 0; fi
-          done
-          exit 1
-      - name: Verify independent V5 parity and official arrivals
-        run: |
-          git pull --ff-only origin main
-          python -m scripts.v4_consensus_prospective score
-      - name: Archive prospective scorecard
-        run: |
-          set -e
-          git add -f reports/v4_consensus_prospective/
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Archive independent consensus scorecard'
-          for attempt in 1 2 3 4 5; do
-            git pull --rebase origin main || exit 1
-            if git push origin HEAD:main; then exit 0; fi
-          done
-          exit 1
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: v4-consensus-prospective-${{ github.run_id }}
-          path: reports/v4_consensus_prospective/
-          if-no-files-found: warn
-          retention-days: 30
+      - run: echo "Consensus research closed; no collection or calculation."
