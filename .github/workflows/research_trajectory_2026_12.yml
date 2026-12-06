@@ -1,0 +1,42 @@
+name: Isolated activity trajectory audit
+on:
+  push:
+    branches: ['research/seasonality-2026-12']
+    paths:
+      - 'research/seasonality/trajectory.py'
+      - '.github/workflows/research_trajectory_2026_12.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: isolated-trajectory-2026-12
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/research/seasonality-2026-12'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run retrospective trajectory audit
+        run: |
+          python -m research.seasonality.trajectory --self-test
+          python -m research.seasonality.trajectory
+      - name: Archive aggregate results
+        run: |
+          set -e
+          test "$(git branch --show-current)" = 'research/seasonality-2026-12'
+          git diff --exit-code
+          git add -f research/seasonality/trajectory_results.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Archive retrospective activity trajectory research'
+          git push origin HEAD:refs/heads/research/seasonality-2026-12
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trajectory-audit
+          path: research/seasonality/trajectory_results.json
