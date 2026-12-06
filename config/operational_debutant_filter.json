@@ -1,0 +1,14 @@
+{
+  "version": "TURF_LAB_OPERATIONAL_DEBUTANT_FILTER_1",
+  "scope": "OPERATIONAL_PHASE_2_REVIEW_ONLY",
+  "status": "PROVISIONAL_USER_FILTER",
+  "definition": "Active starter with PMU indicateurInedit=true or nombreCourses=0; missing information is not a debut",
+  "exclusion": {
+    "minimum_debutant_share": 0.25,
+    "inclusive": true
+  },
+  "unknown_policy": "Flag unknown separately; do not equate missing history with debut",
+  "limited_experience_flag": "Active starters with nombreCourses <= 2; diagnostic only, not an automatic rejection",
+  "scientific_cohort": "UNCHANGED. Preserve all frozen predictions, provenance, cohort selections and outcomes; no retrospective exclusions.",
+  "recommendations_allowed": false
+}
