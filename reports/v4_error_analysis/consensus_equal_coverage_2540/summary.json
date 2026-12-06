@@ -1,0 +1,1191 @@
+{
+  "status": "HISTORICAL_RESEARCH_ONLY",
+  "protocol": {
+    "version": "v4_consensus_prospective_1",
+    "start": "2026-12-07",
+    "end": "2027-03-22",
+    "target": 200,
+    "winner_consensus": "equal mean V4-N/G/F probabilities",
+    "rank_consensus": "equal mean V4-N/S centered stage scores",
+    "divergence": "V4, V4-N, V4-S, V5 sets; exactly k-1 shared and k+1 in union",
+    "primary": "single-set exact accuracy; on one-slot subset compare two distinct sets under A/B/C",
+    "A": "V5 first set; second highest model set if one-slot",
+    "B": "consensus first set; second highest model set if one-slot",
+    "C": "V5 first set; other shared-base alternative if one-slot; otherwise V5 only",
+    "matching": "V5 reference formula executed prestart; compare against independent V5 archive whenever available (original cohort separately stops at 200)",
+    "research_only": true,
+    "recommendations_allowed": false,
+    "limitations": [
+      "No odds, stakes or profitability inference",
+      "First 200 verified distinct races from future captures; checkpoints descriptive",
+      "Git archive timestamps are runner-clock evidence"
+    ]
+  },
+  "historical_period": "2026-07-01 to 2026-11-21",
+  "evaluated": 2540,
+  "limitations": [
+    "Both historical periods previously examined; no prospective claims",
+    "Historical NEPTUNE cutoff July 1 and October 1; current V5 formula, not retrospective live forecasts",
+    "Equal counts are not proof of equivalent payouts or profitability",
+    "Intervals descriptive; no automatic promotion"
+  ],
+  "reference_audit": [
+    {
+      "period": "third_quarter",
+      "model": "baseline",
+      "metric": "winner_logloss",
+      "delta": 0.0,
+      "passed": true
+    },
+    {
+      "period": "third_quarter",
+      "model": "baseline",
+      "metric": "ordered_logloss",
+      "delta": 0.0,
+      "passed": true
+    },
+    {
+      "period": "third_quarter",
+      "model": "v5",
+      "metric": "winner_logloss",
+      "delta": 0.0,
+      "passed": true
+    },
+    {
+      "period": "october_november",
+      "model": "baseline",
+      "metric": "winner_logloss",
+      "delta": 0.0,
+      "passed": true
+    },
+    {
+      "period": "october_november",
+      "model": "baseline",
+      "metric": "ordered_logloss",
+      "delta": 0.0,
+      "passed": true
+    },
+    {
+      "period": "october_november",
+      "model": "v5",
+      "metric": "winner_logloss",
+      "delta": 0.0,
+      "passed": true
+    }
+  ],
+  "overall": {
+    "races": 2540,
+    "winner": {
+      "A": 0.26338582677165356,
+      "B": 0.2562992125984252
+    },
+    "probability_metrics": {
+      "v5": {
+        "winner_logloss": 2.147550949864799,
+        "winner_brier": 0.8494810021412225,
+        "ordered_logloss": 10.787249994597326,
+        "top5_overlap": 2.7881889763779526,
+        "winner_top1": 669,
+        "top5_exact": 53,
+        "winner_logloss_delta": 0.0,
+        "winner_logloss_ci95": [
+          0.0,
+          0.0
+        ],
+        "ordered_logloss_delta": 0.0,
+        "ordered_logloss_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "consensus": {
+        "winner_logloss": 2.156034533786565,
+        "winner_brier": 0.8503511446479586,
+        "ordered_logloss": 10.788811584635402,
+        "top5_overlap": 2.7913385826771653,
+        "winner_top1": 651,
+        "top5_exact": 52,
+        "winner_logloss_delta": 0.008483583921765937,
+        "winner_logloss_ci95": [
+          0.004089894424985102,
+          0.012805185409381878
+        ],
+        "ordered_logloss_delta": 0.0015615900380756375,
+        "ordered_logloss_ci95": [
+          -0.005821314832315841,
+          0.00897857605734989
+        ]
+      }
+    },
+    "coverage": {
+      "3": {
+        "all": {
+          "races": 2540,
+          "candidates_per_arm": 3505,
+          "A": {
+            "single_exact": 125,
+            "covered": 167
+          },
+          "B": {
+            "single_exact": 125,
+            "covered": 153
+          },
+          "C": {
+            "single_exact": 125,
+            "covered": 159
+          },
+          "paired_coverage_differences": {
+            "C_minus_A": {
+              "delta_rate": -0.0031496062992125984,
+              "candidate_only": 9,
+              "baseline_only": 17,
+              "day_cluster_ci95": [
+                -0.007089549110668234,
+                0.0007449206637180134
+              ]
+            },
+            "B_minus_A": {
+              "delta_rate": -0.005511811023622047,
+              "candidate_only": 5,
+              "baseline_only": 19,
+              "day_cluster_ci95": [
+                -0.009259539164315463,
+                -0.0019423890063424954
+              ]
+            },
+            "C_minus_B": {
+              "delta_rate": 0.002362204724409449,
+              "candidate_only": 14,
+              "baseline_only": 8,
+              "day_cluster_ci95": [
+                -0.0012433690345004062,
+                0.006159059092084493
+              ]
+            }
+          }
+        },
+        "one_slot": {
+          "races": 965,
+          "candidates_per_arm": 1930,
+          "A": {
+            "single_exact": 33,
+            "covered": 75
+          },
+          "B": {
+            "single_exact": 38,
+            "covered": 66
+          },
+          "C": {
+            "single_exact": 33,
+            "covered": 67
+          },
+          "paired_coverage_differences": {
+            "C_minus_A": {
+              "delta_rate": -0.008290155440414507,
+              "candidate_only": 9,
+              "baseline_only": 17,
+              "day_cluster_ci95": [
+                -0.01878022604110079,
+                0.00204739914005652
+              ]
+            },
+            "B_minus_A": {
+              "delta_rate": -0.00932642487046632,
+              "candidate_only": 5,
+              "baseline_only": 14,
+              "day_cluster_ci95": [
+                -0.017758191583251863,
+                -0.0010822510822510823
+              ]
+            },
+            "C_minus_B": {
+              "delta_rate": 0.0010362694300518134,
+              "candidate_only": 9,
+              "baseline_only": 8,
+              "day_cluster_ci95": [
+                -0.007232155104420287,
+                0.009577824829580646
+              ]
+            }
+          }
+        },
+        "other": {
+          "races": 1575,
+          "candidates_per_arm": 1575,
+          "A": {
+            "single_exact": 92,
+            "covered": 92
+          },
+          "B": {
+            "single_exact": 87,
+            "covered": 87
+          },
+          "C": {
+            "single_exact": 92,
+            "covered": 92
+          }
+        }
+      },
+      "4": {
+        "all": {
+          "races": 2540,
+          "candidates_per_arm": 3663,
+          "A": {
+            "single_exact": 65,
+            "covered": 91
+          },
+          "B": {
+            "single_exact": 70,
+            "covered": 87
+          },
+          "C": {
+            "single_exact": 65,
+            "covered": 87
+          },
+          "paired_coverage_differences": {
+            "C_minus_A": {
+              "delta_rate": -0.0015748031496062992,
+              "candidate_only": 6,
+              "baseline_only": 10,
+              "day_cluster_ci95": [
+                -0.004929023264180357,
+                0.001560823915740877
+              ]
+            },
+            "B_minus_A": {
+              "delta_rate": -0.0015748031496062992,
+              "candidate_only": 8,
+              "baseline_only": 12,
+              "day_cluster_ci95": [
+                -0.004876563994395806,
+                0.0016125476888665658
+              ]
+            },
+            "C_minus_B": {
+              "delta_rate": 0,
+              "candidate_only": 8,
+              "baseline_only": 8,
+              "day_cluster_ci95": [
+                -0.0028242934017032213,
+                0.0029876865167549897
+              ]
+            }
+          }
+        },
+        "one_slot": {
+          "races": 1123,
+          "candidates_per_arm": 2246,
+          "A": {
+            "single_exact": 23,
+            "covered": 49
+          },
+          "B": {
+            "single_exact": 28,
+            "covered": 45
+          },
+          "C": {
+            "single_exact": 23,
+            "covered": 45
+          },
+          "paired_coverage_differences": {
+            "C_minus_A": {
+              "delta_rate": -0.003561887800534283,
+              "candidate_only": 6,
+              "baseline_only": 10,
+              "day_cluster_ci95": [
+                -0.011331980778353403,
+                0.0036834111435036995
+              ]
+            },
+            "B_minus_A": {
+              "delta_rate": -0.003561887800534283,
+              "candidate_only": 4,
+              "baseline_only": 8,
+              "day_cluster_ci95": [
+                -0.009982077833878127,
+                0.0018823694946103933
+              ]
+            },
+            "C_minus_B": {
+              "delta_rate": 0,
+              "candidate_only": 4,
+              "baseline_only": 4,
+              "day_cluster_ci95": [
+                -0.00499100290617424,
+                0.005190988415826684
+              ]
+            }
+          }
+        },
+        "other": {
+          "races": 1417,
+          "candidates_per_arm": 1417,
+          "A": {
+            "single_exact": 42,
+            "covered": 42
+          },
+          "B": {
+            "single_exact": 42,
+            "covered": 42
+          },
+          "C": {
+            "single_exact": 42,
+            "covered": 42
+          }
+        }
+      },
+      "5": {
+        "all": {
+          "races": 2540,
+          "candidates_per_arm": 3660,
+          "A": {
+            "single_exact": 53,
+            "covered": 75
+          },
+          "B": {
+            "single_exact": 52,
+            "covered": 68
+          },
+          "C": {
+            "single_exact": 53,
+            "covered": 70
+          },
+          "paired_coverage_differences": {
+            "C_minus_A": {
+              "delta_rate": -0.001968503937007874,
+              "candidate_only": 6,
+              "baseline_only": 11,
+              "day_cluster_ci95": [
+                -0.005101037606680577,
+                0.001156994551711096
+              ]
+            },
+            "B_minus_A": {
+              "delta_rate": -0.0027559055118110236,
+              "candidate_only": 7,
+              "baseline_only": 14,
+              "day_cluster_ci95": [
+                -0.0061250335981639,
+                0.0008007533240763297
+              ]
+            },
+            "C_minus_B": {
+              "delta_rate": 0.0007874015748031496,
+              "candidate_only": 8,
+              "baseline_only": 6,
+              "day_cluster_ci95": [
+                -0.002349954144209326,
+                0.0037580996218134098
+              ]
+            }
+          }
+        },
+        "one_slot": {
+          "races": 1120,
+          "candidates_per_arm": 2240,
+          "A": {
+            "single_exact": 22,
+            "covered": 44
+          },
+          "B": {
+            "single_exact": 22,
+            "covered": 38
+          },
+          "C": {
+            "single_exact": 22,
+            "covered": 39
+          },
+          "paired_coverage_differences": {
+            "C_minus_A": {
+              "delta_rate": -0.004464285714285714,
+              "candidate_only": 6,
+              "baseline_only": 11,
+              "day_cluster_ci95": [
+                -0.011786305456328475,
+                0.0028090545791518797
+              ]
+            },
+            "B_minus_A": {
+              "delta_rate": -0.005357142857142857,
+              "candidate_only": 5,
+              "baseline_only": 11,
+              "day_cluster_ci95": [
+                -0.012312028188242853,
+                0.0018199607473283602
+              ]
+            },
+            "C_minus_B": {
+              "delta_rate": 0.0008928571428571428,
+              "candidate_only": 5,
+              "baseline_only": 4,
+              "day_cluster_ci95": [
+                -0.004541844010421846,
+                0.005831045592222436
+              ]
+            }
+          }
+        },
+        "other": {
+          "races": 1420,
+          "candidates_per_arm": 1420,
+          "A": {
+            "single_exact": 31,
+            "covered": 31
+          },
+          "B": {
+            "single_exact": 30,
+            "covered": 30
+          },
+          "C": {
+            "single_exact": 31,
+            "covered": 31
+          }
+        }
+      }
+    }
+  },
+  "third_quarter": {
+    "races": 1540,
+    "winner": {
+      "A": 0.2714285714285714,
+      "B": 0.2655844155844156
+    },
+    "probability_metrics": {
+      "v5": {
+        "winner_logloss": 2.088156712137162,
+        "winner_brier": 0.8382166838683924,
+        "ordered_logloss": 10.55822150980708,
+        "top5_overlap": 2.8422077922077924,
+        "winner_top1": 418,
+        "top5_exact": 36,
+        "winner_logloss_delta": 0.0,
+        "winner_logloss_ci95": [
+          0.0,
+          0.0
+        ],
+        "ordered_logloss_delta": 0.0,
+        "ordered_logloss_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "consensus": {
+        "winner_logloss": 2.0973782200889417,
+        "winner_brier": 0.8390921860588963,
+        "ordered_logloss": 10.558443052428148,
+        "top5_overlap": 2.8422077922077924,
+        "winner_top1": 409,
+        "top5_exact": 38,
+        "winner_logloss_delta": 0.009221507951780096,
+        "winner_logloss_ci95": [
+          0.0036417307914668514,
+          0.014460057745547672
+        ],
+        "ordered_logloss_delta": 0.0002215426210669485,
+        "ordered_logloss_ci95": [
+          -0.00937082306607563,
+          0.010043210439905612
+        ]
+      }
+    },
+    "coverage": {
+      "3": {
+        "all": {
+          "races": 1540,
+          "candidates_per_arm": 2111,
+          "A": {
+            "single_exact": 83,
+            "covered": 111
+          },
+          "B": {
+            "single_exact": 83,
+            "covered": 102
+          },
+          "C": {
+            "single_exact": 83,
+            "covered": 105
+          },
+          "paired_coverage_differences": {
+            "C_minus_A": {
+              "delta_rate": -0.003896103896103896,
+              "candidate_only": 4,
+              "baseline_only": 10,
+              "day_cluster_ci95": [
+                -0.008940973671836204,
+                0.00065105226995114
+              ]
+            },
+            "B_minus_A": {
+              "delta_rate": -0.005844155844155844,
+              "candidate_only": 3,
+              "baseline_only": 12,
+              "day_cluster_ci95": [
+                -0.010855001054715313,
+                -0.0013138886741731306
+              ]
+            },
+            "C_minus_B": {
+              "delta_rate": 0.001948051948051948,
+              "candidate_only": 10,
+              "baseline_only": 7,
+              "day_cluster_ci95": [
+                -0.0036046301677911683,
+                0.007813651154223963
+              ]
+            }
+          }
+        },
+        "one_slot": {
+          "races": 571,
+          "candidates_per_arm": 1142,
+          "A": {
+            "single_exact": 19,
+            "covered": 47
+          },
+          "B": {
+            "single_exact": 23,
+            "covered": 42
+          },
+          "C": {
+            "single_exact": 19,
+            "covered": 41
+          },
+          "paired_coverage_differences": {
+            "C_minus_A": {
+              "delta_rate": -0.010507880910683012,
+              "candidate_only": 4,
+              "baseline_only": 10,
+              "day_cluster_ci95": [
+                -0.024348886532343583,
+                0.0017733662613981746
+              ]
+            },
+            "B_minus_A": {
+              "delta_rate": -0.008756567425569177,
+              "candidate_only": 3,
+              "baseline_only": 8,
+              "day_cluster_ci95": [
+                -0.019417475728155338,
+                0.0016341208614593372
+              ]
+            },
+            "C_minus_B": {
+              "delta_rate": -0.0017513134851138354,
+              "candidate_only": 6,
+              "baseline_only": 7,
+              "day_cluster_ci95": [
+                -0.014337837539467001,
+                0.010910086264100859
+              ]
+            }
+          }
+        },
+        "other": {
+          "races": 969,
+          "candidates_per_arm": 969,
+          "A": {
+            "single_exact": 64,
+            "covered": 64
+          },
+          "B": {
+            "single_exact": 60,
+            "covered": 60
+          },
+          "C": {
+            "single_exact": 64,
+            "covered": 64
+          }
+        }
+      },
+      "4": {
+        "all": {
+          "races": 1540,
+          "candidates_per_arm": 2237,
+          "A": {
+            "single_exact": 42,
+            "covered": 58
+          },
+          "B": {
+            "single_exact": 43,
+            "covered": 53
+          },
+          "C": {
+            "single_exact": 42,
+            "covered": 56
+          },
+          "paired_coverage_differences": {
+            "C_minus_A": {
+              "delta_rate": -0.0012987012987012987,
+              "candidate_only": 3,
+              "baseline_only": 5,
+              "day_cluster_ci95": [
+                -0.004762802310780378,
+                0.002492641799270627
+              ]
+            },
+            "B_minus_A": {
+              "delta_rate": -0.003246753246753247,
+              "candidate_only": 3,
+              "baseline_only": 8,
+              "day_cluster_ci95": [
+                -0.007097233234569962,
+                1.4628437682775644e-05
+              ]
+            },
+            "C_minus_B": {
+              "delta_rate": 0.001948051948051948,
+              "candidate_only": 6,
+              "baseline_only": 3,
+              "day_cluster_ci95": [
+                -0.0013013636632135605,
+                0.0053475935828877
+              ]
+            }
+          }
+        },
+        "one_slot": {
+          "races": 697,
+          "candidates_per_arm": 1394,
+          "A": {
+            "single_exact": 13,
+            "covered": 29
+          },
+          "B": {
+            "single_exact": 15,
+            "covered": 25
+          },
+          "C": {
+            "single_exact": 13,
+            "covered": 27
+          },
+          "paired_coverage_differences": {
+            "C_minus_A": {
+              "delta_rate": -0.0028694404591104736,
+              "candidate_only": 3,
+              "baseline_only": 5,
+              "day_cluster_ci95": [
+                -0.010540234058764704,
+                0.005443674030822775
+              ]
+            },
+            "B_minus_A": {
+              "delta_rate": -0.005738880918220947,
+              "candidate_only": 1,
+              "baseline_only": 5,
+              "day_cluster_ci95": [
+                -0.012913411021541447,
+                0.0014027721650383105
+              ]
+            },
+            "C_minus_B": {
+              "delta_rate": 0.0028694404591104736,
+              "candidate_only": 3,
+              "baseline_only": 1,
+              "day_cluster_ci95": [
+                -0.0027397260273972603,
+                0.009009347693558219
+              ]
+            }
+          }
+        },
+        "other": {
+          "races": 843,
+          "candidates_per_arm": 843,
+          "A": {
+            "single_exact": 29,
+            "covered": 29
+          },
+          "B": {
+            "single_exact": 28,
+            "covered": 28
+          },
+          "C": {
+            "single_exact": 29,
+            "covered": 29
+          }
+        }
+      },
+      "5": {
+        "all": {
+          "races": 1540,
+          "candidates_per_arm": 2211,
+          "A": {
+            "single_exact": 36,
+            "covered": 53
+          },
+          "B": {
+            "single_exact": 38,
+            "covered": 49
+          },
+          "C": {
+            "single_exact": 36,
+            "covered": 46
+          },
+          "paired_coverage_differences": {
+            "C_minus_A": {
+              "delta_rate": -0.004545454545454545,
+              "candidate_only": 3,
+              "baseline_only": 10,
+              "day_cluster_ci95": [
+                -0.008923165528021174,
+                -0.0006172270056033896
+              ]
+            },
+            "B_minus_A": {
+              "delta_rate": -0.0025974025974025974,
+              "candidate_only": 5,
+              "baseline_only": 9,
+              "day_cluster_ci95": [
+                -0.007477102511864665,
+                0.002017552797646947
+              ]
+            },
+            "C_minus_B": {
+              "delta_rate": -0.001948051948051948,
+              "candidate_only": 3,
+              "baseline_only": 6,
+              "day_cluster_ci95": [
+                -0.0059329578310500794,
+                0.001889198525805545
+              ]
+            }
+          }
+        },
+        "one_slot": {
+          "races": 671,
+          "candidates_per_arm": 1342,
+          "A": {
+            "single_exact": 14,
+            "covered": 31
+          },
+          "B": {
+            "single_exact": 14,
+            "covered": 25
+          },
+          "C": {
+            "single_exact": 14,
+            "covered": 24
+          },
+          "paired_coverage_differences": {
+            "C_minus_A": {
+              "delta_rate": -0.010432190760059613,
+              "candidate_only": 3,
+              "baseline_only": 10,
+              "day_cluster_ci95": [
+                -0.021052631578947368,
+                0.0
+              ]
+            },
+            "B_minus_A": {
+              "delta_rate": -0.00894187779433681,
+              "candidate_only": 3,
+              "baseline_only": 9,
+              "day_cluster_ci95": [
+                -0.019138932147613644,
+                0.0014306664043189
+              ]
+            },
+            "C_minus_B": {
+              "delta_rate": -0.0014903129657228018,
+              "candidate_only": 3,
+              "baseline_only": 4,
+              "day_cluster_ci95": [
+                -0.009360740054602185,
+                0.006006913257668539
+              ]
+            }
+          }
+        },
+        "other": {
+          "races": 869,
+          "candidates_per_arm": 869,
+          "A": {
+            "single_exact": 22,
+            "covered": 22
+          },
+          "B": {
+            "single_exact": 24,
+            "covered": 24
+          },
+          "C": {
+            "single_exact": 22,
+            "covered": 22
+          }
+        }
+      }
+    }
+  },
+  "october_november": {
+    "races": 1000,
+    "winner": {
+      "A": 0.251,
+      "B": 0.242
+    },
+    "probability_metrics": {
+      "v5": {
+        "winner_logloss": 2.239018075965361,
+        "winner_brier": 0.8668280522813806,
+        "ordered_logloss": 11.139953861174304,
+        "top5_overlap": 2.705,
+        "winner_top1": 251,
+        "top5_exact": 17,
+        "winner_logloss_delta": 0.0,
+        "winner_logloss_ci95": [
+          0.0,
+          0.0
+        ],
+        "ordered_logloss_delta": 0.0,
+        "ordered_logloss_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "consensus": {
+        "winner_logloss": 2.246365256880905,
+        "winner_brier": 0.8676899408751143,
+        "ordered_logloss": 11.143579124234574,
+        "top5_overlap": 2.713,
+        "winner_top1": 242,
+        "top5_exact": 14,
+        "winner_logloss_delta": 0.007347180915544132,
+        "winner_logloss_ci95": [
+          -0.0003091515523794783,
+          0.01437415030568258
+        ],
+        "ordered_logloss_delta": 0.0036252630602690186,
+        "ordered_logloss_ci95": [
+          -0.007935647715415533,
+          0.015163195907488648
+        ]
+      }
+    },
+    "coverage": {
+      "3": {
+        "all": {
+          "races": 1000,
+          "candidates_per_arm": 1394,
+          "A": {
+            "single_exact": 42,
+            "covered": 56
+          },
+          "B": {
+            "single_exact": 42,
+            "covered": 51
+          },
+          "C": {
+            "single_exact": 42,
+            "covered": 54
+          },
+          "paired_coverage_differences": {
+            "C_minus_A": {
+              "delta_rate": -0.002,
+              "candidate_only": 5,
+              "baseline_only": 7,
+              "day_cluster_ci95": [
+                -0.008920652173913043,
+                0.004306170540831464
+              ]
+            },
+            "B_minus_A": {
+              "delta_rate": -0.005,
+              "candidate_only": 2,
+              "baseline_only": 7,
+              "day_cluster_ci95": [
+                -0.010946367065770051,
+                1.9747235386938052e-05
+              ]
+            },
+            "C_minus_B": {
+              "delta_rate": 0.003,
+              "candidate_only": 4,
+              "baseline_only": 1,
+              "day_cluster_ci95": [
+                -0.0010000250250250251,
+                0.007829138268439157
+              ]
+            }
+          }
+        },
+        "one_slot": {
+          "races": 394,
+          "candidates_per_arm": 788,
+          "A": {
+            "single_exact": 14,
+            "covered": 28
+          },
+          "B": {
+            "single_exact": 15,
+            "covered": 24
+          },
+          "C": {
+            "single_exact": 14,
+            "covered": 26
+          },
+          "paired_coverage_differences": {
+            "C_minus_A": {
+              "delta_rate": -0.005076142131979695,
+              "candidate_only": 5,
+              "baseline_only": 7,
+              "day_cluster_ci95": [
+                -0.02228533215369409,
+                0.010669541778975725
+              ]
+            },
+            "B_minus_A": {
+              "delta_rate": -0.01015228426395939,
+              "candidate_only": 2,
+              "baseline_only": 6,
+              "day_cluster_ci95": [
+                -0.024541134466458815,
+                0.0027397260273972603
+              ]
+            },
+            "C_minus_B": {
+              "delta_rate": 0.005076142131979695,
+              "candidate_only": 3,
+              "baseline_only": 1,
+              "day_cluster_ci95": [
+                -0.00446453539469479,
+                0.015792614826190127
+              ]
+            }
+          }
+        },
+        "other": {
+          "races": 606,
+          "candidates_per_arm": 606,
+          "A": {
+            "single_exact": 28,
+            "covered": 28
+          },
+          "B": {
+            "single_exact": 27,
+            "covered": 27
+          },
+          "C": {
+            "single_exact": 28,
+            "covered": 28
+          }
+        }
+      },
+      "4": {
+        "all": {
+          "races": 1000,
+          "candidates_per_arm": 1426,
+          "A": {
+            "single_exact": 23,
+            "covered": 33
+          },
+          "B": {
+            "single_exact": 27,
+            "covered": 34
+          },
+          "C": {
+            "single_exact": 23,
+            "covered": 31
+          },
+          "paired_coverage_differences": {
+            "C_minus_A": {
+              "delta_rate": -0.002,
+              "candidate_only": 3,
+              "baseline_only": 5,
+              "day_cluster_ci95": [
+                -0.0086743706587213,
+                0.003560248627236268
+              ]
+            },
+            "B_minus_A": {
+              "delta_rate": 0.001,
+              "candidate_only": 5,
+              "baseline_only": 4,
+              "day_cluster_ci95": [
+                -0.005155172781797613,
+                0.00706397399605297
+              ]
+            },
+            "C_minus_B": {
+              "delta_rate": -0.003,
+              "candidate_only": 2,
+              "baseline_only": 5,
+              "day_cluster_ci95": [
+                -0.008460855664803032,
+                0.0020202530869871615
+              ]
+            }
+          }
+        },
+        "one_slot": {
+          "races": 426,
+          "candidates_per_arm": 852,
+          "A": {
+            "single_exact": 10,
+            "covered": 20
+          },
+          "B": {
+            "single_exact": 13,
+            "covered": 20
+          },
+          "C": {
+            "single_exact": 10,
+            "covered": 18
+          },
+          "paired_coverage_differences": {
+            "C_minus_A": {
+              "delta_rate": -0.004694835680751174,
+              "candidate_only": 3,
+              "baseline_only": 5,
+              "day_cluster_ci95": [
+                -0.02112676056338028,
+                0.009153842924023258
+              ]
+            },
+            "B_minus_A": {
+              "delta_rate": 0,
+              "candidate_only": 3,
+              "baseline_only": 3,
+              "day_cluster_ci95": [
+                -0.0125,
+                0.011574745424078367
+              ]
+            },
+            "C_minus_B": {
+              "delta_rate": -0.004694835680751174,
+              "candidate_only": 1,
+              "baseline_only": 3,
+              "day_cluster_ci95": [
+                -0.014492753623188406,
+                0.004434589800443459
+              ]
+            }
+          }
+        },
+        "other": {
+          "races": 574,
+          "candidates_per_arm": 574,
+          "A": {
+            "single_exact": 13,
+            "covered": 13
+          },
+          "B": {
+            "single_exact": 14,
+            "covered": 14
+          },
+          "C": {
+            "single_exact": 13,
+            "covered": 13
+          }
+        }
+      },
+      "5": {
+        "all": {
+          "races": 1000,
+          "candidates_per_arm": 1449,
+          "A": {
+            "single_exact": 17,
+            "covered": 22
+          },
+          "B": {
+            "single_exact": 14,
+            "covered": 19
+          },
+          "C": {
+            "single_exact": 17,
+            "covered": 24
+          },
+          "paired_coverage_differences": {
+            "C_minus_A": {
+              "delta_rate": 0.002,
+              "candidate_only": 3,
+              "baseline_only": 1,
+              "day_cluster_ci95": [
+                -0.0019745784954323946,
+                0.0061446374391214125
+              ]
+            },
+            "B_minus_A": {
+              "delta_rate": -0.003,
+              "candidate_only": 2,
+              "baseline_only": 5,
+              "day_cluster_ci95": [
+                -0.008155271036508123,
+                0.0014505222973394732
+              ]
+            },
+            "C_minus_B": {
+              "delta_rate": 0.005,
+              "candidate_only": 5,
+              "baseline_only": 0,
+              "day_cluster_ci95": [
+                0.0009869494999449426,
+                0.009767773083797721
+              ]
+            }
+          }
+        },
+        "one_slot": {
+          "races": 449,
+          "candidates_per_arm": 898,
+          "A": {
+            "single_exact": 8,
+            "covered": 13
+          },
+          "B": {
+            "single_exact": 8,
+            "covered": 13
+          },
+          "C": {
+            "single_exact": 8,
+            "covered": 15
+          },
+          "paired_coverage_differences": {
+            "C_minus_A": {
+              "delta_rate": 0.004454342984409799,
+              "candidate_only": 3,
+              "baseline_only": 1,
+              "day_cluster_ci95": [
+                -0.004292076237943606,
+                0.014019512355271505
+              ]
+            },
+            "B_minus_A": {
+              "delta_rate": 0,
+              "candidate_only": 2,
+              "baseline_only": 2,
+              "day_cluster_ci95": [
+                -0.008949047461401871,
+                0.008970128253145585
+              ]
+            },
+            "C_minus_B": {
+              "delta_rate": 0.004454342984409799,
+              "candidate_only": 2,
+              "baseline_only": 0,
+              "day_cluster_ci95": [
+                0.0,
+                0.01068476318141197
+              ]
+            }
+          }
+        },
+        "other": {
+          "races": 551,
+          "candidates_per_arm": 551,
+          "A": {
+            "single_exact": 9,
+            "covered": 9
+          },
+          "B": {
+            "single_exact": 6,
+            "covered": 6
+          },
+          "C": {
+            "single_exact": 9,
+            "covered": 9
+          }
+        }
+      }
+    }
+  },
+  "recommendations_allowed": false,
+  "model_modified": false
+}
