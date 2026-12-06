@@ -1,0 +1,126 @@
+{
+  "status": "EXPLORATORY_DESCRIPTIVE_ONLY",
+  "counts": {
+    "races": 29579,
+    "starts": 381817,
+    "warmup_excluded": 38568,
+    "eligible": 317955,
+    "no_previous_observed_start": 25294
+  },
+  "aggregate": {
+    "2022_2024": {
+      "decreasing": {
+        "starts": 61141,
+        "incidents": 12341,
+        "fraction": 0.20184491585024777
+      },
+      "increasing": {
+        "starts": 60524,
+        "incidents": 12905,
+        "fraction": 0.21322120150684026
+      },
+      "stable": {
+        "starts": 78474,
+        "incidents": 16034,
+        "fraction": 0.20432245074801844
+      }
+    },
+    "2025": {
+      "decreasing": {
+        "starts": 19674,
+        "incidents": 3870,
+        "fraction": 0.19670631290027446
+      },
+      "increasing": {
+        "starts": 19303,
+        "incidents": 4188,
+        "fraction": 0.21696109413044604
+      },
+      "stable": {
+        "starts": 23788,
+        "incidents": 4848,
+        "fraction": 0.2038002354128132
+      }
+    },
+    "2026_partial": {
+      "decreasing": {
+        "starts": 16131,
+        "incidents": 3324,
+        "fraction": 0.20606286033103963
+      },
+      "increasing": {
+        "starts": 15481,
+        "incidents": 3303,
+        "fraction": 0.21335831018668044
+      },
+      "stable": {
+        "starts": 23439,
+        "incidents": 4978,
+        "fraction": 0.2123810742779129
+      }
+    },
+    "all": {
+      "decreasing": {
+        "starts": 96946,
+        "incidents": 19535,
+        "fraction": 0.20150393002289935
+      },
+      "increasing": {
+        "starts": 95308,
+        "incidents": 20396,
+        "fraction": 0.21400092332228143
+      },
+      "stable": {
+        "starts": 125701,
+        "incidents": 25860,
+        "fraction": 0.20572628698260156
+      }
+    }
+  },
+  "matched": {
+    "2022_2024": {
+      "horses": 2647,
+      "strata": 3214,
+      "difference": 0.019483272467783235,
+      "approx_ci95": [
+        0.0007946935355840588,
+        0.038171851399982415
+      ]
+    },
+    "2025": {
+      "horses": 860,
+      "strata": 907,
+      "difference": -0.011143410852713179,
+      "approx_ci95": [
+        -0.045000029061883814,
+        0.02271320735645746
+      ]
+    },
+    "2026_partial": {
+      "horses": 654,
+      "strata": 671,
+      "difference": 0.039755351681957186,
+      "approx_ci95": [
+        -0.0003570175563083547,
+        0.07986772092022273
+      ]
+    }
+  },
+  "limitations": [
+    "Trajectory compares preceding 1–30 and 31–60 calendar days, not physiological workload, and excludes current day.",
+    "Known excluded months reset histories; first 90 days of each segment are not eligible.",
+    "Matched differences are decreasing minus increasing activity; same horse/year/age, recent count, gap band, start type and distance band. Equal horse weighting.",
+    "DQ is an observed incident, not a medical diagnosis. Trainer choice, unobserved racing/training and selection remain confounders.",
+    "Approximate horse-level intervals are exploratory, not causal or predictive validation.",
+    "No weather, horse-level output, odds, predictive model, or production changes."
+  ],
+  "source_races": 29579,
+  "source_range": [
+    "2022-01-01",
+    "2026-09-30"
+  ],
+  "source_manifest_sha256": "d85275ea4e6a7b2846e19a8006e5df084c45f7fc7957de9c232637e4638f47d6",
+  "source_exclusions": {
+    "policy_exclusion": 158
+  }
+}
