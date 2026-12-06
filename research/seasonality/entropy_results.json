@@ -1,0 +1,131 @@
+{
+  "status": "EXPLORATORY_DESCRIPTIVE_ONLY",
+  "counts": {
+    "races": 29579,
+    "starts": 381817,
+    "blocks": 28761,
+    "entropy_medium": 10263,
+    "entropy_low": 548,
+    "entropy_high": 17950
+  },
+  "groups": {
+    "age:2–3": {
+      "blocks": 1924,
+      "mean_entropy": 0.6319751368566093,
+      "mean_gap_switch_fraction": 0.7197802197802198,
+      "median_gap_days": 20.5,
+      "mean_incident_sequence_entropy": 0.6310997992353067
+    },
+    "age:4–5": {
+      "blocks": 13282,
+      "mean_entropy": 0.6743900995249915,
+      "mean_gap_switch_fraction": 0.7532858648654462,
+      "median_gap_days": 22.0,
+      "mean_incident_sequence_entropy": 0.6026706550303561
+    },
+    "age:6–8": {
+      "blocks": 11506,
+      "mean_entropy": 0.6647027714211402,
+      "mean_gap_switch_fraction": 0.746480097340518,
+      "median_gap_days": 21.0,
+      "mean_incident_sequence_entropy": 0.4691169374387751
+    },
+    "age:9+": {
+      "blocks": 2049,
+      "mean_entropy": 0.6621506380435316,
+      "mean_gap_switch_fraction": 0.7470543122080457,
+      "median_gap_days": 20.5,
+      "mean_incident_sequence_entropy": 0.4155557446211009
+    },
+    "all": {
+      "blocks": 28761,
+      "mean_entropy": 0.6668052644388544,
+      "mean_gap_switch_fraction": 0.7478778305940087,
+      "median_gap_days": 21.5,
+      "mean_incident_sequence_entropy": 0.5378130404624701
+    },
+    "year:2022": {
+      "blocks": 4064,
+      "mean_entropy": 0.630270263819119,
+      "mean_gap_switch_fraction": 0.7233197412823397,
+      "median_gap_days": 18.5,
+      "mean_incident_sequence_entropy": 0.5317632165571803
+    },
+    "year:2023": {
+      "blocks": 7956,
+      "mean_entropy": 0.6786323250639903,
+      "mean_gap_switch_fraction": 0.7567873303167421,
+      "median_gap_days": 21.5,
+      "mean_incident_sequence_entropy": 0.5322182511785811
+    },
+    "year:2024": {
+      "blocks": 6873,
+      "mean_entropy": 0.6785320434761428,
+      "mean_gap_switch_fraction": 0.7557107522188273,
+      "median_gap_days": 22.5,
+      "mean_incident_sequence_entropy": 0.5473023713982847
+    },
+    "year:2025": {
+      "blocks": 4279,
+      "mean_entropy": 0.6399790367807072,
+      "mean_gap_switch_fraction": 0.7288418522351684,
+      "median_gap_days": 20.5,
+      "mean_incident_sequence_entropy": 0.5262988297036285
+    },
+    "year:2026": {
+      "blocks": 5589,
+      "mean_entropy": 0.682653076929631,
+      "mean_gap_switch_fraction": 0.7579940188635841,
+      "median_gap_days": 23.5,
+      "mean_incident_sequence_entropy": 0.5473223917254773
+    }
+  },
+  "entropy_transitions": {
+    "low": {
+      "low": 7,
+      "medium": 129,
+      "high": 161
+    },
+    "medium": {
+      "low": 108,
+      "medium": 2045,
+      "high": 2673
+    },
+    "high": {
+      "low": 173,
+      "medium": 2654,
+      "high": 3905
+    }
+  },
+  "rhythm_changes": {
+    "adjacent_blocks": 11855,
+    "large_changes": 1157,
+    "toward_longer": 556,
+    "toward_shorter": 601,
+    "changes_with_followup": 338,
+    "persisted": 181
+  },
+  "within_block_incident_sequence": {
+    "adjacent_pairs": 201327,
+    "same_outcome_pairs": 145155,
+    "adjacent_double_incidents": 10746
+  },
+  "limitations": [
+    "Eight consecutive observed inter-start intervals per non-overlapping block. Known archive holes reset histories.",
+    "Gap entropy measures the variety of six predefined gap bands; switching measures order-sensitive changes between bands.",
+    "Low/medium/high entropy cutoffs and large rhythm change rule are descriptive conventions, not biological thresholds.",
+    "Large change: median intervals differ by at least 7 days and a factor of two. Persistence assessed descriptively in next fully observed block.",
+    "Blocks require repeat attendance; late-career/dropout and missing non-archive starts can bias counts. Not measured recovery, training, injury or causal effects.",
+    "Disqualification sequence entropy describes observed incidents in the same block, not future behavior.",
+    "No horse-level exports, outcomes prediction, odds or model changes."
+  ],
+  "source_races": 29579,
+  "source_range": [
+    "2022-01-01",
+    "2026-09-30"
+  ],
+  "source_manifest_sha256": "d85275ea4e6a7b2846e19a8006e5df084c45f7fc7957de9c232637e4638f47d6",
+  "source_exclusions": {
+    "policy_exclusion": 158
+  }
+}
