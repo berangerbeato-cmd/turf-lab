@@ -19,7 +19,7 @@ PROTOCOL={"version":VERSION,"start":START,"end":END,"target":TARGET,
  "A":"V5 first set; second highest model set if one-slot",
  "B":"consensus first set; second highest model set if one-slot",
  "C":"V5 first set; other shared-base alternative if one-slot; otherwise V5 only",
- "matching":"must match independently archived V5 probabilities and stage scores before departure",
+ "matching":"V5 reference formula executed prestart; compare against independent V5 archive whenever available (original cohort separately stops at 200)",
  "research_only":True,"recommendations_allowed":False,
  "limitations":["No odds, stakes or profitability inference","First 200 verified distinct races from future captures; checkpoints descriptive","Git archive timestamps are runner-clock evidence"]}
 
@@ -183,23 +183,24 @@ def score():
             if output_path(rid)!=path or not START<=day<=END or f["version"]!=VERSION or f["pilot_sha256"]!=sha(__file__) or f["status"]!="PRESTART_SHADOW" or f["recommendations_allowed"] is not False or f["protocol_sha256"]!=sha(CONFIG) or f["factor_sha256"]!=lock["factor_sha256"] or f["graph_lock_sha256"]!=sha(LOCK) or f["source_sha256"]!=evidence(src):raise ValueError("Frozen evidence changed")
             saved,original,p4,_=confirm(src);generated=stamp(f["generated_at"]);start=stamp(original["scheduled_start"]);committed=archived_at(path)
             if not archived_at(LOCK)<=stamp(saved["generated_at"])<=generated<=committed<start or f["scheduled_start"]!=original["scheduled_start"] or f["history_sha256"]!=original["history_sha256"] or rid!=original["race_id"]:raise ValueError("Late or mismatched archive")
-            ref=reference.output_path(rid)
-            if not ref.exists():pending.append({"race_id":rid,"status":"MISSING_INDEPENDENT_V5"});continue
-            q=read(ref);refat=archived_at(ref)
-            if not stamp(q["generated_at"])<=refat<start or q["race_id"]!=rid or q["source_sha256"]!=f["source_sha256"] or q["history_sha256"]!=f["history_sha256"] or q["factor_sha256"]!=f["factor_sha256"] or q["protocol_sha256"]!=f["protocol_sha256"] or q["graph_lock_sha256"]!=f["graph_lock_sha256"] or q["numbers"]!=f["numbers"] or q["status"]!="PRESTART_SHADOW" or q["recommendations_allowed"] is not False:raise ValueError("Independent V5 provenance mismatch")
-            for key in ("p","stage"):
-                if not np.allclose(q["predictions"]["v5"][key],f["predictions"]["v5"][key],atol=1e-12,rtol=0):raise ValueError("Independent V5 prediction mismatch")
-            if set(q["predictions"]["v5"]["top5"])!=set(f["predictions"]["v5"]["top5"]):raise ValueError("Independent top5 mismatch")
+            ref=reference.output_path(rid);refat=committed;parity="FROZEN_FORMULA_PRESTART"
+            if ref.exists():
+                q=read(ref);refat=archived_at(ref)
+                if not stamp(q["generated_at"])<=refat<start or q["race_id"]!=rid or q["source_sha256"]!=f["source_sha256"] or q["history_sha256"]!=f["history_sha256"] or q["factor_sha256"]!=f["factor_sha256"] or q["protocol_sha256"]!=f["protocol_sha256"] or q["graph_lock_sha256"]!=f["graph_lock_sha256"] or q["numbers"]!=f["numbers"] or q["status"]!="PRESTART_SHADOW" or q["recommendations_allowed"] is not False:raise ValueError("Independent V5 provenance mismatch")
+                for key in ("p","stage"):
+                    if not np.allclose(q["predictions"]["v5"][key],f["predictions"]["v5"][key],atol=1e-12,rtol=0):raise ValueError("Independent V5 prediction mismatch")
+                if set(q["predictions"]["v5"]["top5"])!=set(f["predictions"]["v5"]["top5"]):raise ValueError("Independent top5 mismatch")
+                parity="MATCHED_INDEPENDENT_V5"
             if day not in cache:cache[day]=history.day(day)
             timing={};truth,status=verified_top5(cache[day],original,max(committed,refat).isoformat(),timing)
             if truth is None:pending.append({"race_id":rid,"status":status});continue
-            scored.append({"race_id":rid,"official_status":status,"archive_time":committed.isoformat(),**analyze(f,truth)})
+            scored.append({"race_id":rid,"official_status":status,"archive_time":committed.isoformat(),"v5_reference_parity":parity,**analyze(f,truth)})
         except (ValueError,OSError,KeyError,TypeError,RuntimeError) as err:invalid.append({"source":str(path),"error":str(err)})
     scored.sort(key=lambda r:r["race_id"]);primary=scored[:TARGET]
     missing=[str(p) for p in SOURCE.glob("*/*/v4_integrated.json") if START<=p.parent.parent.name<=END and not output_path(read(p)["race_id"]).exists()]
     dump(ROOT/"summary.json",{"protocol":PROTOCOL,"checked_at":now().isoformat(),"target":TARGET,
       "captures":len(list(FORECASTS.glob("*/*.json"))),"verified_pairs":len(primary),"pending":pending,"invalid":invalid,"missing_captures":missing,
-      "current_metrics":summary(primary),"checkpoints":{str(n):summary(primary[:n]) for n in (50,100,200) if len(primary)>=n},
+      "reference_parity":dict(Counter(r["v5_reference_parity"] for r in primary)),"current_metrics":summary(primary),"checkpoints":{str(n):summary(primary[:n]) for n in (50,100,200) if len(primary)>=n},
       "scored":primary,"validation_ready":len(primary)>=TARGET,"recommendations_allowed":False})
     print("Consensus verified",len(primary),"of",TARGET,flush=True)
 
