@@ -1,0 +1,1063 @@
+{
+  "date": "2026-12-06",
+  "status": "EXPLORATORY_POSTHOC_ANALYSIS_OF_ARCHIVED_PRESTART_FORECASTS",
+  "research_only": true,
+  "recommendations_allowed": false,
+  "cohort_increment": 0,
+  "method": "For each race use original V3 winner-probability top k and native V4/V5 top k; count each distinct runner's votes; majority and union have variable size; full coverage is containment, not exact fixed-size combination. No staking, returns, or selection optimization. Today k matches observed primary campaign selection; yesterday k=5 for all official paired races.",
+  "limitations": [
+    "Small sample; user-selected campaign today, pending official reconciliation",
+    "Models correlated; unanimity is not independent evidence",
+    "Variable-size set comparisons are not like-for-like with individual fixed-size selections",
+    "Test defined after results; requires future frozen protocol before validation"
+  ],
+  "samples": [
+    {
+      "date": "2026-12-05",
+      "status": "OFFICIAL_VERIFIED_PAIRED",
+      "source": "reports/v5_prospective/summary.json; prestart forecast source paths and audit phase1_three_models_audit_47585744901.md",
+      "summary": {
+        "n": 9,
+        "target_slots": 45,
+        "groups": [
+          {
+            "votes": 1,
+            "n": 14,
+            "hit": 8
+          },
+          {
+            "votes": 2,
+            "n": 11,
+            "hit": 7
+          },
+          {
+            "votes": 3,
+            "n": 33,
+            "hit": 21
+          }
+        ],
+        "majority": {
+          "n": 44,
+          "hit": 28,
+          "full": 0
+        },
+        "union": {
+          "n": 58,
+          "hit": 36,
+          "full": 3
+        },
+        "unanimous_all": 2,
+        "models": [
+          {
+            "model": "V3",
+            "hit": 27,
+            "full": 0
+          },
+          {
+            "model": "V4",
+            "hit": 28,
+            "full": 0
+          },
+          {
+            "model": "V5",
+            "hit": 30,
+            "full": 1
+          }
+        ]
+      },
+      "rows": [
+        {
+          "race": "R1C2",
+          "k": 5,
+          "arrival": [
+            11,
+            13,
+            9,
+            4,
+            5
+          ],
+          "groups": [
+            [
+              4,
+              5,
+              13
+            ],
+            [],
+            [
+              2,
+              6,
+              9,
+              11
+            ]
+          ],
+          "hits": [
+            3,
+            0,
+            2
+          ],
+          "major": {
+            "size": 4,
+            "hit": 2,
+            "full": false
+          },
+          "union": {
+            "size": 7,
+            "hit": 5,
+            "full": true
+          },
+          "unanimousAll": false,
+          "models": [
+            3,
+            3,
+            3
+          ],
+          "verified": true
+        },
+        {
+          "race": "R1C4",
+          "k": 5,
+          "arrival": [
+            11,
+            15,
+            13,
+            1,
+            6
+          ],
+          "groups": [
+            [
+              1,
+              5,
+              14,
+              15
+            ],
+            [
+              4
+            ],
+            [
+              6,
+              11,
+              13
+            ]
+          ],
+          "hits": [
+            2,
+            0,
+            3
+          ],
+          "major": {
+            "size": 4,
+            "hit": 3,
+            "full": false
+          },
+          "union": {
+            "size": 8,
+            "hit": 5,
+            "full": true
+          },
+          "unanimousAll": true,
+          "models": [
+            3,
+            4,
+            4
+          ],
+          "verified": true
+        },
+        {
+          "race": "R1C5",
+          "k": 5,
+          "arrival": [
+            8,
+            9,
+            13,
+            7,
+            17
+          ],
+          "groups": [
+            [
+              7
+            ],
+            [
+              11
+            ],
+            [
+              8,
+              9,
+              13,
+              17
+            ]
+          ],
+          "hits": [
+            1,
+            0,
+            4
+          ],
+          "major": {
+            "size": 5,
+            "hit": 4,
+            "full": false
+          },
+          "union": {
+            "size": 6,
+            "hit": 5,
+            "full": true
+          },
+          "unanimousAll": true,
+          "models": [
+            4,
+            4,
+            5
+          ],
+          "verified": true
+        },
+        {
+          "race": "R1C6",
+          "k": 5,
+          "arrival": [
+            10,
+            2,
+            6,
+            11,
+            7
+          ],
+          "groups": [
+            [
+              11
+            ],
+            [
+              2
+            ],
+            [
+              5,
+              7,
+              9,
+              10
+            ]
+          ],
+          "hits": [
+            1,
+            1,
+            2
+          ],
+          "major": {
+            "size": 5,
+            "hit": 3,
+            "full": false
+          },
+          "union": {
+            "size": 6,
+            "hit": 4,
+            "full": false
+          },
+          "unanimousAll": false,
+          "models": [
+            3,
+            3,
+            3
+          ],
+          "verified": true
+        },
+        {
+          "race": "R6C1",
+          "k": 5,
+          "arrival": [
+            5,
+            2,
+            6,
+            4,
+            7
+          ],
+          "groups": [
+            [],
+            [],
+            [
+              2,
+              3,
+              5,
+              6,
+              10
+            ]
+          ],
+          "hits": [
+            0,
+            0,
+            3
+          ],
+          "major": {
+            "size": 5,
+            "hit": 3,
+            "full": false
+          },
+          "union": {
+            "size": 5,
+            "hit": 3,
+            "full": false
+          },
+          "unanimousAll": false,
+          "models": [
+            3,
+            3,
+            3
+          ],
+          "verified": true
+        },
+        {
+          "race": "R6C2",
+          "k": 5,
+          "arrival": [
+            3,
+            1,
+            2,
+            5,
+            6
+          ],
+          "groups": [
+            [
+              1,
+              7,
+              8
+            ],
+            [],
+            [
+              2,
+              3,
+              6,
+              9
+            ]
+          ],
+          "hits": [
+            1,
+            0,
+            3
+          ],
+          "major": {
+            "size": 4,
+            "hit": 3,
+            "full": false
+          },
+          "union": {
+            "size": 7,
+            "hit": 4,
+            "full": false
+          },
+          "unanimousAll": false,
+          "models": [
+            3,
+            3,
+            4
+          ],
+          "verified": true
+        },
+        {
+          "race": "R6C3",
+          "k": 5,
+          "arrival": [
+            11,
+            13,
+            3,
+            2,
+            4
+          ],
+          "groups": [
+            [],
+            [
+              2,
+              7,
+              11
+            ],
+            [
+              8,
+              10,
+              13
+            ]
+          ],
+          "hits": [
+            0,
+            2,
+            1
+          ],
+          "major": {
+            "size": 6,
+            "hit": 3,
+            "full": false
+          },
+          "union": {
+            "size": 6,
+            "hit": 3,
+            "full": false
+          },
+          "unanimousAll": false,
+          "models": [
+            3,
+            2,
+            2
+          ],
+          "verified": true
+        },
+        {
+          "race": "R6C4",
+          "k": 5,
+          "arrival": [
+            15,
+            13,
+            2,
+            10,
+            16
+          ],
+          "groups": [
+            [],
+            [
+              8,
+              10,
+              16
+            ],
+            [
+              6,
+              13,
+              15
+            ]
+          ],
+          "hits": [
+            0,
+            2,
+            2
+          ],
+          "major": {
+            "size": 6,
+            "hit": 4,
+            "full": false
+          },
+          "union": {
+            "size": 6,
+            "hit": 4,
+            "full": false
+          },
+          "unanimousAll": false,
+          "models": [
+            3,
+            3,
+            4
+          ],
+          "verified": true
+        },
+        {
+          "race": "R6C7",
+          "k": 5,
+          "arrival": [
+            13,
+            14,
+            12,
+            15,
+            3
+          ],
+          "groups": [
+            [
+              2,
+              9
+            ],
+            [
+              13,
+              15
+            ],
+            [
+              10,
+              11,
+              14
+            ]
+          ],
+          "hits": [
+            0,
+            2,
+            1
+          ],
+          "major": {
+            "size": 5,
+            "hit": 3,
+            "full": false
+          },
+          "union": {
+            "size": 7,
+            "hit": 3,
+            "full": false
+          },
+          "unanimousAll": false,
+          "models": [
+            2,
+            3,
+            2
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "status": "USER_OBSERVED_PENDING_OFFICIAL",
+      "source": "reports/daily_preparation/2026-12-06/campaign_observed_zeturf.json",
+      "summary": {
+        "n": 11,
+        "target_slots": 41,
+        "groups": [
+          {
+            "votes": 1,
+            "n": 8,
+            "hit": 2
+          },
+          {
+            "votes": 2,
+            "n": 11,
+            "hit": 5
+          },
+          {
+            "votes": 3,
+            "n": 31,
+            "hit": 19
+          }
+        ],
+        "majority": {
+          "n": 42,
+          "hit": 24,
+          "full": 2
+        },
+        "union": {
+          "n": 50,
+          "hit": 26,
+          "full": 2
+        },
+        "unanimous_all": 3,
+        "models": [
+          {
+            "model": "V3",
+            "hit": 25,
+            "full": 2
+          },
+          {
+            "model": "V4",
+            "hit": 23,
+            "full": 1
+          },
+          {
+            "model": "V5",
+            "hit": 21,
+            "full": 0
+          }
+        ]
+      },
+      "rows": [
+        {
+          "race": "R1C1",
+          "k": 4,
+          "arrival": [
+            11,
+            8,
+            10,
+            7
+          ],
+          "groups": [
+            [
+              1,
+              11,
+              16
+            ],
+            [],
+            [
+              7,
+              8,
+              12
+            ]
+          ],
+          "hits": [
+            1,
+            0,
+            2
+          ],
+          "major": {
+            "size": 3,
+            "hit": 2,
+            "full": false
+          },
+          "union": {
+            "size": 6,
+            "hit": 3,
+            "full": false
+          },
+          "unanimousAll": false,
+          "models": [
+            2,
+            2,
+            3
+          ]
+        },
+        {
+          "race": "R1C2",
+          "k": 4,
+          "arrival": [
+            5,
+            12,
+            3,
+            10
+          ],
+          "groups": [
+            [],
+            [
+              3,
+              6,
+              10
+            ],
+            [
+              5,
+              12
+            ]
+          ],
+          "hits": [
+            0,
+            2,
+            2
+          ],
+          "major": {
+            "size": 5,
+            "hit": 4,
+            "full": true
+          },
+          "union": {
+            "size": 5,
+            "hit": 4,
+            "full": true
+          },
+          "unanimousAll": true,
+          "models": [
+            4,
+            3,
+            3
+          ]
+        },
+        {
+          "race": "R1C4",
+          "k": 4,
+          "arrival": [
+            4,
+            6,
+            2,
+            1
+          ],
+          "groups": [
+            [
+              3,
+              6
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "hits": [
+            1,
+            0,
+            2
+          ],
+          "major": {
+            "size": 4,
+            "hit": 2,
+            "full": false
+          },
+          "union": {
+            "size": 6,
+            "hit": 3,
+            "full": false
+          },
+          "unanimousAll": true,
+          "models": [
+            3,
+            2,
+            2
+          ]
+        },
+        {
+          "race": "R1C5",
+          "k": 4,
+          "arrival": [
+            12,
+            11,
+            6,
+            4
+          ],
+          "groups": [
+            [],
+            [],
+            [
+              3,
+              7,
+              11,
+              12
+            ]
+          ],
+          "hits": [
+            0,
+            0,
+            2
+          ],
+          "major": {
+            "size": 4,
+            "hit": 2,
+            "full": false
+          },
+          "union": {
+            "size": 4,
+            "hit": 2,
+            "full": false
+          },
+          "unanimousAll": false,
+          "models": [
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "race": "R1C6",
+          "k": 4,
+          "arrival": [
+            4,
+            8,
+            7,
+            5
+          ],
+          "groups": [
+            [],
+            [
+              7,
+              9,
+              10
+            ],
+            [
+              6,
+              11
+            ]
+          ],
+          "hits": [
+            0,
+            1,
+            0
+          ],
+          "major": {
+            "size": 5,
+            "hit": 1,
+            "full": false
+          },
+          "union": {
+            "size": 5,
+            "hit": 1,
+            "full": false
+          },
+          "unanimousAll": false,
+          "models": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "race": "R1C9",
+          "k": 5,
+          "arrival": [
+            13,
+            4,
+            14,
+            16,
+            7
+          ],
+          "groups": [
+            [
+              9
+            ],
+            [
+              14
+            ],
+            [
+              4,
+              5,
+              13,
+              16
+            ]
+          ],
+          "hits": [
+            0,
+            1,
+            3
+          ],
+          "major": {
+            "size": 5,
+            "hit": 4,
+            "full": false
+          },
+          "union": {
+            "size": 6,
+            "hit": 4,
+            "full": false
+          },
+          "unanimousAll": false,
+          "models": [
+            4,
+            4,
+            3
+          ]
+        },
+        {
+          "race": "R10C4",
+          "k": 3,
+          "arrival": [
+            6,
+            8,
+            7
+          ],
+          "groups": [
+            [
+              13
+            ],
+            [
+              8
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "hits": [
+            0,
+            1,
+            2
+          ],
+          "major": {
+            "size": 3,
+            "hit": 3,
+            "full": true
+          },
+          "union": {
+            "size": 4,
+            "hit": 3,
+            "full": true
+          },
+          "unanimousAll": true,
+          "models": [
+            3,
+            3,
+            2
+          ]
+        },
+        {
+          "race": "R10C7",
+          "k": 3,
+          "arrival": [
+            13,
+            14,
+            15
+          ],
+          "groups": [
+            [
+              11
+            ],
+            [
+              16
+            ],
+            [
+              9,
+              13
+            ]
+          ],
+          "hits": [
+            0,
+            0,
+            1
+          ],
+          "major": {
+            "size": 3,
+            "hit": 1,
+            "full": false
+          },
+          "union": {
+            "size": 4,
+            "hit": 1,
+            "full": false
+          },
+          "unanimousAll": false,
+          "models": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "race": "R9C6",
+          "k": 4,
+          "arrival": [
+            14,
+            5,
+            4,
+            9
+          ],
+          "groups": [
+            [],
+            [],
+            [
+              3,
+              4,
+              14,
+              15
+            ]
+          ],
+          "hits": [
+            0,
+            0,
+            2
+          ],
+          "major": {
+            "size": 4,
+            "hit": 2,
+            "full": false
+          },
+          "union": {
+            "size": 4,
+            "hit": 2,
+            "full": false
+          },
+          "unanimousAll": false,
+          "models": [
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "race": "R9C7",
+          "k": 3,
+          "arrival": [
+            8,
+            12,
+            15
+          ],
+          "groups": [
+            [],
+            [],
+            [
+              8,
+              12,
+              13
+            ]
+          ],
+          "hits": [
+            0,
+            0,
+            2
+          ],
+          "major": {
+            "size": 3,
+            "hit": 2,
+            "full": false
+          },
+          "union": {
+            "size": 3,
+            "hit": 2,
+            "full": false
+          },
+          "unanimousAll": false,
+          "models": [
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "race": "R11C6",
+          "k": 3,
+          "arrival": [
+            4,
+            2,
+            1
+          ],
+          "groups": [
+            [],
+            [],
+            [
+              2,
+              5,
+              12
+            ]
+          ],
+          "hits": [
+            0,
+            0,
+            1
+          ],
+          "major": {
+            "size": 3,
+            "hit": 1,
+            "full": false
+          },
+          "union": {
+            "size": 3,
+            "hit": 1,
+            "full": false
+          },
+          "unanimousAll": false,
+          "models": [
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "combined_descriptive_only": {
+    "n": 20,
+    "target_slots": 86,
+    "groups": [
+      {
+        "votes": 1,
+        "n": 22,
+        "hit": 10
+      },
+      {
+        "votes": 2,
+        "n": 22,
+        "hit": 12
+      },
+      {
+        "votes": 3,
+        "n": 64,
+        "hit": 40
+      }
+    ],
+    "majority": {
+      "n": 86,
+      "hit": 52,
+      "full": 2
+    },
+    "union": {
+      "n": 108,
+      "hit": 62,
+      "full": 5
+    },
+    "unanimous_all": 5,
+    "models": [
+      {
+        "model": "V3",
+        "hit": 52,
+        "full": 2
+      },
+      {
+        "model": "V4",
+        "hit": 51,
+        "full": 1
+      },
+      {
+        "model": "V5",
+        "hit": 51,
+        "full": 1
+      }
+    ]
+  }
+}
