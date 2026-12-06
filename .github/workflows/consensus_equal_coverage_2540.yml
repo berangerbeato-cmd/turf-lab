@@ -1,0 +1,48 @@
+name: Turf Lab equal coverage historical experiment
+on:
+  push:
+    branches: ['research/consensus-equal-coverage-2540']
+    paths:
+      - '.github/workflows/consensus_equal_coverage_2540.yml'
+      - 'scripts/consensus_equal_coverage_2540.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: turf-consensus-equal-coverage-2540
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-v5.txt
+      - run: pip install -r requirements-v5.txt scipy==1.17.0
+      - name: Evaluate 2540 historical races with equal candidate counts
+        run: python -m scripts.consensus_equal_coverage_2540
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: equal-coverage-2540-${{ github.run_id }}
+          path: reports/v4_error_analysis/consensus_equal_coverage_2540/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Archive historical study on experimental branch only
+        if: success() && github.ref == 'refs/heads/research/consensus-equal-coverage-2540'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f reports/v4_error_analysis/consensus_equal_coverage_2540/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive equal coverage historical 2540 race comparison'
+          git push origin HEAD:research/consensus-equal-coverage-2540
