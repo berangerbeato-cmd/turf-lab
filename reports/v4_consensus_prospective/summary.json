@@ -1,0 +1,35 @@
+{
+  "protocol": {
+    "version": "v4_consensus_prospective_1",
+    "start": "2026-12-07",
+    "end": "2027-03-22",
+    "target": 200,
+    "winner_consensus": "equal mean V4-N/G/F probabilities",
+    "rank_consensus": "equal mean V4-N/S centered stage scores",
+    "divergence": "V4, V4-N, V4-S, V5 sets; exactly k-1 shared and k+1 in union",
+    "primary": "single-set exact accuracy; on one-slot subset compare two distinct sets under A/B/C",
+    "A": "V5 first set; second highest model set if one-slot",
+    "B": "consensus first set; second highest model set if one-slot",
+    "C": "V5 first set; other shared-base alternative if one-slot; otherwise V5 only",
+    "matching": "must match independently archived V5 probabilities and stage scores before departure",
+    "research_only": true,
+    "recommendations_allowed": false,
+    "limitations": [
+      "No odds, stakes or profitability inference",
+      "First 200 verified distinct races from future captures; checkpoints descriptive",
+      "Git archive timestamps are runner-clock evidence"
+    ]
+  },
+  "checked_at": "2026-12-06T20:33:06.105151+00:00",
+  "target": 200,
+  "captures": 0,
+  "verified_pairs": 0,
+  "pending": [],
+  "invalid": [],
+  "missing_captures": [],
+  "current_metrics": {},
+  "checkpoints": {},
+  "scored": [],
+  "validation_ready": false,
+  "recommendations_allowed": false
+}
