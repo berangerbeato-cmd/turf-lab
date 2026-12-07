@@ -2,11 +2,11 @@
   "research_only": true,
   "model_modified": false,
   "protocol_modified": false,
-  "races": 25,
+  "races": 19,
   "status_counts": {
-    "HORSE_IDENTITY_OR_STARTER_MISMATCH": 13,
+    "HORSE_IDENTITY_OR_STARTER_MISMATCH": 14,
     "DUPLICATE_FINISH": 2,
-    "AWAITING_VERIFIED_RESULT": 10
+    "RACE_START_MISMATCH": 3
   },
   "rows": [
     {
@@ -1155,74 +1155,326 @@
       "explanation": "FIELD_OR_STATUS_CHANGE"
     },
     {
-      "race_id": "2026-12-06_R10C1",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
       "race_id": "2026-12-06_R10C2",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+      "reported_status": "RACE_START_MISMATCH",
+      "current_status": "RACE_START_MISMATCH",
+      "timing": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796558100000,
+        "official_start_ms": 1796561520000,
+        "shift_seconds": 3420.0,
+        "status": "REJECTED",
+        "reason": "SHIFT_EXCEEDS_30_MINUTES"
+      },
+      "changes": [
+        {
+          "number": 7,
+          "name_before": "NOEL DES NEUZY",
+          "name_after": "NOEL DES NEUZY",
+          "identity_matches": true,
+          "status_before": "PARTANT",
+          "status_after": "NON_PARTANT",
+          "id_before": "NOEL DES NEUZY-CAPUCINE DES NEUZY-NI HO PED D'OMBREE",
+          "id_after": "NOEL DES NEUZY-CAPUCINE DES NEUZY-NI HO PED D'OMBREE",
+          "mother_before": "CAPUCINE DES NEUZY",
+          "mother_after": "CAPUCINE DES NEUZY",
+          "father_before": "NI HO PED D'OMBREE",
+          "father_after": "NI HO PED D'OMBREE"
+        },
+        {
+          "number": 10,
+          "name_before": "NEW LOVE BERRY",
+          "name_after": "NEW LOVE BERRY",
+          "identity_matches": true,
+          "status_before": "PARTANT",
+          "status_after": "NON_PARTANT",
+          "id_before": "NEW LOVE BERRY-CAN YOU LOVE QUICK-BRILLANTISSIME",
+          "id_after": "NEW LOVE BERRY-CAN YOU LOVE QUICK-BRILLANTISSIME",
+          "mother_before": "CAN YOU LOVE QUICK",
+          "mother_after": "CAN YOU LOVE QUICK",
+          "father_before": "BRILLANTISSIME",
+          "father_after": "BRILLANTISSIME"
+        },
+        {
+          "number": 11,
+          "name_before": "NICEMAN D'OLIVERIE",
+          "name_after": "NICEMAN D'OLIVERIE",
+          "identity_matches": true,
+          "status_before": "PARTANT",
+          "status_after": "NON_PARTANT",
+          "id_before": "NICEMAN D'OLIVERIE-THE QUEEN LOOK-CARAT WILLIAMS",
+          "id_after": "NICEMAN D'OLIVERIE-THE QUEEN LOOK-CARAT WILLIAMS",
+          "mother_before": "THE QUEEN LOOK",
+          "mother_after": "THE QUEEN LOOK",
+          "father_before": "CARAT WILLIAMS",
+          "father_after": "CARAT WILLIAMS"
+        },
+        {
+          "number": 12,
+          "name_before": "NANOVERO",
+          "name_after": "NANOVERO",
+          "identity_matches": true,
+          "status_before": "PARTANT",
+          "status_after": "NON_PARTANT",
+          "id_before": "NANOVERO-TRINITE DES VALS-ITALIANO VERO",
+          "id_after": "NANOVERO-TRINITE DES VALS-ITALIANO VERO",
+          "mother_before": "TRINITE DES VALS",
+          "mother_after": "TRINITE DES VALS",
+          "father_before": "ITALIANO VERO",
+          "father_after": "ITALIANO VERO"
+        },
+        {
+          "number": 14,
+          "name_before": "NUMBER CASH",
+          "name_after": "NUMBER CASH",
+          "identity_matches": true,
+          "status_before": "PARTANT",
+          "status_after": "NON_PARTANT",
+          "id_before": "NUMBER CASH-CHERIE CASH-GU D'HERIPRE",
+          "id_after": "NUMBER CASH-CHERIE CASH-GU D'HERIPRE",
+          "mother_before": "CHERIE CASH",
+          "mother_after": "CHERIE CASH",
+          "father_before": "GU D'HERIPRE",
+          "father_after": "GU D'HERIPRE"
+        }
+      ],
+      "duplicate_positions": {},
+      "official_top5_slots": {
+        "5": [
+          {
+            "number": 1,
+            "name": "NEVER LOSER",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "4": [
+          {
+            "number": 3,
+            "name": "NIRVANA DE MARZY",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "3": [
+          {
+            "number": 5,
+            "name": "NUBUCK",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "2": [
+          {
+            "number": 6,
+            "name": "NOT ALONE DE CHENU",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "1": [
+          {
+            "number": 8,
+            "name": "NEWTON TOUCH",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ]
+      },
+      "disposition": "KEEP_EXCLUDED_UNDER_FROZEN_PROTOCOL",
+      "explanation": "FIELD_OR_STATUS_CHANGE"
     },
     {
       "race_id": "2026-12-06_R10C3",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+      "reported_status": "RACE_START_MISMATCH",
+      "current_status": "RACE_START_MISMATCH",
+      "timing": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796559900000,
+        "official_start_ms": 1796563080000,
+        "shift_seconds": 3180.0,
+        "status": "REJECTED",
+        "reason": "SHIFT_EXCEEDS_30_MINUTES"
+      },
+      "changes": [],
+      "duplicate_positions": {},
+      "official_top5_slots": {
+        "1": [
+          {
+            "number": 4,
+            "name": "MUFASA DU MAXFRAN",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "4": [
+          {
+            "number": 8,
+            "name": "MERCURIUS",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "2": [
+          {
+            "number": 13,
+            "name": "MISS EUROPA",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "3": [
+          {
+            "number": 14,
+            "name": "MARITZA DU PERCHE",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "5": [
+          {
+            "number": 15,
+            "name": "MIA STEJELO",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ]
+      },
+      "disposition": "KEEP_EXCLUDED_UNDER_FROZEN_PROTOCOL",
+      "explanation": "RACE_START_MISMATCH"
     },
     {
       "race_id": "2026-12-06_R10C4",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-06_R11C2",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-06_R11C3",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-06_R11C4",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-06_R1C1",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-06_R1C2",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+      "reported_status": "RACE_START_MISMATCH",
+      "current_status": "RACE_START_MISMATCH",
+      "timing": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796561700000,
+        "official_start_ms": 1796564580000,
+        "shift_seconds": 2880.0,
+        "status": "REJECTED",
+        "reason": "SHIFT_EXCEEDS_30_MINUTES"
+      },
+      "changes": [],
+      "duplicate_positions": {},
+      "official_top5_slots": {
+        "5": [
+          {
+            "number": 5,
+            "name": "MUSCADET",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "1": [
+          {
+            "number": 6,
+            "name": "MASTERO BELLO",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "3": [
+          {
+            "number": 7,
+            "name": "MIG BRETONNIERE",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "2": [
+          {
+            "number": 8,
+            "name": "MUGUET D'ERABLE",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "4": [
+          {
+            "number": 10,
+            "name": "MEMORIAL",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ]
+      },
+      "disposition": "KEEP_EXCLUDED_UNDER_FROZEN_PROTOCOL",
+      "explanation": "RACE_START_MISMATCH"
     },
     {
       "race_id": "2026-12-06_R9C2",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+      "reported_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "current_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "timing": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796561400000,
+        "official_start_ms": 1796561520000,
+        "shift_seconds": 120.0,
+        "status": "SCHEDULE_SHIFT_VERIFIED",
+        "lead_before_earliest_seconds": 45374.68
+      },
+      "changes": [
+        {
+          "number": 6,
+          "name_before": "OUESSANT SIBEY",
+          "name_after": "OUESSANT SIBEY",
+          "identity_matches": true,
+          "status_before": "PARTANT",
+          "status_after": "NON_PARTANT",
+          "id_before": "OUESSANT SIBEY-UMA DE CORNEVILLE-HOOKER BERRY",
+          "id_after": "OUESSANT SIBEY-UMA DE CORNEVILLE-HOOKER BERRY",
+          "mother_before": "UMA DE CORNEVILLE",
+          "mother_after": "UMA DE CORNEVILLE",
+          "father_before": "HOOKER BERRY",
+          "father_after": "HOOKER BERRY"
+        }
+      ],
+      "duplicate_positions": {},
+      "official_top5_slots": {
+        "4": [
+          {
+            "number": 1,
+            "name": "OLVERA BELLA",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "5": [
+          {
+            "number": 4,
+            "name": "OSCAR DE VILLODON",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "2": [
+          {
+            "number": 5,
+            "name": "OBOLY",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "3": [
+          {
+            "number": 13,
+            "name": "ONE TEJY",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "1": [
+          {
+            "number": 14,
+            "name": "OLIWOOD LOUANGES",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ]
+      },
+      "disposition": "KEEP_EXCLUDED_UNDER_FROZEN_PROTOCOL",
+      "explanation": "FIELD_OR_STATUS_CHANGE"
     }
   ]
 }
