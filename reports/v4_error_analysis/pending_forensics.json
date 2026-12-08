@@ -2,12 +2,11 @@
   "research_only": true,
   "model_modified": false,
   "protocol_modified": false,
-  "races": 29,
+  "races": 21,
   "status_counts": {
-    "HORSE_IDENTITY_OR_STARTER_MISMATCH": 14,
+    "HORSE_IDENTITY_OR_STARTER_MISMATCH": 16,
     "DUPLICATE_FINISH": 2,
-    "RACE_START_MISMATCH": 3,
-    "AWAITING_VERIFIED_RESULT": 10
+    "RACE_START_MISMATCH": 3
   },
   "rows": [
     {
@@ -1478,74 +1477,150 @@
       "explanation": "FIELD_OR_STATUS_CHANGE"
     },
     {
-      "race_id": "2026-12-07_R1C1",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-07_R1C3",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-07_R1C4",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-07_R8C1",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-07_R8C2",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
       "race_id": "2026-12-07_R8C3",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-07_R8C4",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+      "reported_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "current_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "timing": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796649000000,
+        "official_start_ms": 1796649000000,
+        "shift_seconds": 0.0,
+        "status": "EXACT"
+      },
+      "changes": [
+        {
+          "number": 13,
+          "name_before": "ISARD DE PLAY",
+          "name_after": "ISARD DE PLAY",
+          "identity_matches": true,
+          "status_before": "PARTANT",
+          "status_after": "NON_PARTANT",
+          "id_before": "ISARD DE PLAY-DEMANDE D'ORTIGE-TABLER",
+          "id_after": "ISARD DE PLAY-DEMANDE D'ORTIGE-TABLER",
+          "mother_before": "DEMANDE D'ORTIGE",
+          "mother_after": "DEMANDE D'ORTIGE",
+          "father_before": "TABLER",
+          "father_after": "TABLER"
+        }
+      ],
+      "duplicate_positions": {},
+      "official_top5_slots": {
+        "5": [
+          {
+            "number": 1,
+            "name": "JASPER DU BELLAY",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "3": [
+          {
+            "number": 2,
+            "name": "JALANSKI",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "1": [
+          {
+            "number": 6,
+            "name": "JAGUAR D'ERABLE",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "2": [
+          {
+            "number": 8,
+            "name": "JAVA DU PLESSIS",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "4": [
+          {
+            "number": 12,
+            "name": "JINGO",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ]
+      },
+      "disposition": "KEEP_EXCLUDED_UNDER_FROZEN_PROTOCOL",
+      "explanation": "FIELD_OR_STATUS_CHANGE"
     },
     {
       "race_id": "2026-12-07_R8C5",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-07_R8C6",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-07_R8C7",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+      "reported_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "current_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "timing": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796652600000,
+        "official_start_ms": 1796652600000,
+        "shift_seconds": 0.0,
+        "status": "EXACT"
+      },
+      "changes": [
+        {
+          "number": 6,
+          "name_before": "IDEAL MADRIK",
+          "name_after": "IDEAL MADRIK",
+          "identity_matches": true,
+          "status_before": "PARTANT",
+          "status_after": "NON_PARTANT",
+          "id_before": "IDEAL MADRIK-SIXTINE DU CHATEAU-PRINCE D'ESPACE",
+          "id_after": "IDEAL MADRIK-SIXTINE DU CHATEAU-PRINCE D'ESPACE",
+          "mother_before": "SIXTINE DU CHATEAU",
+          "mother_after": "SIXTINE DU CHATEAU",
+          "father_before": "PRINCE D'ESPACE",
+          "father_after": "PRINCE D'ESPACE"
+        }
+      ],
+      "duplicate_positions": {},
+      "official_top5_slots": {
+        "3": [
+          {
+            "number": 1,
+            "name": "INDY DE LANDEMER",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "2": [
+          {
+            "number": 8,
+            "name": "HASPARNE DUEM",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "4": [
+          {
+            "number": 10,
+            "name": "ILESLOR DES KECHES",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "5": [
+          {
+            "number": 11,
+            "name": "HOTOT",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "1": [
+          {
+            "number": 14,
+            "name": "GALIBOT DE L'ISOP",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ]
+      },
+      "disposition": "KEEP_EXCLUDED_UNDER_FROZEN_PROTOCOL",
+      "explanation": "FIELD_OR_STATUS_CHANGE"
     }
   ]
 }
