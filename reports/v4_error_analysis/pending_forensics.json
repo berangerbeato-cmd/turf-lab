@@ -2,12 +2,11 @@
   "research_only": true,
   "model_modified": false,
   "protocol_modified": false,
-  "races": 31,
+  "races": 24,
   "status_counts": {
-    "HORSE_IDENTITY_OR_STARTER_MISMATCH": 16,
+    "HORSE_IDENTITY_OR_STARTER_MISMATCH": 19,
     "DUPLICATE_FINISH": 2,
-    "RACE_START_MISMATCH": 3,
-    "AWAITING_VERIFIED_RESULT": 10
+    "RACE_START_MISMATCH": 3
   },
   "rows": [
     {
@@ -1625,73 +1624,223 @@
     },
     {
       "race_id": "2026-12-08_R1C1",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+      "reported_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "current_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "timing": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796734500000,
+        "official_start_ms": 1796734500000,
+        "shift_seconds": 0.0,
+        "status": "EXACT"
+      },
+      "changes": [
+        {
+          "number": 3,
+          "name_before": "HELLO DE LIGNY",
+          "name_after": "HELLO DE LIGNY",
+          "identity_matches": true,
+          "status_before": "PARTANT",
+          "status_after": "NON_PARTANT",
+          "id_before": "HELLO DE LIGNY-PAOLA DE LIGNY-ROLLING D'HERIPRE",
+          "id_after": "HELLO DE LIGNY-PAOLA DE LIGNY-ROLLING D'HERIPRE",
+          "mother_before": "PAOLA DE LIGNY",
+          "mother_after": "PAOLA DE LIGNY",
+          "father_before": "ROLLING D'HERIPRE",
+          "father_after": "ROLLING D'HERIPRE"
+        }
+      ],
+      "duplicate_positions": {},
+      "official_top5_slots": {
+        "1": [
+          {
+            "number": 1,
+            "name": "GISARO",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "5": [
+          {
+            "number": 2,
+            "name": "HORACE D'ARTHENAY",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "4": [
+          {
+            "number": 5,
+            "name": "HIRIUS DE GUEZ",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "2": [
+          {
+            "number": 6,
+            "name": "HURLEVENT",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "3": [
+          {
+            "number": 14,
+            "name": "HEAVEN D'ECAJEUL",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ]
+      },
+      "disposition": "KEEP_EXCLUDED_UNDER_FROZEN_PROTOCOL",
+      "explanation": "FIELD_OR_STATUS_CHANGE"
     },
     {
       "race_id": "2026-12-08_R1C3",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-08_R1C5",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-08_R1C7",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-08_R1C8",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-08_R5C1",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+      "reported_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "current_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "timing": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796738700000,
+        "official_start_ms": 1796738940000,
+        "shift_seconds": 240.0,
+        "status": "SCHEDULE_SHIFT_VERIFIED",
+        "lead_before_earliest_seconds": 49179.655
+      },
+      "changes": [
+        {
+          "number": 15,
+          "name_before": "NEIGE EMESS",
+          "name_after": "NEIGE EMESS",
+          "identity_matches": true,
+          "status_before": "PARTANT",
+          "status_after": "NON_PARTANT",
+          "id_before": "NEIGE EMESS-BIGUINE DE CHENU-HUSSARD DU LANDRET",
+          "id_after": "NEIGE EMESS-BIGUINE DE CHENU-HUSSARD DU LANDRET",
+          "mother_before": "BIGUINE DE CHENU",
+          "mother_after": "BIGUINE DE CHENU",
+          "father_before": "HUSSARD DU LANDRET",
+          "father_after": "HUSSARD DU LANDRET"
+        }
+      ],
+      "duplicate_positions": {},
+      "official_top5_slots": {
+        "1": [
+          {
+            "number": 2,
+            "name": "NOVA ODESSA HAUFOR",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "2": [
+          {
+            "number": 4,
+            "name": "NIJNI NOVGOROD TEK",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "3": [
+          {
+            "number": 6,
+            "name": "NOSTALGIQUE JAYF",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "4": [
+          {
+            "number": 7,
+            "name": "NINA DE POURPRIX",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "5": [
+          {
+            "number": 14,
+            "name": "NORALIE TENSAU",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ]
+      },
+      "disposition": "KEEP_EXCLUDED_UNDER_FROZEN_PROTOCOL",
+      "explanation": "FIELD_OR_STATUS_CHANGE"
     },
     {
       "race_id": "2026-12-08_R5C3",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-08_R5C4",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-08_R5C5",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-08_R5C6",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+      "reported_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "current_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "timing": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796751420000,
+        "official_start_ms": 1796751420000,
+        "shift_seconds": 0.0,
+        "status": "EXACT"
+      },
+      "changes": [
+        {
+          "number": 10,
+          "name_before": "HENRIQUE",
+          "name_after": "HENRIQUE",
+          "identity_matches": true,
+          "status_before": "PARTANT",
+          "status_after": "NON_PARTANT",
+          "id_before": "HENRIQUE-BELLA WOOD-REAL DE LOU",
+          "id_after": "HENRIQUE-BELLA WOOD-REAL DE LOU",
+          "mother_before": "BELLA WOOD",
+          "mother_after": "BELLA WOOD",
+          "father_before": "REAL DE LOU",
+          "father_after": "REAL DE LOU"
+        }
+      ],
+      "duplicate_positions": {},
+      "official_top5_slots": {
+        "1": [
+          {
+            "number": 2,
+            "name": "KLASSE DE BRUZEAU",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "5": [
+          {
+            "number": 4,
+            "name": "IGGY FAFA",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "4": [
+          {
+            "number": 5,
+            "name": "KRACKMANIA",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "3": [
+          {
+            "number": 6,
+            "name": "KANDIE D'ORCO",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "2": [
+          {
+            "number": 13,
+            "name": "JOUR DE FETE",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ]
+      },
+      "disposition": "KEEP_EXCLUDED_UNDER_FROZEN_PROTOCOL",
+      "explanation": "FIELD_OR_STATUS_CHANGE"
     }
   ]
 }
