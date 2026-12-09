@@ -73,7 +73,8 @@ def plan(req, programme, now):
             if reason: skipped.append(dict(row,reason=reason))
             else: selected.append(row)
     if requested-found or wanted-found_ids:
-        raise ValueError("Unknown meeting or race: "+str(sorted((requested-found)|(wanted-found_ids))))
+        available_venues=sorted({str(m.get("hippodrome",{}).get(k)) for m in meetings if m.get("pays",{}).get("code")=="FRA" for k in ("libelleCourt","libelleLong","code") if m.get("hippodrome",{}).get(k)})
+        raise ValueError("Unknown meeting or race: "+str(sorted((requested-found)|(wanted-found_ids)))+"; available venue identifiers: "+str(available_venues))
     selected.sort(key=lambda r:r["scheduled_start"])
     if not selected or len(selected)>40 or len({r["race"] for r in selected})!=len(selected):
         raise ValueError("No eligible races, duplicate IDs, or more than 40 eligible races")
