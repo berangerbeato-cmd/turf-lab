@@ -104,7 +104,11 @@ class Regression(unittest.TestCase):
         result=plan({"date":"2026-12-04","venues":["Saint-Brieuc"]},p,now)
         self.assertEqual([x["race"] for x in result["include"]],["R3C1"])
         self.assertEqual([x["reason"] for x in result["skipped"]],["OUTSIDE_HARNESS_SCOPE","ALREADY_STARTED"])
-        with self.assertRaises(ValueError): plan({"date":"2026-12-04","venues":["Vincennes"]},p,now)
+        with self.assertRaisesRegex(ValueError, "available venue identifiers:.*SAINT BRIEUC"):
+            plan({"date":"2026-12-04","venues":["UNKNOWN"]},p,now)
+        for selectors in ({}, {"venues":["SAINT BRIEUC"],"races":["R3C1"]}):
+            with self.assertRaisesRegex(ValueError, "Supply exactly one"):
+                plan(dict(selectors,date="2026-12-04"),p,now)
 
 
 def main():
