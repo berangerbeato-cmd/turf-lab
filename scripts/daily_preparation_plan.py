@@ -42,8 +42,16 @@ def plan(req, programme, now):
         raise ValueError("Request date outside today to +7 days")
     venues=req.get("venues",[])
     ids=req.get("races",[])
-    if bool(venues)==bool(ids) or not isinstance(venues,list) or not isinstance(ids,list):
-        raise ValueError("Supply exactly one of venues or races")
+    if not isinstance(venues,list) or not isinstance(ids,list):
+        raise ValueError("venues and races must be lists")
+    if venues and ids:
+        raise ValueError("Supply venues or races, not both")
+    if any(not isinstance(v,str) for v in venues) or any(not isinstance(r,str) for r in ids):
+        raise ValueError("Venue names and race IDs must be strings")
+    # Empty selection means all French meetings in the existing eligible scope.
+    # An explicit wildcard is equivalent; do not silently broaden invalid names.
+    if len(venues)==1 and venues[0].strip().upper() in ("*","ALL","TOUS"):
+        venues=[]
     requested={norm(v) for v in venues}
     if venues and (len(requested)!=len(venues) or "" in requested):
         raise ValueError("Invalid or duplicate venue")
@@ -73,7 +81,8 @@ def plan(req, programme, now):
             if reason: skipped.append(dict(row,reason=reason))
             else: selected.append(row)
     if requested-found or wanted-found_ids:
-        raise ValueError("Unknown meeting or race: "+str(sorted((requested-found)|(wanted-found_ids))))
+        available=sorted({m.get("hippodrome",{}).get("libelleCourt") or m.get("hippodrome",{}).get("code") or "(unknown)" for m in meetings if m.get("pays",{}).get("code")=="FRA"})
+        raise ValueError("Unknown meeting or race: "+str(sorted((requested-found)|(wanted-found_ids)))+"; available French venues: "+", ".join(available))
     selected.sort(key=lambda r:r["scheduled_start"])
     if not selected or len(selected)>40 or len({r["race"] for r in selected})!=len(selected):
         raise ValueError("No eligible races, duplicate IDs, or more than 40 eligible races")
@@ -104,6 +113,26 @@ class Regression(unittest.TestCase):
         self.assertEqual([x["race"] for x in result["include"]],["R3C1"])
         self.assertEqual([x["reason"] for x in result["skipped"]],["OUTSIDE_HARNESS_SCOPE","ALREADY_STARTED"])
         with self.assertRaises(ValueError): plan({"date":"2026-12-04","venues":["Vincennes"]},p,now)
+
+    def test_all_venues(self):
+        now=datetime(2026,12,4,8,tzinfo=timezone.utc)
+        ms=int(now.timestamp()*1000)+3600000
+        def meeting(n,country,name):
+            return {"pays":{"code":country},"hippodrome":{"libelleCourt":name},"numOfficiel":n,
+                    "courses":[{"numOrdre":1,"discipline":"ATTELE","heureDepart":ms},
+                               {"numOrdre":2,"discipline":"MONTE","heureDepart":ms},
+                               {"numOrdre":3,"discipline":"ATTELE","heureDepart":ms,"statut":"COURSE_ANNULEE"},
+                               {"numOrdre":4,"discipline":"ATTELE","heureDepart":ms-7200000}]}
+        p={"programme":{"reunions":[meeting(1,"FRA","PARIS-VINCENNES"),meeting(2,"FRA","LYON"),meeting(3,"BEL","MONS")]}}
+        for selector in ({},{"venues":[]},{"venues":["*"]},{"venues":["ALL"]},{"venues":["TOUS"]}):
+            with self.subTest(selector=selector):
+                result=plan({"date":"2026-12-04",**selector},p,now)
+                self.assertEqual([x["race"] for x in result["include"]],["R1C1","R2C1"])
+                self.assertEqual(len(result["skipped"]),6)
+        for selector in ({"venues":["*","LYON"]},{"venues":["LYON"],"races":["R1C1"]},{"venues":"*"},{"venues":[""]},{"venues":["UNKNOWN"]}):
+            with self.subTest(selector=selector):
+                with self.assertRaises(ValueError): plan({"date":"2026-12-04",**selector},p,now)
+        self.assertEqual([x["race"] for x in plan({"date":"2026-12-04","races":["R2C1"]},p,now)["include"]],["R2C1"])
 
 
 def main():
