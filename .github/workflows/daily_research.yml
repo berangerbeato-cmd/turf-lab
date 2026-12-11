@@ -32,7 +32,8 @@ jobs:
         run: echo "date=$(TZ=Europe/Paris date +%F)" >> "$GITHUB_OUTPUT"
   history:
     needs: prepare
-    if: github.event_name != 'push'
+    # A deliberate commit prefix permits an integration run without workflow-dispatch API.
+    if: github.event_name != 'push' || startsWith(github.event.head_commit.message, 'Turf Lab daily run:')
     uses: ./.github/workflows/recent_history.yml
   models:
     needs: [prepare, history]
@@ -43,7 +44,7 @@ jobs:
       venues: ''
       dry_run: false
   excel:
-    if: always() && github.event_name != 'push' && needs.prepare.result == 'success'
+    if: always() && (github.event_name != 'push' || startsWith(github.event.head_commit.message, 'Turf Lab daily run:')) && needs.prepare.result == 'success'
     needs: [prepare, history, models]
     runs-on: ubuntu-latest
     timeout-minutes: 30
