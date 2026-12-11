@@ -2,9 +2,9 @@
   "research_only": true,
   "model_modified": false,
   "protocol_modified": false,
-  "races": 34,
+  "races": 36,
   "status_counts": {
-    "HORSE_IDENTITY_OR_STARTER_MISMATCH": 19,
+    "HORSE_IDENTITY_OR_STARTER_MISMATCH": 21,
     "DUPLICATE_FINISH": 2,
     "RACE_START_MISMATCH": 3,
     "AWAITING_VERIFIED_RESULT": 10
@@ -1844,70 +1844,217 @@
       "explanation": "FIELD_OR_STATUS_CHANGE"
     },
     {
-      "race_id": "2026-12-10_R1C1",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-10_R1C2",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-10_R1C3",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-10_R1C4",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-10_R1C5",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
       "race_id": "2026-12-10_R1C7",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+      "reported_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "current_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "timing": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796919900000,
+        "official_start_ms": 1796920080000,
+        "shift_seconds": 180.0,
+        "status": "SCHEDULE_SHIFT_VERIFIED",
+        "lead_before_earliest_seconds": 33707.147
+      },
+      "changes": [
+        {
+          "number": 13,
+          "name_before": "NIAGARA RIVER",
+          "name_after": "NIAGARA RIVER",
+          "identity_matches": true,
+          "status_before": "PARTANT",
+          "status_after": "NON_PARTANT",
+          "id_before": "NIAGARA RIVER-HOPEWELL RIVER-ORLANDO VICI",
+          "id_after": "NIAGARA RIVER-HOPEWELL RIVER-ORLANDO VICI",
+          "mother_before": "HOPEWELL RIVER",
+          "mother_after": "HOPEWELL RIVER",
+          "father_before": "ORLANDO VICI",
+          "father_after": "ORLANDO VICI"
+        }
+      ],
+      "duplicate_positions": {},
+      "official_top5_slots": {
+        "3": [
+          {
+            "number": 1,
+            "name": "ELEONORA GRIF",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "5": [
+          {
+            "number": 6,
+            "name": "KANAKA DE BUSSET",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "2": [
+          {
+            "number": 9,
+            "name": "KASSYA",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "4": [
+          {
+            "number": 10,
+            "name": "DADA DEL RONCO",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "1": [
+          {
+            "number": 14,
+            "name": "JUST A LADY (DEN)",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ]
+      },
+      "disposition": "KEEP_EXCLUDED_UNDER_FROZEN_PROTOCOL",
+      "explanation": "FIELD_OR_STATUS_CHANGE"
     },
     {
       "race_id": "2026-12-10_R1C8",
+      "reported_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "current_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "timing": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796922000000,
+        "official_start_ms": 1796922000000,
+        "shift_seconds": 0.0,
+        "status": "EXACT"
+      },
+      "changes": [
+        {
+          "number": 18,
+          "name_before": "LA STAR",
+          "name_after": "LA STAR",
+          "identity_matches": true,
+          "status_before": "PARTANT",
+          "status_after": "NON_PARTANT",
+          "id_before": "LA STAR-STAR DE VILLENEUVE-LOVE YOU",
+          "id_after": "LA STAR-STAR DE VILLENEUVE-LOVE YOU",
+          "mother_before": "STAR DE VILLENEUVE",
+          "mother_after": "STAR DE VILLENEUVE",
+          "father_before": "LOVE YOU",
+          "father_after": "LOVE YOU"
+        }
+      ],
+      "duplicate_positions": {},
+      "official_top5_slots": {
+        "3": [
+          {
+            "number": 2,
+            "name": "LA KIFFANCE PIYA",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "2": [
+          {
+            "number": 5,
+            "name": "LUCRECE DE CORDAY",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "4": [
+          {
+            "number": 6,
+            "name": "LAMIE DU MESNIL",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "1": [
+          {
+            "number": 7,
+            "name": "LAREDO BAY",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "5": [
+          {
+            "number": 15,
+            "name": "LIBERTY PAT",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ]
+      },
+      "disposition": "KEEP_EXCLUDED_UNDER_FROZEN_PROTOCOL",
+      "explanation": "FIELD_OR_STATUS_CHANGE"
+    },
+    {
+      "race_id": "2026-12-11_R3C1",
       "reported_status": "AWAITING_VERIFIED_RESULT",
       "current_status": "AWAITING_VERIFIED_RESULT",
       "timing": {},
       "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
     },
     {
-      "race_id": "2026-12-10_R4C1",
+      "race_id": "2026-12-11_R3C3",
       "reported_status": "AWAITING_VERIFIED_RESULT",
       "current_status": "AWAITING_VERIFIED_RESULT",
       "timing": {},
       "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
     },
     {
-      "race_id": "2026-12-10_R4C2",
+      "race_id": "2026-12-11_R3C4",
       "reported_status": "AWAITING_VERIFIED_RESULT",
       "current_status": "AWAITING_VERIFIED_RESULT",
       "timing": {},
       "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
     },
     {
-      "race_id": "2026-12-10_R4C3",
+      "race_id": "2026-12-11_R3C5",
+      "reported_status": "AWAITING_VERIFIED_RESULT",
+      "current_status": "AWAITING_VERIFIED_RESULT",
+      "timing": {},
+      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+    },
+    {
+      "race_id": "2026-12-11_R3C6",
+      "reported_status": "AWAITING_VERIFIED_RESULT",
+      "current_status": "AWAITING_VERIFIED_RESULT",
+      "timing": {},
+      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+    },
+    {
+      "race_id": "2026-12-11_R3C7",
+      "reported_status": "AWAITING_VERIFIED_RESULT",
+      "current_status": "AWAITING_VERIFIED_RESULT",
+      "timing": {},
+      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+    },
+    {
+      "race_id": "2026-12-11_R3C8",
+      "reported_status": "AWAITING_VERIFIED_RESULT",
+      "current_status": "AWAITING_VERIFIED_RESULT",
+      "timing": {},
+      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+    },
+    {
+      "race_id": "2026-12-11_R4C1",
+      "reported_status": "AWAITING_VERIFIED_RESULT",
+      "current_status": "AWAITING_VERIFIED_RESULT",
+      "timing": {},
+      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+    },
+    {
+      "race_id": "2026-12-11_R4C2",
+      "reported_status": "AWAITING_VERIFIED_RESULT",
+      "current_status": "AWAITING_VERIFIED_RESULT",
+      "timing": {},
+      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+    },
+    {
+      "race_id": "2026-12-11_R4C3",
       "reported_status": "AWAITING_VERIFIED_RESULT",
       "current_status": "AWAITING_VERIFIED_RESULT",
       "timing": {},
