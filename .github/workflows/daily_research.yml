@@ -1,0 +1,116 @@
+name: Turf Lab - Daily V3 V4 V5 and Excel
+on:
+  schedule:
+    - cron: '0 6 * * *'
+      timezone: Europe/Paris
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daily_research.yml'
+      - 'scripts/daily_excel.py'
+permissions:
+  contents: write
+concurrency:
+  group: turf-daily-research
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      date: ${{ steps.date.outputs.date }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5
+      - run: |
+          python -m scripts.daily_excel --self-test
+          python -m scripts.daily_preparation_plan --self-test
+      - id: date
+        run: echo "date=$(TZ=Europe/Paris date +%F)" >> "$GITHUB_OUTPUT"
+  history:
+    needs: prepare
+    if: github.event_name != 'push'
+    uses: ./.github/workflows/recent_history.yml
+  models:
+    needs: [prepare, history]
+    uses: ./.github/workflows/v5_on_demand.yml
+    with:
+      daily_batch: true
+      date: ${{ needs.prepare.outputs.date }}
+      venues: ''
+      dry_run: false
+  excel:
+    if: always() && github.event_name != 'push' && needs.prepare.result == 'success'
+    needs: [prepare, history, models]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DAY: ${{ needs.prepare.outputs.date }}
+      HISTORY_RESULT: ${{ needs.history.result }}
+      MODELS_RESULT: ${{ needs.models.result }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5
+      - name: Recover this run's plan, including partial runs
+        id: plan
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: daily-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: daily-plan
+      - name: Generate the dated Excel and visible diagnostic status
+        id: report
+        env:
+          PLAN_DOWNLOAD: ${{ steps.plan.outcome }}
+        run: |
+          set -e
+          export ROUTE_RESULT=skipped PLAN_RESULT=skipped INFERENCE_RESULT="$MODELS_RESULT"
+          if [ "$PLAN_DOWNLOAD" = success ]; then
+            export ROUTE_RESULT=success PLAN_RESULT=success
+            if python -c 'import json,sys; sys.exit(bool(json.load(open("daily-plan/batch-plan.json"))["include"]))'; then
+              export INFERENCE_RESULT=skipped
+            fi
+          elif [ "$HISTORY_RESULT" = success ]; then
+            export ROUTE_RESULT=unknown PLAN_RESULT=failure
+          fi
+          out="reports/daily_excel/$DAY/Synthese_${DAY}_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}.xlsx"
+          python -m scripts.daily_excel --date "$DAY" --output "$out"
+          cp "$out" reports/daily_excel/latest.xlsx
+          echo "file=$out" >> "$GITHUB_OUTPUT"
+      - name: Upload Excel (including incomplete diagnostics)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Synthese-V3-V4-V5-${{ needs.prepare.outputs.date }}-${{ github.run_attempt }}
+          path: ${{ steps.report.outputs.file }}
+          if-no-files-found: error
+          retention-days: 90
+      - name: Archive workbook and latest convenience copy
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- reports/daily_excel/
+          git diff --cached --quiet && exit 0
+          git commit -m "Archive daily research workbook $DAY $GITHUB_RUN_ID"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$((attempt * 2))"
+          done
+          exit 1
+      - name: Report readiness in GitHub summary
+        env:
+          STATUS: ${{ steps.report.outputs.status }}
+          FILE: ${{ steps.report.outputs.file }}
+        run: |
+          printf '## Daily research: %s\n\n- Date (Paris): %s\n- History: %s\n- Models: %s\n- [Excel archive](https://github.com/%s/blob/main/%s)\n' "$STATUS" "$DAY" "$HISTORY_RESULT" "$MODELS_RESULT" "$GITHUB_REPOSITORY" "$FILE" >> "$GITHUB_STEP_SUMMARY"
+          test "$STATUS" = COMPLETE || test "$STATUS" = NO_ELIGIBLE

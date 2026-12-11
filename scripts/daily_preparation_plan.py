@@ -84,8 +84,8 @@ def plan(req, programme, now):
         available=sorted({m.get("hippodrome",{}).get("libelleCourt") or m.get("hippodrome",{}).get("code") or "(unknown)" for m in meetings if m.get("pays",{}).get("code")=="FRA"})
         raise ValueError("Unknown meeting or race: "+str(sorted((requested-found)|(wanted-found_ids)))+"; available French venues: "+", ".join(available))
     selected.sort(key=lambda r:r["scheduled_start"])
-    if not selected or len(selected)>40 or len({r["race"] for r in selected})!=len(selected):
-        raise ValueError("No eligible races, duplicate IDs, or more than 40 eligible races")
+    if (not selected and (venues or ids)) or len(selected)>256 or len({r["race"] for r in selected})!=len(selected):
+        raise ValueError("No eligible explicitly requested races, duplicate IDs, or more than 256 eligible races")
     return {"include":selected,"skipped":skipped}
 
 
@@ -133,6 +133,15 @@ class Regression(unittest.TestCase):
             with self.subTest(selector=selector):
                 with self.assertRaises(ValueError): plan({"date":"2026-12-04",**selector},p,now)
         self.assertEqual([x["race"] for x in plan({"date":"2026-12-04","races":["R2C1"]},p,now)["include"]],["R2C1"])
+
+    def test_large_and_empty_daily_programme(self):
+        now=datetime(2026,12,4,8,tzinfo=timezone.utc)
+        ms=int(now.timestamp()*1000)+3600000
+        meetings=[{"pays":{"code":"FRA"},"hippodrome":{"libelleCourt":str(n)},"numOfficiel":n,
+                   "courses":[{"numOrdre":i,"discipline":"ATTELE","heureDepart":ms} for i in range(1,11)]}
+                  for n in range(1,6)]
+        self.assertEqual(len(plan({"date":"2026-12-04"},{"reunions":meetings},now)["include"]),50)
+        self.assertEqual(plan({"date":"2026-12-04"},{"reunions":[]},now)["include"],[])
 
 
 def main():

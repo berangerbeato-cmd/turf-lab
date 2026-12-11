@@ -1,5 +1,6 @@
 name: Refresh full-history daily results
 on:
+  workflow_call:
   schedule:
     # UTC, including redundant morning windows (France UTC+1/+2).
     - cron: '17 3,5,7,9,13,17 * * *'

@@ -1,5 +1,19 @@
 name: Turf Lab V5 on-demand research
 on:
+  workflow_call:
+    inputs:
+      daily_batch:
+        type: boolean
+        required: true
+      date:
+        type: string
+        required: true
+      venues:
+        type: string
+        default: ''
+      dry_run:
+        type: boolean
+        default: false
   workflow_dispatch:
     inputs:
       date:
@@ -7,7 +21,7 @@ on:
         required: false
         type: string
       venues:
-        description: 'French hippodromes, comma-separated'
+        description: 'French hippodromes, comma-separated (blank = all eligible)'
         required: false
         type: string
       dry_run:
@@ -51,9 +65,12 @@ jobs:
           BEFORE: ${{ github.event.before }}
           MESSAGE: ${{ github.event.head_commit.message }}
           MANUAL_DATE: ${{ inputs.date }}
+          DAILY_BATCH: ${{ inputs.daily_batch }}
         run: |
           set -e
-          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+          if [ "$DAILY_BATCH" = true ]; then
+            mode=batch
+          elif [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
             if [ -n "$MANUAL_DATE" ]; then mode=batch; else mode=single; fi
           elif [[ "$MESSAGE" == "Turf Lab batch: "* ]]; then
             mode=batch
@@ -233,12 +250,13 @@ jobs:
           MANUAL_DATE: ${{ inputs.date }}
           MANUAL_VENUES: ${{ inputs.venues }}
           MANUAL_DRY_RUN: ${{ inputs.dry_run }}
+          DAILY_BATCH: ${{ inputs.daily_batch }}
         run: |
           python - <<'PY'
           import json,os
           from pathlib import Path
           e=os.environ
-          if e["GITHUB_EVENT_NAME"]=="workflow_dispatch":
+          if e.get("DAILY_BATCH")=="true" or e["GITHUB_EVENT_NAME"]=="workflow_dispatch":
               req={"date":e["MANUAL_DATE"],"venues":[v.strip() for v in e["MANUAL_VENUES"].split(",") if v.strip()],"dry_run":e["MANUAL_DRY_RUN"]=="true"}
           elif e["REQUEST_MESSAGE"].startswith("Turf Lab batch: "):
               req=json.loads(e["REQUEST_MESSAGE"].splitlines()[0].removeprefix("Turf Lab batch: "))
@@ -254,11 +272,11 @@ jobs:
           req=json.loads(Path("batch-request.json").read_text())
           with open(os.environ["GITHUB_OUTPUT"],"a") as out:
               print("matrix="+json.dumps({"include":plan["include"]},separators=(",",":")),file=out)
-              print("execute="+str(not req.get("dry_run",False)).lower(),file=out)
+              print("execute="+str(bool(plan["include"]) and not req.get("dry_run",False)).lower(),file=out)
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: daily-plan-${{ github.run_id }}
+          name: daily-plan-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             batch-request.json
             batch-plan.json
