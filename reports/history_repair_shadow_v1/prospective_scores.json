@@ -5,67 +5,67 @@
   "prospective_start": "2026-11-22T00:00:00+01:00",
   "selection_cohort": "Deterministic predeclared first ten races per day, original two-race cohorts kept only for backward compatibility; no user-selected forecasts",
   "eligible_forecasts": 133,
-  "verified_results": 99,
-  "schedule_shift_verified_results": 41,
+  "verified_results": 107,
+  "schedule_shift_verified_results": 48,
   "start_reconciliation_policy": "same_race_final_programme_shift_v1",
-  "pending_or_excluded_outcomes": 34,
+  "pending_or_excluded_outcomes": 26,
   "candidate_changes": 124,
   "validation_minimum_races": 200,
   "validation_ready": false,
   "means": {
     "v3_baseline": {
-      "log_loss": 2.253447743433681,
-      "brier": 0.8662825873337343,
-      "top1_correct": 0.25252525252525254,
-      "top4_overlap": 1.8888888888888888,
-      "top5_overlap": 2.606060606060606,
-      "top4_exact": 0.030303030303030304,
-      "top5_exact": 0.010101010101010102
+      "log_loss": 2.270160853793768,
+      "brier": 0.8662022758258118,
+      "top1_correct": 0.2523364485981308,
+      "top4_overlap": 1.8785046728971964,
+      "top5_overlap": 2.5794392523364484,
+      "top4_exact": 0.028037383177570093,
+      "top5_exact": 0.009345794392523364
     },
     "research_candidate": {
-      "log_loss": 2.2351709510672264,
-      "brier": 0.8620018128114876,
-      "top1_correct": 0.20202020202020202,
-      "top4_overlap": 1.898989898989899,
-      "top5_overlap": 2.606060606060606,
-      "top4_exact": 0.030303030303030304,
-      "top5_exact": 0.010101010101010102
+      "log_loss": 2.2491023884305363,
+      "brier": 0.862227036435213,
+      "top1_correct": 0.205607476635514,
+      "top4_overlap": 1.8785046728971964,
+      "top5_overlap": 2.5794392523364484,
+      "top4_exact": 0.028037383177570093,
+      "top5_exact": 0.009345794392523364
     }
   },
   "paired_differences": {
     "log_loss": {
-      "candidate_minus_v3": -0.01827679236645405,
+      "candidate_minus_v3": -0.021058465363231384,
       "clustered_95pct_ci": [
-        -0.04328937919112823,
-        0.005908069238000168
+        -0.043135416719142394,
+        0.003326131363835722
       ]
     },
     "brier": {
-      "candidate_minus_v3": -0.004280774522246754,
+      "candidate_minus_v3": -0.003975239390598708,
       "clustered_95pct_ci": [
-        -0.01015360700506349,
-        0.0019098685583407134
+        -0.009810417864970108,
+        0.002305774863546864
       ]
     },
     "top1_correct": {
-      "candidate_minus_v3": -0.050505050505050504,
+      "candidate_minus_v3": -0.04672897196261682,
       "clustered_95pct_ci": [
-        -0.10679611650485436,
+        -0.10810810810810811,
         0
       ]
     },
     "top4_overlap": {
-      "candidate_minus_v3": 0.010101010101010102,
+      "candidate_minus_v3": 0,
       "clustered_95pct_ci": [
-        -0.043859649122807015,
-        0.07766990291262135
+        -0.05714285714285714,
+        0.06481481481481481
       ]
     },
     "top5_overlap": {
       "candidate_minus_v3": 0,
       "clustered_95pct_ci": [
-        -0.06896551724137931,
-        0.08035714285714286
+        -0.06451612903225806,
+        0.06666666666666667
       ]
     },
     "top4_exact": {
@@ -4381,6 +4381,357 @@
           "top5_exact": 0
         }
       }
+    },
+    {
+      "race_id": "2026-12-10_R1C1",
+      "sidecar": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-10/R1C1/history_repair_shadow_v1_1.json",
+      "model": "history_repair_shadow_v1_1_nancy_alias",
+      "status": "VERIFIED_OFFICIAL",
+      "runner_changes": 4,
+      "start_reconciliation": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796907300000,
+        "official_start_ms": 1796907900000,
+        "shift_seconds": 600.0,
+        "status": "SCHEDULE_SHIFT_VERIFIED",
+        "lead_before_earliest_seconds": 21405.622
+      },
+      "finish_top5": [
+        9,
+        8,
+        7,
+        10,
+        12
+      ],
+      "metrics": {
+        "v3_baseline": {
+          "winner_probability": 0.018189845495825703,
+          "log_loss": 4.006891780395508,
+          "brier": 1.078117743710247,
+          "top1_correct": 0,
+          "top4_overlap": 2,
+          "top5_overlap": 2,
+          "top4_exact": 0,
+          "top5_exact": 0
+        },
+        "research_candidate": {
+          "winner_probability": 0.0303048446009431,
+          "log_loss": 3.4964476914276044,
+          "brier": 1.0494688320148886,
+          "top1_correct": 0,
+          "top4_overlap": 1,
+          "top5_overlap": 2,
+          "top4_exact": 0,
+          "top5_exact": 0
+        }
+      }
+    },
+    {
+      "race_id": "2026-12-10_R1C2",
+      "sidecar": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-10/R1C2/history_repair_shadow_v1_1.json",
+      "model": "history_repair_shadow_v1_1_nancy_alias",
+      "status": "VERIFIED_OFFICIAL",
+      "runner_changes": 0,
+      "start_reconciliation": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796909400000,
+        "official_start_ms": 1796909880000,
+        "shift_seconds": 480.0,
+        "status": "SCHEDULE_SHIFT_VERIFIED",
+        "lead_before_earliest_seconds": 23463.123
+      },
+      "finish_top5": [
+        2,
+        10,
+        11,
+        9,
+        7
+      ],
+      "metrics": {
+        "v3_baseline": {
+          "winner_probability": 0.03856365707552964,
+          "log_loss": 3.2554449725665573,
+          "brier": 1.0548619649892452,
+          "top1_correct": 0,
+          "top4_overlap": 2,
+          "top5_overlap": 3,
+          "top4_exact": 0,
+          "top5_exact": 0
+        },
+        "research_candidate": {
+          "winner_probability": 0.03856365707552964,
+          "log_loss": 3.2554449725665573,
+          "brier": 1.0548619649892452,
+          "top1_correct": 0,
+          "top4_overlap": 2,
+          "top5_overlap": 3,
+          "top4_exact": 0,
+          "top5_exact": 0
+        }
+      }
+    },
+    {
+      "race_id": "2026-12-10_R1C3",
+      "sidecar": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-10/R1C3/history_repair_shadow_v1_1.json",
+      "model": "history_repair_shadow_v1_1_nancy_alias",
+      "status": "VERIFIED_OFFICIAL",
+      "runner_changes": 1,
+      "start_reconciliation": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796911500000,
+        "official_start_ms": 1796911920000,
+        "shift_seconds": 420.0,
+        "status": "SCHEDULE_SHIFT_VERIFIED",
+        "lead_before_earliest_seconds": 25525.342
+      },
+      "finish_top5": [
+        7,
+        5,
+        10,
+        11,
+        2
+      ],
+      "metrics": {
+        "v3_baseline": {
+          "winner_probability": 0.4039974502309679,
+          "log_loss": 0.9063467123503888,
+          "brier": 0.4104163345434872,
+          "top1_correct": 1,
+          "top4_overlap": 1,
+          "top5_overlap": 2,
+          "top4_exact": 0,
+          "top5_exact": 0
+        },
+        "research_candidate": {
+          "winner_probability": 0.4031263084044122,
+          "log_loss": 0.9085053457830113,
+          "brier": 0.41134407194175476,
+          "top1_correct": 1,
+          "top4_overlap": 1,
+          "top5_overlap": 2,
+          "top4_exact": 0,
+          "top5_exact": 0
+        }
+      }
+    },
+    {
+      "race_id": "2026-12-10_R1C4",
+      "sidecar": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-10/R1C4/history_repair_shadow_v1_1.json",
+      "model": "history_repair_shadow_v1_1_nancy_alias",
+      "status": "VERIFIED_OFFICIAL",
+      "runner_changes": 1,
+      "start_reconciliation": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796913600000,
+        "official_start_ms": 1796913960000,
+        "shift_seconds": 360.0,
+        "status": "SCHEDULE_SHIFT_VERIFIED",
+        "lead_before_earliest_seconds": 27583.993
+      },
+      "finish_top5": [
+        12,
+        9,
+        3,
+        14,
+        6
+      ],
+      "metrics": {
+        "v3_baseline": {
+          "winner_probability": 0.10319493983012842,
+          "log_loss": 2.271135459790609,
+          "brier": 0.8935374901593548,
+          "top1_correct": 0,
+          "top4_overlap": 2,
+          "top5_overlap": 2,
+          "top4_exact": 0,
+          "top5_exact": 0
+        },
+        "research_candidate": {
+          "winner_probability": 0.10304511214966067,
+          "log_loss": 2.272588404603096,
+          "brier": 0.8936044765172906,
+          "top1_correct": 0,
+          "top4_overlap": 2,
+          "top5_overlap": 2,
+          "top4_exact": 0,
+          "top5_exact": 0
+        }
+      }
+    },
+    {
+      "race_id": "2026-12-10_R1C5",
+      "sidecar": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-10/R1C5/history_repair_shadow_v1_1.json",
+      "model": "history_repair_shadow_v1_1_nancy_alias",
+      "status": "VERIFIED_OFFICIAL",
+      "runner_changes": 1,
+      "start_reconciliation": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796915700000,
+        "official_start_ms": 1796915940000,
+        "shift_seconds": 240.0,
+        "status": "SCHEDULE_SHIFT_VERIFIED",
+        "lead_before_earliest_seconds": 29642.813
+      },
+      "finish_top5": [
+        14,
+        2,
+        15,
+        4,
+        7
+      ],
+      "metrics": {
+        "v3_baseline": {
+          "winner_probability": 0.06518427026459975,
+          "log_loss": 2.730537092766297,
+          "brier": 0.988787353879468,
+          "top1_correct": 0,
+          "top4_overlap": 1,
+          "top5_overlap": 2,
+          "top4_exact": 0,
+          "top5_exact": 0
+        },
+        "research_candidate": {
+          "winner_probability": 0.06497202151860312,
+          "log_loss": 2.7337985399269398,
+          "brier": 0.9884909058379638,
+          "top1_correct": 0,
+          "top4_overlap": 1,
+          "top5_overlap": 2,
+          "top4_exact": 0,
+          "top5_exact": 0
+        }
+      }
+    },
+    {
+      "race_id": "2026-12-10_R4C1",
+      "sidecar": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-10/R4C1/history_repair_shadow_v1_1.json",
+      "model": "history_repair_shadow_v1_1_nancy_alias",
+      "status": "VERIFIED_OFFICIAL",
+      "runner_changes": 4,
+      "start_reconciliation": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796916720000,
+        "official_start_ms": 1796916900000,
+        "shift_seconds": 180.0,
+        "status": "SCHEDULE_SHIFT_VERIFIED",
+        "lead_before_earliest_seconds": 30621.549
+      },
+      "finish_top5": [
+        9,
+        3,
+        4,
+        1,
+        10
+      ],
+      "metrics": {
+        "v3_baseline": {
+          "winner_probability": 0.034424448385679644,
+          "log_loss": 3.368988258150711,
+          "brier": 1.052894277981118,
+          "top1_correct": 0,
+          "top4_overlap": 1,
+          "top5_overlap": 2,
+          "top4_exact": 0,
+          "top5_exact": 0
+        },
+        "research_candidate": {
+          "winner_probability": 0.035136915921830277,
+          "log_loss": 3.348502965532105,
+          "brier": 1.0480514781345227,
+          "top1_correct": 0,
+          "top4_overlap": 1,
+          "top5_overlap": 2,
+          "top4_exact": 0,
+          "top5_exact": 0
+        }
+      }
+    },
+    {
+      "race_id": "2026-12-10_R4C2",
+      "sidecar": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-10/R4C2/history_repair_shadow_v1_1.json",
+      "model": "history_repair_shadow_v1_1_nancy_alias",
+      "status": "VERIFIED_OFFICIAL",
+      "runner_changes": 3,
+      "start_reconciliation": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796918820000,
+        "official_start_ms": 1796918940000,
+        "shift_seconds": 120.0,
+        "status": "SCHEDULE_SHIFT_VERIFIED",
+        "lead_before_earliest_seconds": 32681.555
+      },
+      "finish_top5": [
+        4,
+        7,
+        6,
+        12,
+        2
+      ],
+      "metrics": {
+        "v3_baseline": {
+          "winner_probability": 0.1465837493523119,
+          "log_loss": 1.920158345931011,
+          "brier": 0.8178340640748627,
+          "top1_correct": 0,
+          "top4_overlap": 3,
+          "top5_overlap": 3,
+          "top4_exact": 0,
+          "top5_exact": 0
+        },
+        "research_candidate": {
+          "winner_probability": 0.14144628202983095,
+          "log_loss": 1.9558352662754428,
+          "brier": 0.8319360057334277,
+          "top1_correct": 0,
+          "top4_overlap": 3,
+          "top5_overlap": 3,
+          "top4_exact": 0,
+          "top5_exact": 0
+        }
+      }
+    },
+    {
+      "race_id": "2026-12-10_R4C3",
+      "sidecar": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-10/R4C3/history_repair_shadow_v1_1.json",
+      "model": "history_repair_shadow_v1_1_nancy_alias",
+      "status": "VERIFIED_OFFICIAL",
+      "runner_changes": 8,
+      "start_reconciliation": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796920920000,
+        "official_start_ms": 1796920920000,
+        "shift_seconds": 0.0,
+        "status": "EXACT"
+      },
+      "finish_top5": [
+        7,
+        4,
+        6,
+        5,
+        13
+      ],
+      "metrics": {
+        "v3_baseline": {
+          "winner_probability": 0.257591022977836,
+          "log_loss": 1.3563821340476931,
+          "brier": 0.6252181379843774,
+          "top1_correct": 1,
+          "top4_overlap": 2,
+          "top5_overlap": 2,
+          "top4_exact": 0,
+          "top5_exact": 0
+        },
+        "research_candidate": {
+          "winner_probability": 0.2463731012474335,
+          "log_loss": 1.4009082202972107,
+          "brier": 0.6423556950614336,
+          "top1_correct": 1,
+          "top4_overlap": 2,
+          "top5_overlap": 2,
+          "top4_exact": 0,
+          "top5_exact": 0
+        }
+      }
     }
   ],
   "awaiting_outcomes": [
@@ -4730,84 +5081,33 @@
       }
     },
     {
-      "race_id": "2026-12-10_R1C1",
-      "sidecar": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-10/R1C1/history_repair_shadow_v1_1.json",
-      "model": "history_repair_shadow_v1_1_nancy_alias",
-      "status": "AWAITING_VERIFIED_RESULT",
-      "runner_changes": 4,
-      "start_reconciliation": {}
-    },
-    {
-      "race_id": "2026-12-10_R1C2",
-      "sidecar": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-10/R1C2/history_repair_shadow_v1_1.json",
-      "model": "history_repair_shadow_v1_1_nancy_alias",
-      "status": "AWAITING_VERIFIED_RESULT",
-      "runner_changes": 0,
-      "start_reconciliation": {}
-    },
-    {
-      "race_id": "2026-12-10_R1C3",
-      "sidecar": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-10/R1C3/history_repair_shadow_v1_1.json",
-      "model": "history_repair_shadow_v1_1_nancy_alias",
-      "status": "AWAITING_VERIFIED_RESULT",
-      "runner_changes": 1,
-      "start_reconciliation": {}
-    },
-    {
-      "race_id": "2026-12-10_R1C4",
-      "sidecar": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-10/R1C4/history_repair_shadow_v1_1.json",
-      "model": "history_repair_shadow_v1_1_nancy_alias",
-      "status": "AWAITING_VERIFIED_RESULT",
-      "runner_changes": 1,
-      "start_reconciliation": {}
-    },
-    {
-      "race_id": "2026-12-10_R1C5",
-      "sidecar": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-10/R1C5/history_repair_shadow_v1_1.json",
-      "model": "history_repair_shadow_v1_1_nancy_alias",
-      "status": "AWAITING_VERIFIED_RESULT",
-      "runner_changes": 1,
-      "start_reconciliation": {}
-    },
-    {
-      "race_id": "2026-12-10_R4C1",
-      "sidecar": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-10/R4C1/history_repair_shadow_v1_1.json",
-      "model": "history_repair_shadow_v1_1_nancy_alias",
-      "status": "AWAITING_VERIFIED_RESULT",
-      "runner_changes": 4,
-      "start_reconciliation": {}
-    },
-    {
-      "race_id": "2026-12-10_R4C2",
-      "sidecar": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-10/R4C2/history_repair_shadow_v1_1.json",
-      "model": "history_repair_shadow_v1_1_nancy_alias",
-      "status": "AWAITING_VERIFIED_RESULT",
-      "runner_changes": 3,
-      "start_reconciliation": {}
-    },
-    {
       "race_id": "2026-12-10_R1C7",
       "sidecar": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-10/R1C7/history_repair_shadow_v1_1.json",
       "model": "history_repair_shadow_v1_1_nancy_alias",
-      "status": "AWAITING_VERIFIED_RESULT",
+      "status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
       "runner_changes": 4,
-      "start_reconciliation": {}
-    },
-    {
-      "race_id": "2026-12-10_R4C3",
-      "sidecar": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-10/R4C3/history_repair_shadow_v1_1.json",
-      "model": "history_repair_shadow_v1_1_nancy_alias",
-      "status": "AWAITING_VERIFIED_RESULT",
-      "runner_changes": 8,
-      "start_reconciliation": {}
+      "start_reconciliation": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796919900000,
+        "official_start_ms": 1796920080000,
+        "shift_seconds": 180.0,
+        "status": "SCHEDULE_SHIFT_VERIFIED",
+        "lead_before_earliest_seconds": 33718.221
+      }
     },
     {
       "race_id": "2026-12-10_R1C8",
       "sidecar": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-10/R1C8/history_repair_shadow_v1_1.json",
       "model": "history_repair_shadow_v1_1_nancy_alias",
-      "status": "AWAITING_VERIFIED_RESULT",
+      "status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
       "runner_changes": 3,
-      "start_reconciliation": {}
+      "start_reconciliation": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1796922000000,
+        "official_start_ms": 1796922000000,
+        "shift_seconds": 0.0,
+        "status": "EXACT"
+      }
     }
   ],
   "invalid_forecasts": [],
