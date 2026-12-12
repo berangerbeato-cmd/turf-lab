@@ -42,6 +42,36 @@ def probabilities(mapping, field, active):
     return values
 
 
+def ordered_top5(numbers, stage):
+    """Most probable exact five-position sequence under archived stage scores.
+
+    Keep the maximum path per removed subset: subsequent conditional choices
+    depend only on the remaining field and the position, not past ordering.
+    This is derived research output, not a change to the frozen unordered Top5.
+    """
+    from scripts.operational_topk import weights
+    nums = tuple(int(n) for n in numbers)
+    n = len(nums)
+    w = weights(stage)
+    if n < 5 or len(set(nums)) != n or len(w[0]) != n:
+        raise ValueError("Invalid ordered Top5 field")
+    states = {0: (1.0, ())}
+    for t in range(5):
+        nxt = {}
+        for mask, (mass, order) in states.items():
+            remaining = [j for j in range(n) if not mask & (1 << j)]
+            denom = sum(w[t][j] for j in remaining)
+            for j in remaining:
+                key = mask | (1 << j)
+                candidate = (mass * w[t][j] / denom, order + (nums[j],))
+                previous = nxt.get(key)
+                if previous is None or (-candidate[0], candidate[1]) < (-previous[0], previous[1]):
+                    nxt[key] = candidate
+        states = nxt
+    mass, order = min(states.values(), key=lambda x: (-x[0], x[1]))
+    return order, mass
+
+
 def result(row, day, run_id, attempt, archive_check=archived_before):
     race = row["race"]
     rid = day + "_" + race
@@ -109,9 +139,12 @@ def result(row, day, run_id, attempt, archive_check=archived_before):
                 raise ValueError("V4/V5 parity failure")
             from scripts.operational_routine import verify_topk
             checked = verify_topk(v5path, topkpath)
-            out.update(v5="VERIFIED", v5_time=b["generated_at"])
-            out["topk"] = [(model.upper(), k, ", ".join(map(str, val["numbers"])), val["joint_probability"])
+            topk_rows = [(model.upper(), k, ", ".join(map(str, val["numbers"])), val["joint_probability"])
                            for model, ks in checked["models"].items() for k, val in ks.items()]
+            for name, model in (("V4", "baseline"), ("V5", "v5")):
+                order, mass = ordered_top5(nums, b["predictions"][model]["stage"])
+                topk_rows.append((name, "Top 5 ordre", " - ".join(map(str, order)), mass))
+            out.update(v5="VERIFIED", v5_time=b["generated_at"], topk=topk_rows)
         except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as err:
             p5 = {}
             out["error"] = (out["error"] + "; " if out["error"] else "") + "V5: " + str(err)
@@ -172,7 +205,7 @@ def workbook(day, run_id, attempt, history_result, route_result, plan_result, in
         ["Genere UTC", datetime.now(timezone.utc).isoformat()],
         ["Périmètre", "France, trot attelé, avant départ ; recherche uniquement"],
         ["Avertissement", "Une cellule vide signifie indisponible. Aucune valeur estimée ni résultat d'une ancienne demande."],
-        ["Top K", "Top 3/4/5 archivés V4/V5 seulement ; pas une recommandation."],
+        ["Top K", "Top 3/4/5 sans ordre archivés V4/V5 ; Top 5 ordre = séquence exacte de probabilité maximale issue des mêmes scores par position ; recherche uniquement."],
     ]:
         summary.append(row)
     for ws in wb:
@@ -215,6 +248,42 @@ class Regression(unittest.TestCase):
             p, x = Path(d)/"plan.json", Path(d)/"test.xlsx"
             p.write_text(json.dumps({"include":[{"race":"R1C1","scheduled_start":"2099-01-01T10:00:00Z"}],"skipped":[]}))
             self.assertEqual(workbook("2099-01-01","1","1","success","success","success","failure",p,x), "INCOMPLETE")
+    def test_ordered_export(self):
+        with tempfile.TemporaryDirectory() as d:
+            p, x = Path(d)/"plan.json", Path(d)/"test.xlsx"
+            p.write_text(json.dumps({"include":[{"race":"R1C1","scheduled_start":"2099-01-01T10:00:00Z"}],"skipped":[]}))
+            def fixture(*args):
+                return dict(v3="VERIFIED", v4="VERIFIED", v5="VERIFIED", rows=[],
+                            topk=[("V4","top5","1, 2, 3, 4, 5",.1),
+                                  ("V4","Top 5 ordre","5 - 3 - 1 - 4 - 2",.002)],
+                            error="",source="test",v3_time=None,v4_time=None,v5_time=None,history=None,model_v3=None)
+            self.assertEqual(workbook("2099-01-01","1","1","success","success","success","success",p,x,fixture), "COMPLETE")
+            wb = load_workbook(x, read_only=True)
+            rows = list(wb["TopK recherche"].values)
+            self.assertEqual(rows[1], ("R1C1","V4","top5","1, 2, 3, 4, 5",.1))
+            self.assertEqual(rows[2], ("R1C1","V4","Top 5 ordre","5 - 3 - 1 - 4 - 2",.002))
+            wb.close()
+
+    def test_ordered_top5(self):
+        import itertools
+        from scripts.operational_topk import weights
+        nums = [17, 2, 9, 5, 3, 10]
+        stage = [[2,1,-1,0,3,4],[1,4,0,3,-2,2],[0,3,4,2,1,-2],[3,1,2,0,4,-1],[0,1,3,2,-1,4]]
+        w = weights(stage)
+        def probability(order):
+            remaining = list(range(len(nums)))
+            mass = 1.0
+            for t, j in enumerate(order):
+                mass *= w[t][j] / sum(w[t][i] for i in remaining)
+                remaining.remove(j)
+            return mass
+        expected = min(itertools.permutations(range(len(nums)), 5),
+                       key=lambda order: (-probability(order), tuple(nums[j] for j in order)))
+        actual, mass = ordered_top5(nums, stage)
+        self.assertEqual(actual, tuple(nums[j] for j in expected))
+        self.assertAlmostEqual(mass, probability(expected), places=14)
+        self.assertEqual(ordered_top5(nums, [[0]*6]*5)[0], tuple(sorted(nums)[:5]))
+
     def test_probability_validation(self):
         self.assertEqual(probabilities({"1":.4,"2":.6,"3":0},{1,2,3},{1,2}),{1:.4,2:.6,3:0})
         with self.assertRaises(ValueError):
