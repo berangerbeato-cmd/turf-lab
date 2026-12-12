@@ -4,12 +4,12 @@
   "recommendations_allowed": false,
   "prospective_start": "2026-11-22T00:00:00+01:00",
   "selection_cohort": "Deterministic predeclared first ten races per day, original two-race cohorts kept only for backward compatibility; no user-selected forecasts",
-  "eligible_forecasts": 143,
+  "eligible_forecasts": 145,
   "verified_results": 114,
   "schedule_shift_verified_results": 49,
   "start_reconciliation_policy": "same_race_final_programme_shift_v1",
-  "pending_or_excluded_outcomes": 29,
-  "candidate_changes": 134,
+  "pending_or_excluded_outcomes": 31,
+  "candidate_changes": 136,
   "validation_minimum_races": 200,
   "validation_ready": false,
   "means": {
@@ -5453,6 +5453,22 @@
         "shift_seconds": 0.0,
         "status": "EXACT"
       }
+    },
+    {
+      "race_id": "2026-12-12_R5C7",
+      "sidecar": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-12/R5C7/history_repair_shadow_v1_1.json",
+      "model": "history_repair_shadow_v1_1_nancy_alias",
+      "status": "AWAITING_VERIFIED_RESULT",
+      "runner_changes": 1,
+      "start_reconciliation": {}
+    },
+    {
+      "race_id": "2026-12-12_R5C8",
+      "sidecar": "reports/history_repair_shadow_v1/prospective_forecasts/2026-12-12/R5C8/history_repair_shadow_v1_1.json",
+      "model": "history_repair_shadow_v1_1_nancy_alias",
+      "status": "AWAITING_VERIFIED_RESULT",
+      "runner_changes": 2,
+      "start_reconciliation": {}
     }
   ],
   "invalid_forecasts": [],
