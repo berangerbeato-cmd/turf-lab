@@ -2,11 +2,12 @@
   "research_only": true,
   "model_modified": false,
   "protocol_modified": false,
-  "races": 29,
+  "races": 31,
   "status_counts": {
     "HORSE_IDENTITY_OR_STARTER_MISMATCH": 24,
     "DUPLICATE_FINISH": 2,
-    "RACE_START_MISMATCH": 3
+    "RACE_START_MISMATCH": 3,
+    "AWAITING_VERIFIED_RESULT": 2
   },
   "rows": [
     {
@@ -2208,6 +2209,20 @@
       },
       "disposition": "KEEP_EXCLUDED_UNDER_FROZEN_PROTOCOL",
       "explanation": "FIELD_OR_STATUS_CHANGE"
+    },
+    {
+      "race_id": "2026-12-12_R5C7",
+      "reported_status": "AWAITING_VERIFIED_RESULT",
+      "current_status": "AWAITING_VERIFIED_RESULT",
+      "timing": {},
+      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+    },
+    {
+      "race_id": "2026-12-12_R5C8",
+      "reported_status": "AWAITING_VERIFIED_RESULT",
+      "current_status": "AWAITING_VERIFIED_RESULT",
+      "timing": {},
+      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
     }
   ]
 }
