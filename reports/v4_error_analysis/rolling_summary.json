@@ -1,46 +1,46 @@
 {
   "research_only": true,
   "model_modified": false,
-  "additional_verified": 65,
-  "diagnosed": 65,
+  "additional_verified": 67,
+  "diagnosed": 67,
   "errors": [],
   "dq": {
     "groups": {
       "all": {
-        "n": 924,
-        "known": 916,
+        "n": 954,
+        "known": 946,
         "unknown": 8,
-        "observed_dq": 208,
-        "observed_rate": 0.22707423580786026,
-        "expected_rate": 0.20691634924849872,
-        "brier": 0.16577680030243722
+        "observed_dq": 211,
+        "observed_rate": 0.22304439746300211,
+        "expected_rate": 0.2060137944979749,
+        "brier": 0.1634795204058524
       },
       "selected": {
-        "n": 325,
-        "known": 325,
+        "n": 335,
+        "known": 335,
         "unknown": 0,
         "observed_dq": 63,
-        "observed_rate": 0.19384615384615383,
-        "expected_rate": 0.19111829108381814,
-        "brier": 0.14786471003671325
+        "observed_rate": 0.1880597014925373,
+        "expected_rate": 0.19004162284659948,
+        "brier": 0.14418039488900414
       },
       "not_selected": {
-        "n": 599,
-        "known": 591,
+        "n": 619,
+        "known": 611,
         "unknown": 8,
-        "observed_dq": 145,
-        "observed_rate": 0.24534686971235195,
-        "expected_rate": 0.21560394468592883,
-        "brier": 0.17562693454331757
+        "observed_dq": 148,
+        "observed_rate": 0.24222585924713586,
+        "expected_rate": 0.21477104082074214,
+        "brier": 0.1740608740034697
       },
       "favorite": {
-        "n": 65,
-        "known": 65,
+        "n": 67,
+        "known": 67,
         "unknown": 0,
         "observed_dq": 8,
-        "observed_rate": 0.12307692307692308,
-        "expected_rate": 0.19574936049954847,
-        "brier": 0.10059651499356786
+        "observed_rate": 0.11940298507462686,
+        "expected_rate": 0.1947543079852089,
+        "brier": 0.098386784860316
       }
     },
     "calibration_bins": [
@@ -62,26 +62,26 @@
           0.1,
           0.2
         ],
-        "n": 544,
-        "known": 538,
+        "n": 566,
+        "known": 560,
         "unknown": 6,
-        "observed_dq": 78,
-        "observed_rate": 0.1449814126394052,
-        "expected_rate": 0.1657265635721539,
-        "brier": 0.1222579616312671
+        "observed_dq": 80,
+        "observed_rate": 0.14285714285714285,
+        "expected_rate": 0.1655427998931342,
+        "brier": 0.12084132175509345
       },
       {
         "range": [
           0.2,
           0.3
         ],
-        "n": 306,
-        "known": 304,
+        "n": 314,
+        "known": 312,
         "unknown": 2,
-        "observed_dq": 96,
-        "observed_rate": 0.3157894736842105,
-        "expected_rate": 0.24226193499664916,
-        "brier": 0.22141055976946478
+        "observed_dq": 97,
+        "observed_rate": 0.3108974358974359,
+        "expected_rate": 0.24185328584648855,
+        "brier": 0.21862990567817484
       },
       {
         "range": [
@@ -123,7 +123,7 @@
         "brier": null
       }
     ],
-    "auc": 0.6884235115167319,
+    "auc": 0.6902343875939001,
     "note": "Known labels only; unknown outcomes separately counted."
   },
   "winner_hits": 19,
