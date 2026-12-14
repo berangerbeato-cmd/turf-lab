@@ -1,0 +1,36 @@
+{
+  "version": "V4_50_FULL_SPORT_RESEARCH",
+  "status": "FROZEN_RESEARCH_NOT_ACTIVATED",
+  "features": 50,
+  "new_features": [
+    "trainer_opinion_ordinal",
+    "owner_prior_shrunk_rank_residual",
+    "relative_race_level"
+  ],
+  "source_hashes": {
+    "scripts/v4_full50_research.py": "5d8af0c9a25e65c496456958b24fa39a604d416fb9984227d6d17fa43b4d6a12",
+    "scripts/v4_enriched_research.py": "2a9cf01898fa8d18b96bd0875489c346376af3681a918003257bc8a9c68226c8",
+    "models/v4_multifeature/frozen_before_test.json": "4f7bc2eb7186c8e9502fadf6b51775646aa562d5f9548dc82d1f7fc92b9ce488",
+    "reports/full_history/datasets/manifest.json": "246403718b42d07a4040e652caaddd0c299c35b86bf8a723fc033af24b93a6b9"
+  },
+  "model_hashes": {
+    "winner.json": "c7d99b1c3d0d0c1672579d06a1c1c5bb13562b5f5e361f9439c95b5ceb0c43bc",
+    "ranking.json": "0734f6ba9cf9e0c12df64b80c61de2c958a97877e04ea117c141d467063b631c",
+    "dq.json": "d48644f180101c4321b15413255d839cd8377111c5c7f192568651faa6edfa0c",
+    "context.json": "5aa773a5f4d187d9323055cfab7edb098e697b43247078069bc9b777c59ac276"
+  },
+  "dataset_hashes": {
+    "train": "4167c8ea32eec3466c041965be8541076bcf682baa01d1c6bdd0b18540a801dd",
+    "validation": "093aeb9b156698cab6a507812e63424514feaa841d8c78d63baf4526c60ab9f5",
+    "test": "5ecb75c8661ded0b77da38347413b1482384d28d33bf26167c8d16e469bd852a"
+  },
+  "training_period": "2022-03..2024-12",
+  "calibration_period": "2025-H1",
+  "evaluation_periods": [
+    "2025-H2",
+    "2026-Jan-Sep"
+  ],
+  "production_changed": false,
+  "recommendations_allowed": false,
+  "market_refit": false
+}
