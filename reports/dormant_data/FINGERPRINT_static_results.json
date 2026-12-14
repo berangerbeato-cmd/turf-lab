@@ -1,0 +1,92 @@
+{
+  "method": "Post-hoc conditional static structure audit. Random fixed pairs by quarter, mode and exact active field. Preserve each rank marginal within each pair. Enumerate valid swaps. Two-sided permutation p and Holm across two metrics. Same previously examined splits, not fresh test data; no forecasts or comparison to V4.",
+  "splits": {
+    "discovery": {
+      "races": 18875,
+      "paired_races": 17108,
+      "pairs_with_partial_swaps": 8173,
+      "metrics": {
+        "top3_span": {
+          "observed": 0.5085238373624807,
+          "null_mean": 0.512410333271264,
+          "delta": -0.003886495908783205,
+          "null_95": [
+            0.5111737571479283,
+            0.5138354970874238
+          ],
+          "p": 0.004,
+          "p_holm": 0.008
+        },
+        "top3_inversions": {
+          "observed": 1.537112582781457,
+          "null_mean": 1.532933628847098,
+          "delta": 0.004178953934358853,
+          "null_95": [
+            1.5294013245033111,
+            1.536876821192053
+          ],
+          "p": 0.04,
+          "p_holm": 0.04
+        }
+      }
+    },
+    "validation": {
+      "races": 6313,
+      "paired_races": 5694,
+      "pairs_with_partial_swaps": 2731,
+      "metrics": {
+        "top3_span": {
+          "observed": 0.5075717282611786,
+          "null_mean": 0.510945191768399,
+          "delta": -0.0033734635072204533,
+          "null_95": [
+            0.5086467639205623,
+            0.5130115597839466
+          ],
+          "p": 0.008,
+          "p_holm": 0.016
+        },
+        "top3_inversions": {
+          "observed": 1.5537779185807066,
+          "null_mean": 1.5502632065969417,
+          "delta": 0.003514711983764851,
+          "null_95": [
+            1.5432361793125298,
+            1.556945984476477
+          ],
+          "p": 0.348,
+          "p_holm": 0.348
+        }
+      }
+    },
+    "confirmation": {
+      "races": 6300,
+      "paired_races": 5596,
+      "pairs_with_partial_swaps": 2658,
+      "metrics": {
+        "top3_span": {
+          "observed": 0.5060475731214543,
+          "null_mean": 0.5109034973920278,
+          "delta": -0.004855924270573464,
+          "null_95": [
+            0.5088103871106867,
+            0.5129520707337605
+          ],
+          "p": 0.004,
+          "p_holm": 0.008
+        },
+        "top3_inversions": {
+          "observed": 1.5315873015873016,
+          "null_mean": 1.5328014759678086,
+          "delta": -0.0012141743805069716,
+          "null_95": [
+            1.5257857142857143,
+            1.5398412698412698
+          ],
+          "p": 0.764,
+          "p_holm": 0.764
+        }
+      }
+    }
+  }
+}
