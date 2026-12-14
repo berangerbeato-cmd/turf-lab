@@ -1,0 +1,2797 @@
+{
+  "method": "Retrospective matched descriptive outcome contrasts (no prediction). A=same race, historical count 3/4/5, prior top3 count 0/1/2+; B=also prior DQ and rear counts 0/1/2+. Within each stratum weight=min(exposed,control). Rear and last2 conditional on classified; DQ conditional on DQ or classified; other/unknown excluded from these contrasts. No outcomes on same day or later in history.",
+  "limits": [
+    "No causal claim, not an incremental comparison against V4, no untouched holdout, descriptive intervals unadjusted for multiplicity or repeated horses across days.",
+    "Matching B can eliminate variation for repeated or deterministic candidates. Rare or unmatched rows not evidence for no effect.",
+    "Prior histories incomplete; raw trainer opinion is retrospectively archived; original availability not universally proved.",
+    "Other/unknown nonclassifications cannot be treated as DQ or last place."
+  ],
+  "totals": {
+    "2025": {
+      "races": 6398,
+      "CLASSIFIED": 64326,
+      "with_3_prior_known": 71418,
+      "DQ": 17634,
+      "OTHER_OR_UNKNOWN": 1081
+    },
+    "2026": {
+      "races": 6072,
+      "DQ": 16562,
+      "with_3_prior_known": 66405,
+      "CLASSIFIED": 59954,
+      "OTHER_OR_UNKNOWN": 1082
+    },
+    "2022-2024": {
+      "races": 19136,
+      "CLASSIFIED": 192618,
+      "DQ": 52427,
+      "OTHER_OR_UNKNOWN": 3876,
+      "with_3_prior_known": 188879
+    }
+  },
+  "incident_codes": {
+    "DISQUALIFIE_POUR_ALLURE_IRREGULIERE": 84544,
+    "DISTANCE": 1933,
+    "ARRETE": 1262,
+    "TOMBE": 88,
+    "DISQUALIFIE_POTEAU_GALOP": 146,
+    "NON_PARTANT": 1,
+    "RESTE_AU_POTEAU": 17
+  },
+  "contrasts": [
+    {
+      "period": "2022-2024",
+      "feature": "last_DQ",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.291654,
+      "control_rate": 0.185286,
+      "difference_pp": 10.637,
+      "approx_day_cluster_CI_pp": [
+        10.019,
+        11.255
+      ],
+      "paired_weight": 27128,
+      "matched_strata": 21252,
+      "exposed_n": 29235,
+      "control_n": 62635,
+      "days": 1060
+    },
+    {
+      "period": "2022-2024",
+      "feature": "last_DQ",
+      "endpoint": "DQ",
+      "matching": "B",
+      "exposed_rate": 0.273394,
+      "control_rate": 0.249376,
+      "difference_pp": 2.402,
+      "approx_day_cluster_CI_pp": [
+        1.022,
+        3.781
+      ],
+      "paired_weight": 6957,
+      "matched_strata": 6857,
+      "exposed_n": 7567,
+      "control_n": 8221,
+      "days": 1000
+    },
+    {
+      "period": "2022-2024",
+      "feature": "last_DQ",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.202505,
+      "control_rate": 0.184564,
+      "difference_pp": 1.794,
+      "approx_day_cluster_CI_pp": [
+        1.039,
+        2.549
+      ],
+      "paired_weight": 18259,
+      "matched_strata": 15408,
+      "exposed_n": 19550,
+      "control_n": 39952,
+      "days": 1054
+    },
+    {
+      "period": "2022-2024",
+      "feature": "last_DQ",
+      "endpoint": "last2_classified",
+      "matching": "B",
+      "exposed_rate": 0.190007,
+      "control_rate": 0.164324,
+      "difference_pp": 2.568,
+      "approx_day_cluster_CI_pp": [
+        0.851,
+        4.285
+      ],
+      "paired_weight": 4056,
+      "matched_strata": 4029,
+      "exposed_n": 4312,
+      "control_n": 4665,
+      "days": 937
+    },
+    {
+      "period": "2022-2024",
+      "feature": "last_DQ",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.298812,
+      "control_rate": 0.281378,
+      "difference_pp": 1.743,
+      "approx_day_cluster_CI_pp": [
+        0.869,
+        2.617
+      ],
+      "paired_weight": 18259,
+      "matched_strata": 15408,
+      "exposed_n": 19550,
+      "control_n": 39952,
+      "days": 1054
+    },
+    {
+      "period": "2022-2024",
+      "feature": "last_DQ",
+      "endpoint": "rear_quartile_classified",
+      "matching": "B",
+      "exposed_rate": 0.285092,
+      "control_rate": 0.256788,
+      "difference_pp": 2.83,
+      "approx_day_cluster_CI_pp": [
+        0.849,
+        4.812
+      ],
+      "paired_weight": 4056,
+      "matched_strata": 4029,
+      "exposed_n": 4312,
+      "control_n": 4665,
+      "days": 937
+    },
+    {
+      "period": "2022-2024",
+      "feature": "last_rear",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.180483,
+      "control_rate": 0.174589,
+      "difference_pp": 0.589,
+      "approx_day_cluster_CI_pp": [
+        0.005,
+        1.174
+      ],
+      "paired_weight": 24653,
+      "matched_strata": 19564,
+      "exposed_n": 28377,
+      "control_n": 47470,
+      "days": 1048
+    },
+    {
+      "period": "2022-2024",
+      "feature": "last_rear",
+      "endpoint": "DQ",
+      "matching": "B",
+      "exposed_rate": 0.160961,
+      "control_rate": 0.144785,
+      "difference_pp": 1.618,
+      "approx_day_cluster_CI_pp": [
+        0.506,
+        2.729
+      ],
+      "paired_weight": 6587,
+      "matched_strata": 6429,
+      "exposed_n": 7316,
+      "control_n": 7719,
+      "days": 994
+    },
+    {
+      "period": "2022-2024",
+      "feature": "last_rear",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.256722,
+      "control_rate": 0.149297,
+      "difference_pp": 10.743,
+      "approx_day_cluster_CI_pp": [
+        9.974,
+        11.511
+      ],
+      "paired_weight": 18898,
+      "matched_strata": 15786,
+      "exposed_n": 21579,
+      "control_n": 34423,
+      "days": 1042
+    },
+    {
+      "period": "2022-2024",
+      "feature": "last_rear",
+      "endpoint": "last2_classified",
+      "matching": "B",
+      "exposed_rate": 0.240048,
+      "control_rate": 0.169791,
+      "difference_pp": 7.026,
+      "approx_day_cluster_CI_pp": [
+        5.463,
+        8.589
+      ],
+      "paired_weight": 4907,
+      "matched_strata": 4804,
+      "exposed_n": 5405,
+      "control_n": 5679,
+      "days": 963
+    },
+    {
+      "period": "2022-2024",
+      "feature": "last_rear",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.370497,
+      "control_rate": 0.242224,
+      "difference_pp": 12.827,
+      "approx_day_cluster_CI_pp": [
+        11.954,
+        13.701
+      ],
+      "paired_weight": 18898,
+      "matched_strata": 15786,
+      "exposed_n": 21579,
+      "control_n": 34423,
+      "days": 1042
+    },
+    {
+      "period": "2022-2024",
+      "feature": "last_rear",
+      "endpoint": "rear_quartile_classified",
+      "matching": "B",
+      "exposed_rate": 0.356107,
+      "control_rate": 0.278887,
+      "difference_pp": 7.722,
+      "approx_day_cluster_CI_pp": [
+        5.889,
+        9.554
+      ],
+      "paired_weight": 4907,
+      "matched_strata": 4804,
+      "exposed_n": 5405,
+      "control_n": 5679,
+      "days": 963
+    },
+    {
+      "period": "2022-2024",
+      "feature": "last_top3",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.177162,
+      "control_rate": 0.189603,
+      "difference_pp": -1.244,
+      "approx_day_cluster_CI_pp": [
+        -1.82,
+        -0.668
+      ],
+      "paired_weight": 28367,
+      "matched_strata": 18253,
+      "exposed_n": 35955,
+      "control_n": 47604,
+      "days": 1056
+    },
+    {
+      "period": "2022-2024",
+      "feature": "last_top3",
+      "endpoint": "DQ",
+      "matching": "B",
+      "exposed_rate": 0.168263,
+      "control_rate": 0.177104,
+      "difference_pp": -0.884,
+      "approx_day_cluster_CI_pp": [
+        -1.825,
+        0.056
+      ],
+      "paired_weight": 11064,
+      "matched_strata": 10604,
+      "exposed_n": 12857,
+      "control_n": 13142,
+      "days": 1026
+    },
+    {
+      "period": "2022-2024",
+      "feature": "last_top3",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.118978,
+      "control_rate": 0.173566,
+      "difference_pp": -5.459,
+      "approx_day_cluster_CI_pp": [
+        -6.061,
+        -4.856
+      ],
+      "paired_weight": 21790,
+      "matched_strata": 15341,
+      "exposed_n": 27931,
+      "control_n": 34893,
+      "days": 1055
+    },
+    {
+      "period": "2022-2024",
+      "feature": "last_top3",
+      "endpoint": "last2_classified",
+      "matching": "B",
+      "exposed_rate": 0.114556,
+      "control_rate": 0.15709,
+      "difference_pp": -4.253,
+      "approx_day_cluster_CI_pp": [
+        -5.294,
+        -3.213
+      ],
+      "paired_weight": 8023,
+      "matched_strata": 7772,
+      "exposed_n": 9208,
+      "control_n": 9392,
+      "days": 1012
+    },
+    {
+      "period": "2022-2024",
+      "feature": "last_top3",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.191079,
+      "control_rate": 0.26338,
+      "difference_pp": -7.23,
+      "approx_day_cluster_CI_pp": [
+        -7.926,
+        -6.535
+      ],
+      "paired_weight": 21790,
+      "matched_strata": 15341,
+      "exposed_n": 27931,
+      "control_n": 34893,
+      "days": 1055
+    },
+    {
+      "period": "2022-2024",
+      "feature": "last_top3",
+      "endpoint": "rear_quartile_classified",
+      "matching": "B",
+      "exposed_rate": 0.189204,
+      "control_rate": 0.24784,
+      "difference_pp": -5.864,
+      "approx_day_cluster_CI_pp": [
+        -7.1,
+        -4.628
+      ],
+      "paired_weight": 8023,
+      "matched_strata": 7772,
+      "exposed_n": 9208,
+      "control_n": 9392,
+      "days": 1012
+    },
+    {
+      "period": "2022-2024",
+      "feature": "mixed_top3_and_rear",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.170031,
+      "control_rate": 0.200926,
+      "difference_pp": -3.09,
+      "approx_day_cluster_CI_pp": [
+        -3.611,
+        -2.568
+      ],
+      "paired_weight": 31227,
+      "matched_strata": 19977,
+      "exposed_n": 46327,
+      "control_n": 43700,
+      "days": 1057
+    },
+    {
+      "period": "2022-2024",
+      "feature": "mixed_top3_and_rear",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.182772,
+      "control_rate": 0.121794,
+      "difference_pp": 6.098,
+      "approx_day_cluster_CI_pp": [
+        5.473,
+        6.723
+      ],
+      "paired_weight": 23790,
+      "matched_strata": 16728,
+      "exposed_n": 34603,
+      "control_n": 32895,
+      "days": 1051
+    },
+    {
+      "period": "2022-2024",
+      "feature": "mixed_top3_and_rear",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.276484,
+      "control_rate": 0.197745,
+      "difference_pp": 7.874,
+      "approx_day_cluster_CI_pp": [
+        7.109,
+        8.639
+      ],
+      "paired_weight": 23790,
+      "matched_strata": 16728,
+      "exposed_n": 34603,
+      "control_n": 32895,
+      "days": 1051
+    },
+    {
+      "period": "2022-2024",
+      "feature": "repeated_DQ",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.307188,
+      "control_rate": 0.166311,
+      "difference_pp": 14.088,
+      "approx_day_cluster_CI_pp": [
+        13.519,
+        14.657
+      ],
+      "paired_weight": 32588,
+      "matched_strata": 23965,
+      "exposed_n": 37636,
+      "control_n": 65721,
+      "days": 1053
+    },
+    {
+      "period": "2022-2024",
+      "feature": "repeated_DQ",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.192218,
+      "control_rate": 0.191573,
+      "difference_pp": 0.065,
+      "approx_day_cluster_CI_pp": [
+        -0.61,
+        0.739
+      ],
+      "paired_weight": 21782,
+      "matched_strata": 17733,
+      "exposed_n": 24486,
+      "control_n": 43558,
+      "days": 1043
+    },
+    {
+      "period": "2022-2024",
+      "feature": "repeated_DQ",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.284199,
+      "control_rate": 0.293129,
+      "difference_pp": -0.893,
+      "approx_day_cluster_CI_pp": [
+        -1.67,
+        -0.116
+      ],
+      "paired_weight": 21782,
+      "matched_strata": 17733,
+      "exposed_n": 24486,
+      "control_n": 43558,
+      "days": 1043
+    },
+    {
+      "period": "2022-2024",
+      "feature": "repeated_rear",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.163286,
+      "control_rate": 0.18749,
+      "difference_pp": -2.42,
+      "approx_day_cluster_CI_pp": [
+        -2.988,
+        -1.853
+      ],
+      "paired_weight": 26838,
+      "matched_strata": 20433,
+      "exposed_n": 33612,
+      "control_n": 50613,
+      "days": 1043
+    },
+    {
+      "period": "2022-2024",
+      "feature": "repeated_rear",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.244046,
+      "control_rate": 0.159978,
+      "difference_pp": 8.407,
+      "approx_day_cluster_CI_pp": [
+        7.645,
+        9.169
+      ],
+      "paired_weight": 20826,
+      "matched_strata": 16887,
+      "exposed_n": 25829,
+      "control_n": 37030,
+      "days": 1034
+    },
+    {
+      "period": "2022-2024",
+      "feature": "repeated_rear",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.360752,
+      "control_rate": 0.251559,
+      "difference_pp": 10.919,
+      "approx_day_cluster_CI_pp": [
+        10.072,
+        11.767
+      ],
+      "paired_weight": 20826,
+      "matched_strata": 16887,
+      "exposed_n": 25829,
+      "control_n": 37030,
+      "days": 1034
+    },
+    {
+      "period": "2022-2024",
+      "feature": "rest_45d_plus",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.193916,
+      "control_rate": 0.201001,
+      "difference_pp": -0.708,
+      "approx_day_cluster_CI_pp": [
+        -1.279,
+        -0.138
+      ],
+      "paired_weight": 28099,
+      "matched_strata": 20712,
+      "exposed_n": 31721,
+      "control_n": 60364,
+      "days": 1015
+    },
+    {
+      "period": "2022-2024",
+      "feature": "rest_45d_plus",
+      "endpoint": "DQ",
+      "matching": "B",
+      "exposed_rate": 0.181789,
+      "control_rate": 0.190233,
+      "difference_pp": -0.844,
+      "approx_day_cluster_CI_pp": [
+        -1.805,
+        0.116
+      ],
+      "paired_weight": 10597,
+      "matched_strata": 10333,
+      "exposed_n": 11378,
+      "control_n": 13501,
+      "days": 982
+    },
+    {
+      "period": "2022-2024",
+      "feature": "rest_45d_plus",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.264561,
+      "control_rate": 0.147671,
+      "difference_pp": 11.689,
+      "approx_day_cluster_CI_pp": [
+        10.925,
+        12.453
+      ],
+      "paired_weight": 21180,
+      "matched_strata": 16743,
+      "exposed_n": 23963,
+      "control_n": 42282,
+      "days": 1008
+    },
+    {
+      "period": "2022-2024",
+      "feature": "rest_45d_plus",
+      "endpoint": "last2_classified",
+      "matching": "B",
+      "exposed_rate": 0.245721,
+      "control_rate": 0.137933,
+      "difference_pp": 10.779,
+      "approx_day_cluster_CI_pp": [
+        9.44,
+        12.118
+      ],
+      "paired_weight": 7451,
+      "matched_strata": 7318,
+      "exposed_n": 7961,
+      "control_n": 9210,
+      "days": 967
+    },
+    {
+      "period": "2022-2024",
+      "feature": "rest_45d_plus",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.386293,
+      "control_rate": 0.233743,
+      "difference_pp": 15.255,
+      "approx_day_cluster_CI_pp": [
+        14.392,
+        16.118
+      ],
+      "paired_weight": 21180,
+      "matched_strata": 16743,
+      "exposed_n": 23963,
+      "control_n": 42282,
+      "days": 1008
+    },
+    {
+      "period": "2022-2024",
+      "feature": "rest_45d_plus",
+      "endpoint": "rear_quartile_classified",
+      "matching": "B",
+      "exposed_rate": 0.375384,
+      "control_rate": 0.224051,
+      "difference_pp": 15.133,
+      "approx_day_cluster_CI_pp": [
+        13.622,
+        16.645
+      ],
+      "paired_weight": 7451,
+      "matched_strata": 7318,
+      "exposed_n": 7961,
+      "control_n": 9210,
+      "days": 967
+    },
+    {
+      "period": "2022-2024",
+      "feature": "rest_7d_or_less",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.221247,
+      "control_rate": 0.192422,
+      "difference_pp": 2.882,
+      "approx_day_cluster_CI_pp": [
+        1.826,
+        3.939
+      ],
+      "paired_weight": 9101,
+      "matched_strata": 7896,
+      "exposed_n": 9511,
+      "control_n": 25060,
+      "days": 1032
+    },
+    {
+      "period": "2022-2024",
+      "feature": "rest_7d_or_less",
+      "endpoint": "DQ",
+      "matching": "B",
+      "exposed_rate": 0.210759,
+      "control_rate": 0.197314,
+      "difference_pp": 1.345,
+      "approx_day_cluster_CI_pp": [
+        -0.485,
+        3.174
+      ],
+      "paired_weight": 3470,
+      "matched_strata": 3440,
+      "exposed_n": 3569,
+      "control_n": 4543,
+      "days": 918
+    },
+    {
+      "period": "2022-2024",
+      "feature": "rest_7d_or_less",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.170786,
+      "control_rate": 0.195638,
+      "difference_pp": -2.485,
+      "approx_day_cluster_CI_pp": [
+        -3.706,
+        -1.264
+      ],
+      "paired_weight": 6737,
+      "matched_strata": 6080,
+      "exposed_n": 7039,
+      "control_n": 16613,
+      "days": 1000
+    },
+    {
+      "period": "2022-2024",
+      "feature": "rest_7d_or_less",
+      "endpoint": "last2_classified",
+      "matching": "B",
+      "exposed_rate": 0.159237,
+      "control_rate": 0.179218,
+      "difference_pp": -1.998,
+      "approx_day_cluster_CI_pp": [
+        -4.124,
+        0.127
+      ],
+      "paired_weight": 2333,
+      "matched_strata": 2323,
+      "exposed_n": 2387,
+      "control_n": 2954,
+      "days": 823
+    },
+    {
+      "period": "2022-2024",
+      "feature": "rest_7d_or_less",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.261565,
+      "control_rate": 0.288304,
+      "difference_pp": -2.674,
+      "approx_day_cluster_CI_pp": [
+        -4.086,
+        -1.261
+      ],
+      "paired_weight": 6737,
+      "matched_strata": 6080,
+      "exposed_n": 7039,
+      "control_n": 16613,
+      "days": 1000
+    },
+    {
+      "period": "2022-2024",
+      "feature": "rest_7d_or_less",
+      "endpoint": "rear_quartile_classified",
+      "matching": "B",
+      "exposed_rate": 0.248607,
+      "control_rate": 0.270617,
+      "difference_pp": -2.201,
+      "approx_day_cluster_CI_pp": [
+        -4.775,
+        0.372
+      ],
+      "paired_weight": 2333,
+      "matched_strata": 2323,
+      "exposed_n": 2387,
+      "control_n": 2954,
+      "days": 823
+    },
+    {
+      "period": "2022-2024",
+      "feature": "trainer_negative_vs_neutral",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.169173,
+      "control_rate": 0.188112,
+      "difference_pp": -1.894,
+      "approx_day_cluster_CI_pp": [
+        -2.914,
+        -0.874
+      ],
+      "paired_weight": 7867,
+      "matched_strata": 6619,
+      "exposed_n": 8176,
+      "control_n": 21316,
+      "days": 839
+    },
+    {
+      "period": "2022-2024",
+      "feature": "trainer_negative_vs_neutral",
+      "endpoint": "DQ",
+      "matching": "B",
+      "exposed_rate": 0.147528,
+      "control_rate": 0.179338,
+      "difference_pp": -3.181,
+      "approx_day_cluster_CI_pp": [
+        -5.027,
+        -1.335
+      ],
+      "paired_weight": 2987,
+      "matched_strata": 2945,
+      "exposed_n": 3080,
+      "control_n": 3999,
+      "days": 764
+    },
+    {
+      "period": "2022-2024",
+      "feature": "trainer_negative_vs_neutral",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.457884,
+      "control_rate": 0.129203,
+      "difference_pp": 32.868,
+      "approx_day_cluster_CI_pp": [
+        31.312,
+        34.424
+      ],
+      "paired_weight": 6232,
+      "matched_strata": 5414,
+      "exposed_n": 6478,
+      "control_n": 14883,
+      "days": 828
+    },
+    {
+      "period": "2022-2024",
+      "feature": "trainer_negative_vs_neutral",
+      "endpoint": "last2_classified",
+      "matching": "B",
+      "exposed_rate": 0.420254,
+      "control_rate": 0.128183,
+      "difference_pp": 29.207,
+      "approx_day_cluster_CI_pp": [
+        26.482,
+        31.932
+      ],
+      "paired_weight": 2207,
+      "matched_strata": 2184,
+      "exposed_n": 2278,
+      "control_n": 2875,
+      "days": 722
+    },
+    {
+      "period": "2022-2024",
+      "feature": "trainer_negative_vs_neutral",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.626359,
+      "control_rate": 0.224446,
+      "difference_pp": 40.191,
+      "approx_day_cluster_CI_pp": [
+        38.546,
+        41.837
+      ],
+      "paired_weight": 6232,
+      "matched_strata": 5414,
+      "exposed_n": 6478,
+      "control_n": 14883,
+      "days": 828
+    },
+    {
+      "period": "2022-2024",
+      "feature": "trainer_negative_vs_neutral",
+      "endpoint": "rear_quartile_classified",
+      "matching": "B",
+      "exposed_rate": 0.604516,
+      "control_rate": 0.225004,
+      "difference_pp": 37.951,
+      "approx_day_cluster_CI_pp": [
+        35.086,
+        40.817
+      ],
+      "paired_weight": 2207,
+      "matched_strata": 2184,
+      "exposed_n": 2278,
+      "control_n": 2875,
+      "days": 722
+    },
+    {
+      "period": "2022-2024",
+      "feature": "trainer_positive_vs_neutral",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.19091,
+      "control_rate": 0.184481,
+      "difference_pp": 0.643,
+      "approx_day_cluster_CI_pp": [
+        -0.178,
+        1.464
+      ],
+      "paired_weight": 13625,
+      "matched_strata": 10279,
+      "exposed_n": 14636,
+      "control_n": 33346,
+      "days": 852
+    },
+    {
+      "period": "2022-2024",
+      "feature": "trainer_positive_vs_neutral",
+      "endpoint": "DQ",
+      "matching": "B",
+      "exposed_rate": 0.180142,
+      "control_rate": 0.178813,
+      "difference_pp": 0.133,
+      "approx_day_cluster_CI_pp": [
+        -1.099,
+        1.365
+      ],
+      "paired_weight": 5756,
+      "matched_strata": 5562,
+      "exposed_n": 6145,
+      "control_n": 7561,
+      "days": 844
+    },
+    {
+      "period": "2022-2024",
+      "feature": "trainer_positive_vs_neutral",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.086051,
+      "control_rate": 0.160969,
+      "difference_pp": -7.492,
+      "approx_day_cluster_CI_pp": [
+        -8.268,
+        -6.716
+      ],
+      "paired_weight": 10481,
+      "matched_strata": 8366,
+      "exposed_n": 11359,
+      "control_n": 23316,
+      "days": 851
+    },
+    {
+      "period": "2022-2024",
+      "feature": "trainer_positive_vs_neutral",
+      "endpoint": "last2_classified",
+      "matching": "B",
+      "exposed_rate": 0.086006,
+      "control_rate": 0.145809,
+      "difference_pp": -5.98,
+      "approx_day_cluster_CI_pp": [
+        -7.268,
+        -4.692
+      ],
+      "paired_weight": 4116,
+      "matched_strata": 3997,
+      "exposed_n": 4370,
+      "control_n": 5271,
+      "days": 832
+    },
+    {
+      "period": "2022-2024",
+      "feature": "trainer_positive_vs_neutral",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.134303,
+      "control_rate": 0.25048,
+      "difference_pp": -11.618,
+      "approx_day_cluster_CI_pp": [
+        -12.57,
+        -10.666
+      ],
+      "paired_weight": 10481,
+      "matched_strata": 8366,
+      "exposed_n": 11359,
+      "control_n": 23316,
+      "days": 851
+    },
+    {
+      "period": "2022-2024",
+      "feature": "trainer_positive_vs_neutral",
+      "endpoint": "rear_quartile_classified",
+      "matching": "B",
+      "exposed_rate": 0.139861,
+      "control_rate": 0.234309,
+      "difference_pp": -9.445,
+      "approx_day_cluster_CI_pp": [
+        -11.107,
+        -7.783
+      ],
+      "paired_weight": 4116,
+      "matched_strata": 3997,
+      "exposed_n": 4370,
+      "control_n": 5271,
+      "days": 832
+    },
+    {
+      "period": "2025",
+      "feature": "last_DQ",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.297468,
+      "control_rate": 0.188515,
+      "difference_pp": 10.895,
+      "approx_day_cluster_CI_pp": [
+        9.848,
+        11.942
+      ],
+      "paired_weight": 11170,
+      "matched_strata": 8387,
+      "exposed_n": 12077,
+      "control_n": 27121,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "last_DQ",
+      "endpoint": "DQ",
+      "matching": "B",
+      "exposed_rate": 0.297658,
+      "control_rate": 0.253339,
+      "difference_pp": 4.432,
+      "approx_day_cluster_CI_pp": [
+        2.4,
+        6.464
+      ],
+      "paired_weight": 3060,
+      "matched_strata": 2999,
+      "exposed_n": 3334,
+      "control_n": 3642,
+      "days": 363
+    },
+    {
+      "period": "2025",
+      "feature": "last_DQ",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.206182,
+      "control_rate": 0.190285,
+      "difference_pp": 1.59,
+      "approx_day_cluster_CI_pp": [
+        0.469,
+        2.71
+      ],
+      "paired_weight": 7505,
+      "matched_strata": 6223,
+      "exposed_n": 8083,
+      "control_n": 17404,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "last_DQ",
+      "endpoint": "last2_classified",
+      "matching": "B",
+      "exposed_rate": 0.1989,
+      "control_rate": 0.1478,
+      "difference_pp": 5.11,
+      "approx_day_cluster_CI_pp": [
+        2.501,
+        7.719
+      ],
+      "paired_weight": 1727,
+      "matched_strata": 1709,
+      "exposed_n": 1815,
+      "control_n": 2009,
+      "days": 350
+    },
+    {
+      "period": "2025",
+      "feature": "last_DQ",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.307075,
+      "control_rate": 0.287302,
+      "difference_pp": 1.977,
+      "approx_day_cluster_CI_pp": [
+        0.659,
+        3.296
+      ],
+      "paired_weight": 7505,
+      "matched_strata": 6223,
+      "exposed_n": 8083,
+      "control_n": 17404,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "last_DQ",
+      "endpoint": "rear_quartile_classified",
+      "matching": "B",
+      "exposed_rate": 0.298977,
+      "control_rate": 0.244711,
+      "difference_pp": 5.427,
+      "approx_day_cluster_CI_pp": [
+        2.319,
+        8.534
+      ],
+      "paired_weight": 1727,
+      "matched_strata": 1709,
+      "exposed_n": 1815,
+      "control_n": 2009,
+      "days": 350
+    },
+    {
+      "period": "2025",
+      "feature": "last_rear",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.178458,
+      "control_rate": 0.178944,
+      "difference_pp": -0.049,
+      "approx_day_cluster_CI_pp": [
+        -0.945,
+        0.848
+      ],
+      "paired_weight": 10236,
+      "matched_strata": 7813,
+      "exposed_n": 12071,
+      "control_n": 20122,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "last_rear",
+      "endpoint": "DQ",
+      "matching": "B",
+      "exposed_rate": 0.154193,
+      "control_rate": 0.147673,
+      "difference_pp": 0.652,
+      "approx_day_cluster_CI_pp": [
+        -1.12,
+        2.424
+      ],
+      "paired_weight": 2707,
+      "matched_strata": 2623,
+      "exposed_n": 3093,
+      "control_n": 3158,
+      "days": 363
+    },
+    {
+      "period": "2025",
+      "feature": "last_rear",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.267689,
+      "control_rate": 0.144953,
+      "difference_pp": 12.274,
+      "approx_day_cluster_CI_pp": [
+        11.021,
+        13.526
+      ],
+      "paired_weight": 7854,
+      "matched_strata": 6372,
+      "exposed_n": 9279,
+      "control_n": 14541,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "last_rear",
+      "endpoint": "last2_classified",
+      "matching": "B",
+      "exposed_rate": 0.257726,
+      "control_rate": 0.178396,
+      "difference_pp": 7.933,
+      "approx_day_cluster_CI_pp": [
+        5.268,
+        10.599
+      ],
+      "paired_weight": 2032,
+      "matched_strata": 1978,
+      "exposed_n": 2308,
+      "control_n": 2324,
+      "days": 359
+    },
+    {
+      "period": "2025",
+      "feature": "last_rear",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.39262,
+      "control_rate": 0.235383,
+      "difference_pp": 15.724,
+      "approx_day_cluster_CI_pp": [
+        14.319,
+        17.128
+      ],
+      "paired_weight": 7854,
+      "matched_strata": 6372,
+      "exposed_n": 9279,
+      "control_n": 14541,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "last_rear",
+      "endpoint": "rear_quartile_classified",
+      "matching": "B",
+      "exposed_rate": 0.382169,
+      "control_rate": 0.28613,
+      "difference_pp": 9.604,
+      "approx_day_cluster_CI_pp": [
+        6.618,
+        12.59
+      ],
+      "paired_weight": 2032,
+      "matched_strata": 1978,
+      "exposed_n": 2308,
+      "control_n": 2324,
+      "days": 359
+    },
+    {
+      "period": "2025",
+      "feature": "last_top3",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.181553,
+      "control_rate": 0.196229,
+      "difference_pp": -1.468,
+      "approx_day_cluster_CI_pp": [
+        -2.335,
+        -0.601
+      ],
+      "paired_weight": 11381,
+      "matched_strata": 7006,
+      "exposed_n": 14431,
+      "control_n": 19657,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "last_top3",
+      "endpoint": "DQ",
+      "matching": "B",
+      "exposed_rate": 0.178411,
+      "control_rate": 0.189968,
+      "difference_pp": -1.156,
+      "approx_day_cluster_CI_pp": [
+        -2.646,
+        0.335
+      ],
+      "paired_weight": 4517,
+      "matched_strata": 4309,
+      "exposed_n": 5283,
+      "control_n": 5345,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "last_top3",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.122072,
+      "control_rate": 0.177728,
+      "difference_pp": -5.566,
+      "approx_day_cluster_CI_pp": [
+        -6.553,
+        -4.578
+      ],
+      "paired_weight": 8725,
+      "matched_strata": 5963,
+      "exposed_n": 11178,
+      "control_n": 14290,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "last_top3",
+      "endpoint": "last2_classified",
+      "matching": "B",
+      "exposed_rate": 0.11484,
+      "control_rate": 0.162378,
+      "difference_pp": -4.754,
+      "approx_day_cluster_CI_pp": [
+        -6.575,
+        -2.933
+      ],
+      "paired_weight": 3198,
+      "matched_strata": 3071,
+      "exposed_n": 3675,
+      "control_n": 3716,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "last_top3",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.190628,
+      "control_rate": 0.271782,
+      "difference_pp": -8.115,
+      "approx_day_cluster_CI_pp": [
+        -9.299,
+        -6.932
+      ],
+      "paired_weight": 8725,
+      "matched_strata": 5963,
+      "exposed_n": 11178,
+      "control_n": 14290,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "last_top3",
+      "endpoint": "rear_quartile_classified",
+      "matching": "B",
+      "exposed_rate": 0.18545,
+      "control_rate": 0.265489,
+      "difference_pp": -8.004,
+      "approx_day_cluster_CI_pp": [
+        -10.231,
+        -5.776
+      ],
+      "paired_weight": 3198,
+      "matched_strata": 3071,
+      "exposed_n": 3675,
+      "control_n": 3716,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "mixed_top3_and_rear",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.175906,
+      "control_rate": 0.207128,
+      "difference_pp": -3.122,
+      "approx_day_cluster_CI_pp": [
+        -3.984,
+        -2.26
+      ],
+      "paired_weight": 12712,
+      "matched_strata": 7733,
+      "exposed_n": 19131,
+      "control_n": 17867,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "mixed_top3_and_rear",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.194524,
+      "control_rate": 0.119322,
+      "difference_pp": 7.52,
+      "approx_day_cluster_CI_pp": [
+        6.555,
+        8.486
+      ],
+      "paired_weight": 9612,
+      "matched_strata": 6574,
+      "exposed_n": 14201,
+      "control_n": 13410,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "mixed_top3_and_rear",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.291373,
+      "control_rate": 0.193466,
+      "difference_pp": 9.791,
+      "approx_day_cluster_CI_pp": [
+        8.654,
+        10.927
+      ],
+      "paired_weight": 9612,
+      "matched_strata": 6574,
+      "exposed_n": 14201,
+      "control_n": 13410,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "repeated_DQ",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.310589,
+      "control_rate": 0.166594,
+      "difference_pp": 14.4,
+      "approx_day_cluster_CI_pp": [
+        13.469,
+        15.33
+      ],
+      "paired_weight": 13479,
+      "matched_strata": 9437,
+      "exposed_n": 15648,
+      "control_n": 28131,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "repeated_DQ",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.193784,
+      "control_rate": 0.200721,
+      "difference_pp": -0.694,
+      "approx_day_cluster_CI_pp": [
+        -1.774,
+        0.387
+      ],
+      "paired_weight": 9057,
+      "matched_strata": 7157,
+      "exposed_n": 10211,
+      "control_n": 18932,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "repeated_DQ",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.293736,
+      "control_rate": 0.301325,
+      "difference_pp": -0.759,
+      "approx_day_cluster_CI_pp": [
+        -1.99,
+        0.472
+      ],
+      "paired_weight": 9057,
+      "matched_strata": 7157,
+      "exposed_n": 10211,
+      "control_n": 18932,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "repeated_rear",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.164561,
+      "control_rate": 0.190855,
+      "difference_pp": -2.629,
+      "approx_day_cluster_CI_pp": [
+        -3.521,
+        -1.738
+      ],
+      "paired_weight": 11481,
+      "matched_strata": 8373,
+      "exposed_n": 14653,
+      "control_n": 21923,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "repeated_rear",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.251735,
+      "control_rate": 0.158416,
+      "difference_pp": 9.332,
+      "approx_day_cluster_CI_pp": [
+        8.283,
+        10.381
+      ],
+      "paired_weight": 8925,
+      "matched_strata": 7010,
+      "exposed_n": 11257,
+      "control_n": 16068,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "repeated_rear",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.367297,
+      "control_rate": 0.25286,
+      "difference_pp": 11.444,
+      "approx_day_cluster_CI_pp": [
+        10.212,
+        12.676
+      ],
+      "paired_weight": 8925,
+      "matched_strata": 7010,
+      "exposed_n": 11257,
+      "control_n": 16068,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "rest_45d_plus",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.193737,
+      "control_rate": 0.20017,
+      "difference_pp": -0.643,
+      "approx_day_cluster_CI_pp": [
+        -1.55,
+        0.264
+      ],
+      "paired_weight": 13310,
+      "matched_strata": 9084,
+      "exposed_n": 15440,
+      "control_n": 27719,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "rest_45d_plus",
+      "endpoint": "DQ",
+      "matching": "B",
+      "exposed_rate": 0.189911,
+      "control_rate": 0.198569,
+      "difference_pp": -0.866,
+      "approx_day_cluster_CI_pp": [
+        -2.306,
+        0.574
+      ],
+      "paired_weight": 5103,
+      "matched_strata": 4947,
+      "exposed_n": 5550,
+      "control_n": 6531,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "rest_45d_plus",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.270085,
+      "control_rate": 0.139032,
+      "difference_pp": 13.105,
+      "approx_day_cluster_CI_pp": [
+        12.032,
+        14.179
+      ],
+      "paired_weight": 10097,
+      "matched_strata": 7538,
+      "exposed_n": 11779,
+      "control_n": 19629,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "rest_45d_plus",
+      "endpoint": "last2_classified",
+      "matching": "B",
+      "exposed_rate": 0.251252,
+      "control_rate": 0.136913,
+      "difference_pp": 11.434,
+      "approx_day_cluster_CI_pp": [
+        9.571,
+        13.297
+      ],
+      "paired_weight": 3529,
+      "matched_strata": 3440,
+      "exposed_n": 3786,
+      "control_n": 4406,
+      "days": 364
+    },
+    {
+      "period": "2025",
+      "feature": "rest_45d_plus",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.392164,
+      "control_rate": 0.22827,
+      "difference_pp": 16.389,
+      "approx_day_cluster_CI_pp": [
+        15.155,
+        17.624
+      ],
+      "paired_weight": 10097,
+      "matched_strata": 7538,
+      "exposed_n": 11779,
+      "control_n": 19629,
+      "days": 365
+    },
+    {
+      "period": "2025",
+      "feature": "rest_45d_plus",
+      "endpoint": "rear_quartile_classified",
+      "matching": "B",
+      "exposed_rate": 0.383159,
+      "control_rate": 0.229938,
+      "difference_pp": 15.322,
+      "approx_day_cluster_CI_pp": [
+        13.157,
+        17.487
+      ],
+      "paired_weight": 3529,
+      "matched_strata": 3440,
+      "exposed_n": 3786,
+      "control_n": 4406,
+      "days": 364
+    },
+    {
+      "period": "2025",
+      "feature": "rest_7d_or_less",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.223099,
+      "control_rate": 0.192926,
+      "difference_pp": 3.017,
+      "approx_day_cluster_CI_pp": [
+        1.32,
+        4.714
+      ],
+      "paired_weight": 2977,
+      "matched_strata": 2589,
+      "exposed_n": 3088,
+      "control_n": 9083,
+      "days": 358
+    },
+    {
+      "period": "2025",
+      "feature": "rest_7d_or_less",
+      "endpoint": "DQ",
+      "matching": "B",
+      "exposed_rate": 0.221207,
+      "control_rate": 0.180563,
+      "difference_pp": 4.064,
+      "approx_day_cluster_CI_pp": [
+        1.291,
+        6.838
+      ],
+      "paired_weight": 1149,
+      "matched_strata": 1138,
+      "exposed_n": 1187,
+      "control_n": 1583,
+      "days": 317
+    },
+    {
+      "period": "2025",
+      "feature": "rest_7d_or_less",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.166779,
+      "control_rate": 0.209699,
+      "difference_pp": -4.292,
+      "approx_day_cluster_CI_pp": [
+        -6.21,
+        -2.374
+      ],
+      "paired_weight": 2223,
+      "matched_strata": 2009,
+      "exposed_n": 2308,
+      "control_n": 5898,
+      "days": 354
+    },
+    {
+      "period": "2025",
+      "feature": "rest_7d_or_less",
+      "endpoint": "last2_classified",
+      "matching": "B",
+      "exposed_rate": 0.160127,
+      "control_rate": 0.203418,
+      "difference_pp": -4.329,
+      "approx_day_cluster_CI_pp": [
+        -8.375,
+        -0.283
+      ],
+      "paired_weight": 790,
+      "matched_strata": 785,
+      "exposed_n": 815,
+      "control_n": 1020,
+      "days": 288
+    },
+    {
+      "period": "2025",
+      "feature": "rest_7d_or_less",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.252249,
+      "control_rate": 0.309746,
+      "difference_pp": -5.75,
+      "approx_day_cluster_CI_pp": [
+        -8.023,
+        -3.476
+      ],
+      "paired_weight": 2223,
+      "matched_strata": 2009,
+      "exposed_n": 2308,
+      "control_n": 5898,
+      "days": 354
+    },
+    {
+      "period": "2025",
+      "feature": "rest_7d_or_less",
+      "endpoint": "rear_quartile_classified",
+      "matching": "B",
+      "exposed_rate": 0.25443,
+      "control_rate": 0.314156,
+      "difference_pp": -5.973,
+      "approx_day_cluster_CI_pp": [
+        -10.622,
+        -1.323
+      ],
+      "paired_weight": 790,
+      "matched_strata": 785,
+      "exposed_n": 815,
+      "control_n": 1020,
+      "days": 288
+    },
+    {
+      "period": "2025",
+      "feature": "trainer_negative_vs_neutral",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.177173,
+      "control_rate": 0.203254,
+      "difference_pp": -2.608,
+      "approx_day_cluster_CI_pp": [
+        -4.02,
+        -1.196
+      ],
+      "paired_weight": 3666,
+      "matched_strata": 3121,
+      "exposed_n": 3798,
+      "control_n": 10923,
+      "days": 360
+    },
+    {
+      "period": "2025",
+      "feature": "trainer_negative_vs_neutral",
+      "endpoint": "DQ",
+      "matching": "B",
+      "exposed_rate": 0.157858,
+      "control_rate": 0.187691,
+      "difference_pp": -2.983,
+      "approx_day_cluster_CI_pp": [
+        -5.613,
+        -0.354
+      ],
+      "paired_weight": 1438,
+      "matched_strata": 1423,
+      "exposed_n": 1480,
+      "control_n": 1917,
+      "days": 339
+    },
+    {
+      "period": "2025",
+      "feature": "trainer_negative_vs_neutral",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.503584,
+      "control_rate": 0.119175,
+      "difference_pp": 38.441,
+      "approx_day_cluster_CI_pp": [
+        36.202,
+        40.68
+      ],
+      "paired_weight": 2893,
+      "matched_strata": 2559,
+      "exposed_n": 3019,
+      "control_n": 7454,
+      "days": 359
+    },
+    {
+      "period": "2025",
+      "feature": "trainer_negative_vs_neutral",
+      "endpoint": "last2_classified",
+      "matching": "B",
+      "exposed_rate": 0.498629,
+      "control_rate": 0.127331,
+      "difference_pp": 37.13,
+      "approx_day_cluster_CI_pp": [
+        33.317,
+        40.943
+      ],
+      "paired_weight": 1033,
+      "matched_strata": 1025,
+      "exposed_n": 1059,
+      "control_n": 1359,
+      "days": 309
+    },
+    {
+      "period": "2025",
+      "feature": "trainer_negative_vs_neutral",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.679452,
+      "control_rate": 0.214083,
+      "difference_pp": 46.537,
+      "approx_day_cluster_CI_pp": [
+        44.265,
+        48.809
+      ],
+      "paired_weight": 2893,
+      "matched_strata": 2559,
+      "exposed_n": 3019,
+      "control_n": 7454,
+      "days": 359
+    },
+    {
+      "period": "2025",
+      "feature": "trainer_negative_vs_neutral",
+      "endpoint": "rear_quartile_classified",
+      "matching": "B",
+      "exposed_rate": 0.681187,
+      "control_rate": 0.224121,
+      "difference_pp": 45.707,
+      "approx_day_cluster_CI_pp": [
+        42.098,
+        49.315
+      ],
+      "paired_weight": 1033,
+      "matched_strata": 1025,
+      "exposed_n": 1059,
+      "control_n": 1359,
+      "days": 309
+    },
+    {
+      "period": "2025",
+      "feature": "trainer_positive_vs_neutral",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.188458,
+      "control_rate": 0.190985,
+      "difference_pp": -0.253,
+      "approx_day_cluster_CI_pp": [
+        -1.468,
+        0.963
+      ],
+      "paired_weight": 6331,
+      "matched_strata": 4828,
+      "exposed_n": 6652,
+      "control_n": 16607,
+      "days": 364
+    },
+    {
+      "period": "2025",
+      "feature": "trainer_positive_vs_neutral",
+      "endpoint": "DQ",
+      "matching": "B",
+      "exposed_rate": 0.187874,
+      "control_rate": 0.191774,
+      "difference_pp": -0.39,
+      "approx_day_cluster_CI_pp": [
+        -2.314,
+        1.535
+      ],
+      "paired_weight": 2727,
+      "matched_strata": 2650,
+      "exposed_n": 2882,
+      "control_n": 3707,
+      "days": 361
+    },
+    {
+      "period": "2025",
+      "feature": "trainer_positive_vs_neutral",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.093325,
+      "control_rate": 0.165414,
+      "difference_pp": -7.209,
+      "approx_day_cluster_CI_pp": [
+        -8.377,
+        -6.041
+      ],
+      "paired_weight": 4904,
+      "matched_strata": 3977,
+      "exposed_n": 5205,
+      "control_n": 11516,
+      "days": 364
+    },
+    {
+      "period": "2025",
+      "feature": "trainer_positive_vs_neutral",
+      "endpoint": "last2_classified",
+      "matching": "B",
+      "exposed_rate": 0.073517,
+      "control_rate": 0.156435,
+      "difference_pp": -8.292,
+      "approx_day_cluster_CI_pp": [
+        -10.278,
+        -6.306
+      ],
+      "paired_weight": 1927,
+      "matched_strata": 1886,
+      "exposed_n": 2014,
+      "control_n": 2500,
+      "days": 356
+    },
+    {
+      "period": "2025",
+      "feature": "trainer_positive_vs_neutral",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.142945,
+      "control_rate": 0.252855,
+      "difference_pp": -10.991,
+      "approx_day_cluster_CI_pp": [
+        -12.312,
+        -9.67
+      ],
+      "paired_weight": 4904,
+      "matched_strata": 3977,
+      "exposed_n": 5205,
+      "control_n": 11516,
+      "days": 364
+    },
+    {
+      "period": "2025",
+      "feature": "trainer_positive_vs_neutral",
+      "endpoint": "rear_quartile_classified",
+      "matching": "B",
+      "exposed_rate": 0.118232,
+      "control_rate": 0.252621,
+      "difference_pp": -13.439,
+      "approx_day_cluster_CI_pp": [
+        -15.747,
+        -11.13
+      ],
+      "paired_weight": 1927,
+      "matched_strata": 1886,
+      "exposed_n": 2014,
+      "control_n": 2500,
+      "days": 356
+    },
+    {
+      "period": "2026",
+      "feature": "last_DQ",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.295374,
+      "control_rate": 0.186788,
+      "difference_pp": 10.859,
+      "approx_day_cluster_CI_pp": [
+        9.778,
+        11.939
+      ],
+      "paired_weight": 10398,
+      "matched_strata": 7871,
+      "exposed_n": 11283,
+      "control_n": 25212,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "last_DQ",
+      "endpoint": "DQ",
+      "matching": "B",
+      "exposed_rate": 0.283227,
+      "control_rate": 0.244357,
+      "difference_pp": 3.887,
+      "approx_day_cluster_CI_pp": [
+        1.863,
+        5.911
+      ],
+      "paired_weight": 2809,
+      "matched_strata": 2759,
+      "exposed_n": 3083,
+      "control_n": 3309,
+      "days": 343
+    },
+    {
+      "period": "2026",
+      "feature": "last_DQ",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.213968,
+      "control_rate": 0.192484,
+      "difference_pp": 2.148,
+      "approx_day_cluster_CI_pp": [
+        0.855,
+        3.442
+      ],
+      "paired_weight": 7040,
+      "matched_strata": 5817,
+      "exposed_n": 7555,
+      "control_n": 16046,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "last_DQ",
+      "endpoint": "last2_classified",
+      "matching": "B",
+      "exposed_rate": 0.212675,
+      "control_rate": 0.181089,
+      "difference_pp": 3.159,
+      "approx_day_cluster_CI_pp": [
+        0.461,
+        5.856
+      ],
+      "paired_weight": 1641,
+      "matched_strata": 1626,
+      "exposed_n": 1748,
+      "control_n": 1842,
+      "days": 336
+    },
+    {
+      "period": "2026",
+      "feature": "last_DQ",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.313447,
+      "control_rate": 0.289038,
+      "difference_pp": 2.441,
+      "approx_day_cluster_CI_pp": [
+        1.049,
+        3.833
+      ],
+      "paired_weight": 7040,
+      "matched_strata": 5817,
+      "exposed_n": 7555,
+      "control_n": 16046,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "last_DQ",
+      "endpoint": "rear_quartile_classified",
+      "matching": "B",
+      "exposed_rate": 0.307536,
+      "control_rate": 0.285141,
+      "difference_pp": 2.239,
+      "approx_day_cluster_CI_pp": [
+        -0.838,
+        5.317
+      ],
+      "paired_weight": 1641,
+      "matched_strata": 1626,
+      "exposed_n": 1748,
+      "control_n": 1842,
+      "days": 336
+    },
+    {
+      "period": "2026",
+      "feature": "last_rear",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.18155,
+      "control_rate": 0.172957,
+      "difference_pp": 0.859,
+      "approx_day_cluster_CI_pp": [
+        -0.109,
+        1.827
+      ],
+      "paired_weight": 9535,
+      "matched_strata": 7229,
+      "exposed_n": 11110,
+      "control_n": 18646,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "last_rear",
+      "endpoint": "DQ",
+      "matching": "B",
+      "exposed_rate": 0.162234,
+      "control_rate": 0.163107,
+      "difference_pp": -0.087,
+      "approx_day_cluster_CI_pp": [
+        -1.995,
+        1.82
+      ],
+      "paired_weight": 2636,
+      "matched_strata": 2571,
+      "exposed_n": 2971,
+      "control_n": 3136,
+      "days": 342
+    },
+    {
+      "period": "2026",
+      "feature": "last_rear",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.262459,
+      "control_rate": 0.15618,
+      "difference_pp": 10.628,
+      "approx_day_cluster_CI_pp": [
+        9.455,
+        11.801
+      ],
+      "paired_weight": 7331,
+      "matched_strata": 5924,
+      "exposed_n": 8558,
+      "control_n": 13535,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "last_rear",
+      "endpoint": "last2_classified",
+      "matching": "B",
+      "exposed_rate": 0.244915,
+      "control_rate": 0.170171,
+      "difference_pp": 7.474,
+      "approx_day_cluster_CI_pp": [
+        5.043,
+        9.905
+      ],
+      "paired_weight": 1950,
+      "matched_strata": 1906,
+      "exposed_n": 2172,
+      "control_n": 2278,
+      "days": 333
+    },
+    {
+      "period": "2026",
+      "feature": "last_rear",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.383178,
+      "control_rate": 0.245357,
+      "difference_pp": 13.782,
+      "approx_day_cluster_CI_pp": [
+        12.343,
+        15.221
+      ],
+      "paired_weight": 7331,
+      "matched_strata": 5924,
+      "exposed_n": 8558,
+      "control_n": 13535,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "last_rear",
+      "endpoint": "rear_quartile_classified",
+      "matching": "B",
+      "exposed_rate": 0.366496,
+      "control_rate": 0.275256,
+      "difference_pp": 9.124,
+      "approx_day_cluster_CI_pp": [
+        6.09,
+        12.158
+      ],
+      "paired_weight": 1950,
+      "matched_strata": 1906,
+      "exposed_n": 2172,
+      "control_n": 2278,
+      "days": 333
+    },
+    {
+      "period": "2026",
+      "feature": "last_top3",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.178738,
+      "control_rate": 0.192107,
+      "difference_pp": -1.337,
+      "approx_day_cluster_CI_pp": [
+        -2.3,
+        -0.373
+      ],
+      "paired_weight": 10501,
+      "matched_strata": 6504,
+      "exposed_n": 13397,
+      "control_n": 18088,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "last_top3",
+      "endpoint": "DQ",
+      "matching": "B",
+      "exposed_rate": 0.181029,
+      "control_rate": 0.182701,
+      "difference_pp": -0.167,
+      "approx_day_cluster_CI_pp": [
+        -1.694,
+        1.36
+      ],
+      "paired_weight": 4217,
+      "matched_strata": 4041,
+      "exposed_n": 4950,
+      "control_n": 5032,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "last_top3",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.121253,
+      "control_rate": 0.187758,
+      "difference_pp": -6.651,
+      "approx_day_cluster_CI_pp": [
+        -7.729,
+        -5.572
+      ],
+      "paired_weight": 8080,
+      "matched_strata": 5559,
+      "exposed_n": 10406,
+      "control_n": 13307,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "last_top3",
+      "endpoint": "last2_classified",
+      "matching": "B",
+      "exposed_rate": 0.118423,
+      "control_rate": 0.183873,
+      "difference_pp": -6.545,
+      "approx_day_cluster_CI_pp": [
+        -8.382,
+        -4.708
+      ],
+      "paired_weight": 2998,
+      "matched_strata": 2901,
+      "exposed_n": 3468,
+      "control_n": 3485,
+      "days": 345
+    },
+    {
+      "period": "2026",
+      "feature": "last_top3",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.192022,
+      "control_rate": 0.276279,
+      "difference_pp": -8.426,
+      "approx_day_cluster_CI_pp": [
+        -9.698,
+        -7.154
+      ],
+      "paired_weight": 8080,
+      "matched_strata": 5559,
+      "exposed_n": 10406,
+      "control_n": 13307,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "last_top3",
+      "endpoint": "rear_quartile_classified",
+      "matching": "B",
+      "exposed_rate": 0.192667,
+      "control_rate": 0.273432,
+      "difference_pp": -8.076,
+      "approx_day_cluster_CI_pp": [
+        -10.272,
+        -5.881
+      ],
+      "paired_weight": 2998,
+      "matched_strata": 2901,
+      "exposed_n": 3468,
+      "control_n": 3485,
+      "days": 345
+    },
+    {
+      "period": "2026",
+      "feature": "mixed_top3_and_rear",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.17448,
+      "control_rate": 0.200644,
+      "difference_pp": -2.616,
+      "approx_day_cluster_CI_pp": [
+        -3.53,
+        -1.703
+      ],
+      "paired_weight": 11782,
+      "matched_strata": 7235,
+      "exposed_n": 17888,
+      "control_n": 16432,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "mixed_top3_and_rear",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.185834,
+      "control_rate": 0.141307,
+      "difference_pp": 4.453,
+      "approx_day_cluster_CI_pp": [
+        3.432,
+        5.473
+      ],
+      "paired_weight": 8958,
+      "matched_strata": 6135,
+      "exposed_n": 13322,
+      "control_n": 12398,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "mixed_top3_and_rear",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.277916,
+      "control_rate": 0.214746,
+      "difference_pp": 6.317,
+      "approx_day_cluster_CI_pp": [
+        5.128,
+        7.506
+      ],
+      "paired_weight": 8958,
+      "matched_strata": 6135,
+      "exposed_n": 13322,
+      "control_n": 12398,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "repeated_DQ",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.310082,
+      "control_rate": 0.162599,
+      "difference_pp": 14.748,
+      "approx_day_cluster_CI_pp": [
+        13.808,
+        15.689
+      ],
+      "paired_weight": 12484,
+      "matched_strata": 8825,
+      "exposed_n": 14528,
+      "control_n": 25983,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "repeated_DQ",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.198361,
+      "control_rate": 0.198923,
+      "difference_pp": -0.056,
+      "approx_day_cluster_CI_pp": [
+        -1.251,
+        1.138
+      ],
+      "paired_weight": 8413,
+      "matched_strata": 6649,
+      "exposed_n": 9475,
+      "control_n": 17265,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "repeated_DQ",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.294251,
+      "control_rate": 0.300441,
+      "difference_pp": -0.619,
+      "approx_day_cluster_CI_pp": [
+        -1.962,
+        0.724
+      ],
+      "paired_weight": 8413,
+      "matched_strata": 6649,
+      "exposed_n": 9475,
+      "control_n": 17265,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "repeated_rear",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.166998,
+      "control_rate": 0.187017,
+      "difference_pp": -2.002,
+      "approx_day_cluster_CI_pp": [
+        -2.981,
+        -1.023
+      ],
+      "paired_weight": 10482,
+      "matched_strata": 7648,
+      "exposed_n": 13278,
+      "control_n": 19970,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "repeated_rear",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.241615,
+      "control_rate": 0.168396,
+      "difference_pp": 7.322,
+      "approx_day_cluster_CI_pp": [
+        6.172,
+        8.471
+      ],
+      "paired_weight": 8134,
+      "matched_strata": 6389,
+      "exposed_n": 10286,
+      "control_n": 14549,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "repeated_rear",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.364737,
+      "control_rate": 0.259585,
+      "difference_pp": 10.515,
+      "approx_day_cluster_CI_pp": [
+        9.164,
+        11.866
+      ],
+      "paired_weight": 8134,
+      "matched_strata": 6389,
+      "exposed_n": 10286,
+      "control_n": 14549,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "rest_45d_plus",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.201052,
+      "control_rate": 0.199164,
+      "difference_pp": 0.189,
+      "approx_day_cluster_CI_pp": [
+        -0.733,
+        1.11
+      ],
+      "paired_weight": 12874,
+      "matched_strata": 8705,
+      "exposed_n": 15050,
+      "control_n": 26031,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "rest_45d_plus",
+      "endpoint": "DQ",
+      "matching": "B",
+      "exposed_rate": 0.198067,
+      "control_rate": 0.193116,
+      "difference_pp": 0.495,
+      "approx_day_cluster_CI_pp": [
+        -1.029,
+        2.019
+      ],
+      "paired_weight": 4992,
+      "matched_strata": 4841,
+      "exposed_n": 5472,
+      "control_n": 6316,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "rest_45d_plus",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.264174,
+      "control_rate": 0.148081,
+      "difference_pp": 11.609,
+      "approx_day_cluster_CI_pp": [
+        10.461,
+        12.758
+      ],
+      "paired_weight": 9663,
+      "matched_strata": 7193,
+      "exposed_n": 11359,
+      "control_n": 18499,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "rest_45d_plus",
+      "endpoint": "last2_classified",
+      "matching": "B",
+      "exposed_rate": 0.262163,
+      "control_rate": 0.138608,
+      "difference_pp": 12.355,
+      "approx_day_cluster_CI_pp": [
+        10.521,
+        14.19
+      ],
+      "paired_weight": 3460,
+      "matched_strata": 3387,
+      "exposed_n": 3753,
+      "control_n": 4266,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "rest_45d_plus",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.382736,
+      "control_rate": 0.235992,
+      "difference_pp": 14.674,
+      "approx_day_cluster_CI_pp": [
+        13.304,
+        16.045
+      ],
+      "paired_weight": 9663,
+      "matched_strata": 7193,
+      "exposed_n": 11359,
+      "control_n": 18499,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "rest_45d_plus",
+      "endpoint": "rear_quartile_classified",
+      "matching": "B",
+      "exposed_rate": 0.385838,
+      "control_rate": 0.236175,
+      "difference_pp": 14.966,
+      "approx_day_cluster_CI_pp": [
+        12.885,
+        17.048
+      ],
+      "paired_weight": 3460,
+      "matched_strata": 3387,
+      "exposed_n": 3753,
+      "control_n": 4266,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "rest_7d_or_less",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.224672,
+      "control_rate": 0.203779,
+      "difference_pp": 2.089,
+      "approx_day_cluster_CI_pp": [
+        0.095,
+        4.083
+      ],
+      "paired_weight": 2538,
+      "matched_strata": 2192,
+      "exposed_n": 2636,
+      "control_n": 7806,
+      "days": 333
+    },
+    {
+      "period": "2026",
+      "feature": "rest_7d_or_less",
+      "endpoint": "DQ",
+      "matching": "B",
+      "exposed_rate": 0.21665,
+      "control_rate": 0.207222,
+      "difference_pp": 0.943,
+      "approx_day_cluster_CI_pp": [
+        -2.409,
+        4.295
+      ],
+      "paired_weight": 1027,
+      "matched_strata": 1016,
+      "exposed_n": 1054,
+      "control_n": 1393,
+      "days": 290
+    },
+    {
+      "period": "2026",
+      "feature": "rest_7d_or_less",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.182105,
+      "control_rate": 0.213786,
+      "difference_pp": -3.168,
+      "approx_day_cluster_CI_pp": [
+        -5.467,
+        -0.869
+      ],
+      "paired_weight": 1873,
+      "matched_strata": 1679,
+      "exposed_n": 1955,
+      "control_n": 5008,
+      "days": 324
+    },
+    {
+      "period": "2026",
+      "feature": "rest_7d_or_less",
+      "endpoint": "last2_classified",
+      "matching": "B",
+      "exposed_rate": 0.179941,
+      "control_rate": 0.215659,
+      "difference_pp": -3.572,
+      "approx_day_cluster_CI_pp": [
+        -7.843,
+        0.7
+      ],
+      "paired_weight": 678,
+      "matched_strata": 670,
+      "exposed_n": 691,
+      "control_n": 899,
+      "days": 262
+    },
+    {
+      "period": "2026",
+      "feature": "rest_7d_or_less",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.258943,
+      "control_rate": 0.304765,
+      "difference_pp": -4.582,
+      "approx_day_cluster_CI_pp": [
+        -7.247,
+        -1.917
+      ],
+      "paired_weight": 1873,
+      "matched_strata": 1679,
+      "exposed_n": 1955,
+      "control_n": 5008,
+      "days": 324
+    },
+    {
+      "period": "2026",
+      "feature": "rest_7d_or_less",
+      "endpoint": "rear_quartile_classified",
+      "matching": "B",
+      "exposed_rate": 0.261062,
+      "control_rate": 0.312856,
+      "difference_pp": -5.179,
+      "approx_day_cluster_CI_pp": [
+        -9.866,
+        -0.492
+      ],
+      "paired_weight": 678,
+      "matched_strata": 670,
+      "exposed_n": 691,
+      "control_n": 899,
+      "days": 262
+    },
+    {
+      "period": "2026",
+      "feature": "trainer_negative_vs_neutral",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.15215,
+      "control_rate": 0.204213,
+      "difference_pp": -5.206,
+      "approx_day_cluster_CI_pp": [
+        -6.784,
+        -3.628
+      ],
+      "paired_weight": 3563,
+      "matched_strata": 3025,
+      "exposed_n": 3686,
+      "control_n": 10538,
+      "days": 341
+    },
+    {
+      "period": "2026",
+      "feature": "trainer_negative_vs_neutral",
+      "endpoint": "DQ",
+      "matching": "B",
+      "exposed_rate": 0.137651,
+      "control_rate": 0.200132,
+      "difference_pp": -6.248,
+      "approx_day_cluster_CI_pp": [
+        -8.824,
+        -3.672
+      ],
+      "paired_weight": 1459,
+      "matched_strata": 1435,
+      "exposed_n": 1501,
+      "control_n": 1945,
+      "days": 317
+    },
+    {
+      "period": "2026",
+      "feature": "trainer_negative_vs_neutral",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.501133,
+      "control_rate": 0.12757,
+      "difference_pp": 37.356,
+      "approx_day_cluster_CI_pp": [
+        35.162,
+        39.551
+      ],
+      "paired_weight": 2869,
+      "matched_strata": 2504,
+      "exposed_n": 2985,
+      "control_n": 7352,
+      "days": 338
+    },
+    {
+      "period": "2026",
+      "feature": "trainer_negative_vs_neutral",
+      "endpoint": "last2_classified",
+      "matching": "B",
+      "exposed_rate": 0.501883,
+      "control_rate": 0.117232,
+      "difference_pp": 38.465,
+      "approx_day_cluster_CI_pp": [
+        34.966,
+        41.964
+      ],
+      "paired_weight": 1062,
+      "matched_strata": 1046,
+      "exposed_n": 1090,
+      "control_n": 1374,
+      "days": 296
+    },
+    {
+      "period": "2026",
+      "feature": "trainer_negative_vs_neutral",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.658998,
+      "control_rate": 0.225506,
+      "difference_pp": 43.349,
+      "approx_day_cluster_CI_pp": [
+        41.217,
+        45.481
+      ],
+      "paired_weight": 2869,
+      "matched_strata": 2504,
+      "exposed_n": 2985,
+      "control_n": 7352,
+      "days": 338
+    },
+    {
+      "period": "2026",
+      "feature": "trainer_negative_vs_neutral",
+      "endpoint": "rear_quartile_classified",
+      "matching": "B",
+      "exposed_rate": 0.656309,
+      "control_rate": 0.214062,
+      "difference_pp": 44.225,
+      "approx_day_cluster_CI_pp": [
+        40.589,
+        47.86
+      ],
+      "paired_weight": 1062,
+      "matched_strata": 1046,
+      "exposed_n": 1090,
+      "control_n": 1374,
+      "days": 296
+    },
+    {
+      "period": "2026",
+      "feature": "trainer_positive_vs_neutral",
+      "endpoint": "DQ",
+      "matching": "A",
+      "exposed_rate": 0.193687,
+      "control_rate": 0.195237,
+      "difference_pp": -0.155,
+      "approx_day_cluster_CI_pp": [
+        -1.329,
+        1.019
+      ],
+      "paired_weight": 5930,
+      "matched_strata": 4630,
+      "exposed_n": 6224,
+      "control_n": 15512,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "trainer_positive_vs_neutral",
+      "endpoint": "DQ",
+      "matching": "B",
+      "exposed_rate": 0.184663,
+      "control_rate": 0.182337,
+      "difference_pp": 0.233,
+      "approx_day_cluster_CI_pp": [
+        -1.673,
+        2.138
+      ],
+      "paired_weight": 2482,
+      "matched_strata": 2421,
+      "exposed_n": 2603,
+      "control_n": 3321,
+      "days": 342
+    },
+    {
+      "period": "2026",
+      "feature": "trainer_positive_vs_neutral",
+      "endpoint": "last2_classified",
+      "matching": "A",
+      "exposed_rate": 0.089614,
+      "control_rate": 0.178679,
+      "difference_pp": -8.906,
+      "approx_day_cluster_CI_pp": [
+        -10.176,
+        -7.637
+      ],
+      "paired_weight": 4551,
+      "matched_strata": 3739,
+      "exposed_n": 4835,
+      "control_n": 10622,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "trainer_positive_vs_neutral",
+      "endpoint": "last2_classified",
+      "matching": "B",
+      "exposed_rate": 0.09,
+      "control_rate": 0.167857,
+      "difference_pp": -7.786,
+      "approx_day_cluster_CI_pp": [
+        -9.922,
+        -5.65
+      ],
+      "paired_weight": 1750,
+      "matched_strata": 1714,
+      "exposed_n": 1830,
+      "control_n": 2260,
+      "days": 337
+    },
+    {
+      "period": "2026",
+      "feature": "trainer_positive_vs_neutral",
+      "endpoint": "rear_quartile_classified",
+      "matching": "A",
+      "exposed_rate": 0.135904,
+      "control_rate": 0.265244,
+      "difference_pp": -12.934,
+      "approx_day_cluster_CI_pp": [
+        -14.372,
+        -11.496
+      ],
+      "paired_weight": 4551,
+      "matched_strata": 3739,
+      "exposed_n": 4835,
+      "control_n": 10622,
+      "days": 346
+    },
+    {
+      "period": "2026",
+      "feature": "trainer_positive_vs_neutral",
+      "endpoint": "rear_quartile_classified",
+      "matching": "B",
+      "exposed_rate": 0.14219,
+      "control_rate": 0.248286,
+      "difference_pp": -10.61,
+      "approx_day_cluster_CI_pp": [
+        -13.047,
+        -8.172
+      ],
+      "paired_weight": 1750,
+      "matched_strata": 1714,
+      "exposed_n": 1830,
+      "control_n": 2260,
+      "days": 337
+    }
+  ]
+}
