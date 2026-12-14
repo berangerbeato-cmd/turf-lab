@@ -1,0 +1,29 @@
+name: FINGERPRINT retrospective audit
+on:
+  push:
+    branches: ['research/dormant-data-2026-12-14']
+    paths: ['.github/workflows/fingerprint_audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /scripts/fingerprint_audit.py
+            /data/month_*/
+            /data/history_updates/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy
+      - run: python scripts/fingerprint_audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fingerprint-audit
+          path: fingerprint_results.json
+          retention-days: 30
