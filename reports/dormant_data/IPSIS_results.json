@@ -1,0 +1,287 @@
+{
+  "status": "EXPLORATORY_REUSED_HISTORICAL",
+  "formula": "score=(active_field_size-rank+1)/active_field_size for classified, zero for DQ, unknown omitted. 3 latest known vs 5..12 preceding known in prior 365 days. EGO=recent mean minus older mean. DNA=average personal midrank percentile of recent vs older minus 0.5. No same-day outcomes used.",
+  "counts": {
+    "known_past_results": 376274,
+    "unknown_or_invalid": 5543
+  },
+  "fit_races": 3156,
+  "results": {
+    "2025_H2": {
+      "races": 3242,
+      "runners": 42187,
+      "coverage": 0.4095811505914144,
+      "models": {
+        "V4": {
+          "log_loss": 2.1907993933003507
+        },
+        "V4_coverage": {
+          "log_loss": 2.190552206972657,
+          "relative_gain_vs_V4": 0.00011282928434686035,
+          "delta_vs_V4_ci": [
+            -0.0008426949936286168,
+            0.0003483223382419547
+          ]
+        },
+        "V4_raw": {
+          "log_loss": 2.1907647519409448,
+          "relative_gain_vs_V4": 0.00001581220056556809,
+          "delta_vs_V4_ci": [
+            -0.0009494174064565147,
+            0.0008801346876454128
+          ],
+          "relative_gain_vs_coverage": -0.00009702803138456062,
+          "delta_vs_coverage_ci": [
+            -0.0003704288033222864,
+            0.0007955187398978466
+          ]
+        },
+        "V4_EGO": {
+          "log_loss": 2.1904945599771093,
+          "relative_gain_vs_V4": 0.00013914250851698728,
+          "delta_vs_V4_ci": [
+            -0.0011217125974596303,
+            0.0005120459509766576
+          ],
+          "relative_gain_vs_coverage": 0.000026316193407427413,
+          "delta_vs_coverage_ci": [
+            -0.0005505068329012301,
+            0.0004352128418049193
+          ]
+        },
+        "V4_DNA": {
+          "log_loss": 2.190498792945944,
+          "relative_gain_vs_V4": 0.00013721035131109005,
+          "delta_vs_V4_ci": [
+            -0.0010183381140960784,
+            0.00041713740528278296
+          ],
+          "relative_gain_vs_coverage": 0.000024383818172935,
+          "delta_vs_coverage_ci": [
+            -0.00041303394422499224,
+            0.0003062058907983589
+          ]
+        },
+        "V4_IPSIS": {
+          "log_loss": 2.190500442742722,
+          "relative_gain_vs_V4": 0.00013645729432953946,
+          "delta_vs_V4_ci": [
+            -0.001116145183712849,
+            0.000518244068456427
+          ],
+          "relative_gain_vs_coverage": 0.000023630676214914104,
+          "delta_vs_coverage_ci": [
+            -0.000534241689931735,
+            0.0004307132300619752
+          ]
+        },
+        "V4_raw_plus_DNA": {
+          "log_loss": 2.1907610594833544,
+          "relative_gain_vs_V4": 0.00001749763904146384,
+          "delta_vs_V4_ci": [
+            -0.0009437852464650921,
+            0.0008671176124729752
+          ],
+          "relative_gain_vs_coverage": -0.00009534240272035532,
+          "delta_vs_coverage_ci": [
+            -0.0003574488680193567,
+            0.0007751538894139019
+          ],
+          "relative_gain_vs_raw": 0.000001685465126799457,
+          "delta_vs_raw_ci": [
+            -0.0000702694735331037,
+            0.0000628845583520887
+          ]
+        }
+      }
+    },
+    "2026_Jan_Sep": {
+      "races": 4661,
+      "runners": 58303,
+      "coverage": 0.45011405931084164,
+      "models": {
+        "V4": {
+          "log_loss": 2.102291803309534
+        },
+        "V4_coverage": {
+          "log_loss": 2.102483503933653,
+          "relative_gain_vs_V4": -0.00009118649647832378,
+          "delta_vs_V4_ci": [
+            -0.0003269758442021963,
+            0.0007103770924400927
+          ]
+        },
+        "V4_raw": {
+          "log_loss": 2.1022920904035,
+          "relative_gain_vs_V4": -1.3656237696224593e-7,
+          "delta_vs_V4_ci": [
+            -0.0007624916324896164,
+            0.0007630658204224926
+          ],
+          "relative_gain_vs_coverage": 0.00009104163233375484,
+          "delta_vs_coverage_ci": [
+            -0.000759414353130048,
+            0.00037658729282502785
+          ]
+        },
+        "V4_EGO": {
+          "log_loss": 2.1023603457300233,
+          "relative_gain_vs_V4": -0.00003260366633273115,
+          "delta_vs_V4_ci": [
+            -0.0006437114406660348,
+            0.0007807962816445959
+          ],
+          "relative_gain_vs_coverage": 0.00005857748866955337,
+          "delta_vs_coverage_ci": [
+            -0.000622301995990172,
+            0.00037598558873083666
+          ]
+        },
+        "V4_DNA": {
+          "log_loss": 2.1023659633350302,
+          "relative_gain_vs_V4": -0.00003527580014317522,
+          "delta_vs_V4_ci": [
+            -0.000541577071388265,
+            0.0006898971223809973
+          ],
+          "relative_gain_vs_coverage": 0.000055905598499439435,
+          "delta_vs_coverage_ci": [
+            -0.0004657747825566086,
+            0.00023069358531144457
+          ]
+        },
+        "V4_IPSIS": {
+          "log_loss": 2.1023865951734013,
+          "relative_gain_vs_V4": -0.00004508977474859677,
+          "delta_vs_V4_ci": [
+            -0.0006182240150886659,
+            0.0008078077428224691
+          ],
+          "relative_gain_vs_coverage": 0.00004609251871434683,
+          "delta_vs_coverage_ci": [
+            -0.000593255790274359,
+            0.0003994382697702658
+          ]
+        },
+        "V4_raw_plus_DNA": {
+          "log_loss": 2.1023028508224457,
+          "relative_gain_vs_V4": -0.000005254985484981489,
+          "delta_vs_V4_ci": [
+            -0.0007461202801434291,
+            0.0007682153059665397
+          ],
+          "relative_gain_vs_coverage": 0.00008592367591431227,
+          "delta_vs_coverage_ci": [
+            -0.0007397044182170372,
+            0.0003783981958022513
+          ],
+          "relative_gain_vs_raw": -0.000005118422409022827,
+          "delta_vs_raw_ci": [
+            -0.000048638036929280696,
+            0.00007015887481951509
+          ]
+        }
+      }
+    }
+  },
+  "correlation_with_frozen_47": {
+    "EGO": [
+      {
+        "feature_index_0_based": 45,
+        "pearson_r": 0.5766399927971959,
+        "n": 91518
+      },
+      {
+        "feature_index_0_based": 27,
+        "pearson_r": 0.4874320745500877,
+        "n": 43553
+      },
+      {
+        "feature_index_0_based": 34,
+        "pearson_r": 0.45770140808229287,
+        "n": 42532
+      },
+      {
+        "feature_index_0_based": 41,
+        "pearson_r": -0.37705997411219716,
+        "n": 91518
+      },
+      {
+        "feature_index_0_based": 40,
+        "pearson_r": -0.3528337714605755,
+        "n": 91518
+      }
+    ],
+    "DNA": [
+      {
+        "feature_index_0_based": 27,
+        "pearson_r": 0.5291917246530737,
+        "n": 43553
+      },
+      {
+        "feature_index_0_based": 45,
+        "pearson_r": 0.526891598765133,
+        "n": 91518
+      },
+      {
+        "feature_index_0_based": 34,
+        "pearson_r": 0.4943634967204844,
+        "n": 42532
+      },
+      {
+        "feature_index_0_based": 1,
+        "pearson_r": 0.326960048559467,
+        "n": 88397
+      },
+      {
+        "feature_index_0_based": 41,
+        "pearson_r": -0.288138842093248,
+        "n": 91518
+      }
+    ]
+  },
+  "weights": {
+    "V4": [
+      0.9957419505854337
+    ],
+    "V4_coverage": [
+      0.9949554851888663,
+      -0.04342166401859023
+    ],
+    "V4_raw": [
+      0.9962601044721922,
+      0.03993266390443735,
+      0.05384232063935307,
+      -0.20692203871158424
+    ],
+    "V4_EGO": [
+      0.9927794360525061,
+      -0.04571088562641986,
+      0.11086147192194747
+    ],
+    "V4_DNA": [
+      0.9932552150876071,
+      -0.04484365300909309,
+      0.08712919277901764
+    ],
+    "V4_IPSIS": [
+      0.9931112064922174,
+      -0.045668790322125445,
+      0.17482154939625635,
+      -0.08148812699366347
+    ],
+    "V4_raw_plus_DNA": [
+      0.9964075426519634,
+      0.03869821876364959,
+      0.08477564259064616,
+      -0.23545826646870086,
+      -0.04054925062256178
+    ]
+  },
+  "practical_gate_0_5_pct_both_periods": false,
+  "limitations": [
+    "V4 sports score reconstructed from locked historical features, not original real-time forecasts. All variants recalibrated on 2025 H1, chronological tests 2025 H2 and Jan-Sep 2026 previously inspected, not prospective; no model promotion.",
+    "Unknown outcomes omitted; potentially incomplete history; coverage included separately. Rank score is field-size normalized but not opponent strength or pure ability.",
+    "CI day-cluster approximate, repeated horses not fully accounted for; secondary ablations exploratory. No odds or live output; no change to operational models."
+  ]
+}
