@@ -1,0 +1,43 @@
+name: V4 enriched seven-block retrospective research
+on:
+  push:
+    branches:
+      - research/dormant-data-2026-12-14
+    paths:
+      - '.github/workflows/v4_enriched_research.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*.py
+            /scripts/
+            /turf_lab/
+            /config/
+            /models/
+            /reports/full_history/datasets/
+            /reports/sport_history_cohort_v2/
+            /reports/v4_speed/evaluation.json
+            /data/month_*/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - run: python -m py_compile scripts/v4_enriched_research.py
+      - run: python -u -m scripts.v4_enriched_research
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-enriched-research
+          path: v4_enriched_research.json
+          retention-days: 30
