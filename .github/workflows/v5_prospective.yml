@@ -1,18 +1,7 @@
-name: Turf Lab frozen V5 paired prospective cohort
+name: Archived - Turf Lab V5 prospective cohort
+# Retained for reproducibility; no automatic execution.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/v5_prospective.yml'
-      - 'config/v5_prospective.json'
-      - 'scripts/v5_prospective.py'
-  workflow_run:
-    workflows: ["Turf Lab forward history-repair cohort"]
-    types: [completed]
-    branches: [main]
-  schedule:
-    - cron: '47 5,7,9,11,13,15,17,19 * * *'
 permissions:
   contents: write
 concurrency:
