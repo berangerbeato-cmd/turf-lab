@@ -1,0 +1,43 @@
+name: JANUS phase 3 frozen V4 historical comparison
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dormant-data-2026-12-14
+    paths:
+      - '.github/workflows/janus_model_evaluation.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /scripts/
+            /turf_lab/
+            /config/
+            /models/
+            /reports/full_history/datasets/
+            /reports/sport_history_cohort_v2/
+            /reports/v4_speed/evaluation.json
+            /data/month_*/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - run: python -m py_compile scripts/janus_model_evaluation.py
+      - run: python -u -m scripts.janus_model_evaluation
+      - uses: actions/upload-artifact@v4
+        with:
+          name: janus-phase3-results
+          path: janus_phase3.json
+          retention-days: 30
