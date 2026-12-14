@@ -1,0 +1,78 @@
+{
+  "race_id": "2026-12-14_R4C8",
+  "request_id": "batch-49265891943-1-R4C8",
+  "source": "reports/v5_on_demand/2026-12-14/R4C8_batch-49265891943-1-R4C8.json",
+  "source_sha256": "2e2ec8291fb7b539e2118b284475761af05e0249fccf3cee65958084ac423a73",
+  "source_generated_at": "2026-12-14T10:53:45.207284+00:00",
+  "scheduled_start": "2026-12-14T19:47:00+00:00",
+  "derived_at": "2026-12-14T10:53:45.212399+00:00",
+  "research_only": true,
+  "recommendations_allowed": false,
+  "method": "EXACT_FULL_FIELD_UNORDERED_DP_TOP3_TOP4; FROZEN_TOP5_PRESERVED",
+  "models": {
+    "v4": {
+      "top3": {
+        "numbers": [
+          6,
+          8,
+          9
+        ],
+        "joint_probability": 0.055701628038661244,
+        "search": "FULL_FIELD"
+      },
+      "top4": {
+        "numbers": [
+          6,
+          8,
+          9,
+          10
+        ],
+        "joint_probability": 0.0327358172018241,
+        "search": "FULL_FIELD"
+      },
+      "top5": {
+        "numbers": [
+          3,
+          6,
+          8,
+          9,
+          10
+        ],
+        "joint_probability": 0.02535590980704954,
+        "search": "FROZEN_ARCHIVED_SELECTION"
+      }
+    },
+    "v5": {
+      "top3": {
+        "numbers": [
+          6,
+          8,
+          9
+        ],
+        "joint_probability": 0.04626500118733823,
+        "search": "FULL_FIELD"
+      },
+      "top4": {
+        "numbers": [
+          6,
+          8,
+          9,
+          10
+        ],
+        "joint_probability": 0.030431340650944,
+        "search": "FULL_FIELD"
+      },
+      "top5": {
+        "numbers": [
+          3,
+          6,
+          8,
+          9,
+          10
+        ],
+        "joint_probability": 0.024138165199746032,
+        "search": "FROZEN_ARCHIVED_SELECTION"
+      }
+    }
+  }
+}
