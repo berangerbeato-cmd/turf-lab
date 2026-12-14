@@ -162,15 +162,27 @@ def capture():
                 dump(dest,{"race_id":rid,"status":"PRESTART_SHADOW","generated_at":finished.isoformat(),"scheduled_start":pred["scheduled_start"],"source":str(src),"source_hashes":{f:sha(src.parent/f) for f in FILES},"model_hashes":lock["model_hashes"],"history_sha256":pred["history_sha256"],"coverage":dict(cv),"models":modelpred,"recommendations_allowed":False})
                 created.append(rid)
             except (ValueError,OSError,KeyError,TypeError,RuntimeError) as e:skips.append({"source":str(src),"reason":str(e)})
-    dump(ROOT/"capture_status.json",{"date":date,"checked_at":now().isoformat(),"new":len(created),"created":created,"skips":skips})
+    dump(ROOT/"capture_status"/(date+".json"),{"date":date,"checked_at":now().isoformat(),"new":len(created),"created":created,"skips":skips})
 def metrics(entry,truth):
     p={int(n):v for n,v in entry["p"].items()};r=entry["rank"]
     out={"log_loss":-math.log(max(1e-15,p[truth[0]])),"brier":sum((v-int(n==truth[0]))**2 for n,v in p.items()),"top1":int(max(p,key=lambda n:(p[n],-n))==truth[0])}
     for k in (3,4,5):out["top"+str(k)+"_exact"]=int(set(r[:k])==set(truth[:k]));out["top"+str(k)+"_overlap"]=len(set(r[:k])&set(truth[:k]))
     return out
+def calibration(entry,truth):
+    bins=[[0,0.,0] for _ in range(10)]
+    for n,p in entry["p"].items():
+        if p<=0:continue
+        b=bins[min(9,int(10*p))]
+        b[0]+=1;b[1]+=p;b[2]+=int(int(n)==truth[0])
+    return bins
 def aggregate(rows):
     if not rows:return {}
-    return {m:{k:mean(r["metrics"][m][k] for r in rows) for k in rows[0]["metrics"][m]} for m in LABELS}
+    out={m:{k:mean(r["metrics"][m][k] for r in rows) for k in rows[0]["metrics"][m]} for m in LABELS}
+    for m in LABELS:
+        bins=[[sum(r["calibration"][m][i][j] for r in rows) for j in range(3)] for i in range(10)]
+        out[m]["runner_ece"]=sum(abs(b[1]-b[2]) for b in bins)/sum(b[0] for b in bins)
+        out[m]["calibration_bins"]=bins
+    return out
 def score():
     lock,_=load_models();hist=History();cache={};scored=[];pending=[];invalid=[]
     paths=sorted(ROOT.glob("forecasts/*/*.json"))
@@ -189,12 +201,13 @@ def score():
             truth,status=verified_top5(cache[day],pred,committed.isoformat())
             if truth is None:
                 pending.append({"race_id":rid,"reason":status});continue
-            scored.append({"race_id":rid,"start":f["scheduled_start"],"metrics":{m:metrics(f["models"][m],truth) for m in LABELS}})
+            scored.append({"race_id":rid,"start":f["scheduled_start"],"metrics":{m:metrics(f["models"][m],truth) for m in LABELS},"calibration":{m:calibration(f["models"][m],truth) for m in LABELS}})
         except (ValueError,OSError,KeyError,TypeError,RuntimeError) as e:invalid.append({"source":str(dest),"reason":str(e)})
     scored.sort(key=lambda x:(x["start"],x["race_id"]))
     primary=scored[:TARGET]
     # Calibration: pooled fixed probability bins on precisely the same 200 races.
-    summary={"policy":POLICY,"checked_at":now().isoformat(),"captured":len(paths),"verified":len(primary),"target":TARGET,"pending":pending,"invalid":invalid,"metrics":aggregate(primary),"checkpoints":{str(k):aggregate(primary[:k]) for k in (50,100,200) if len(primary)>=k},"scored":primary,"validation_ready":len(primary)>=TARGET,"promotion":False}
+    plans=[read(p) for p in sorted(SOURCE.glob("*/selection_plan.json")) if START<=p.parent.name<=END]
+    summary={"planned":sum(len(p["selected"]) for p in plans),"policy":POLICY,"checked_at":now().isoformat(),"captured":len(paths),"verified":len(primary),"target":TARGET,"pending":pending,"invalid":invalid,"metrics":aggregate(primary),"checkpoints":{str(k):aggregate(primary[:k]) for k in (50,100,200) if len(primary)>=k},"scored":primary,"validation_ready":len(primary)>=TARGET,"promotion":False}
     dump(ROOT/"summary.json",summary);print("FULL50 common verified",len(primary),"of",TARGET,flush=True)
 def selftest():
     p={"numPmu":1,"nom":"AAA","nomMere":"BBB","nomPere":"CCC","avisEntraineur":"POSITIF","proprietaire":"X","entraineur":"Y"}
@@ -202,6 +215,7 @@ def selftest():
     h=identity(p)
     assert np.allclose(scalar(p,t,({"X":[2,20]},{h:[math.log(100),1]},{h:[0,1]})),[1,.05,1])
     assert scalar(dict(p,avisEntraineur=None,proprietaire="Y"),t,({},{},{}))==[None,None,None]
+    assert calibration({"p":{"1":.6,"2":.4}},[1,2])[6]==[1,.6,1]
     assert metrics({"p":{"1":.6,"2":.4},"rank":[1,2,3,4,5]},[1,2,3,4,5])["top5_exact"]==1
     print("FULL50 prospective selftest OK")
 def main():
@@ -209,5 +223,11 @@ def main():
     if args.self_test: selftest();load_models();return
     summary=ROOT/"summary.json"
     if summary.exists() and read(summary).get("validation_ready"):print("200 common verified; stopped");return
-    capture();score()
+    try:
+        capture()
+    except (ValueError,OSError,KeyError,TypeError,RuntimeError) as e:
+        print("Capture blocked:",e,flush=True)
+        score()
+        raise
+    score()
 if __name__=="__main__":main()
