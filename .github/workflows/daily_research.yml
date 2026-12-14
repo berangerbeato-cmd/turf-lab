@@ -1,4 +1,4 @@
-name: Turf Lab - Daily V3 V4 V5 and Excel
+name: Turf Lab - Daily V3 V4 Full50 and Excel
 on:
   schedule:
     - cron: '0 6 * * *'
@@ -8,7 +8,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/daily_research.yml'
-      - 'scripts/daily_excel.py'
+      - 'scripts/daily_excel_full50.py'
+      - 'scripts/daily_full50.py'
+      - '.github/workflows/daily_full50_batch.yml'
 permissions:
   contents: write
 concurrency:
@@ -21,12 +23,20 @@ jobs:
       date: ${{ steps.date.outputs.date }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install openpyxl==3.1.5
+      - run: pip install numpy==2.3.5 scipy==1.17.0 openpyxl==3.1.5
+      - name: Fetch frozen model for preflight
+        run: |
+          git fetch origin research/dormant-data-2026-12-14
+          git archive 18f4e51711b6cae47f38b504097c26d17545b3b6 models/v4_full50_research | tar -x
       - run: |
-          python -m scripts.daily_excel --self-test
+          python -m scripts.daily_full50 --self-test
+          python -m scripts.daily_excel_full50 --self-test
           python -m scripts.daily_preparation_plan --self-test
       - id: date
         run: echo "date=$(TZ=Europe/Paris date +%F)" >> "$GITHUB_OUTPUT"
@@ -37,12 +47,9 @@ jobs:
     uses: ./.github/workflows/recent_history.yml
   models:
     needs: [prepare, history]
-    uses: ./.github/workflows/v5_on_demand.yml
+    uses: ./.github/workflows/daily_full50_batch.yml
     with:
-      daily_batch: true
       date: ${{ needs.prepare.outputs.date }}
-      venues: ''
-      dry_run: false
   excel:
     if: always() && (github.event_name != 'push' || startsWith(github.event.head_commit.message, 'Turf Lab daily run:')) && needs.prepare.result == 'success'
     needs: [prepare, history, models]
@@ -84,13 +91,13 @@ jobs:
             export ROUTE_RESULT=unknown PLAN_RESULT=failure
           fi
           out="reports/daily_excel/$DAY/Synthese_${DAY}_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}.xlsx"
-          python -m scripts.daily_excel --date "$DAY" --output "$out"
+          python -m scripts.daily_excel_full50 --date "$DAY" --output "$out"
           cp "$out" reports/daily_excel/latest.xlsx
           echo "file=$out" >> "$GITHUB_OUTPUT"
       - name: Upload Excel (including incomplete diagnostics)
         uses: actions/upload-artifact@v4
         with:
-          name: Synthese-V3-V4-V5-${{ needs.prepare.outputs.date }}-${{ github.run_attempt }}
+          name: Synthese-V3-V4-Full50-${{ needs.prepare.outputs.date }}-${{ github.run_attempt }}
           path: ${{ steps.report.outputs.file }}
           if-no-files-found: error
           retention-days: 90
