@@ -1,0 +1,2753 @@
+{
+  "method": "Four-way within-race matched retrospective descriptive comparisons. Cell order neither, B only, A only, both. Interaction on risk-difference scale = both - A only - B only + neither. Weight minimum cell count, common matched race (or same race and any prior top3 yes/no). History 3-5 dated known outcomes before day; same day ambiguous historical records excluded. Rear and last2 conditional on classified; DQ conditional on classifiable or DQ. Profiles restricted to eligible history.",
+  "limits": [
+    "No causal claim or comparison against frozen V4. Archive retrospective opinion, driver and age data not universally time verified. Rare four-cell matched samples are selected, not population risks. Reused periods, multiple comparisons, approximate day clustered intervals not accounting for recurrent horses across days. Last-observed starts may omit unclassified races. Last quartile threshold rounded up; ties included."
+  ],
+  "totals": {
+    "2025": {
+      "races": 6398,
+      "CLASSIFIED": 64326,
+      "eligible_history": 71418,
+      "DQ": 17634,
+      "OTHER_UNKNOWN": 858,
+      "STOPPED": 210,
+      "FELL": 13
+    },
+    "2026": {
+      "races": 6072,
+      "DQ": 16562,
+      "eligible_history": 66405,
+      "CLASSIFIED": 59954,
+      "OTHER_UNKNOWN": 779,
+      "STOPPED": 284,
+      "FELL": 19
+    },
+    "2022-2024": {
+      "races": 19136,
+      "CLASSIFIED": 192618,
+      "DQ": 52427,
+      "STOPPED": 768,
+      "OTHER_UNKNOWN": 3052,
+      "FELL": 56,
+      "eligible_history": 188879
+    }
+  },
+  "profiles": {
+    "2025": {
+      "DQ_other_recent_DQ": 6338,
+      "rear_other": 7694,
+      "rear_after_top3": 2671,
+      "DQ_after_DQ": 4292,
+      "DQ_no_DQ_in_observed_window": 3784,
+      "rear_with_repeated_prior_rear": 5598
+    },
+    "2026": {
+      "DQ_no_DQ_in_observed_window": 3491,
+      "DQ_other_recent_DQ": 5874,
+      "rear_other": 7224,
+      "rear_with_repeated_prior_rear": 5073,
+      "rear_after_top3": 2523,
+      "DQ_after_DQ": 4075
+    },
+    "2022-2024": {
+      "DQ_after_DQ": 11063,
+      "DQ_no_DQ_in_observed_window": 10121,
+      "rear_after_top3": 7160,
+      "DQ_other_recent_DQ": 16254,
+      "rear_other": 20224,
+      "rear_with_repeated_prior_rear": 13784
+    }
+  },
+  "profile_overlaps": {
+    "2025": {
+      "rear_other__negative_opinion": 1099,
+      "rear_other__long_rest": 2785,
+      "DQ_no_DQ_in_observed_window__long_rest": 947,
+      "DQ_other_recent_DQ__long_rest": 1540,
+      "DQ_other_recent_DQ__negative_opinion": 332,
+      "rear_with_repeated_prior_rear__long_rest": 2027,
+      "DQ_no_DQ_in_observed_window__negative_opinion": 160,
+      "DQ_after_DQ__long_rest": 1254,
+      "rear_with_repeated_prior_rear__negative_opinion": 936,
+      "rear_after_top3__negative_opinion": 336,
+      "rear_after_top3__long_rest": 842,
+      "DQ_after_DQ__negative_opinion": 289
+    },
+    "2026": {
+      "rear_other__long_rest": 2710,
+      "DQ_other_recent_DQ__long_rest": 1582,
+      "DQ_after_DQ__long_rest": 1225,
+      "DQ_after_DQ__negative_opinion": 234,
+      "rear_with_repeated_prior_rear__long_rest": 1860,
+      "DQ_no_DQ_in_observed_window__long_rest": 955,
+      "rear_other__negative_opinion": 1126,
+      "rear_with_repeated_prior_rear__negative_opinion": 840,
+      "DQ_no_DQ_in_observed_window__negative_opinion": 149,
+      "rear_after_top3__long_rest": 796,
+      "rear_after_top3__negative_opinion": 317,
+      "DQ_other_recent_DQ__negative_opinion": 260
+    },
+    "2022-2024": {
+      "DQ_no_DQ_in_observed_window__long_rest": 2203,
+      "DQ_after_DQ__long_rest": 2852,
+      "DQ_other_recent_DQ__long_rest": 3270,
+      "rear_after_top3__long_rest": 1852,
+      "rear_other__long_rest": 6224,
+      "rear_with_repeated_prior_rear__long_rest": 4377,
+      "DQ_after_DQ__negative_opinion": 571,
+      "rear_other__negative_opinion": 2293,
+      "rear_with_repeated_prior_rear__negative_opinion": 1858,
+      "DQ_other_recent_DQ__negative_opinion": 694,
+      "DQ_no_DQ_in_observed_window__negative_opinion": 386,
+      "rear_after_top3__negative_opinion": 741
+    }
+  },
+  "interactions": [
+    {
+      "period": "2022-2024",
+      "factor_a": "declared_driver_change",
+      "factor_b": "repeated_DQ",
+      "endpoint": "DQ_known",
+      "matching": "race",
+      "matched_weight": 7,
+      "strata": 7,
+      "days": 7,
+      "rates_pct": [
+        18.05,
+        31.429,
+        14.286,
+        28.571
+      ],
+      "interaction_pp": 0.907,
+      "approx_cluster_ci_pp": [
+        -24.035,
+        25.849
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "declared_driver_change",
+      "factor_b": "repeated_DQ",
+      "endpoint": "DQ_known",
+      "matching": "race_form",
+      "matched_weight": 4,
+      "strata": 4,
+      "days": 4,
+      "rates_pct": [
+        22.917,
+        35.417,
+        0,
+        25
+      ],
+      "interaction_pp": 12.5,
+      "approx_cluster_ci_pp": [
+        -49.517,
+        74.517
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "declared_driver_change",
+      "factor_b": "repeated_DQ",
+      "endpoint": "last2_classified",
+      "matching": "race",
+      "matched_weight": 5,
+      "strata": 5,
+      "days": 5,
+      "rates_pct": [
+        27.333,
+        15,
+        20,
+        0
+      ],
+      "interaction_pp": -7.667,
+      "approx_cluster_ci_pp": [
+        -45.292,
+        29.958
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "declared_driver_change",
+      "factor_b": "repeated_DQ",
+      "endpoint": "last2_classified",
+      "matching": "race_form",
+      "matched_weight": 3,
+      "strata": 3,
+      "days": 3,
+      "rates_pct": [
+        40,
+        33.333,
+        0,
+        0
+      ],
+      "interaction_pp": 6.667,
+      "approx_cluster_ci_pp": [
+        -6.4,
+        19.733
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "declared_driver_change",
+      "factor_b": "repeated_DQ",
+      "endpoint": "rear_classified",
+      "matching": "race",
+      "matched_weight": 5,
+      "strata": 5,
+      "days": 5,
+      "rates_pct": [
+        33.833,
+        25,
+        20,
+        0
+      ],
+      "interaction_pp": -11.167,
+      "approx_cluster_ci_pp": [
+        -47.453,
+        25.12
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "declared_driver_change",
+      "factor_b": "repeated_DQ",
+      "endpoint": "rear_classified",
+      "matching": "race_form",
+      "matched_weight": 3,
+      "strata": 3,
+      "days": 3,
+      "rates_pct": [
+        73.333,
+        33.333,
+        0,
+        0
+      ],
+      "interaction_pp": 40,
+      "approx_cluster_ci_pp": [
+        -19.879,
+        99.879
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "driver_diff",
+      "factor_b": "repeated_DQ",
+      "endpoint": "DQ_known",
+      "matching": "race",
+      "matched_weight": 10369,
+      "strata": 8015,
+      "days": 1018,
+      "rates_pct": [
+        16.39,
+        30.323,
+        17.937,
+        32.933
+      ],
+      "interaction_pp": 1.063,
+      "approx_cluster_ci_pp": [
+        -0.284,
+        2.41
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "driver_diff",
+      "factor_b": "repeated_DQ",
+      "endpoint": "DQ_known",
+      "matching": "race_form",
+      "matched_weight": 6019,
+      "strata": 5506,
+      "days": 978,
+      "rates_pct": [
+        16.936,
+        29.876,
+        18.96,
+        32.554
+      ],
+      "interaction_pp": 0.653,
+      "approx_cluster_ci_pp": [
+        -1.113,
+        2.42
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "driver_diff",
+      "factor_b": "repeated_DQ",
+      "endpoint": "last2_classified",
+      "matching": "race",
+      "matched_weight": 5910,
+      "strata": 5213,
+      "days": 985,
+      "rates_pct": [
+        15.925,
+        17.063,
+        19.639,
+        21.653
+      ],
+      "interaction_pp": 0.875,
+      "approx_cluster_ci_pp": [
+        -0.809,
+        2.559
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "driver_diff",
+      "factor_b": "repeated_DQ",
+      "endpoint": "last2_classified",
+      "matching": "race_form",
+      "matched_weight": 3102,
+      "strata": 2996,
+      "days": 894,
+      "rates_pct": [
+        15.389,
+        15.803,
+        19.148,
+        18.587
+      ],
+      "interaction_pp": -0.975,
+      "approx_cluster_ci_pp": [
+        -3.408,
+        1.457
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "driver_diff",
+      "factor_b": "repeated_DQ",
+      "endpoint": "rear_classified",
+      "matching": "race",
+      "matched_weight": 5910,
+      "strata": 5213,
+      "days": 985,
+      "rates_pct": [
+        25.171,
+        26.647,
+        29.859,
+        31.295
+      ],
+      "interaction_pp": -0.041,
+      "approx_cluster_ci_pp": [
+        -1.981,
+        1.899
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "driver_diff",
+      "factor_b": "repeated_DQ",
+      "endpoint": "rear_classified",
+      "matching": "race_form",
+      "matched_weight": 3102,
+      "strata": 2996,
+      "days": 894,
+      "rates_pct": [
+        24.682,
+        24.876,
+        29.408,
+        28.001
+      ],
+      "interaction_pp": -1.6,
+      "approx_cluster_ci_pp": [
+        -4.424,
+        1.223
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "last_rear",
+      "factor_b": "long_rest",
+      "endpoint": "DQ_known",
+      "matching": "race",
+      "matched_weight": 4671,
+      "strata": 4123,
+      "days": 897,
+      "rates_pct": [
+        17.792,
+        17.248,
+        18.677,
+        17.137
+      ],
+      "interaction_pp": -0.996,
+      "approx_cluster_ci_pp": [
+        -2.755,
+        0.763
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "last_rear",
+      "factor_b": "long_rest",
+      "endpoint": "DQ_known",
+      "matching": "race_form",
+      "matched_weight": 2187,
+      "strata": 2126,
+      "days": 739,
+      "rates_pct": [
+        17.324,
+        16.919,
+        18.296,
+        17.391
+      ],
+      "interaction_pp": -0.501,
+      "approx_cluster_ci_pp": [
+        -3.315,
+        2.313
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "last_rear",
+      "factor_b": "long_rest",
+      "endpoint": "last2_classified",
+      "matching": "race",
+      "matched_weight": 3256,
+      "strata": 3033,
+      "days": 841,
+      "rates_pct": [
+        9.935,
+        20.173,
+        21.348,
+        31.518
+      ],
+      "interaction_pp": -0.068,
+      "approx_cluster_ci_pp": [
+        -2.542,
+        2.405
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "last_rear",
+      "factor_b": "long_rest",
+      "endpoint": "last2_classified",
+      "matching": "race_form",
+      "matched_weight": 1411,
+      "strata": 1389,
+      "days": 626,
+      "rates_pct": [
+        10.567,
+        19.887,
+        18.355,
+        29.198
+      ],
+      "interaction_pp": 1.523,
+      "approx_cluster_ci_pp": [
+        -2.306,
+        5.352
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "last_rear",
+      "factor_b": "long_rest",
+      "endpoint": "rear_classified",
+      "matching": "race",
+      "matched_weight": 3256,
+      "strata": 3033,
+      "days": 841,
+      "rates_pct": [
+        17.728,
+        32.105,
+        32.933,
+        46.161
+      ],
+      "interaction_pp": -1.15,
+      "approx_cluster_ci_pp": [
+        -3.899,
+        1.599
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "last_rear",
+      "factor_b": "long_rest",
+      "endpoint": "rear_classified",
+      "matching": "race_form",
+      "matched_weight": 1411,
+      "strata": 1389,
+      "days": 626,
+      "rates_pct": [
+        18.717,
+        31.447,
+        28.761,
+        43.877
+      ],
+      "interaction_pp": 2.386,
+      "approx_cluster_ci_pp": [
+        -2.054,
+        6.825
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "long_rest",
+      "factor_b": "age8plus",
+      "endpoint": "DQ_known",
+      "matching": "race",
+      "matched_weight": 2049,
+      "strata": 1622,
+      "days": 713,
+      "rates_pct": [
+        15.542,
+        15.121,
+        15.914,
+        14.581
+      ],
+      "interaction_pp": -0.912,
+      "approx_cluster_ci_pp": [
+        -3.293,
+        1.468
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "long_rest",
+      "factor_b": "age8plus",
+      "endpoint": "DQ_known",
+      "matching": "race_form",
+      "matched_weight": 1184,
+      "strata": 1105,
+      "days": 565,
+      "rates_pct": [
+        16.787,
+        13.802,
+        16.884,
+        14.35
+      ],
+      "interaction_pp": 0.451,
+      "approx_cluster_ci_pp": [
+        -2.795,
+        3.697
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "long_rest",
+      "factor_b": "age8plus",
+      "endpoint": "last2_classified",
+      "matching": "race",
+      "matched_weight": 1558,
+      "strata": 1322,
+      "days": 650,
+      "rates_pct": [
+        9.398,
+        16.707,
+        21.133,
+        31.649
+      ],
+      "interaction_pp": 3.208,
+      "approx_cluster_ci_pp": [
+        -0.056,
+        6.472
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "long_rest",
+      "factor_b": "age8plus",
+      "endpoint": "last2_classified",
+      "matching": "race_form",
+      "matched_weight": 828,
+      "strata": 784,
+      "days": 462,
+      "rates_pct": [
+        8.543,
+        13.732,
+        18.937,
+        26.564
+      ],
+      "interaction_pp": 2.438,
+      "approx_cluster_ci_pp": [
+        -2.532,
+        7.409
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "long_rest",
+      "factor_b": "age8plus",
+      "endpoint": "rear_classified",
+      "matching": "race",
+      "matched_weight": 1558,
+      "strata": 1322,
+      "days": 650,
+      "rates_pct": [
+        16.509,
+        28.812,
+        32.72,
+        47.367
+      ],
+      "interaction_pp": 2.344,
+      "approx_cluster_ci_pp": [
+        -1.283,
+        5.971
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "long_rest",
+      "factor_b": "age8plus",
+      "endpoint": "rear_classified",
+      "matching": "race_form",
+      "matched_weight": 828,
+      "strata": 784,
+      "days": 462,
+      "rates_pct": [
+        16.019,
+        24.143,
+        32.075,
+        42.068
+      ],
+      "interaction_pp": 1.869,
+      "approx_cluster_ci_pp": [
+        -3.586,
+        7.324
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "short_rest",
+      "factor_b": "last_DQ",
+      "endpoint": "DQ_known",
+      "matching": "race",
+      "matched_weight": 973,
+      "strata": 935,
+      "days": 554,
+      "rates_pct": [
+        16.765,
+        29.021,
+        19.946,
+        32.042
+      ],
+      "interaction_pp": -0.16,
+      "approx_cluster_ci_pp": [
+        -4.395,
+        4.075
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "short_rest",
+      "factor_b": "last_DQ",
+      "endpoint": "DQ_known",
+      "matching": "race_form",
+      "matched_weight": 460,
+      "strata": 454,
+      "days": 321,
+      "rates_pct": [
+        17.133,
+        28.078,
+        22.007,
+        33.732
+      ],
+      "interaction_pp": 0.78,
+      "approx_cluster_ci_pp": [
+        -6.15,
+        7.71
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "short_rest",
+      "factor_b": "last_DQ",
+      "endpoint": "last2_classified",
+      "matching": "race",
+      "matched_weight": 518,
+      "strata": 511,
+      "days": 367,
+      "rates_pct": [
+        18.27,
+        21.532,
+        15.192,
+        17.294
+      ],
+      "interaction_pp": -1.159,
+      "approx_cluster_ci_pp": [
+        -6.673,
+        4.355
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "short_rest",
+      "factor_b": "last_DQ",
+      "endpoint": "last2_classified",
+      "matching": "race_form",
+      "matched_weight": 217,
+      "strata": 215,
+      "days": 185,
+      "rates_pct": [
+        18.617,
+        16.974,
+        12.673,
+        16.129
+      ],
+      "interaction_pp": 5.099,
+      "approx_cluster_ci_pp": [
+        -3.797,
+        13.996
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "short_rest",
+      "factor_b": "last_DQ",
+      "endpoint": "rear_classified",
+      "matching": "race",
+      "matched_weight": 518,
+      "strata": 511,
+      "days": 367,
+      "rates_pct": [
+        27.711,
+        30.991,
+        24.82,
+        26.818
+      ],
+      "interaction_pp": -1.282,
+      "approx_cluster_ci_pp": [
+        -7.47,
+        4.907
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "short_rest",
+      "factor_b": "last_DQ",
+      "endpoint": "rear_classified",
+      "matching": "race_form",
+      "matched_weight": 217,
+      "strata": 215,
+      "days": 185,
+      "rates_pct": [
+        27.166,
+        28.84,
+        21.006,
+        26.728
+      ],
+      "interaction_pp": 4.048,
+      "approx_cluster_ci_pp": [
+        -7.256,
+        15.352
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "trainer_negative",
+      "factor_b": "last_top3",
+      "endpoint": "DQ_known",
+      "matching": "race",
+      "matched_weight": 824,
+      "strata": 758,
+      "days": 469,
+      "rates_pct": [
+        20.354,
+        17.526,
+        16.531,
+        16.023
+      ],
+      "interaction_pp": 2.321,
+      "approx_cluster_ci_pp": [
+        -1.448,
+        6.09
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "trainer_negative",
+      "factor_b": "last_top3",
+      "endpoint": "DQ_known",
+      "matching": "race_form",
+      "matched_weight": 591,
+      "strata": 554,
+      "days": 387,
+      "rates_pct": [
+        18.355,
+        17.216,
+        14.303,
+        17.518
+      ],
+      "interaction_pp": 4.355,
+      "approx_cluster_ci_pp": [
+        -0.47,
+        9.179
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "trainer_negative",
+      "factor_b": "last_top3",
+      "endpoint": "last2_classified",
+      "matching": "race",
+      "matched_weight": 589,
+      "strata": 556,
+      "days": 374,
+      "rates_pct": [
+        12.335,
+        6.256,
+        43.538,
+        32.612
+      ],
+      "interaction_pp": -4.848,
+      "approx_cluster_ci_pp": [
+        -10.803,
+        1.107
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "trainer_negative",
+      "factor_b": "last_top3",
+      "endpoint": "last2_classified",
+      "matching": "race_form",
+      "matched_weight": 417,
+      "strata": 401,
+      "days": 299,
+      "rates_pct": [
+        9.473,
+        6.655,
+        42.194,
+        33.673
+      ],
+      "interaction_pp": -5.703,
+      "approx_cluster_ci_pp": [
+        -12.69,
+        1.284
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "trainer_negative",
+      "factor_b": "last_top3",
+      "endpoint": "rear_classified",
+      "matching": "race",
+      "matched_weight": 589,
+      "strata": 556,
+      "days": 374,
+      "rates_pct": [
+        20.732,
+        12.862,
+        62.334,
+        53.622
+      ],
+      "interaction_pp": -0.842,
+      "approx_cluster_ci_pp": [
+        -6.839,
+        5.154
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "trainer_negative",
+      "factor_b": "last_top3",
+      "endpoint": "rear_classified",
+      "matching": "race_form",
+      "matched_weight": 417,
+      "strata": 401,
+      "days": 299,
+      "rates_pct": [
+        16.316,
+        12.592,
+        62.402,
+        55.076
+      ],
+      "interaction_pp": -3.603,
+      "approx_cluster_ci_pp": [
+        -10.385,
+        3.18
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "trainer_negative",
+      "factor_b": "long_rest",
+      "endpoint": "DQ_known",
+      "matching": "race",
+      "matched_weight": 1153,
+      "strata": 1055,
+      "days": 546,
+      "rates_pct": [
+        18.851,
+        20.24,
+        17.467,
+        15.845
+      ],
+      "interaction_pp": -3.011,
+      "approx_cluster_ci_pp": [
+        -6.64,
+        0.618
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "trainer_negative",
+      "factor_b": "long_rest",
+      "endpoint": "DQ_known",
+      "matching": "race_form",
+      "matched_weight": 597,
+      "strata": 570,
+      "days": 377,
+      "rates_pct": [
+        18.002,
+        18.593,
+        16.784,
+        15.436
+      ],
+      "interaction_pp": -1.939,
+      "approx_cluster_ci_pp": [
+        -6.828,
+        2.95
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "trainer_negative",
+      "factor_b": "long_rest",
+      "endpoint": "last2_classified",
+      "matching": "race",
+      "matched_weight": 781,
+      "strata": 740,
+      "days": 462,
+      "rates_pct": [
+        8.426,
+        14.264,
+        36.797,
+        44.904
+      ],
+      "interaction_pp": 2.27,
+      "approx_cluster_ci_pp": [
+        -2.936,
+        7.475
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "trainer_negative",
+      "factor_b": "long_rest",
+      "endpoint": "last2_classified",
+      "matching": "race_form",
+      "matched_weight": 401,
+      "strata": 387,
+      "days": 282,
+      "rates_pct": [
+        6.774,
+        15.769,
+        32.024,
+        41.791
+      ],
+      "interaction_pp": 0.773,
+      "approx_cluster_ci_pp": [
+        -6.946,
+        8.491
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "trainer_negative",
+      "factor_b": "long_rest",
+      "endpoint": "rear_classified",
+      "matching": "race",
+      "matched_weight": 781,
+      "strata": 740,
+      "days": 462,
+      "rates_pct": [
+        16.31,
+        26.73,
+        55.066,
+        65.245
+      ],
+      "interaction_pp": -0.242,
+      "approx_cluster_ci_pp": [
+        -5.77,
+        5.287
+      ]
+    },
+    {
+      "period": "2022-2024",
+      "factor_a": "trainer_negative",
+      "factor_b": "long_rest",
+      "endpoint": "rear_classified",
+      "matching": "race_form",
+      "matched_weight": 401,
+      "strata": 387,
+      "days": 282,
+      "rates_pct": [
+        14.668,
+        25.943,
+        51.517,
+        63.259
+      ],
+      "interaction_pp": 0.466,
+      "approx_cluster_ci_pp": [
+        -7.764,
+        8.696
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "declared_driver_change",
+      "factor_b": "repeated_DQ",
+      "endpoint": "DQ_known",
+      "matching": "race",
+      "matched_weight": 5,
+      "strata": 5,
+      "days": 5,
+      "rates_pct": [
+        19.755,
+        10,
+        20,
+        0
+      ],
+      "interaction_pp": -10.245,
+      "approx_cluster_ci_pp": [
+        -42.24,
+        21.749
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "declared_driver_change",
+      "factor_b": "repeated_DQ",
+      "endpoint": "DQ_known",
+      "matching": "race_form",
+      "matched_weight": 2,
+      "strata": 2,
+      "days": 2,
+      "rates_pct": [
+        14.286,
+        0,
+        0,
+        0
+      ],
+      "interaction_pp": 14.286,
+      "approx_cluster_ci_pp": [
+        -13.714,
+        42.286
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "declared_driver_change",
+      "factor_b": "repeated_DQ",
+      "endpoint": "last2_classified",
+      "matching": "race",
+      "matched_weight": 4,
+      "strata": 4,
+      "days": 4,
+      "rates_pct": [
+        21.071,
+        0,
+        50,
+        25
+      ],
+      "interaction_pp": -3.929,
+      "approx_cluster_ci_pp": [
+        -104.166,
+        96.308
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "declared_driver_change",
+      "factor_b": "repeated_DQ",
+      "endpoint": "last2_classified",
+      "matching": "race_form",
+      "matched_weight": 2,
+      "strata": 2,
+      "days": 2,
+      "rates_pct": [
+        20,
+        0,
+        50,
+        0
+      ],
+      "interaction_pp": -30,
+      "approx_cluster_ci_pp": [
+        -167.2,
+        107.2
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "declared_driver_change",
+      "factor_b": "repeated_DQ",
+      "endpoint": "rear_classified",
+      "matching": "race",
+      "matched_weight": 4,
+      "strata": 4,
+      "days": 4,
+      "rates_pct": [
+        34.643,
+        6.25,
+        50,
+        25
+      ],
+      "interaction_pp": 3.393,
+      "approx_cluster_ci_pp": [
+        -94.249,
+        101.034
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "declared_driver_change",
+      "factor_b": "repeated_DQ",
+      "endpoint": "rear_classified",
+      "matching": "race_form",
+      "matched_weight": 2,
+      "strata": 2,
+      "days": 2,
+      "rates_pct": [
+        20,
+        12.5,
+        50,
+        0
+      ],
+      "interaction_pp": -42.5,
+      "approx_cluster_ci_pp": [
+        -155.2,
+        70.2
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "driver_diff",
+      "factor_b": "repeated_DQ",
+      "endpoint": "DQ_known",
+      "matching": "race",
+      "matched_weight": 4152,
+      "strata": 3132,
+      "days": 364,
+      "rates_pct": [
+        17.339,
+        29.781,
+        17.952,
+        32.743
+      ],
+      "interaction_pp": 2.349,
+      "approx_cluster_ci_pp": [
+        0.201,
+        4.496
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "driver_diff",
+      "factor_b": "repeated_DQ",
+      "endpoint": "DQ_known",
+      "matching": "race_form",
+      "matched_weight": 2438,
+      "strata": 2226,
+      "days": 362,
+      "rates_pct": [
+        17.265,
+        29.187,
+        17.532,
+        33.053
+      ],
+      "interaction_pp": 3.598,
+      "approx_cluster_ci_pp": [
+        0.69,
+        6.507
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "driver_diff",
+      "factor_b": "repeated_DQ",
+      "endpoint": "last2_classified",
+      "matching": "race",
+      "matched_weight": 2410,
+      "strata": 2106,
+      "days": 361,
+      "rates_pct": [
+        15.988,
+        16.943,
+        19.914,
+        21.599
+      ],
+      "interaction_pp": 0.73,
+      "approx_cluster_ci_pp": [
+        -1.88,
+        3.34
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "driver_diff",
+      "factor_b": "repeated_DQ",
+      "endpoint": "last2_classified",
+      "matching": "race_form",
+      "matched_weight": 1259,
+      "strata": 1209,
+      "days": 343,
+      "rates_pct": [
+        15.583,
+        13.201,
+        18.956,
+        19.301
+      ],
+      "interaction_pp": 2.727,
+      "approx_cluster_ci_pp": [
+        -0.929,
+        6.383
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "driver_diff",
+      "factor_b": "repeated_DQ",
+      "endpoint": "rear_classified",
+      "matching": "race",
+      "matched_weight": 2410,
+      "strata": 2106,
+      "days": 361,
+      "rates_pct": [
+        25.065,
+        26.428,
+        29.925,
+        31.93
+      ],
+      "interaction_pp": 0.642,
+      "approx_cluster_ci_pp": [
+        -2.27,
+        3.555
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "driver_diff",
+      "factor_b": "repeated_DQ",
+      "endpoint": "rear_classified",
+      "matching": "race_form",
+      "matched_weight": 1259,
+      "strata": 1209,
+      "days": 343,
+      "rates_pct": [
+        25.751,
+        22.149,
+        29.474,
+        29.566
+      ],
+      "interaction_pp": 3.693,
+      "approx_cluster_ci_pp": [
+        -0.474,
+        7.861
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "last_rear",
+      "factor_b": "long_rest",
+      "endpoint": "DQ_known",
+      "matching": "race",
+      "matched_weight": 2252,
+      "strata": 1936,
+      "days": 352,
+      "rates_pct": [
+        18.438,
+        17.21,
+        18.315,
+        18.802
+      ],
+      "interaction_pp": 1.715,
+      "approx_cluster_ci_pp": [
+        -0.755,
+        4.186
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "last_rear",
+      "factor_b": "long_rest",
+      "endpoint": "DQ_known",
+      "matching": "race_form",
+      "matched_weight": 1111,
+      "strata": 1074,
+      "days": 322,
+      "rates_pct": [
+        19.536,
+        15.699,
+        17.066,
+        17.382
+      ],
+      "interaction_pp": 4.153,
+      "approx_cluster_ci_pp": [
+        0.603,
+        7.703
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "last_rear",
+      "factor_b": "long_rest",
+      "endpoint": "last2_classified",
+      "matching": "race",
+      "matched_weight": 1570,
+      "strata": 1421,
+      "days": 344,
+      "rates_pct": [
+        9.219,
+        20.163,
+        22.256,
+        33.42
+      ],
+      "interaction_pp": 0.22,
+      "approx_cluster_ci_pp": [
+        -3.333,
+        3.773
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "last_rear",
+      "factor_b": "long_rest",
+      "endpoint": "last2_classified",
+      "matching": "race_form",
+      "matched_weight": 725,
+      "strata": 714,
+      "days": 295,
+      "rates_pct": [
+        8.34,
+        20.008,
+        16.06,
+        31.078
+      ],
+      "interaction_pp": 3.35,
+      "approx_cluster_ci_pp": [
+        -1.668,
+        8.367
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "last_rear",
+      "factor_b": "long_rest",
+      "endpoint": "rear_classified",
+      "matching": "race",
+      "matched_weight": 1570,
+      "strata": 1421,
+      "days": 344,
+      "rates_pct": [
+        16.857,
+        33.106,
+        34.958,
+        47.537
+      ],
+      "interaction_pp": -3.67,
+      "approx_cluster_ci_pp": [
+        -7.549,
+        0.209
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "last_rear",
+      "factor_b": "long_rest",
+      "endpoint": "rear_classified",
+      "matching": "race_form",
+      "matched_weight": 725,
+      "strata": 714,
+      "days": 295,
+      "rates_pct": [
+        15.478,
+        32.37,
+        28.887,
+        46.49
+      ],
+      "interaction_pp": 0.71,
+      "approx_cluster_ci_pp": [
+        -5.158,
+        6.578
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "long_rest",
+      "factor_b": "age8plus",
+      "endpoint": "DQ_known",
+      "matching": "race",
+      "matched_weight": 1053,
+      "strata": 774,
+      "days": 298,
+      "rates_pct": [
+        16.53,
+        14.991,
+        15.05,
+        15.215
+      ],
+      "interaction_pp": 1.705,
+      "approx_cluster_ci_pp": [
+        -1.697,
+        5.106
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "long_rest",
+      "factor_b": "age8plus",
+      "endpoint": "DQ_known",
+      "matching": "race_form",
+      "matched_weight": 628,
+      "strata": 570,
+      "days": 249,
+      "rates_pct": [
+        16.965,
+        14.67,
+        14.237,
+        14.453
+      ],
+      "interaction_pp": 2.512,
+      "approx_cluster_ci_pp": [
+        -1.808,
+        6.831
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "long_rest",
+      "factor_b": "age8plus",
+      "endpoint": "last2_classified",
+      "matching": "race",
+      "matched_weight": 811,
+      "strata": 662,
+      "days": 272,
+      "rates_pct": [
+        11.217,
+        16.727,
+        18.209,
+        32.078
+      ],
+      "interaction_pp": 8.36,
+      "approx_cluster_ci_pp": [
+        3.684,
+        13.035
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "long_rest",
+      "factor_b": "age8plus",
+      "endpoint": "last2_classified",
+      "matching": "race_form",
+      "matched_weight": 460,
+      "strata": 429,
+      "days": 216,
+      "rates_pct": [
+        9.381,
+        14.352,
+        14.707,
+        31.312
+      ],
+      "interaction_pp": 11.634,
+      "approx_cluster_ci_pp": [
+        5.47,
+        17.799
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "long_rest",
+      "factor_b": "age8plus",
+      "endpoint": "rear_classified",
+      "matching": "race",
+      "matched_weight": 811,
+      "strata": 662,
+      "days": 272,
+      "rates_pct": [
+        19.682,
+        27.965,
+        29.352,
+        48.057
+      ],
+      "interaction_pp": 10.423,
+      "approx_cluster_ci_pp": [
+        4.897,
+        15.948
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "long_rest",
+      "factor_b": "age8plus",
+      "endpoint": "rear_classified",
+      "matching": "race_form",
+      "matched_weight": 460,
+      "strata": 429,
+      "days": 216,
+      "rates_pct": [
+        17.746,
+        25.243,
+        26.388,
+        46.855
+      ],
+      "interaction_pp": 12.97,
+      "approx_cluster_ci_pp": [
+        5.303,
+        20.638
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "short_rest",
+      "factor_b": "last_DQ",
+      "endpoint": "DQ_known",
+      "matching": "race",
+      "matched_weight": 312,
+      "strata": 302,
+      "days": 181,
+      "rates_pct": [
+        18.965,
+        32.144,
+        21.319,
+        33.734
+      ],
+      "interaction_pp": -0.764,
+      "approx_cluster_ci_pp": [
+        -9.533,
+        8.004
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "short_rest",
+      "factor_b": "last_DQ",
+      "endpoint": "DQ_known",
+      "matching": "race_form",
+      "matched_weight": 160,
+      "strata": 160,
+      "days": 122,
+      "rates_pct": [
+        18.453,
+        31.375,
+        21.875,
+        29.375
+      ],
+      "interaction_pp": -5.422,
+      "approx_cluster_ci_pp": [
+        -18.229,
+        7.385
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "short_rest",
+      "factor_b": "last_DQ",
+      "endpoint": "last2_classified",
+      "matching": "race",
+      "matched_weight": 148,
+      "strata": 148,
+      "days": 111,
+      "rates_pct": [
+        18.721,
+        15.283,
+        16.047,
+        29.392
+      ],
+      "interaction_pp": 16.783,
+      "approx_cluster_ci_pp": [
+        6.154,
+        27.411
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "short_rest",
+      "factor_b": "last_DQ",
+      "endpoint": "last2_classified",
+      "matching": "race_form",
+      "matched_weight": 67,
+      "strata": 67,
+      "days": 63,
+      "rates_pct": [
+        19.157,
+        10.697,
+        13.682,
+        21.642
+      ],
+      "interaction_pp": 16.421,
+      "approx_cluster_ci_pp": [
+        0.375,
+        32.467
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "short_rest",
+      "factor_b": "last_DQ",
+      "endpoint": "rear_classified",
+      "matching": "race",
+      "matched_weight": 148,
+      "strata": 148,
+      "days": 111,
+      "rates_pct": [
+        27.271,
+        25.869,
+        25.056,
+        38.401
+      ],
+      "interaction_pp": 14.747,
+      "approx_cluster_ci_pp": [
+        2.658,
+        26.837
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "short_rest",
+      "factor_b": "last_DQ",
+      "endpoint": "rear_classified",
+      "matching": "race_form",
+      "matched_weight": 67,
+      "strata": 67,
+      "days": 63,
+      "rates_pct": [
+        30.768,
+        20.149,
+        18.657,
+        29.104
+      ],
+      "interaction_pp": 21.066,
+      "approx_cluster_ci_pp": [
+        1.542,
+        40.59
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "trainer_negative",
+      "factor_b": "last_top3",
+      "endpoint": "DQ_known",
+      "matching": "race",
+      "matched_weight": 334,
+      "strata": 317,
+      "days": 198,
+      "rates_pct": [
+        23.783,
+        20.861,
+        17.153,
+        14.696
+      ],
+      "interaction_pp": 0.465,
+      "approx_cluster_ci_pp": [
+        -5.824,
+        6.754
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "trainer_negative",
+      "factor_b": "last_top3",
+      "endpoint": "DQ_known",
+      "matching": "race_form",
+      "matched_weight": 252,
+      "strata": 244,
+      "days": 163,
+      "rates_pct": [
+        24.214,
+        21.849,
+        15.04,
+        14.253
+      ],
+      "interaction_pp": 1.578,
+      "approx_cluster_ci_pp": [
+        -6.468,
+        9.624
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "trainer_negative",
+      "factor_b": "last_top3",
+      "endpoint": "last2_classified",
+      "matching": "race",
+      "matched_weight": 234,
+      "strata": 227,
+      "days": 159,
+      "rates_pct": [
+        12.237,
+        3.44,
+        45.869,
+        36.211
+      ],
+      "interaction_pp": -0.861,
+      "approx_cluster_ci_pp": [
+        -9.905,
+        8.183
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "trainer_negative",
+      "factor_b": "last_top3",
+      "endpoint": "last2_classified",
+      "matching": "race_form",
+      "matched_weight": 169,
+      "strata": 167,
+      "days": 124,
+      "rates_pct": [
+        11.074,
+        4.428,
+        42.377,
+        33.156
+      ],
+      "interaction_pp": -2.575,
+      "approx_cluster_ci_pp": [
+        -13.288,
+        8.138
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "trainer_negative",
+      "factor_b": "last_top3",
+      "endpoint": "rear_classified",
+      "matching": "race",
+      "matched_weight": 234,
+      "strata": 227,
+      "days": 159,
+      "rates_pct": [
+        21.278,
+        9.231,
+        64.893,
+        57.821
+      ],
+      "interaction_pp": 4.975,
+      "approx_cluster_ci_pp": [
+        -4.044,
+        13.994
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "trainer_negative",
+      "factor_b": "last_top3",
+      "endpoint": "rear_classified",
+      "matching": "race_form",
+      "matched_weight": 169,
+      "strata": 167,
+      "days": 124,
+      "rates_pct": [
+        18.103,
+        9.172,
+        60.71,
+        57.633
+      ],
+      "interaction_pp": 5.855,
+      "approx_cluster_ci_pp": [
+        -5.679,
+        17.388
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "trainer_negative",
+      "factor_b": "long_rest",
+      "endpoint": "DQ_known",
+      "matching": "race",
+      "matched_weight": 506,
+      "strata": 459,
+      "days": 243,
+      "rates_pct": [
+        19.863,
+        21.914,
+        19.98,
+        16.651
+      ],
+      "interaction_pp": -5.38,
+      "approx_cluster_ci_pp": [
+        -10.257,
+        -0.502
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "trainer_negative",
+      "factor_b": "long_rest",
+      "endpoint": "DQ_known",
+      "matching": "race_form",
+      "matched_weight": 262,
+      "strata": 250,
+      "days": 158,
+      "rates_pct": [
+        21.267,
+        22.087,
+        18.066,
+        18.812
+      ],
+      "interaction_pp": -0.073,
+      "approx_cluster_ci_pp": [
+        -7.741,
+        7.595
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "trainer_negative",
+      "factor_b": "long_rest",
+      "endpoint": "last2_classified",
+      "matching": "race",
+      "matched_weight": 342,
+      "strata": 321,
+      "days": 195,
+      "rates_pct": [
+        7.719,
+        13.251,
+        36.891,
+        48.865
+      ],
+      "interaction_pp": 6.441,
+      "approx_cluster_ci_pp": [
+        -1.1,
+        13.982
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "trainer_negative",
+      "factor_b": "long_rest",
+      "endpoint": "last2_classified",
+      "matching": "race_form",
+      "matched_weight": 161,
+      "strata": 157,
+      "days": 114,
+      "rates_pct": [
+        4.797,
+        11.114,
+        35.3,
+        45.445
+      ],
+      "interaction_pp": 3.828,
+      "approx_cluster_ci_pp": [
+        -7.134,
+        14.79
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "trainer_negative",
+      "factor_b": "long_rest",
+      "endpoint": "rear_classified",
+      "matching": "race",
+      "matched_weight": 342,
+      "strata": 321,
+      "days": 195,
+      "rates_pct": [
+        14.837,
+        25.905,
+        57.749,
+        69.581
+      ],
+      "interaction_pp": 0.765,
+      "approx_cluster_ci_pp": [
+        -6.812,
+        8.342
+      ]
+    },
+    {
+      "period": "2025",
+      "factor_a": "trainer_negative",
+      "factor_b": "long_rest",
+      "endpoint": "rear_classified",
+      "matching": "race_form",
+      "matched_weight": 161,
+      "strata": 157,
+      "days": 114,
+      "rates_pct": [
+        10.574,
+        22.708,
+        54.244,
+        65.828
+      ],
+      "interaction_pp": -0.55,
+      "approx_cluster_ci_pp": [
+        -11.963,
+        10.862
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "declared_driver_change",
+      "factor_b": "repeated_DQ",
+      "endpoint": "DQ_known",
+      "matching": "race",
+      "matched_weight": 9,
+      "strata": 9,
+      "days": 8,
+      "rates_pct": [
+        14.259,
+        25.926,
+        11.111,
+        22.222
+      ],
+      "interaction_pp": -0.556,
+      "approx_cluster_ci_pp": [
+        -44.703,
+        43.592
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "declared_driver_change",
+      "factor_b": "repeated_DQ",
+      "endpoint": "DQ_known",
+      "matching": "race_form",
+      "matched_weight": 4,
+      "strata": 4,
+      "days": 4,
+      "rates_pct": [
+        13.333,
+        25,
+        0,
+        25
+      ],
+      "interaction_pp": 13.333,
+      "approx_cluster_ci_pp": [
+        -49.841,
+        76.508
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "declared_driver_change",
+      "factor_b": "repeated_DQ",
+      "endpoint": "last2_classified",
+      "matching": "race",
+      "matched_weight": 5,
+      "strata": 5,
+      "days": 4,
+      "rates_pct": [
+        14.621,
+        5,
+        40,
+        10
+      ],
+      "interaction_pp": -20.379,
+      "approx_cluster_ci_pp": [
+        -74.368,
+        33.611
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "declared_driver_change",
+      "factor_b": "repeated_DQ",
+      "endpoint": "last2_classified",
+      "matching": "race_form",
+      "matched_weight": 3,
+      "strata": 3,
+      "days": 3,
+      "rates_pct": [
+        4.762,
+        0,
+        33.333,
+        33.333
+      ],
+      "interaction_pp": 4.762,
+      "approx_cluster_ci_pp": [
+        -100.419,
+        109.943
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "declared_driver_change",
+      "factor_b": "repeated_DQ",
+      "endpoint": "rear_classified",
+      "matching": "race",
+      "matched_weight": 5,
+      "strata": 5,
+      "days": 4,
+      "rates_pct": [
+        21.894,
+        20.667,
+        40,
+        20
+      ],
+      "interaction_pp": -18.773,
+      "approx_cluster_ci_pp": [
+        -76.461,
+        38.916
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "declared_driver_change",
+      "factor_b": "repeated_DQ",
+      "endpoint": "rear_classified",
+      "matching": "race_form",
+      "matched_weight": 3,
+      "strata": 3,
+      "days": 3,
+      "rates_pct": [
+        9.524,
+        11.111,
+        33.333,
+        50
+      ],
+      "interaction_pp": 15.079,
+      "approx_cluster_ci_pp": [
+        -81.928,
+        112.087
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "driver_diff",
+      "factor_b": "repeated_DQ",
+      "endpoint": "DQ_known",
+      "matching": "race",
+      "matched_weight": 3807,
+      "strata": 2935,
+      "days": 346,
+      "rates_pct": [
+        16.441,
+        30.011,
+        18.439,
+        32.976
+      ],
+      "interaction_pp": 0.967,
+      "approx_cluster_ci_pp": [
+        -1.409,
+        3.342
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "driver_diff",
+      "factor_b": "repeated_DQ",
+      "endpoint": "DQ_known",
+      "matching": "race_form",
+      "matched_weight": 2250,
+      "strata": 2064,
+      "days": 344,
+      "rates_pct": [
+        16.25,
+        29.975,
+        18.438,
+        31.997
+      ],
+      "interaction_pp": -0.165,
+      "approx_cluster_ci_pp": [
+        -3.321,
+        2.99
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "driver_diff",
+      "factor_b": "repeated_DQ",
+      "endpoint": "last2_classified",
+      "matching": "race",
+      "matched_weight": 2206,
+      "strata": 1945,
+      "days": 344,
+      "rates_pct": [
+        15.413,
+        17.928,
+        21.177,
+        21.658
+      ],
+      "interaction_pp": -2.034,
+      "approx_cluster_ci_pp": [
+        -4.898,
+        0.83
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "driver_diff",
+      "factor_b": "repeated_DQ",
+      "endpoint": "last2_classified",
+      "matching": "race_form",
+      "matched_weight": 1164,
+      "strata": 1131,
+      "days": 325,
+      "rates_pct": [
+        15.487,
+        16.001,
+        20.403,
+        20.704
+      ],
+      "interaction_pp": -0.212,
+      "approx_cluster_ci_pp": [
+        -4.196,
+        3.772
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "driver_diff",
+      "factor_b": "repeated_DQ",
+      "endpoint": "rear_classified",
+      "matching": "race",
+      "matched_weight": 2206,
+      "strata": 1945,
+      "days": 344,
+      "rates_pct": [
+        25.025,
+        27.189,
+        30.442,
+        31.523
+      ],
+      "interaction_pp": -1.083,
+      "approx_cluster_ci_pp": [
+        -4.126,
+        1.96
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "driver_diff",
+      "factor_b": "repeated_DQ",
+      "endpoint": "rear_classified",
+      "matching": "race_form",
+      "matched_weight": 1164,
+      "strata": 1131,
+      "days": 325,
+      "rates_pct": [
+        25.898,
+        24.678,
+        29.843,
+        29.205
+      ],
+      "interaction_pp": 0.582,
+      "approx_cluster_ci_pp": [
+        -3.655,
+        4.819
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "last_rear",
+      "factor_b": "long_rest",
+      "endpoint": "DQ_known",
+      "matching": "race",
+      "matched_weight": 2224,
+      "strata": 1887,
+      "days": 338,
+      "rates_pct": [
+        16.824,
+        17.443,
+        19.329,
+        19.055
+      ],
+      "interaction_pp": -0.892,
+      "approx_cluster_ci_pp": [
+        -3.475,
+        1.691
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "last_rear",
+      "factor_b": "long_rest",
+      "endpoint": "DQ_known",
+      "matching": "race_form",
+      "matched_weight": 1156,
+      "strata": 1109,
+      "days": 314,
+      "rates_pct": [
+        17.205,
+        17.067,
+        20.815,
+        18.366
+      ],
+      "interaction_pp": -2.311,
+      "approx_cluster_ci_pp": [
+        -5.935,
+        1.313
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "last_rear",
+      "factor_b": "long_rest",
+      "endpoint": "last2_classified",
+      "matching": "race",
+      "matched_weight": 1538,
+      "strata": 1403,
+      "days": 330,
+      "rates_pct": [
+        9.302,
+        19.604,
+        21.81,
+        29.779
+      ],
+      "interaction_pp": -2.333,
+      "approx_cluster_ci_pp": [
+        -5.906,
+        1.241
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "last_rear",
+      "factor_b": "long_rest",
+      "endpoint": "last2_classified",
+      "matching": "race_form",
+      "matched_weight": 736,
+      "strata": 726,
+      "days": 293,
+      "rates_pct": [
+        9.447,
+        19.096,
+        19.577,
+        28.453
+      ],
+      "interaction_pp": -0.773,
+      "approx_cluster_ci_pp": [
+        -5.941,
+        4.396
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "last_rear",
+      "factor_b": "long_rest",
+      "endpoint": "rear_classified",
+      "matching": "race",
+      "matched_weight": 1538,
+      "strata": 1403,
+      "days": 330,
+      "rates_pct": [
+        17.507,
+        29.915,
+        33.346,
+        43.971
+      ],
+      "interaction_pp": -1.784,
+      "approx_cluster_ci_pp": [
+        -5.603,
+        2.036
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "last_rear",
+      "factor_b": "long_rest",
+      "endpoint": "rear_classified",
+      "matching": "race_form",
+      "matched_weight": 736,
+      "strata": 726,
+      "days": 293,
+      "rates_pct": [
+        17.386,
+        30.958,
+        29.212,
+        43.32
+      ],
+      "interaction_pp": 0.536,
+      "approx_cluster_ci_pp": [
+        -5.243,
+        6.315
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "long_rest",
+      "factor_b": "age8plus",
+      "endpoint": "DQ_known",
+      "matching": "race",
+      "matched_weight": 1005,
+      "strata": 728,
+      "days": 292,
+      "rates_pct": [
+        15.862,
+        15.437,
+        16.393,
+        14.495
+      ],
+      "interaction_pp": -1.474,
+      "approx_cluster_ci_pp": [
+        -4.973,
+        2.026
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "long_rest",
+      "factor_b": "age8plus",
+      "endpoint": "DQ_known",
+      "matching": "race_form",
+      "matched_weight": 617,
+      "strata": 562,
+      "days": 256,
+      "rates_pct": [
+        16.407,
+        16.187,
+        17.153,
+        12.758
+      ],
+      "interaction_pp": -4.175,
+      "approx_cluster_ci_pp": [
+        -8.859,
+        0.508
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "long_rest",
+      "factor_b": "age8plus",
+      "endpoint": "last2_classified",
+      "matching": "race",
+      "matched_weight": 778,
+      "strata": 632,
+      "days": 272,
+      "rates_pct": [
+        8.586,
+        18.617,
+        20.614,
+        29.514
+      ],
+      "interaction_pp": -1.131,
+      "approx_cluster_ci_pp": [
+        -5.756,
+        3.495
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "long_rest",
+      "factor_b": "age8plus",
+      "endpoint": "last2_classified",
+      "matching": "race_form",
+      "matched_weight": 442,
+      "strata": 422,
+      "days": 219,
+      "rates_pct": [
+        9.079,
+        16.433,
+        18.62,
+        27.726
+      ],
+      "interaction_pp": 1.752,
+      "approx_cluster_ci_pp": [
+        -4.285,
+        7.789
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "long_rest",
+      "factor_b": "age8plus",
+      "endpoint": "rear_classified",
+      "matching": "race",
+      "matched_weight": 778,
+      "strata": 632,
+      "days": 272,
+      "rates_pct": [
+        15.111,
+        31.559,
+        31.626,
+        45.452
+      ],
+      "interaction_pp": -2.622,
+      "approx_cluster_ci_pp": [
+        -7.543,
+        2.298
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "long_rest",
+      "factor_b": "age8plus",
+      "endpoint": "rear_classified",
+      "matching": "race_form",
+      "matched_weight": 442,
+      "strata": 422,
+      "days": 219,
+      "rates_pct": [
+        15.89,
+        30.101,
+        29.118,
+        42.217
+      ],
+      "interaction_pp": -1.111,
+      "approx_cluster_ci_pp": [
+        -7.742,
+        5.52
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "short_rest",
+      "factor_b": "last_DQ",
+      "endpoint": "DQ_known",
+      "matching": "race",
+      "matched_weight": 244,
+      "strata": 232,
+      "days": 143,
+      "rates_pct": [
+        18.314,
+        27.22,
+        20.417,
+        30.738
+      ],
+      "interaction_pp": 1.415,
+      "approx_cluster_ci_pp": [
+        -7.499,
+        10.329
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "short_rest",
+      "factor_b": "last_DQ",
+      "endpoint": "DQ_known",
+      "matching": "race_form",
+      "matched_weight": 137,
+      "strata": 135,
+      "days": 91,
+      "rates_pct": [
+        18.241,
+        29.684,
+        21.168,
+        28.102
+      ],
+      "interaction_pp": -4.508,
+      "approx_cluster_ci_pp": [
+        -17.954,
+        8.938
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "short_rest",
+      "factor_b": "last_DQ",
+      "endpoint": "last2_classified",
+      "matching": "race",
+      "matched_weight": 132,
+      "strata": 128,
+      "days": 96,
+      "rates_pct": [
+        19.764,
+        19.533,
+        15.215,
+        20.833
+      ],
+      "interaction_pp": 5.85,
+      "approx_cluster_ci_pp": [
+        -4.25,
+        15.95
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "short_rest",
+      "factor_b": "last_DQ",
+      "endpoint": "last2_classified",
+      "matching": "race_form",
+      "matched_weight": 65,
+      "strata": 65,
+      "days": 56,
+      "rates_pct": [
+        19.655,
+        24.359,
+        8.462,
+        16.154
+      ],
+      "interaction_pp": 2.988,
+      "approx_cluster_ci_pp": [
+        -12.22,
+        18.196
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "short_rest",
+      "factor_b": "last_DQ",
+      "endpoint": "rear_classified",
+      "matching": "race",
+      "matched_weight": 132,
+      "strata": 128,
+      "days": 96,
+      "rates_pct": [
+        28.973,
+        32.121,
+        25.253,
+        29.924
+      ],
+      "interaction_pp": 1.523,
+      "approx_cluster_ci_pp": [
+        -11.026,
+        14.072
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "short_rest",
+      "factor_b": "last_DQ",
+      "endpoint": "rear_classified",
+      "matching": "race_form",
+      "matched_weight": 65,
+      "strata": 65,
+      "days": 56,
+      "rates_pct": [
+        27.276,
+        39.487,
+        22.308,
+        23.846
+      ],
+      "interaction_pp": -10.673,
+      "approx_cluster_ci_pp": [
+        -30.211,
+        8.866
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "trainer_negative",
+      "factor_b": "last_top3",
+      "endpoint": "DQ_known",
+      "matching": "race",
+      "matched_weight": 288,
+      "strata": 270,
+      "days": 172,
+      "rates_pct": [
+        20.755,
+        19.159,
+        15.542,
+        15.336
+      ],
+      "interaction_pp": 1.389,
+      "approx_cluster_ci_pp": [
+        -4.967,
+        7.746
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "trainer_negative",
+      "factor_b": "last_top3",
+      "endpoint": "DQ_known",
+      "matching": "race_form",
+      "matched_weight": 209,
+      "strata": 200,
+      "days": 142,
+      "rates_pct": [
+        19.943,
+        18.865,
+        12.209,
+        12.998
+      ],
+      "interaction_pp": 1.867,
+      "approx_cluster_ci_pp": [
+        -5.233,
+        8.967
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "trainer_negative",
+      "factor_b": "last_top3",
+      "endpoint": "last2_classified",
+      "matching": "race",
+      "matched_weight": 208,
+      "strata": 201,
+      "days": 143,
+      "rates_pct": [
+        10.641,
+        5.497,
+        47.48,
+        37.34
+      ],
+      "interaction_pp": -4.996,
+      "approx_cluster_ci_pp": [
+        -13.559,
+        3.568
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "trainer_negative",
+      "factor_b": "last_top3",
+      "endpoint": "last2_classified",
+      "matching": "race_form",
+      "matched_weight": 160,
+      "strata": 157,
+      "days": 119,
+      "rates_pct": [
+        8.402,
+        5.854,
+        48.698,
+        37.083
+      ],
+      "interaction_pp": -9.067,
+      "approx_cluster_ci_pp": [
+        -18.552,
+        0.418
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "trainer_negative",
+      "factor_b": "last_top3",
+      "endpoint": "rear_classified",
+      "matching": "race",
+      "matched_weight": 208,
+      "strata": 201,
+      "days": 143,
+      "rates_pct": [
+        21.511,
+        11.498,
+        64.716,
+        55.769
+      ],
+      "interaction_pp": 1.066,
+      "approx_cluster_ci_pp": [
+        -8.15,
+        10.283
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "trainer_negative",
+      "factor_b": "last_top3",
+      "endpoint": "rear_classified",
+      "matching": "race_form",
+      "matched_weight": 160,
+      "strata": 157,
+      "days": 119,
+      "rates_pct": [
+        17.477,
+        13.031,
+        65,
+        56.667
+      ],
+      "interaction_pp": -3.888,
+      "approx_cluster_ci_pp": [
+        -14.498,
+        6.723
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "trainer_negative",
+      "factor_b": "long_rest",
+      "endpoint": "DQ_known",
+      "matching": "race",
+      "matched_weight": 505,
+      "strata": 466,
+      "days": 223,
+      "rates_pct": [
+        20.79,
+        20.624,
+        15.996,
+        13.337
+      ],
+      "interaction_pp": -2.492,
+      "approx_cluster_ci_pp": [
+        -7.711,
+        2.726
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "trainer_negative",
+      "factor_b": "long_rest",
+      "endpoint": "DQ_known",
+      "matching": "race_form",
+      "matched_weight": 273,
+      "strata": 263,
+      "days": 169,
+      "rates_pct": [
+        21.097,
+        20.111,
+        14.164,
+        14.674
+      ],
+      "interaction_pp": 1.497,
+      "approx_cluster_ci_pp": [
+        -5.48,
+        8.474
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "trainer_negative",
+      "factor_b": "long_rest",
+      "endpoint": "last2_classified",
+      "matching": "race",
+      "matched_weight": 378,
+      "strata": 359,
+      "days": 196,
+      "rates_pct": [
+        8.892,
+        13.937,
+        37.123,
+        45.745
+      ],
+      "interaction_pp": 3.577,
+      "approx_cluster_ci_pp": [
+        -4.124,
+        11.279
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "trainer_negative",
+      "factor_b": "long_rest",
+      "endpoint": "last2_classified",
+      "matching": "race_form",
+      "matched_weight": 191,
+      "strata": 188,
+      "days": 136,
+      "rates_pct": [
+        6.288,
+        12.164,
+        37.871,
+        44.564
+      ],
+      "interaction_pp": 0.817,
+      "approx_cluster_ci_pp": [
+        -9.964,
+        11.598
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "trainer_negative",
+      "factor_b": "long_rest",
+      "endpoint": "rear_classified",
+      "matching": "race",
+      "matched_weight": 378,
+      "strata": 359,
+      "days": 196,
+      "rates_pct": [
+        16.97,
+        27.588,
+        54.482,
+        66.287
+      ],
+      "interaction_pp": 1.188,
+      "approx_cluster_ci_pp": [
+        -7.053,
+        9.429
+      ]
+    },
+    {
+      "period": "2026",
+      "factor_a": "trainer_negative",
+      "factor_b": "long_rest",
+      "endpoint": "rear_classified",
+      "matching": "race_form",
+      "matched_weight": 191,
+      "strata": 188,
+      "days": 136,
+      "rates_pct": [
+        16.855,
+        24.634,
+        54.799,
+        68.621
+      ],
+      "interaction_pp": 6.043,
+      "approx_cluster_ci_pp": [
+        -4.916,
+        17.002
+      ]
+    }
+  ]
+}
