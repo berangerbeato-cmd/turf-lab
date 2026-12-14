@@ -1,0 +1,147 @@
+name: Daily research batch V3 V4 Full50
+on:
+  workflow_call:
+    inputs:
+      date:
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      execute: ${{ steps.plan.outputs.execute }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: plan
+        env:
+          DAY: ${{ inputs.date }}
+        run: |
+          python -c 'import json,os;open("batch-request.json","w").write(json.dumps({"date":os.environ["DAY"],"venues":[]}))'
+          python -m scripts.daily_preparation_plan --request batch-request.json --output batch-plan.json
+          python - <<'PY'
+          import json,os
+          p=json.load(open("batch-plan.json"))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+              print("matrix="+json.dumps({"include":p["include"]},separators=(",",":")),file=out)
+              print("execute="+str(bool(p["include"])).lower(),file=out)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: daily-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            batch-request.json
+            batch-plan.json
+  inference:
+    name: Research V3 V4 Full50 ${{ matrix.race }}
+    needs: plan
+    if: needs.plan.outputs.execute == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      DAY: ${{ matrix.date }}
+      MEETING: ${{ matrix.reunion }}
+      COURSE: ${{ matrix.course }}
+      RACE: ${{ matrix.race }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0 openpyxl==3.1.5
+      - name: Fetch frozen Full50 research candidate
+        run: |
+          git fetch origin research/dormant-data-2026-12-14
+          git archive 18f4e51711b6cae47f38b504097c26d17545b3b6 models/v4_full50_research | tar -x
+      - name: Verify complete previous-day history
+        run: |
+          python - <<'PY'
+          from datetime import date,timedelta
+          import os
+          from turf_lab.history_sync import History
+          day=(date.fromisoformat(os.environ["DAY"])-timedelta(days=1)).isoformat()
+          state=History().day(day)
+          if state["status"]!="OK" or state["programme"] is None or state["pending"] or state["issues"] or len(state["records"])+len(state["cancellations"])!=state["expected"]:
+              raise SystemExit("Previous-day history not ready: "+day)
+          PY
+      - name: Isolate request and calculate frozen V3 and V4
+        run: |
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          e=os.environ
+          request={"force_fresh":True,"date":e["DAY"],"reunion":int(e["MEETING"]),"course":int(e["COURSE"]),"request_id":"batch-"+e["GITHUB_RUN_ID"]+"-"+e["GITHUB_RUN_ATTEMPT"]+"-"+e["RACE"]}
+          Path("config/prediction_request.json").write_text(json.dumps(request))
+          PY
+          python -m scripts.run_prediction_request
+      - name: Compute independent Full50 research evidence
+        run: python -m scripts.daily_full50
+      - name: Preserve immutable evidence
+        if: always()
+        run: |
+          set -e
+          out="$RUNNER_TEMP/turf-full50"
+          mkdir -p "$out"
+          req="batch-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$RACE"
+          status="reports/daily_full50/$DAY/$RACE/$req"
+          if [ -f "$status/status.json" ]; then git add -f -- "$status"; fi
+          for p in predictions_operational/"$DAY"/"${DAY}_${RACE}"_*; do
+            if [ -d "$p" ]; then git add -f -- "$p"; fi
+          done
+          if [ -f reports/operational/request_status.json ]; then cp reports/operational/request_status.json "$out/request-status.json"; fi
+          git diff --cached --binary > "$out/immutable.patch"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: turf-full50-${{ matrix.race }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/turf-full50/
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Archive results before start
+        if: always()
+        run: |
+          set -e
+          out="$RUNNER_TEMP/turf-full50"
+          test -f "$out/immutable.patch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5 6 7 8; do
+            git fetch origin main
+            git reset --hard origin/main
+            if [ -s "$out/immutable.patch" ]; then git apply --index --3way "$out/immutable.patch"; fi
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Archive daily Full50 research $DAY $RACE $GITHUB_RUN_ID"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$((attempt * 2))"
+          done
+          exit 1
+      - name: Verify actual archive and probability field
+        run: |
+          python - <<'PY'
+          import os
+          from scripts.daily_excel_full50 import result
+          e=os.environ
+          from pathlib import Path
+          import json
+          p=Path("reports/daily_full50")/e["DAY"]/e["RACE"]/("batch-"+e["GITHUB_RUN_ID"]+"-"+e["GITHUB_RUN_ATTEMPT"]+"-"+e["RACE"])/"status.json"
+          s=json.loads(p.read_text())
+          r=result({"race":e["RACE"],"scheduled_start":s["scheduled_start"]},e["DAY"],e["GITHUB_RUN_ID"],e["GITHUB_RUN_ATTEMPT"])
+          if not all(r[m]=="VERIFIED" for m in ("v3","v4","full50")):raise SystemExit(r["error"])
+          print("Verified V3/V4/Full50 prestart archive")
+          PY
