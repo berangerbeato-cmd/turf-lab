@@ -1,0 +1,59 @@
+name: Full50 paired prospective research cohort
+on:
+  workflow_run:
+    workflows: ["Turf Lab forward history-repair cohort"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '53 4,6,8,10,12,14,16,18 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/full50_prospective.yml'
+      - 'scripts/full50_prospective.py'
+permissions:
+  contents: write
+concurrency:
+  group: turf-repository-writer
+  cancel-in-progress: false
+jobs:
+  paired-study:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch immutable approved research model
+        run: |
+          git fetch origin research/dormant-data-2026-12-14
+          git archive 18f4e51711b6cae47f38b504097c26d17545b3b6 models/v4_full50_research | tar -x
+      - name: Install numerical dependencies
+        run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Verify frozen model and run self-test
+        id: test
+        run: |
+          python -m py_compile scripts/full50_prospective.py
+          python -m scripts.full50_prospective --self-test
+      - name: Capture and score common prestart research observations
+        run: python -m scripts.full50_prospective
+      - name: Archive cohort evidence only
+        if: ${{ !cancelled() && steps.test.outcome == 'success' }}
+        run: |
+          if [ ! -d reports/full50_prospective ]; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f reports/full50_prospective
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive common prospective Full50 research cohort'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
