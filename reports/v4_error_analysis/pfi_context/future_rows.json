@@ -7312,5 +7312,1170 @@
         "prior_gain": 0.032543179314564276
       }
     ]
+  },
+  {
+    "race_id": "2026-12-13_R10C3",
+    "training_races": 49,
+    "winner": {
+      "baseline": {
+        "logloss": 2.1475103632073766,
+        "brier": 0.8596119213327644,
+        "top1": 0
+      },
+      "no_elo": {
+        "logloss": 2.289494016656874,
+        "brier": 0.8852129023307311,
+        "top1": 0
+      },
+      "uniform": {
+        "logloss": 2.168002590510866,
+        "brier": 0.8630406392017828,
+        "top1": 0
+      },
+      "linear_blend": {
+        "logloss": 2.1475103632073766,
+        "brier": 0.8596119213327644,
+        "top1": 0
+      },
+      "pfi_blend": {
+        "logloss": 2.1475103632073766,
+        "brier": 0.8596119213327644,
+        "top1": 0
+      }
+    },
+    "mixture_weights": {
+      "uniform": {
+        "no_elo": 0.07142857142857142,
+        "opposition_25": 0.07142857142857142,
+        "form_25": 0.07142857142857142,
+        "opposition_form_25": 0.07142857142857142,
+        "gains_25": 0.07142857142857142,
+        "class_25": 0.07142857142857142,
+        "reliability_25": 0.07142857142857142
+      },
+      "linear_blend": {},
+      "pfi_blend": {}
+    },
+    "rank": {
+      "baseline": {
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 11.946899469338359,
+        "position_conditional_losses": [
+          2.187661601456487,
+          2.5993524736126243,
+          2.0471902211002813,
+          2.9396721302965205,
+          2.1730230428724453
+        ],
+        "greedy_position_hits": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "stage_specific": {
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 12.235940179233321,
+        "position_conditional_losses": [
+          2.3243676928104158,
+          2.691748526748887,
+          2.043496597634665,
+          2.9396721302965205,
+          2.236655231742833
+        ],
+        "greedy_position_hits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "stage_choices": [
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.03640544873945807
+      },
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.03318347604256079
+      },
+      {
+        "index": 34,
+        "feature": "tandem_residual",
+        "factor": 0.0,
+        "prior_gain": 0.01913206025321181
+      },
+      null,
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.032543179314564276
+      }
+    ]
+  },
+  {
+    "race_id": "2026-12-13_R10C4",
+    "training_races": 49,
+    "winner": {
+      "baseline": {
+        "logloss": 2.3859215577113746,
+        "brier": 0.9456484300594634,
+        "top1": 0
+      },
+      "no_elo": {
+        "logloss": 2.3878324978736054,
+        "brier": 0.9531600909067811,
+        "top1": 0
+      },
+      "uniform": {
+        "logloss": 2.3993464056973286,
+        "brier": 0.948740477653211,
+        "top1": 0
+      },
+      "linear_blend": {
+        "logloss": 2.396558636966067,
+        "brier": 0.9469737491381464,
+        "top1": 0
+      },
+      "pfi_blend": {
+        "logloss": 2.3859215577113746,
+        "brier": 0.9456484300594634,
+        "top1": 0
+      }
+    },
+    "mixture_weights": {
+      "uniform": {
+        "no_elo": 0.07142857142857142,
+        "opposition_25": 0.07142857142857142,
+        "form_25": 0.07142857142857142,
+        "opposition_form_25": 0.07142857142857142,
+        "gains_25": 0.07142857142857142,
+        "class_25": 0.07142857142857142,
+        "reliability_25": 0.07142857142857142
+      },
+      "linear_blend": {
+        "gains_25": 0.5
+      },
+      "pfi_blend": {}
+    },
+    "rank": {
+      "baseline": {
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 10.96821759387985,
+        "position_conditional_losses": [
+          2.364312880968309,
+          1.9850056760845607,
+          2.386715830018747,
+          1.7227405099060182,
+          2.509442696902214
+        ],
+        "greedy_position_hits": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "stage_specific": {
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 10.770444875932334,
+        "position_conditional_losses": [
+          2.3617214213433515,
+          1.8068704231020398,
+          2.368303169368189,
+          1.7227405099060182,
+          2.5108093522127364
+        ],
+        "greedy_position_hits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "stage_choices": [
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.03640544873945807
+      },
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.03318347604256079
+      },
+      {
+        "index": 34,
+        "feature": "tandem_residual",
+        "factor": 0.0,
+        "prior_gain": 0.01913206025321181
+      },
+      null,
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.032543179314564276
+      }
+    ]
+  },
+  {
+    "race_id": "2026-12-13_R11C3",
+    "training_races": 49,
+    "winner": {
+      "baseline": {
+        "logloss": 1.9751012155446561,
+        "brier": 0.8247033179829437,
+        "top1": 0
+      },
+      "no_elo": {
+        "logloss": 2.0287490025264323,
+        "brier": 0.8362334257764845,
+        "top1": 0
+      },
+      "uniform": {
+        "logloss": 1.98001889479627,
+        "brier": 0.8250809571632287,
+        "top1": 0
+      },
+      "linear_blend": {
+        "logloss": 1.9855663610162733,
+        "brier": 0.8266198298906018,
+        "top1": 0
+      },
+      "pfi_blend": {
+        "logloss": 1.9751012155446561,
+        "brier": 0.8247033179829437,
+        "top1": 0
+      }
+    },
+    "mixture_weights": {
+      "uniform": {
+        "no_elo": 0.07142857142857142,
+        "opposition_25": 0.07142857142857142,
+        "form_25": 0.07142857142857142,
+        "opposition_form_25": 0.07142857142857142,
+        "gains_25": 0.07142857142857142,
+        "class_25": 0.07142857142857142,
+        "reliability_25": 0.07142857142857142
+      },
+      "linear_blend": {
+        "gains_25": 0.5
+      },
+      "pfi_blend": {}
+    },
+    "rank": {
+      "baseline": {
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 11.107735326616098,
+        "position_conditional_losses": [
+          2.090975012854704,
+          2.099811032818884,
+          2.839682001202811,
+          1.794990858874579,
+          2.28227642086512
+        ],
+        "greedy_position_hits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "stage_specific": {
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 11.114523260865218,
+        "position_conditional_losses": [
+          2.1401643778019817,
+          2.0867624409477155,
+          2.8255606234046096,
+          1.794990858874579,
+          2.2670449598363316
+        ],
+        "greedy_position_hits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "stage_choices": [
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.03640544873945807
+      },
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.03318347604256079
+      },
+      {
+        "index": 34,
+        "feature": "tandem_residual",
+        "factor": 0.0,
+        "prior_gain": 0.01913206025321181
+      },
+      null,
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.032543179314564276
+      }
+    ]
+  },
+  {
+    "race_id": "2026-12-13_R1C2",
+    "training_races": 49,
+    "winner": {
+      "baseline": {
+        "logloss": 3.731371177834217,
+        "brier": 1.183975863610791,
+        "top1": 0
+      },
+      "no_elo": {
+        "logloss": 3.320281829273658,
+        "brier": 1.074626260049568,
+        "top1": 0
+      },
+      "uniform": {
+        "logloss": 3.6188767084262192,
+        "brier": 1.1552259370817326,
+        "top1": 0
+      },
+      "linear_blend": {
+        "logloss": 3.517565011966482,
+        "brier": 1.1296726778683408,
+        "top1": 0
+      },
+      "pfi_blend": {
+        "logloss": 3.5267808235719067,
+        "brier": 1.1313486333623248,
+        "top1": 0
+      }
+    },
+    "mixture_weights": {
+      "uniform": {
+        "no_elo": 0.07142857142857142,
+        "opposition_25": 0.07142857142857142,
+        "form_25": 0.07142857142857142,
+        "opposition_form_25": 0.07142857142857142,
+        "gains_25": 0.07142857142857142,
+        "class_25": 0.07142857142857142,
+        "reliability_25": 0.07142857142857142
+      },
+      "linear_blend": {
+        "no_elo": 0.21963794363565473,
+        "opposition_25": 0.11415706534991556,
+        "form_25": 0.0075692271855999456,
+        "opposition_form_25": 0.1270194253203953,
+        "class_25": 0.03161633850843447
+      },
+      "pfi_blend": {
+        "no_elo": 0.22586901951563518,
+        "opposition_25": 0.04783848889184732,
+        "form_25": 0.046709069341756525,
+        "opposition_form_25": 0.14468777195324836,
+        "class_25": 0.034895650297512605
+      }
+    },
+    "rank": {
+      "baseline": {
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 13.087746174708382,
+        "position_conditional_losses": [
+          3.8506978518225785,
+          2.3598419535820696,
+          2.14020910423865,
+          2.326370752082527,
+          2.410626512982556
+        ],
+        "greedy_position_hits": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "stage_specific": {
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 12.714858590783033,
+        "position_conditional_losses": [
+          3.4252897942929805,
+          2.3340075798451583,
+          2.200660963298132,
+          2.326370752082527,
+          2.4285295012642343
+        ],
+        "greedy_position_hits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "stage_choices": [
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.03640544873945807
+      },
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.03318347604256079
+      },
+      {
+        "index": 34,
+        "feature": "tandem_residual",
+        "factor": 0.0,
+        "prior_gain": 0.01913206025321181
+      },
+      null,
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.032543179314564276
+      }
+    ]
+  },
+  {
+    "race_id": "2026-12-13_R6C3",
+    "training_races": 49,
+    "winner": {
+      "baseline": {
+        "logloss": 3.236696609204629,
+        "brier": 1.035223743752383,
+        "top1": 0
+      },
+      "no_elo": {
+        "logloss": 3.247821574605719,
+        "brier": 1.0297546808504305,
+        "top1": 0
+      },
+      "uniform": {
+        "logloss": 3.232810316574641,
+        "brier": 1.0330700057713853,
+        "top1": 0
+      },
+      "linear_blend": {
+        "logloss": 3.1689411200813304,
+        "brier": 1.033888263371845,
+        "top1": 0
+      },
+      "pfi_blend": {
+        "logloss": 3.1747420183047113,
+        "brier": 1.0339340326563922,
+        "top1": 0
+      }
+    },
+    "mixture_weights": {
+      "uniform": {
+        "no_elo": 0.07142857142857142,
+        "opposition_25": 0.07142857142857142,
+        "form_25": 0.07142857142857142,
+        "opposition_form_25": 0.07142857142857142,
+        "gains_25": 0.07142857142857142,
+        "class_25": 0.07142857142857142,
+        "reliability_25": 0.07142857142857142
+      },
+      "linear_blend": {
+        "gains_25": 0.422185819050599,
+        "reliability_25": 0.07781418094940101
+      },
+      "pfi_blend": {
+        "form_25": 0.0060501543281152315,
+        "gains_25": 0.3862538716217818,
+        "reliability_25": 0.10769597405010302
+      }
+    },
+    "rank": {
+      "baseline": {
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 11.731197160954533,
+        "position_conditional_losses": [
+          3.1352839344604138,
+          2.0883777110393478,
+          2.8012990388643986,
+          2.003994459425389,
+          1.7022420171649844
+        ],
+        "greedy_position_hits": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "stage_specific": {
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 11.69259244924013,
+        "position_conditional_losses": [
+          3.146423928938196,
+          2.1049528672258404,
+          2.7328692984006477,
+          2.003994459425389,
+          1.704351895250058
+        ],
+        "greedy_position_hits": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "stage_choices": [
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.03640544873945807
+      },
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.03318347604256079
+      },
+      {
+        "index": 34,
+        "feature": "tandem_residual",
+        "factor": 0.0,
+        "prior_gain": 0.01913206025321181
+      },
+      null,
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.032543179314564276
+      }
+    ]
+  },
+  {
+    "race_id": "2026-12-13_R6C4",
+    "training_races": 49,
+    "winner": {
+      "baseline": {
+        "logloss": 3.514480958579708,
+        "brier": 1.161727161095949,
+        "top1": 0
+      },
+      "no_elo": {
+        "logloss": 3.1118374548789105,
+        "brier": 1.0909145640879607,
+        "top1": 0
+      },
+      "uniform": {
+        "logloss": 3.4102812109490013,
+        "brier": 1.1428347901720632,
+        "top1": 0
+      },
+      "linear_blend": {
+        "logloss": 3.311980591318292,
+        "brier": 1.1262939775887286,
+        "top1": 0
+      },
+      "pfi_blend": {
+        "logloss": 3.3119687778573157,
+        "brier": 1.1259225766134462,
+        "top1": 0
+      }
+    },
+    "mixture_weights": {
+      "uniform": {
+        "no_elo": 0.07142857142857142,
+        "opposition_25": 0.07142857142857142,
+        "form_25": 0.07142857142857142,
+        "opposition_form_25": 0.07142857142857142,
+        "gains_25": 0.07142857142857142,
+        "class_25": 0.07142857142857142,
+        "reliability_25": 0.07142857142857142
+      },
+      "linear_blend": {
+        "no_elo": 0.19062100884173475,
+        "opposition_25": 0.11737453890351321,
+        "form_25": 0.025418074444009627,
+        "opposition_form_25": 0.15055147633461932,
+        "class_25": 0.01603490147612314
+      },
+      "pfi_blend": {
+        "no_elo": 0.17617587735299017,
+        "opposition_25": 0.12068406125517868,
+        "form_25": 0.03877826054834811,
+        "opposition_form_25": 0.15984908850391635,
+        "class_25": 0.0045127123395667336
+      }
+    },
+    "rank": {
+      "baseline": {
+        "top5_overlap": 1,
+        "top5_exact": 0,
+        "ordered_logloss": 12.475640247517731,
+        "position_conditional_losses": [
+          3.374707269509377,
+          1.1884957174461652,
+          2.6647332683216964,
+          3.130424909745495,
+          2.117279082494997
+        ],
+        "greedy_position_hits": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "stage_specific": {
+        "top5_overlap": 1,
+        "top5_exact": 0,
+        "ordered_logloss": 12.27360484071521,
+        "position_conditional_losses": [
+          2.9834986295899624,
+          1.3331444764289142,
+          2.6309141919916383,
+          3.130424909745495,
+          2.1956226329591995
+        ],
+        "greedy_position_hits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "stage_choices": [
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.03640544873945807
+      },
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.03318347604256079
+      },
+      {
+        "index": 34,
+        "feature": "tandem_residual",
+        "factor": 0.0,
+        "prior_gain": 0.01913206025321181
+      },
+      null,
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.032543179314564276
+      }
+    ]
+  },
+  {
+    "race_id": "2026-12-13_R6C5",
+    "training_races": 49,
+    "winner": {
+      "baseline": {
+        "logloss": 2.5720199640009147,
+        "brier": 0.9879878215705077,
+        "top1": 0
+      },
+      "no_elo": {
+        "logloss": 2.4774590454242422,
+        "brier": 0.9463255578367517,
+        "top1": 0
+      },
+      "uniform": {
+        "logloss": 2.552653292763537,
+        "brier": 0.978409568313537,
+        "top1": 0
+      },
+      "linear_blend": {
+        "logloss": 2.5720199640009147,
+        "brier": 0.9879878215705077,
+        "top1": 0
+      },
+      "pfi_blend": {
+        "logloss": 2.527284654574053,
+        "brier": 0.976366167425356,
+        "top1": 0
+      }
+    },
+    "mixture_weights": {
+      "uniform": {
+        "no_elo": 0.07142857142857142,
+        "opposition_25": 0.07142857142857142,
+        "form_25": 0.07142857142857142,
+        "opposition_form_25": 0.07142857142857142,
+        "gains_25": 0.07142857142857142,
+        "class_25": 0.07142857142857142,
+        "reliability_25": 0.07142857142857142
+      },
+      "linear_blend": {},
+      "pfi_blend": {
+        "form_25": 0.5
+      }
+    },
+    "rank": {
+      "baseline": {
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 10.727073562903255,
+        "position_conditional_losses": [
+          2.5379557386960365,
+          1.435570260462885,
+          2.6846959999020656,
+          2.066573001192241,
+          2.002278562650028
+        ],
+        "greedy_position_hits": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "stage_specific": {
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 10.892336676993487,
+        "position_conditional_losses": [
+          2.4441433458041097,
+          1.6562004630393679,
+          2.653263909970468,
+          2.066573001192241,
+          2.0721559569873005
+        ],
+        "greedy_position_hits": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "stage_choices": [
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.03640544873945807
+      },
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.03318347604256079
+      },
+      {
+        "index": 34,
+        "feature": "tandem_residual",
+        "factor": 0.0,
+        "prior_gain": 0.01913206025321181
+      },
+      null,
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.032543179314564276
+      }
+    ]
+  },
+  {
+    "race_id": "2026-12-13_R9C2",
+    "training_races": 49,
+    "winner": {
+      "baseline": {
+        "logloss": 2.709530190774944,
+        "brier": 0.9733162139625396,
+        "top1": 0
+      },
+      "no_elo": {
+        "logloss": 2.6979493053806705,
+        "brier": 0.9636127509421157,
+        "top1": 0
+      },
+      "uniform": {
+        "logloss": 2.6890745181177014,
+        "brier": 0.9684777121463474,
+        "top1": 0
+      },
+      "linear_blend": {
+        "logloss": 2.691060121605757,
+        "brier": 0.9673946505182,
+        "top1": 0
+      },
+      "pfi_blend": {
+        "logloss": 2.678805641063494,
+        "brier": 0.9666230950652449,
+        "top1": 0
+      }
+    },
+    "mixture_weights": {
+      "uniform": {
+        "no_elo": 0.07142857142857142,
+        "opposition_25": 0.07142857142857142,
+        "form_25": 0.07142857142857142,
+        "opposition_form_25": 0.07142857142857142,
+        "gains_25": 0.07142857142857142,
+        "class_25": 0.07142857142857142,
+        "reliability_25": 0.07142857142857142
+      },
+      "linear_blend": {
+        "no_elo": 0.30818782664329814,
+        "form_25": 0.04401751532029363,
+        "opposition_form_25": 0.1477946580364082
+      },
+      "pfi_blend": {
+        "no_elo": 0.2345692134433243,
+        "form_25": 0.1277594489809828,
+        "opposition_form_25": 0.13767133757569294
+      }
+    },
+    "rank": {
+      "baseline": {
+        "top5_overlap": 1,
+        "top5_exact": 0,
+        "ordered_logloss": 13.401501159555727,
+        "position_conditional_losses": [
+          2.6940742868240815,
+          3.080580557157883,
+          2.6602152230955545,
+          2.3632016201015342,
+          2.6034294723766735
+        ],
+        "greedy_position_hits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "stage_specific": {
+        "top5_overlap": 1,
+        "top5_exact": 0,
+        "ordered_logloss": 13.190419436071705,
+        "position_conditional_losses": [
+          2.680703032530378,
+          3.02856285605186,
+          2.6010419165239407,
+          2.3632016201015342,
+          2.516910010863993
+        ],
+        "greedy_position_hits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "stage_choices": [
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.03640544873945807
+      },
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.03318347604256079
+      },
+      {
+        "index": 34,
+        "feature": "tandem_residual",
+        "factor": 0.0,
+        "prior_gain": 0.01913206025321181
+      },
+      null,
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.032543179314564276
+      }
+    ]
+  },
+  {
+    "race_id": "2026-12-13_R9C3",
+    "training_races": 49,
+    "winner": {
+      "baseline": {
+        "logloss": 2.7876218839880966,
+        "brier": 0.9504021249042619,
+        "top1": 0
+      },
+      "no_elo": {
+        "logloss": 2.9716934102698502,
+        "brier": 0.9678448962837792,
+        "top1": 0
+      },
+      "uniform": {
+        "logloss": 2.8286261328229787,
+        "brier": 0.9545428600939065,
+        "top1": 0
+      },
+      "linear_blend": {
+        "logloss": 2.824176066200649,
+        "brier": 0.9554805492096741,
+        "top1": 0
+      },
+      "pfi_blend": {
+        "logloss": 2.8274840044553597,
+        "brier": 0.956124201673061,
+        "top1": 0
+      }
+    },
+    "mixture_weights": {
+      "uniform": {
+        "no_elo": 0.07142857142857142,
+        "opposition_25": 0.07142857142857142,
+        "form_25": 0.07142857142857142,
+        "opposition_form_25": 0.07142857142857142,
+        "gains_25": 0.07142857142857142,
+        "class_25": 0.07142857142857142,
+        "reliability_25": 0.07142857142857142
+      },
+      "linear_blend": {
+        "form_25": 0.3732200131747896,
+        "gains_25": 0.1267799868252104
+      },
+      "pfi_blend": {
+        "form_25": 0.4242814628286507,
+        "reliability_25": 0.07571853717134933
+      }
+    },
+    "rank": {
+      "baseline": {
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 12.716927209054365,
+        "position_conditional_losses": [
+          2.9330919033123304,
+          2.6659319000540718,
+          2.504038520766797,
+          2.540687588045817,
+          2.073177296875349
+        ],
+        "greedy_position_hits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "stage_specific": {
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 12.883654109651435,
+        "position_conditional_losses": [
+          3.1191333006091093,
+          2.670403977984276,
+          2.4865475330757305,
+          2.540687588045817,
+          2.0668817099365016
+        ],
+        "greedy_position_hits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "stage_choices": [
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.03640544873945807
+      },
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.03318347604256079
+      },
+      {
+        "index": 34,
+        "feature": "tandem_residual",
+        "factor": 0.0,
+        "prior_gain": 0.01913206025321181
+      },
+      null,
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.032543179314564276
+      }
+    ]
+  },
+  {
+    "race_id": "2026-12-13_R9C4",
+    "training_races": 49,
+    "winner": {
+      "baseline": {
+        "logloss": 2.0047636543368665,
+        "brier": 0.8185614352548763,
+        "top1": 0
+      },
+      "no_elo": {
+        "logloss": 1.9745129381907454,
+        "brier": 0.8054274164266993,
+        "top1": 0
+      },
+      "uniform": {
+        "logloss": 1.9811658680771331,
+        "brier": 0.8111330460496048,
+        "top1": 0
+      },
+      "linear_blend": {
+        "logloss": 1.9281065211910444,
+        "brier": 0.7970145200004345,
+        "top1": 0
+      },
+      "pfi_blend": {
+        "logloss": 1.9281065211910444,
+        "brier": 0.7970145200004345,
+        "top1": 0
+      }
+    },
+    "mixture_weights": {
+      "uniform": {
+        "no_elo": 0.07142857142857142,
+        "opposition_25": 0.07142857142857142,
+        "form_25": 0.07142857142857142,
+        "opposition_form_25": 0.07142857142857142,
+        "gains_25": 0.07142857142857142,
+        "class_25": 0.07142857142857142,
+        "reliability_25": 0.07142857142857142
+      },
+      "linear_blend": {
+        "form_25": 0.5
+      },
+      "pfi_blend": {
+        "form_25": 0.5
+      }
+    },
+    "rank": {
+      "baseline": {
+        "top5_overlap": 5,
+        "top5_exact": 1,
+        "ordered_logloss": 10.874896351441581,
+        "position_conditional_losses": [
+          1.9564789964093596,
+          2.151882777255779,
+          2.422002084147945,
+          2.035274334771798,
+          2.309258158856699
+        ],
+        "greedy_position_hits": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "stage_specific": {
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 11.153908519994634,
+        "position_conditional_losses": [
+          1.9286627596322934,
+          2.361659734423944,
+          2.4600392137970264,
+          2.035274334771798,
+          2.3682724773695725
+        ],
+        "greedy_position_hits": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "stage_choices": [
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.03640544873945807
+      },
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.03318347604256079
+      },
+      {
+        "index": 34,
+        "feature": "tandem_residual",
+        "factor": 0.0,
+        "prior_gain": 0.01913206025321181
+      },
+      null,
+      {
+        "index": 5,
+        "feature": "relative_elo",
+        "factor": 0.0,
+        "prior_gain": 0.032543179314564276
+      }
+    ]
   }
 ]
