@@ -1,0 +1,32 @@
+name: JANUS phase 2 adverse profiles and interactions
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dormant-data-2026-12-14
+    paths:
+      - '.github/workflows/janus_interaction_audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /scripts/janus_interaction_audit.py
+            /scripts/dormant_data_audit.py
+            /data/month_*/
+            /data/history_updates/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -u scripts/janus_interaction_audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: janus-phase2-audit
+          path: janus_phase2.json
+          retention-days: 30
