@@ -1,0 +1,457 @@
+{
+  "protocol": "8 uniform tests + 4 stricter temporal tests per split; two-sided Monte Carlo tails, Holm within each reference, same-sign Holm < .05 in all three splits for replication. Frequency concentration is a Zipf-inspired statistic, not a power-law fit. Ordinal labels within actual active sets, not physical starting positions. LZ78 on signs of daily mean centered ordinal position. Spectrum measured in calendar days; missing days fixed to zero after centering. No horse attributes, prospective forecast or model alteration.",
+  "permutations_per_reference_per_split": 499,
+  "seed": 42612014,
+  "excluded": {
+    "incomplete_top3": 112,
+    "invalid_field": 6
+  },
+  "total": 31488,
+  "splits": {
+    "discovery": {
+      "races": 18875,
+      "first_date": "2022-01-01",
+      "last_date": "2024-12-15",
+      "days": 1079,
+      "consecutive_meeting_pairs": 13210,
+      "strata": 2540,
+      "movable_races": 17572,
+      "uniform_reference": {
+        "zipf_concentration": {
+          "observed": 0.2895894039735099,
+          "null_mean": 0.2700016191323043,
+          "delta": 0.019587784841205602,
+          "null_95": [
+            0.2648185430463576,
+            0.27616688741721857
+          ],
+          "p": 0.004,
+          "p_holm": 0.032
+        },
+        "entropy_bits": {
+          "observed": 2.986531574138158,
+          "null_mean": 2.997160035587075,
+          "delta": -0.010628461448916937,
+          "null_95": [
+            2.995780371263762,
+            2.998313605754419
+          ],
+          "p": 0.004,
+          "p_holm": 0.032
+        },
+        "top3_span": {
+          "observed": 0.5085238373624816,
+          "null_mean": 0.5399894814256657,
+          "delta": -0.031465644063184084,
+          "null_95": [
+            0.5374019870336563,
+            0.5428156000522439
+          ],
+          "p": 0.004,
+          "p_holm": 0.032
+        },
+        "top3_inversions": {
+          "observed": 1.537112582781457,
+          "null_mean": 1.4994668542382779,
+          "delta": 0.03764572854317905,
+          "null_95": [
+            1.4844741721854304,
+            1.5137059602649006
+          ],
+          "p": 0.004,
+          "p_holm": 0.032
+        },
+        "meeting_autocorrelation": {
+          "observed": 0.031093480268735214,
+          "null_mean": 0.00028708642635155577,
+          "delta": 0.030806393842383657,
+          "null_95": [
+            -0.016274174884651937,
+            0.019062226115348403
+          ],
+          "p": 0.004,
+          "p_holm": 0.032
+        },
+        "meeting_mutual_information_bits": {
+          "observed": 0.0013378178682272868,
+          "null_mean": 0.0005068884703217475,
+          "delta": 0.0008309293979055392,
+          "null_95": [
+            0.00017880593874290975,
+            0.001124821302212698
+          ],
+          "p": 0.016,
+          "p_holm": 0.048
+        },
+        "calendar_spectral_peak_share": {
+          "observed": 0.010500050241236205,
+          "null_mean": 0.013083858871719733,
+          "delta": -0.002583808630483528,
+          "null_95": [
+            0.00957695452451362,
+            0.018742369938564967
+          ],
+          "p": 0.2,
+          "p_holm": 0.2
+        },
+        "daily_LZ78_phrases": {
+          "observed": 180,
+          "null_mean": 182.76152304609218,
+          "delta": -2.7615230460921794,
+          "null_95": [
+            181,
+            184.55
+          ],
+          "p": 0.024,
+          "p_holm": 0.048
+        }
+      },
+      "empirical_permutation_reference": {
+        "meeting_autocorrelation": {
+          "observed": 0.031093480268735214,
+          "null_mean": 0.029513660366574244,
+          "delta": 0.0015798199021609706,
+          "null_95": [
+            0.015235704749623633,
+            0.045066043021267786
+          ],
+          "p": 0.804,
+          "p_holm": 1
+        },
+        "meeting_mutual_information_bits": {
+          "observed": 0.0013378178682272868,
+          "null_mean": 0.0011204488041442289,
+          "delta": 0.0002173690640830579,
+          "null_95": [
+            0.0004412417472124064,
+            0.002053043316775649
+          ],
+          "p": 0.516,
+          "p_holm": 1
+        },
+        "calendar_spectral_peak_share": {
+          "observed": 0.010500050241236205,
+          "null_mean": 0.013102823679495711,
+          "delta": -0.002602773438259506,
+          "null_95": [
+            0.009699239854889758,
+            0.019555812363855753
+          ],
+          "p": 0.18,
+          "p_holm": 0.72
+        },
+        "daily_LZ78_phrases": {
+          "observed": 180,
+          "null_mean": 178.54709418837675,
+          "delta": 1.4529058116232534,
+          "null_95": [
+            176,
+            181
+          ],
+          "p": 0.444,
+          "p_holm": 1
+        }
+      }
+    },
+    "validation": {
+      "races": 6313,
+      "first_date": "2024-12-16",
+      "last_date": "2025-12-11",
+      "days": 361,
+      "consecutive_meeting_pairs": 4456,
+      "strata": 873,
+      "movable_races": 5842,
+      "uniform_reference": {
+        "zipf_concentration": {
+          "observed": 0.30159987327736415,
+          "null_mean": 0.27056012865268,
+          "delta": 0.031039744624684174,
+          "null_95": [
+            0.26207033106288613,
+            0.28014414699825757
+          ],
+          "p": 0.004,
+          "p_holm": 0.032
+        },
+        "entropy_bits": {
+          "observed": 2.9820357185234623,
+          "null_mean": 2.9968782886694463,
+          "delta": -0.014842570145984002,
+          "null_95": [
+            2.9943565604467723,
+            2.9987506077248387
+          ],
+          "p": 0.004,
+          "p_holm": 0.032
+        },
+        "top3_span": {
+          "observed": 0.5075717282611786,
+          "null_mean": 0.5400748224113531,
+          "delta": -0.032503094150174494,
+          "null_95": [
+            0.5347556748760206,
+            0.5448172609818338
+          ],
+          "p": 0.004,
+          "p_holm": 0.032
+        },
+        "top3_inversions": {
+          "observed": 1.5537779185807066,
+          "null_mean": 1.500148403888404,
+          "delta": 0.05362951469230248,
+          "null_95": [
+            1.4748772374465389,
+            1.521796293362902
+          ],
+          "p": 0.004,
+          "p_holm": 0.032
+        },
+        "meeting_autocorrelation": {
+          "observed": 0.047414825946632266,
+          "null_mean": -0.0006924541264157749,
+          "delta": 0.04810728007304804,
+          "null_95": [
+            -0.030940430197655296,
+            0.029469398799503096
+          ],
+          "p": 0.004,
+          "p_holm": 0.032
+        },
+        "meeting_mutual_information_bits": {
+          "observed": 0.002783046313489912,
+          "null_mean": 0.0014672133758413155,
+          "delta": 0.0013158329376485964,
+          "null_95": [
+            0.0004354378786028956,
+            0.00299926635913761
+          ],
+          "p": 0.08,
+          "p_holm": 0.24
+        },
+        "calendar_spectral_peak_share": {
+          "observed": 0.035952768487047385,
+          "null_mean": 0.03289350786436009,
+          "delta": 0.0030592606226872918,
+          "null_95": [
+            0.02336949881522461,
+            0.047109093298549426
+          ],
+          "p": 0.532,
+          "p_holm": 1
+        },
+        "daily_LZ78_phrases": {
+          "observed": 76,
+          "null_mean": 76.13627254509018,
+          "delta": -0.13627254509017916,
+          "null_95": [
+            75,
+            77
+          ],
+          "p": 1,
+          "p_holm": 1
+        }
+      },
+      "empirical_permutation_reference": {
+        "meeting_autocorrelation": {
+          "observed": 0.047414825946632266,
+          "null_mean": 0.026527370013125745,
+          "delta": 0.02088745593350652,
+          "null_95": [
+            -0.000918573304316314,
+            0.05440769552734946
+          ],
+          "p": 0.156,
+          "p_holm": 0.46799999999999997
+        },
+        "meeting_mutual_information_bits": {
+          "observed": 0.002783046313489912,
+          "null_mean": 0.0019320769316974636,
+          "delta": 0.0008509693817924484,
+          "null_95": [
+            0.0006372436820332172,
+            0.0038675195338492728
+          ],
+          "p": 0.312,
+          "p_holm": 0.624
+        },
+        "calendar_spectral_peak_share": {
+          "observed": 0.035952768487047385,
+          "null_mean": 0.03330715981260287,
+          "delta": 0.002645608674444515,
+          "null_95": [
+            0.0235035868538636,
+            0.051138422676865386
+          ],
+          "p": 0.612,
+          "p_holm": 0.624
+        },
+        "daily_LZ78_phrases": {
+          "observed": 76,
+          "null_mean": 73.40080160320642,
+          "delta": 2.5991983967935823,
+          "null_95": [
+            71,
+            75
+          ],
+          "p": 0.02,
+          "p_holm": 0.08
+        }
+      }
+    },
+    "confirmation": {
+      "races": 6300,
+      "first_date": "2025-12-12",
+      "last_date": "2026-12-13",
+      "days": 366,
+      "consecutive_meeting_pairs": 4466,
+      "strata": 972,
+      "movable_races": 5746,
+      "uniform_reference": {
+        "zipf_concentration": {
+          "observed": 0.2911111111111111,
+          "null_mean": 0.2711833190189904,
+          "delta": 0.0199277920921207,
+          "null_95": [
+            0.26261111111111113,
+            0.2806349206349206
+          ],
+          "p": 0.004,
+          "p_holm": 0.032
+        },
+        "entropy_bits": {
+          "observed": 2.9856420516191284,
+          "null_mean": 2.9967028062785026,
+          "delta": -0.011060754659374172,
+          "null_95": [
+            2.9943713801748744,
+            2.998665181280081
+          ],
+          "p": 0.004,
+          "p_holm": 0.032
+        },
+        "top3_span": {
+          "observed": 0.5060475731214527,
+          "null_mean": 0.5407532169006869,
+          "delta": -0.03470564377923424,
+          "null_95": [
+            0.5359446830324981,
+            0.5457710262219365
+          ],
+          "p": 0.004,
+          "p_holm": 0.032
+        },
+        "top3_inversions": {
+          "observed": 1.5315873015873016,
+          "null_mean": 1.5000378534847472,
+          "delta": 0.031549448102554445,
+          "null_95": [
+            1.4782222222222223,
+            1.523261904761905
+          ],
+          "p": 0.012,
+          "p_holm": 0.048
+        },
+        "meeting_autocorrelation": {
+          "observed": 0.03804219471218801,
+          "null_mean": -0.0005725208178929581,
+          "delta": 0.038614715530080966,
+          "null_95": [
+            -0.030459735484906283,
+            0.027781062494807097
+          ],
+          "p": 0.008,
+          "p_holm": 0.04
+        },
+        "meeting_mutual_information_bits": {
+          "observed": 0.0027554789071091434,
+          "null_mean": 0.0014220540872515808,
+          "delta": 0.0013334248198575626,
+          "null_95": [
+            0.0004541603045929543,
+            0.003019935091663273
+          ],
+          "p": 0.096,
+          "p_holm": 0.192
+        },
+        "calendar_spectral_peak_share": {
+          "observed": 0.031092511127707667,
+          "null_mean": 0.03256015516446841,
+          "delta": -0.0014676440367607443,
+          "null_95": [
+            0.022847421351894603,
+            0.048972373245810066
+          ],
+          "p": 0.944,
+          "p_holm": 0.944
+        },
+        "daily_LZ78_phrases": {
+          "observed": 75,
+          "null_mean": 76.95991983967936,
+          "delta": -1.9599198396793582,
+          "null_95": [
+            75,
+            78
+          ],
+          "p": 0.064,
+          "p_holm": 0.192
+        }
+      },
+      "empirical_permutation_reference": {
+        "meeting_autocorrelation": {
+          "observed": 0.03804219471218801,
+          "null_mean": 0.03270610519639431,
+          "delta": 0.005336089515793702,
+          "null_95": [
+            0.008384019314580557,
+            0.058419577223896166
+          ],
+          "p": 0.736,
+          "p_holm": 1
+        },
+        "meeting_mutual_information_bits": {
+          "observed": 0.0027554789071091434,
+          "null_mean": 0.002341947953216095,
+          "delta": 0.0004135309538930484,
+          "null_95": [
+            0.0007668664147865823,
+            0.00441839611427799
+          ],
+          "p": 0.656,
+          "p_holm": 1
+        },
+        "calendar_spectral_peak_share": {
+          "observed": 0.031092511127707667,
+          "null_mean": 0.031651199002375986,
+          "delta": -0.0005586878746683191,
+          "null_95": [
+            0.02302867447646183,
+            0.04630666652959317
+          ],
+          "p": 0.944,
+          "p_holm": 1
+        },
+        "daily_LZ78_phrases": {
+          "observed": 75,
+          "null_mean": 75.44088176352706,
+          "delta": -0.44088176352705943,
+          "null_95": [
+            74,
+            77
+          ],
+          "p": 0.996,
+          "p_holm": 1
+        }
+      }
+    }
+  },
+  "replicated": {
+    "uniform_reference": [
+      "zipf_concentration",
+      "entropy_bits",
+      "top3_span",
+      "top3_inversions",
+      "meeting_autocorrelation"
+    ],
+    "empirical_permutation_reference": []
+  }
+}
