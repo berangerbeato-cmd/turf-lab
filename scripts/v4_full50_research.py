@@ -98,7 +98,7 @@ def tilt(rows,pp,dq,c):
 def fit_tilt(rows,pp,dq):
     winners=[next(h['number'] for h in active(r) if h['won']) for r in rows]
     def objective(c):
-        return float(np.mean([-math.log(max(1e-15,q[w])) for q,w in zip(tilt(rows,pp,dq,c),winners)])+.01*c*c
+        return float(np.mean([-math.log(max(1e-15,q[w])) for q,w in zip(tilt(rows,pp,dq,c),winners)]))+.01*c*c
     opt=minimize_scalar(objective,bounds=(-1,1),method='bounded')
     if not opt.success:raise ValueError('DQ tilt fit')
     return float(opt.x)
