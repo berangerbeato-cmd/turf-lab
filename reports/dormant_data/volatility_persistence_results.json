@@ -1,0 +1,176 @@
+{
+  "status": "RETROSPECTIVE_DESCRIPTIVE",
+  "counts": {
+    "races": 31606,
+    "active": 409560,
+    "rank_observations": 316774,
+    "pace_observations": 302133
+  },
+  "skipped": {
+    "stale": 12562,
+    "cross_period_pair": 4433
+  },
+  "method": "Independent 5+2 classified-output blocks per horse. Rank percentile or log pace ratio to same-race median, all timestamps strictly increasing. Prior volatility SD and prior mean; frozen development conditional medians/expected pair spread. Pair spread avoids fitting variability around the same estimated mean. Non-overlapping windows, target pair stays in same chronological period.",
+  "limits": [
+    "Classified starts only, no conclusions on DQ or missing outcomes. Relative pace is a field-normalized proxy, not a pure physical ability measure; timing validation and availability filter restrict sample.",
+    "Data are retrospective, periods reused. Historical windows can omit unobserved starts. Same-race dependence not represented in approximate horse-cluster CI. No V4 prediction comparison or causal inference."
+  ],
+  "results": {
+    "rank": {
+      "fit": {
+        "0": {
+          "median_sd": 0.14907119849998599,
+          "baseline": 0.2915095632910004,
+          "low": 0.2895692768769692,
+          "high": 0.2934531721132749
+        },
+        "1": {
+          "median_sd": 0.2663308070153209,
+          "baseline": 0.3117698482325985,
+          "low": 0.308892411908649,
+          "high": 0.314648459979883
+        },
+        "2": {
+          "median_sd": 0.3046802579857832,
+          "baseline": 0.3163534183078063,
+          "low": 0.3130411320494358,
+          "high": 0.31966672467281626
+        },
+        "3": {
+          "median_sd": 0.26308356650114606,
+          "baseline": 0.3015905541683544,
+          "low": 0.2994499301826152,
+          "high": 0.3037325600934001
+        },
+        "4": {
+          "median_sd": 0.15272988494791387,
+          "baseline": 0.260854084545945,
+          "low": 0.2603747350840374,
+          "high": 0.26133343400785264
+        }
+      },
+      "periods": {
+        "2025": {
+          "blocks": 5013,
+          "horses": 4248,
+          "matched_weight": 2453,
+          "low_volatility_mean_future_spread": 0.29239618555341657,
+          "high_volatility_mean_future_spread": 0.3169755600104466,
+          "relative_future_spread_increase": 0.08406188476949117,
+          "baseline_mse": 0.05495980426256386,
+          "volatility_mse": 0.05490355212165948,
+          "delta_mse": -0.000056252140904378134,
+          "relative_mse_improvement": 0.0010235142147820842,
+          "approx_horse_cluster_delta_mse_ci": [
+            -0.00009311807825656046,
+            -0.000019386203552195797
+          ]
+        },
+        "2026": {
+          "blocks": 4504,
+          "horses": 3907,
+          "matched_weight": 2175,
+          "low_volatility_mean_future_spread": 0.3027882136455179,
+          "high_volatility_mean_future_spread": 0.31496315268237546,
+          "relative_future_spread_increase": 0.04020942192654542,
+          "baseline_mse": 0.056721689098174065,
+          "volatility_mse": 0.05669401306623388,
+          "delta_mse": -0.00002767603194018392,
+          "relative_mse_improvement": 0.0004879267944979393,
+          "approx_horse_cluster_delta_mse_ci": [
+            -0.00006748704030521796,
+            0.00001213497642485011
+          ]
+        },
+        "train": {
+          "blocks": 16090,
+          "horses": 8144,
+          "matched_weight": 8043,
+          "low_volatility_mean_future_spread": 0.30604875639798335,
+          "high_volatility_mean_future_spread": 0.3116079027047004,
+          "relative_future_spread_increase": 0.018164250598972975,
+          "baseline_mse": 0.056155786039511504,
+          "volatility_mse": 0.05614767174351004,
+          "delta_mse": -0.000008114296001462962,
+          "relative_mse_improvement": 0.00014449616991829561,
+          "approx_horse_cluster_delta_mse_ci": [
+            -0.000028920168918829263,
+            0.00001269157691590334
+          ]
+        }
+      }
+    },
+    "pace": {
+      "fit": {
+        "0": {
+          "median_sd": 0.758430514159243,
+          "baseline": 1.0096599034992648,
+          "low": 0.9368147509522112,
+          "high": 1.0825262319627564
+        },
+        "1": {
+          "median_sd": 4.112086054931324,
+          "baseline": 1.5180070126379444,
+          "low": 1.9235555241071098,
+          "high": 1.1083202510517467
+        },
+        "-1": {
+          "median_sd": 0.5074824178633952,
+          "baseline": 0.8742457083249473,
+          "low": 0.896858927601013,
+          "high": 0.8516324890488816
+        }
+      },
+      "periods": {
+        "2025": {
+          "blocks": 4578,
+          "horses": 3945,
+          "matched_weight": 2037,
+          "low_volatility_mean_future_spread": 0.9819194794886189,
+          "high_volatility_mean_future_spread": 1.0631644523132844,
+          "relative_future_spread_increase": 0.08274097267830727,
+          "baseline_mse": 2.874847998258829,
+          "volatility_mse": 2.877828744461615,
+          "delta_mse": 0.002980746202786211,
+          "relative_mse_improvement": -0.0010368361056276587,
+          "approx_horse_cluster_delta_mse_ci": [
+            -0.0039196345556050905,
+            0.009881126961177513
+          ]
+        },
+        "2026": {
+          "blocks": 4024,
+          "horses": 3566,
+          "matched_weight": 1660,
+          "low_volatility_mean_future_spread": 0.9677609584656572,
+          "high_volatility_mean_future_spread": 1.0985539466738294,
+          "relative_future_spread_increase": 0.1351500978253335,
+          "baseline_mse": 2.1945236333824085,
+          "volatility_mse": 2.1863150901265316,
+          "delta_mse": -0.008208543255876943,
+          "relative_mse_improvement": 0.0037404670111595983,
+          "approx_horse_cluster_delta_mse_ci": [
+            -0.015138783790692445,
+            -0.0012783027210614408
+          ]
+        },
+        "train": {
+          "blocks": 15008,
+          "horses": 7744,
+          "matched_weight": 7503,
+          "low_volatility_mean_future_spread": 0.9285881424198481,
+          "high_volatility_mean_future_spread": 0.960846120436328,
+          "relative_future_spread_increase": 0.03473873565994223,
+          "baseline_mse": 2.65363767778446,
+          "volatility_mse": 2.6487529323996135,
+          "delta_mse": -0.004884745384846401,
+          "relative_mse_improvement": 0.0018407732998895199,
+          "approx_horse_cluster_delta_mse_ci": [
+            -0.00996835685311686,
+            0.0001988660834240574
+          ]
+        }
+      }
+    }
+  }
+}
