@@ -1,46 +1,46 @@
 {
   "research_only": true,
   "model_modified": false,
-  "additional_verified": 77,
-  "diagnosed": 77,
+  "additional_verified": 86,
+  "diagnosed": 86,
   "errors": [],
   "dq": {
     "groups": {
       "all": {
-        "n": 1097,
-        "known": 1080,
-        "unknown": 17,
-        "observed_dq": 251,
-        "observed_rate": 0.2324074074074074,
-        "expected_rate": 0.20927965651988487,
-        "brier": 0.16830119454275674
+        "n": 1228,
+        "known": 1210,
+        "unknown": 18,
+        "observed_dq": 280,
+        "observed_rate": 0.23140495867768596,
+        "expected_rate": 0.2090629695284864,
+        "brier": 0.16800945280056973
       },
       "selected": {
-        "n": 385,
-        "known": 385,
+        "n": 430,
+        "known": 430,
         "unknown": 0,
-        "observed_dq": 77,
+        "observed_dq": 86,
         "observed_rate": 0.2,
-        "expected_rate": 0.19329762396307543,
-        "brier": 0.15174129401798933
+        "expected_rate": 0.19365983561563602,
+        "brier": 0.15208806852359005
       },
       "not_selected": {
-        "n": 712,
-        "known": 695,
-        "unknown": 17,
-        "observed_dq": 174,
-        "observed_rate": 0.2503597122302158,
-        "expected_rate": 0.21813301268444837,
-        "brier": 0.1774746646176279
+        "n": 798,
+        "known": 780,
+        "unknown": 18,
+        "observed_dq": 194,
+        "observed_rate": 0.24871794871794872,
+        "expected_rate": 0.21755444078813468,
+        "brier": 0.17678662618403287
       },
       "favorite": {
-        "n": 77,
-        "known": 77,
+        "n": 86,
+        "known": 86,
         "unknown": 0,
-        "observed_dq": 12,
-        "observed_rate": 0.15584415584415584,
-        "expected_rate": 0.1977043124279065,
-        "brier": 0.11969161910301636
+        "observed_dq": 14,
+        "observed_rate": 0.16279069767441862,
+        "expected_rate": 0.19720997216795363,
+        "brier": 0.12519704376183477
       }
     },
     "calibration_bins": [
@@ -62,52 +62,52 @@
           0.1,
           0.2
         ],
-        "n": 631,
-        "known": 620,
+        "n": 706,
+        "known": 695,
         "unknown": 11,
-        "observed_dq": 94,
-        "observed_rate": 0.15161290322580645,
-        "expected_rate": 0.16629886403882768,
-        "brier": 0.12699289898708485
+        "observed_dq": 106,
+        "observed_rate": 0.15251798561151078,
+        "expected_rate": 0.16637599130672048,
+        "brier": 0.12743192868153688
       },
       {
         "range": [
           0.2,
           0.3
         ],
-        "n": 367,
-        "known": 362,
+        "n": 412,
+        "known": 407,
         "unknown": 5,
-        "observed_dq": 110,
-        "observed_rate": 0.30386740331491713,
-        "expected_rate": 0.24176559508838014,
-        "brier": 0.21425465189082465
+        "observed_dq": 122,
+        "observed_rate": 0.29975429975429974,
+        "expected_rate": 0.2420362057490504,
+        "brier": 0.21231197159137724
       },
       {
         "range": [
           0.3,
           0.4
         ],
-        "n": 78,
-        "known": 77,
-        "unknown": 1,
-        "observed_dq": 37,
-        "observed_rate": 0.4805194805194805,
-        "expected_rate": 0.33957498190501606,
-        "brier": 0.2638190519483634
+        "n": 88,
+        "known": 86,
+        "unknown": 2,
+        "observed_dq": 42,
+        "observed_rate": 0.4883720930232558,
+        "expected_rate": 0.3388593209557899,
+        "brier": 0.26711093226266697
       },
       {
         "range": [
           0.4,
           0.5
         ],
-        "n": 21,
-        "known": 21,
+        "n": 22,
+        "known": 22,
         "unknown": 0,
         "observed_dq": 10,
-        "observed_rate": 0.47619047619047616,
-        "expected_rate": 0.4404911575582216,
-        "brier": 0.24549722617534123
+        "observed_rate": 0.45454545454545453,
+        "expected_rate": 0.44019281041983466,
+        "brier": 0.24289703830642462
       },
       {
         "range": [
@@ -123,16 +123,16 @@
         "brier": null
       }
     ],
-    "auc": 0.6830362506547993,
+    "auc": 0.6824539170506912,
     "note": "Known labels only; unknown outcomes separately counted."
   },
-  "winner_hits": 19,
+  "winner_hits": 20,
   "position_hits": [
-    20,
-    11,
+    21,
+    12,
+    13,
     9,
-    7,
-    13
+    15
   ],
   "candidate_validation": false
 }
