@@ -1,0 +1,525 @@
+{
+  "status": "OFFLINE_RESEARCH_NOT_PRODUCTION",
+  "feature_names": [
+    "positive",
+    "negative",
+    "unknown",
+    "owner_prior_residual",
+    "owner_log_known",
+    "owner_missing_or_same_trainer",
+    "breeder_prior_residual",
+    "breeder_log_known",
+    "breeder_missing_or_same_owner_trainer",
+    "gain_limit_x_prior_gains",
+    "recul_x_prior_gains",
+    "gain_limit_x_prior_class",
+    "recul_x_prior_class",
+    "log_prize_x_V4",
+    "prize_relative_personal",
+    "class_relative_personal",
+    "category_x_V4",
+    "hand_specific_residual",
+    "hand_history_log",
+    "hand_unknown",
+    "past_non_dq_incident_rate",
+    "past_distance_rate",
+    "past_specific_dq_rate",
+    "past_incident_known_log"
+  ],
+  "blocks": {
+    "avis_entraineur": [
+      "positive",
+      "negative",
+      "unknown"
+    ],
+    "proprietaire": [
+      "owner_prior_residual",
+      "owner_log_known",
+      "owner_missing_or_same_trainer"
+    ],
+    "eleveur": [
+      "breeder_prior_residual",
+      "breeder_log_known",
+      "breeder_missing_or_same_owner_trainer"
+    ],
+    "engagement": [
+      "gain_limit_x_prior_gains",
+      "recul_x_prior_gains",
+      "gain_limit_x_prior_class",
+      "recul_x_prior_class"
+    ],
+    "allocation_categorie": [
+      "log_prize_x_V4",
+      "prize_relative_personal",
+      "class_relative_personal",
+      "category_x_V4"
+    ],
+    "corde": [
+      "hand_specific_residual",
+      "hand_history_log",
+      "hand_unknown"
+    ],
+    "incidents": [
+      "past_non_dq_incident_rate",
+      "past_distance_rate",
+      "past_specific_dq_rate",
+      "past_incident_known_log"
+    ]
+  },
+  "dates": {
+    "fit": "2025 H1",
+    "screen": "2025 H2",
+    "test_reused": "2026 Jan-Sep"
+  },
+  "races": {
+    "fit": 3156,
+    "validation": 3242,
+    "test": 4661
+  },
+  "coverage": {
+    "2022": {
+      "races": 5373,
+      "hand_races": 5358,
+      "prize_races": 5373,
+      "category_races": 5032,
+      "cap_races": 3824,
+      "recul_races": 1853,
+      "runners": 69360,
+      "op_known": 18417,
+      "op_non_neutral": 3949,
+      "owner_distinct": 52071,
+      "breeder_distinct": 43900,
+      "owner_prior": 50388,
+      "breeder_prior": 42451
+    },
+    "2023": {
+      "races": 6344,
+      "hand_races": 6335,
+      "prize_races": 6344,
+      "category_races": 5956,
+      "cap_races": 5757,
+      "recul_races": 2024,
+      "runners": 82024,
+      "op_known": 59447,
+      "op_non_neutral": 12375,
+      "owner_distinct": 62250,
+      "breeder_distinct": 53539,
+      "owner_prior": 61296,
+      "breeder_prior": 52949
+    },
+    "2024": {
+      "races": 5815,
+      "hand_races": 5809,
+      "prize_races": 5815,
+      "category_races": 5469,
+      "cap_races": 2156,
+      "recul_races": 1725,
+      "runners": 76260,
+      "op_known": 59397,
+      "op_non_neutral": 12286,
+      "owner_distinct": 58462,
+      "breeder_distinct": 53294,
+      "owner_prior": 57740,
+      "breeder_prior": 52726
+    },
+    "2025": {
+      "races": 6398,
+      "hand_races": 6361,
+      "prize_races": 6398,
+      "category_races": 6021,
+      "cap_races": 5446,
+      "recul_races": 1816,
+      "runners": 83041,
+      "op_known": 75139,
+      "op_non_neutral": 13497,
+      "owner_distinct": 62792,
+      "breeder_distinct": 67903,
+      "owner_prior": 62107,
+      "breeder_prior": 67344
+    },
+    "2026": {
+      "races": 4661,
+      "hand_races": 4648,
+      "prize_races": 4661,
+      "category_races": 4394,
+      "cap_races": 4373,
+      "recul_races": 1293,
+      "runners": 58303,
+      "op_known": 58303,
+      "op_non_neutral": 10206,
+      "owner_distinct": 44125,
+      "breeder_distinct": 52840,
+      "owner_prior": 43674,
+      "breeder_prior": 52548
+    }
+  },
+  "incident_categories": {
+    "DISQUALIFIE_POUR_ALLURE_IRREGULIERE": 78921,
+    "DISTANCE": 1828,
+    "ARRETE": 1167,
+    "TOMBE": 83,
+    "DISQUALIFIE_POTEAU_GALOP": 137,
+    "NON_PARTANT": 1,
+    "RESTE_AU_POTEAU": 17
+  },
+  "validation": {
+    "V4": {
+      "log_loss": 2.1906212426023606,
+      "relative_gain": 0,
+      "delta_ci": [
+        0,
+        0
+      ]
+    },
+    "avis_entraineur": {
+      "log_loss": 2.1586279817742433,
+      "relative_gain": 0.014604651961701354,
+      "delta_ci": [
+        -0.03986031243077934,
+        -0.024126209225454665
+      ]
+    },
+    "proprietaire": {
+      "log_loss": 2.188109592001073,
+      "relative_gain": 0.0011465471768656865,
+      "delta_ci": [
+        -0.004628887986720503,
+        -0.0003944132158544486
+      ]
+    },
+    "eleveur": {
+      "log_loss": 2.1900850565340226,
+      "relative_gain": 0.0002447643882522721,
+      "delta_ci": [
+        -0.004690086514616549,
+        0.0036177143779407305
+      ]
+    },
+    "engagement": {
+      "log_loss": 2.190582991941882,
+      "relative_gain": 0.000017461101780025245,
+      "delta_ci": [
+        -0.0008873423160774296,
+        0.0008108409951208592
+      ]
+    },
+    "allocation_categorie": {
+      "log_loss": 2.1753793594603192,
+      "relative_gain": 0.006957790258591001,
+      "delta_ci": [
+        -0.020990031594397243,
+        -0.009493734689685368
+      ]
+    },
+    "corde": {
+      "log_loss": 2.1889919267992797,
+      "relative_gain": 0.0007437688320530711,
+      "delta_ci": [
+        -0.0037520971495154432,
+        0.0004934655433536266
+      ]
+    },
+    "incidents": {
+      "log_loss": 2.1894220775846103,
+      "relative_gain": 0.0005474086503085562,
+      "delta_ci": [
+        -0.003151558865001962,
+        0.0007532288295018688
+      ]
+    },
+    "all_blocks": {
+      "log_loss": 2.1394756753752024,
+      "relative_gain": 0.02334751723962991,
+      "delta_ci": [
+        -0.061912562758033876,
+        -0.04037857169628217
+      ]
+    },
+    "selected_blocks": {
+      "log_loss": 2.1419528049118237,
+      "relative_gain": 0.02221672863571844,
+      "delta_ci": [
+        -0.05815685499448721,
+        -0.039180020386586245
+      ]
+    }
+  },
+  "test": {
+    "V4": {
+      "log_loss": 2.102352320264305,
+      "relative_gain": 0,
+      "delta_ci": [
+        0,
+        0
+      ]
+    },
+    "avis_entraineur": {
+      "log_loss": 2.076345376341209,
+      "relative_gain": 0.012370402273880643,
+      "delta_ci": [
+        -0.032423651817824084,
+        -0.01959023602836741
+      ]
+    },
+    "proprietaire": {
+      "log_loss": 2.0999380226620388,
+      "relative_gain": 0.0011483791650881425,
+      "delta_ci": [
+        -0.004288540396664325,
+        -0.0005400548078687048
+      ]
+    },
+    "eleveur": {
+      "log_loss": 2.101478731828848,
+      "relative_gain": 0.00041552903718222733,
+      "delta_ci": [
+        -0.003988749404571059,
+        0.002241572533657102
+      ]
+    },
+    "engagement": {
+      "log_loss": 2.101653598617606,
+      "relative_gain": 0.00033235230839490093,
+      "delta_ci": [
+        -0.001487793675477144,
+        0.00009035038207916074
+      ]
+    },
+    "allocation_categorie": {
+      "log_loss": 2.09050762476452,
+      "relative_gain": 0.005634020228491576,
+      "delta_ci": [
+        -0.016811060210310574,
+        -0.006878330789259955
+      ]
+    },
+    "corde": {
+      "log_loss": 2.1002757146326467,
+      "relative_gain": 0.0009877533901631042,
+      "delta_ci": [
+        -0.0037517374441628365,
+        -0.0004014738191546721
+      ]
+    },
+    "incidents": {
+      "log_loss": 2.10209459318854,
+      "relative_gain": 0.00012258985959712199,
+      "delta_ci": [
+        -0.0018911839050711756,
+        0.0013757297535411503
+      ]
+    },
+    "all_blocks": {
+      "log_loss": 2.061582476688304,
+      "relative_gain": 0.019392488681856945,
+      "delta_ci": [
+        -0.05025421457180061,
+        -0.03128547258020192
+      ]
+    },
+    "selected_blocks": {
+      "log_loss": 2.062924754015447,
+      "relative_gain": 0.01875402417987726,
+      "delta_ci": [
+        -0.04777088125094799,
+        -0.031084251246768148
+      ]
+    }
+  },
+  "selected_blocks": [
+    "avis_entraineur",
+    "proprietaire",
+    "allocation_categorie"
+  ],
+  "selection_rule": ">=0.1% validation log-loss improvement vs equally recalibrated V4 and upper day-cluster CI <0, before test. Exploratory multiple comparisons; no promotion.",
+  "candidate_model": {
+    "base": "frozen V4 47 sport score",
+    "variant_blocks": {
+      "V4": [],
+      "avis_entraineur": [
+        "avis_entraineur"
+      ],
+      "proprietaire": [
+        "proprietaire"
+      ],
+      "eleveur": [
+        "eleveur"
+      ],
+      "engagement": [
+        "engagement"
+      ],
+      "allocation_categorie": [
+        "allocation_categorie"
+      ],
+      "corde": [
+        "corde"
+      ],
+      "incidents": [
+        "incidents"
+      ],
+      "all_blocks": [
+        "avis_entraineur",
+        "proprietaire",
+        "eleveur",
+        "engagement",
+        "allocation_categorie",
+        "corde",
+        "incidents"
+      ],
+      "selected_blocks": [
+        "avis_entraineur",
+        "proprietaire",
+        "allocation_categorie"
+      ]
+    },
+    "weights": {
+      "V4": [
+        0.9822565484200503
+      ],
+      "avis_entraineur": [
+        0.9029673670402357,
+        0.1646165742147331,
+        -0.29468275264147054,
+        -0.028262878586361742
+      ],
+      "proprietaire": [
+        0.9657641868881842,
+        0.06839243997378962,
+        -0.02489829936522791,
+        -0.02651406785231926
+      ],
+      "eleveur": [
+        0.9681544873989938,
+        0.03541799240279559,
+        0.10688881175326807,
+        0.2519341312455549
+      ],
+      "engagement": [
+        0.9922672312525892,
+        -0.00031914750640684667,
+        0.00861072718186629,
+        -0.02088367170115073,
+        -0.01907799883614653
+      ],
+      "allocation_categorie": [
+        0.4954616150027677,
+        0.47863010181812415,
+        -0.3266890339864909,
+        0.034101695452908344,
+        0.030510934973199174
+      ],
+      "corde": [
+        0.9641309479040558,
+        0.06843926943287885,
+        0.006310226114845765,
+        -4.1980089983614135e-17
+      ],
+      "incidents": [
+        0.9821275032502812,
+        -0.026270452035588275,
+        0.002992367275247957,
+        -0.06925227123613586,
+        0.0015689279547645438
+      ],
+      "all_blocks": [
+        0.4548974248523442,
+        0.15694248288098192,
+        -0.28879576941194535,
+        -0.03584482354834026,
+        0.05734778279359268,
+        -0.03943777315944483,
+        -0.00377051221044918,
+        0.015656139042304982,
+        0.10245707170042082,
+        0.22857490699249827,
+        -0.009521629883485927,
+        -0.013516553203339122,
+        -0.019140390778903206,
+        -0.054881875462483,
+        0.4142199335945955,
+        -0.28940484910167535,
+        0.07172687044499132,
+        0.05182479019126574,
+        0.07227456713397847,
+        0.06966622748539834,
+        1.653129905743419e-16,
+        -0.02214151429521788,
+        0.011897364358833038,
+        -0.03244640536167697,
+        -0.0008869774850734863
+      ],
+      "selected_blocks": [
+        0.4523750804880631,
+        0.15742392551272036,
+        -0.29194768158083667,
+        -0.028396707415224657,
+        0.07967059164485861,
+        -0.017828684283647606,
+        0.0017635515693520975,
+        0.41902156666355583,
+        -0.2995617036191929,
+        0.05158753492623863,
+        0.04629856317762658
+      ]
+    },
+    "mean": [
+      0.10116512459000343,
+      0.056812062466343564,
+      0.19342047290351005,
+      -0.0037407192973945872,
+      3.44895431219911,
+      0.24007441131835316,
+      -0.007164791160889116,
+      3.21854595849791,
+      0.27742693493905124,
+      7.609106743404411e-18,
+      1.9435832653152984e-17,
+      3.261045747173319e-20,
+      -1.2500675364164391e-18,
+      -4.2722004045396815,
+      0.04133711236826387,
+      -0.02448944347387109,
+      -0.4370348084069372,
+      0.005864944039213099,
+      1.9855604820844848,
+      0.0026925148088314485,
+      0.001195483425280893,
+      0.0024339043987963815,
+      0.10268984001624859,
+      2.427952496021662
+    ],
+    "scale": [
+      0.3015472469724742,
+      0.23148315710787237,
+      0.3949797381706753,
+      0.04557255119544298,
+      2.3958406846961573,
+      0.42712842137772516,
+      0.0399959932957474,
+      2.3530302593244112,
+      0.4477289701473495,
+      1.5470156030955473,
+      0.5909470227637694,
+      0.71495832670477,
+      0.4720181626865279,
+      9.708778221810002,
+      0.41820931499147257,
+      0.9122123178363231,
+      1.6227430390973903,
+      0.04162758693448328,
+      1.0209123731022263,
+      0.051819544313302116,
+      0.01,
+      0.01,
+      0.09362679202747824,
+      1.0280854102951982
+    ],
+    "ridge": 0.01
+  },
+  "limitations": [
+    "Archived declarations and conditions not universally proven prestart; no current result used for history. Owner/breeder normalized exact strings only, current identities may differ in archives; duplicate exact names suppressed; prior results are descriptive not causal.",
+    "Allocation amount units not asserted; class from text A-G; engagement two explicit text patterns only, not comprehensive parser. No current career gains used. Common race fields interact with historical runner-specific inputs.",
+    "Incidents historical only; generic DQ already in V4, counts and categories may overlap; block tested against frozen reference. Corde not physical slot. All history strictly before date.",
+    "2026 reused historical cohort; confidence intervals approximate day clustering, no multiple test correction. No new collection, prospective validation, market inputs, wagering recommendations or changes to V3/V4."
+  ]
+}
