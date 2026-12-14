@@ -1,4 +1,4 @@
-name: Turf Lab V5 on-demand research
+name: Archived - Turf Lab V5 on-demand research
 on:
   workflow_call:
     inputs:
@@ -28,16 +28,7 @@ on:
         description: 'Verify plan only, no calculations'
         type: boolean
         default: false
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/v5_on_demand.yml'
-      - 'config/prediction_request.json'
-      - 'config/daily_preparation_request.json'
-      - 'scripts/daily_preparation_plan.py'
-      - 'scripts/operational_topk.py'
-      - 'scripts/operational_routine.py'
-      - 'config/operational_daily_protocol.json'
+  # Old V5 retained on explicit manual dispatch only; no automatic request triggers.
 permissions:
   contents: write
 concurrency:
