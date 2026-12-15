@@ -1,0 +1,141 @@
+{
+  "coverage": {
+    "2022": {
+      "races": 5373,
+      "runners": 69360,
+      "dispersion_known": 29609,
+      "residual_known": 29150,
+      "sensitivity_known": 7678,
+      "horses_with_sensitivity": 3595,
+      "field_dispersion_mean": 0.7591351134724482,
+      "slope_quantiles_10_50_90": [
+        -0.01125380043698625,
+        -0.00022123983539914382,
+        0.010175909730706327
+      ]
+    },
+    "2023": {
+      "races": 6344,
+      "runners": 82024,
+      "dispersion_known": 82024,
+      "sensitivity_known": 63087,
+      "residual_known": 80727,
+      "horses_with_sensitivity": 9871,
+      "field_dispersion_mean": 0.8479254809397896,
+      "slope_quantiles_10_50_90": [
+        -0.02129935143876365,
+        -0.00038862459502749544,
+        0.01893483270877034
+      ]
+    },
+    "2024": {
+      "races": 5815,
+      "runners": 76260,
+      "dispersion_known": 76260,
+      "residual_known": 75176,
+      "sensitivity_known": 64624,
+      "horses_with_sensitivity": 11011,
+      "field_dispersion_mean": 0.8553508956640918,
+      "slope_quantiles_10_50_90": [
+        -0.030181299568787085,
+        -0.0012812215234707619,
+        0.026304130321612763
+      ]
+    },
+    "2025": {
+      "races": 6398,
+      "runners": 83041,
+      "dispersion_known": 83041,
+      "sensitivity_known": 70620,
+      "residual_known": 81960,
+      "horses_with_sensitivity": 11620,
+      "field_dispersion_mean": 0.8523791466922082,
+      "slope_quantiles_10_50_90": [
+        -0.035086847394289605,
+        -0.0018768593999130127,
+        0.029042202801003204
+      ]
+    },
+    "2026": {
+      "races": 4661,
+      "runners": 58303,
+      "dispersion_known": 58303,
+      "sensitivity_known": 50213,
+      "residual_known": 57550,
+      "horses_with_sensitivity": 10484,
+      "field_dispersion_mean": 0.885739588118563,
+      "slope_quantiles_10_50_90": [
+        -0.03771526291720349,
+        -0.001954268053432641,
+        0.031060120163792438
+      ]
+    }
+  },
+  "redundancy": {
+    "51": {
+      "train_n": 187893,
+      "2025_H2_n": 42187,
+      "heldout_linear_r2": 0.22642564259875775,
+      "strongest_training_correlations": [
+        {
+          "feature_1_based": 7,
+          "pearson": 0.3990942751940162,
+          "n": 187893
+        },
+        {
+          "feature_1_based": 40,
+          "pearson": 0.38186448111920485,
+          "n": 187893
+        },
+        {
+          "feature_1_based": 9,
+          "pearson": -0.37721444435876705,
+          "n": 187893
+        },
+        {
+          "feature_1_based": 30,
+          "pearson": 0.36463439827823685,
+          "n": 187893
+        },
+        {
+          "feature_1_based": 31,
+          "pearson": 0.33696873427427587,
+          "n": 187893
+        }
+      ]
+    },
+    "52": {
+      "train_n": 135389,
+      "2025_H2_n": 35936,
+      "heldout_linear_r2": 0.003654179547484815,
+      "strongest_training_correlations": [
+        {
+          "feature_1_based": 37,
+          "pearson": -0.02986867329849194,
+          "n": 135389
+        },
+        {
+          "feature_1_based": 41,
+          "pearson": -0.028437473488056576,
+          "n": 135389
+        },
+        {
+          "feature_1_based": 42,
+          "pearson": -0.027140713026378074,
+          "n": 135389
+        },
+        {
+          "feature_1_based": 3,
+          "pearson": -0.02598892206424664,
+          "n": 135389
+        },
+        {
+          "feature_1_based": 28,
+          "pearson": 0.025463956449743936,
+          "n": 52630
+        }
+      ]
+    },
+    "mutual_pearson": -0.051225546089742384
+  }
+}

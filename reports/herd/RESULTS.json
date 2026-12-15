@@ -1,0 +1,1351 @@
+{
+  "status": "HERD_COMPLETE",
+  "reference_lock_sha256": "9ba591b88d19f74dcafe9adfab02a01389aabc85bd1657c4b34815be05272e6f",
+  "reference_reproduced": true,
+  "dataset_hashes": {
+    "train": "4167c8ea32eec3466c041965be8541076bcf682baa01d1c6bdd0b18540a801dd",
+    "validation": "093aeb9b156698cab6a507812e63424514feaa841d8c78d63baf4526c60ab9f5",
+    "test": "5ecb75c8661ded0b77da38347413b1482384d28d33bf26167c8d16e469bd852a"
+  },
+  "train_races": 17532,
+  "calibration_races": 3156,
+  "coverage": {
+    "2022": {
+      "races": 5373,
+      "runners": 69360,
+      "dispersion_known": 29609,
+      "residual_known": 29150,
+      "sensitivity_known": 7678,
+      "horses_with_sensitivity": 3595,
+      "field_dispersion_mean": 0.7591351134724482,
+      "slope_quantiles_10_50_90": [
+        -0.01125380043698625,
+        -0.00022123983539914382,
+        0.010175909730706327
+      ]
+    },
+    "2023": {
+      "races": 6344,
+      "runners": 82024,
+      "dispersion_known": 82024,
+      "sensitivity_known": 63087,
+      "residual_known": 80727,
+      "horses_with_sensitivity": 9871,
+      "field_dispersion_mean": 0.8479254809397896,
+      "slope_quantiles_10_50_90": [
+        -0.02129935143876365,
+        -0.00038862459502749544,
+        0.01893483270877034
+      ]
+    },
+    "2024": {
+      "races": 5815,
+      "runners": 76260,
+      "dispersion_known": 76260,
+      "residual_known": 75176,
+      "sensitivity_known": 64624,
+      "horses_with_sensitivity": 11011,
+      "field_dispersion_mean": 0.8553508956640918,
+      "slope_quantiles_10_50_90": [
+        -0.030181299568787085,
+        -0.0012812215234707619,
+        0.026304130321612763
+      ]
+    },
+    "2025": {
+      "races": 6398,
+      "runners": 83041,
+      "dispersion_known": 83041,
+      "sensitivity_known": 70620,
+      "residual_known": 81960,
+      "horses_with_sensitivity": 11620,
+      "field_dispersion_mean": 0.8523791466922082,
+      "slope_quantiles_10_50_90": [
+        -0.035086847394289605,
+        -0.0018768593999130127,
+        0.029042202801003204
+      ]
+    },
+    "2026": {
+      "races": 4661,
+      "runners": 58303,
+      "dispersion_known": 58303,
+      "sensitivity_known": 50213,
+      "residual_known": 57550,
+      "horses_with_sensitivity": 10484,
+      "field_dispersion_mean": 0.885739588118563,
+      "slope_quantiles_10_50_90": [
+        -0.03771526291720349,
+        -0.001954268053432641,
+        0.031060120163792438
+      ]
+    }
+  },
+  "redundancy": {
+    "51": {
+      "train_n": 187893,
+      "2025_H2_n": 42187,
+      "heldout_linear_r2": 0.22642564259875775,
+      "strongest_training_correlations": [
+        {
+          "feature_1_based": 7,
+          "pearson": 0.3990942751940162,
+          "n": 187893
+        },
+        {
+          "feature_1_based": 40,
+          "pearson": 0.38186448111920485,
+          "n": 187893
+        },
+        {
+          "feature_1_based": 9,
+          "pearson": -0.37721444435876705,
+          "n": 187893
+        },
+        {
+          "feature_1_based": 30,
+          "pearson": 0.36463439827823685,
+          "n": 187893
+        },
+        {
+          "feature_1_based": 31,
+          "pearson": 0.33696873427427587,
+          "n": 187893
+        }
+      ]
+    },
+    "52": {
+      "train_n": 135389,
+      "2025_H2_n": 35936,
+      "heldout_linear_r2": 0.003654179547484815,
+      "strongest_training_correlations": [
+        {
+          "feature_1_based": 37,
+          "pearson": -0.02986867329849194,
+          "n": 135389
+        },
+        {
+          "feature_1_based": 41,
+          "pearson": -0.028437473488056576,
+          "n": 135389
+        },
+        {
+          "feature_1_based": 42,
+          "pearson": -0.027140713026378074,
+          "n": 135389
+        },
+        {
+          "feature_1_based": 3,
+          "pearson": -0.02598892206424664,
+          "n": 135389
+        },
+        {
+          "feature_1_based": 28,
+          "pearson": 0.025463956449743936,
+          "n": 52630
+        }
+      ]
+    },
+    "mutual_pearson": -0.051225546089742384
+  },
+  "model_hashes": {
+    "models/HERD51/winner.json": "caf09070fe7828ea049ccf49c11580eae0d239e54954bdd8a60e15a713f0fa8c",
+    "models/HERD51/ranking.json": "7f53d6d8ebce00c1b44de71adfea6d498bf6f37b21de29b0c204092d5831b133",
+    "models/HERD51/dq.json": "b7319606295df36a17905d032f0995777531bd2619eb0c8101e0f1b88a1cb0d8",
+    "models/HERD51/context.json": "6e76535d3bcfb2c76535debb4b6f3d315532b070035e75435dcf2eeaef58f942",
+    "models/HERD52/winner.json": "907e55bb50cfec52cbe52bc348f3c8eddfea8d85042aa8ae276f36cc162cb392",
+    "models/HERD52/ranking.json": "91f3ea6e316b35e347e9382c2f15ae17d0517bd9040438883198c6c2dc7e819b",
+    "models/HERD52/dq.json": "382063b3402f730b8f9c54fdd17356c225f9ad667a1505283688780c7222723f",
+    "models/HERD52/context.json": "5bf1ccd6470b625588bd910c001ff7c6a9859a2779fb102703b8d14da8603ba5"
+  },
+  "evaluation": {
+    "2025_H2": {
+      "models": {
+        "Full50": {
+          "overall": {
+            "races": 3242,
+            "log_loss": 2.1462854928578916,
+            "brier_multiclass": 0.8485588963162575,
+            "top1_accuracy": 0.2550894509561999,
+            "calibration": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 32185,
+                "mean_probability": 0.04124216994357674,
+                "win_frequency": 0.041261457200559265
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 6784,
+                "mean_probability": 0.13851447390488483,
+                "win_frequency": 0.15109080188679244
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 1991,
+                "mean_probability": 0.24093078781750685,
+                "win_frequency": 0.23556002009040683
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 749,
+                "mean_probability": 0.3433486575669796,
+                "win_frequency": 0.31108144192256343
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 287,
+                "mean_probability": 0.44147329595672763,
+                "win_frequency": 0.34146341463414637
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 130,
+                "mean_probability": 0.5417397625539571,
+                "win_frequency": 0.4461538461538462
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 47,
+                "mean_probability": 0.6474507721253047,
+                "win_frequency": 0.5531914893617021
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 12,
+                "mean_probability": 0.7363860038444656,
+                "win_frequency": 0.3333333333333333
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 2,
+                "mean_probability": 0.8407014626448253,
+                "win_frequency": 0.5
+              }
+            ],
+            "runner_ece": 0.0040741730578252875
+          },
+          "monthly": {
+            "2025-07": {
+              "races": 555,
+              "log_loss": 2.1115015317115775,
+              "brier_multiclass": 0.843002494025225,
+              "top1_accuracy": 0.2594594594594595
+            },
+            "2025-08": {
+              "races": 558,
+              "log_loss": 2.055125993556124,
+              "brier_multiclass": 0.8410768412804231,
+              "top1_accuracy": 0.25985663082437277
+            },
+            "2025-09": {
+              "races": 524,
+              "log_loss": 2.115099412045002,
+              "brier_multiclass": 0.8387487537967919,
+              "top1_accuracy": 0.2862595419847328
+            },
+            "2025-10": {
+              "races": 538,
+              "log_loss": 2.1780029361519473,
+              "brier_multiclass": 0.8477864610983249,
+              "top1_accuracy": 0.24535315985130113
+            },
+            "2025-11": {
+              "races": 638,
+              "log_loss": 2.1737019517940284,
+              "brier_multiclass": 0.8530489415799022,
+              "top1_accuracy": 0.2507836990595611
+            },
+            "2025-12": {
+              "races": 429,
+              "log_loss": 2.2673995257228983,
+              "brier_multiclass": 0.871752896154861,
+              "top1_accuracy": 0.22377622377622378
+            }
+          },
+          "ranking": {
+            "3": {
+              "races": 3205,
+              "mean_overlap": 1.3238689547581903,
+              "exact_count": 147,
+              "exact_rate": 0.04586583463338534
+            },
+            "4": {
+              "races": 3205,
+              "mean_overlap": 2.006864274570983,
+              "exact_count": 76,
+              "exact_rate": 0.02371294851794072
+            },
+            "5": {
+              "races": 3205,
+              "mean_overlap": 2.765990639625585,
+              "exact_count": 56,
+              "exact_rate": 0.01747269890795632
+            }
+          }
+        },
+        "HERD51": {
+          "overall": {
+            "races": 3242,
+            "log_loss": 2.1458973619503148,
+            "brier_multiclass": 0.8484636514439434,
+            "top1_accuracy": 0.2550894509561999,
+            "calibration": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 32159,
+                "mean_probability": 0.041170159228706094,
+                "win_frequency": 0.04129481638110638
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 6806,
+                "mean_probability": 0.13861051756894197,
+                "win_frequency": 0.15045548045841906
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 1995,
+                "mean_probability": 0.2409247174161109,
+                "win_frequency": 0.23609022556390977
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 756,
+                "mean_probability": 0.3433535316933404,
+                "win_frequency": 0.30952380952380953
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 284,
+                "mean_probability": 0.44198429157500196,
+                "win_frequency": 0.34507042253521125
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 127,
+                "mean_probability": 0.5412041569984765,
+                "win_frequency": 0.4409448818897638
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 46,
+                "mean_probability": 0.6453975008756281,
+                "win_frequency": 0.5652173913043478
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 12,
+                "mean_probability": 0.7324445212026113,
+                "win_frequency": 0.3333333333333333
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 2,
+                "mean_probability": 0.8357497718510433,
+                "win_frequency": 0.5
+              }
+            ],
+            "runner_ece": 0.004011931011440678
+          },
+          "monthly": {
+            "2025-07": {
+              "races": 555,
+              "log_loss": 2.111253004281087,
+              "brier_multiclass": 0.8429028368742748,
+              "top1_accuracy": 0.2594594594594595
+            },
+            "2025-08": {
+              "races": 558,
+              "log_loss": 2.054543847272925,
+              "brier_multiclass": 0.8408697087223773,
+              "top1_accuracy": 0.25985663082437277
+            },
+            "2025-09": {
+              "races": 524,
+              "log_loss": 2.114704800978669,
+              "brier_multiclass": 0.8386969398061351,
+              "top1_accuracy": 0.2862595419847328
+            },
+            "2025-10": {
+              "races": 538,
+              "log_loss": 2.177657011406368,
+              "brier_multiclass": 0.847742101177442,
+              "top1_accuracy": 0.24535315985130113
+            },
+            "2025-11": {
+              "races": 638,
+              "log_loss": 2.173200931460718,
+              "brier_multiclass": 0.8529645360105803,
+              "top1_accuracy": 0.2507836990595611
+            },
+            "2025-12": {
+              "races": 429,
+              "log_loss": 2.2672060167068504,
+              "brier_multiclass": 0.8716759095159126,
+              "top1_accuracy": 0.22377622377622378
+            }
+          },
+          "ranking": {
+            "3": {
+              "races": 3205,
+              "mean_overlap": 1.3244929797191887,
+              "exact_count": 142,
+              "exact_rate": 0.04430577223088924
+            },
+            "4": {
+              "races": 3205,
+              "mean_overlap": 2.004680187207488,
+              "exact_count": 76,
+              "exact_rate": 0.02371294851794072
+            },
+            "5": {
+              "races": 3205,
+              "mean_overlap": 2.7663026521060843,
+              "exact_count": 55,
+              "exact_rate": 0.0171606864274571
+            }
+          }
+        },
+        "HERD52": {
+          "overall": {
+            "races": 3242,
+            "log_loss": 2.1459733101820753,
+            "brier_multiclass": 0.8484582701384996,
+            "top1_accuracy": 0.2550894509561999,
+            "calibration": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 32156,
+                "mean_probability": 0.04115456236297456,
+                "win_frequency": 0.04129866898868018
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 6804,
+                "mean_probability": 0.13854965420660906,
+                "win_frequency": 0.15005878894767782
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 2002,
+                "mean_probability": 0.2409533447967241,
+                "win_frequency": 0.23676323676323677
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 751,
+                "mean_probability": 0.34334100627220376,
+                "win_frequency": 0.31025299600532624
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 285,
+                "mean_probability": 0.44123147626693515,
+                "win_frequency": 0.34385964912280703
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 129,
+                "mean_probability": 0.5409686384026628,
+                "win_frequency": 0.4418604651162791
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 46,
+                "mean_probability": 0.6457800979831255,
+                "win_frequency": 0.5652173913043478
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 12,
+                "mean_probability": 0.7324769095546501,
+                "win_frequency": 0.3333333333333333
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 2,
+                "mean_probability": 0.836410464525881,
+                "win_frequency": 0.5
+              }
+            ],
+            "runner_ece": 0.003932113941945147
+          },
+          "monthly": {
+            "2025-07": {
+              "races": 555,
+              "log_loss": 2.111281291954761,
+              "brier_multiclass": 0.84290504924951,
+              "top1_accuracy": 0.2594594594594595
+            },
+            "2025-08": {
+              "races": 558,
+              "log_loss": 2.0547770099093356,
+              "brier_multiclass": 0.8409246575088004,
+              "top1_accuracy": 0.2616487455197133
+            },
+            "2025-09": {
+              "races": 524,
+              "log_loss": 2.11453785933698,
+              "brier_multiclass": 0.8385875515154588,
+              "top1_accuracy": 0.2881679389312977
+            },
+            "2025-10": {
+              "races": 538,
+              "log_loss": 2.1775910665840965,
+              "brier_multiclass": 0.8477683198871724,
+              "top1_accuracy": 0.241635687732342
+            },
+            "2025-11": {
+              "races": 638,
+              "log_loss": 2.173360598028469,
+              "brier_multiclass": 0.8529730099108086,
+              "top1_accuracy": 0.25235109717868337
+            },
+            "2025-12": {
+              "races": 429,
+              "log_loss": 2.2674892526550163,
+              "brier_multiclass": 0.8716490376436644,
+              "top1_accuracy": 0.22144522144522144
+            }
+          },
+          "ranking": {
+            "3": {
+              "races": 3205,
+              "mean_overlap": 1.3254290171606864,
+              "exact_count": 142,
+              "exact_rate": 0.04430577223088924
+            },
+            "4": {
+              "races": 3205,
+              "mean_overlap": 2.0053042121684865,
+              "exact_count": 79,
+              "exact_rate": 0.024648985959438378
+            },
+            "5": {
+              "races": 3205,
+              "mean_overlap": 2.7706708268330735,
+              "exact_count": 54,
+              "exact_rate": 0.016848673946957878
+            }
+          }
+        }
+      },
+      "comparisons": {
+        "HERD51_vs_Full50": {
+          "paired": {
+            "block": "week",
+            "blocks": 27,
+            "metrics": {
+              "log_loss": {
+                "challenger_minus_classic": -0.00038813090757692083,
+                "interval_95": [
+                  -0.00047048452995784856,
+                  -0.00030558870908336985
+                ]
+              },
+              "brier_multiclass": {
+                "challenger_minus_classic": -9.524487231405893e-05,
+                "interval_95": [
+                  -0.0001284246052178591,
+                  -6.134562740632991e-05
+                ]
+              },
+              "top1_accuracy": {
+                "challenger_minus_classic": 0.0,
+                "interval_95": [
+                  -0.0008819514803557356,
+                  0.0009119096703211212
+                ]
+              }
+            },
+            "interpretation": "Exploratory paired cluster bootstrap, not corrected for model search; repeated horses can remain dependent across weeks."
+          },
+          "p_week_signflip": 4.999750012499375e-05
+        },
+        "HERD52_vs_Full50": {
+          "paired": {
+            "block": "week",
+            "blocks": 27,
+            "metrics": {
+              "log_loss": {
+                "challenger_minus_classic": -0.0003121826758162981,
+                "interval_95": [
+                  -0.0005288773426610698,
+                  -8.119467118589149e-05
+                ]
+              },
+              "brier_multiclass": {
+                "challenger_minus_classic": -0.00010062617775779075,
+                "interval_95": [
+                  -0.0001558400443647094,
+                  -4.52663457511561e-05
+                ]
+              },
+              "top1_accuracy": {
+                "challenger_minus_classic": 0.0,
+                "interval_95": [
+                  -0.0016392412133837385,
+                  0.0017055387504923483
+                ]
+              }
+            },
+            "interpretation": "Exploratory paired cluster bootstrap, not corrected for model search; repeated horses can remain dependent across weeks."
+          },
+          "p_week_signflip": 0.017299135043247836
+        },
+        "HERD52_vs_HERD51": {
+          "paired": {
+            "block": "week",
+            "blocks": 27,
+            "metrics": {
+              "log_loss": {
+                "challenger_minus_classic": 7.594823176062278e-05,
+                "interval_95": [
+                  -0.0001338055273614715,
+                  0.00028111795714364006
+                ]
+              },
+              "brier_multiclass": {
+                "challenger_minus_classic": -5.381305443731797e-06,
+                "interval_95": [
+                  -6.188631016972482e-05,
+                  4.984107959946054e-05
+                ]
+              },
+              "top1_accuracy": {
+                "challenger_minus_classic": 0.0,
+                "interval_95": [
+                  -0.0016250387455715755,
+                  0.0016812933246067013
+                ]
+              }
+            },
+            "interpretation": "Exploratory paired cluster bootstrap, not corrected for model search; repeated horses can remain dependent across weeks."
+          },
+          "p_week_signflip": 0.4749262536873156
+        }
+      }
+    },
+    "2026_Jan_Sep": {
+      "models": {
+        "Full50": {
+          "overall": {
+            "races": 4661,
+            "log_loss": 2.0657588968059994,
+            "brier_multiclass": 0.8357001249898651,
+            "top1_accuracy": 0.28191375241364514,
+            "calibration": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 43755,
+                "mean_probability": 0.04013092974887041,
+                "win_frequency": 0.039881156439264084
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 9510,
+                "mean_probability": 0.13914746072225254,
+                "win_frequency": 0.15467928496319663
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 2948,
+                "mean_probability": 0.2417330454436787,
+                "win_frequency": 0.2459294436906377
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 1198,
+                "mean_probability": 0.3437495327083351,
+                "win_frequency": 0.3038397328881469
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 488,
+                "mean_probability": 0.4426248377787366,
+                "win_frequency": 0.35040983606557374
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 249,
+                "mean_probability": 0.5473320552781998,
+                "win_frequency": 0.42168674698795183
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 107,
+                "mean_probability": 0.6442687308704588,
+                "win_frequency": 0.5233644859813084
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 41,
+                "mean_probability": 0.7371035023049415,
+                "win_frequency": 0.4878048780487805
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 7,
+                "mean_probability": 0.8418941170107654,
+                "win_frequency": 0.5714285714285714
+              }
+            ],
+            "runner_ece": 0.005491265648883181
+          },
+          "monthly": {
+            "2026-01": {
+              "races": 497,
+              "log_loss": 2.0051244886751345,
+              "brier_multiclass": 0.8267508362072425,
+              "top1_accuracy": 0.2937625754527163
+            },
+            "2026-02": {
+              "races": 458,
+              "log_loss": 2.051741818967394,
+              "brier_multiclass": 0.8359950451917286,
+              "top1_accuracy": 0.27729257641921395
+            },
+            "2026-03": {
+              "races": 525,
+              "log_loss": 2.0676628505628654,
+              "brier_multiclass": 0.8344371230317742,
+              "top1_accuracy": 0.2895238095238095
+            },
+            "2026-04": {
+              "races": 528,
+              "log_loss": 2.126357552312932,
+              "brier_multiclass": 0.8489470619291156,
+              "top1_accuracy": 0.2556818181818182
+            },
+            "2026-05": {
+              "races": 533,
+              "log_loss": 2.0652797258469597,
+              "brier_multiclass": 0.8366053080892497,
+              "top1_accuracy": 0.28330206378986866
+            },
+            "2026-06": {
+              "races": 555,
+              "log_loss": 2.048542231240963,
+              "brier_multiclass": 0.8269555471602172,
+              "top1_accuracy": 0.27927927927927926
+            },
+            "2026-07": {
+              "races": 546,
+              "log_loss": 2.0616027215772026,
+              "brier_multiclass": 0.8310468101696427,
+              "top1_accuracy": 0.2802197802197802
+            },
+            "2026-08": {
+              "races": 531,
+              "log_loss": 2.019966251684309,
+              "brier_multiclass": 0.8314298173445267,
+              "top1_accuracy": 0.3145009416195857
+            },
+            "2026-09": {
+              "races": 488,
+              "log_loss": 2.147634450915444,
+              "brier_multiclass": 0.8503731531693366,
+              "top1_accuracy": 0.26229508196721313
+            }
+          },
+          "ranking": {
+            "3": {
+              "races": 4574,
+              "mean_overlap": 1.380848272846524,
+              "exact_count": 255,
+              "exact_rate": 0.05574989068648885
+            },
+            "4": {
+              "races": 4574,
+              "mean_overlap": 2.075207695671185,
+              "exact_count": 152,
+              "exact_rate": 0.03323130738959335
+            },
+            "5": {
+              "races": 4574,
+              "mean_overlap": 2.8517708788806297,
+              "exact_count": 116,
+              "exact_rate": 0.025360734586794928
+            }
+          }
+        },
+        "HERD51": {
+          "overall": {
+            "races": 4661,
+            "log_loss": 2.0652069182042743,
+            "brier_multiclass": 0.8355419008222345,
+            "top1_accuracy": 0.28148465994421795,
+            "calibration": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 43703,
+                "mean_probability": 0.04004181978188697,
+                "win_frequency": 0.039814200398142006
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 9549,
+                "mean_probability": 0.13915289144321316,
+                "win_frequency": 0.1541522672531155
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 2965,
+                "mean_probability": 0.2417303011718029,
+                "win_frequency": 0.24620573355817876
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 1200,
+                "mean_probability": 0.3436508513203371,
+                "win_frequency": 0.3025
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 486,
+                "mean_probability": 0.44221294159163865,
+                "win_frequency": 0.3559670781893004
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 250,
+                "mean_probability": 0.5467419938620236,
+                "win_frequency": 0.42
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 103,
+                "mean_probability": 0.643991152518841,
+                "win_frequency": 0.5339805825242718
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 40,
+                "mean_probability": 0.7343587742785844,
+                "win_frequency": 0.475
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 7,
+                "mean_probability": 0.8376567660733433,
+                "win_frequency": 0.5714285714285714
+              }
+            ],
+            "runner_ece": 0.005368461198715544
+          },
+          "monthly": {
+            "2026-01": {
+              "races": 497,
+              "log_loss": 2.0043937149217412,
+              "brier_multiclass": 0.8265051678886821,
+              "top1_accuracy": 0.2917505030181087
+            },
+            "2026-02": {
+              "races": 458,
+              "log_loss": 2.0511712792107613,
+              "brier_multiclass": 0.8358818908314898,
+              "top1_accuracy": 0.27729257641921395
+            },
+            "2026-03": {
+              "races": 525,
+              "log_loss": 2.0671397458285377,
+              "brier_multiclass": 0.8342764426402046,
+              "top1_accuracy": 0.2895238095238095
+            },
+            "2026-04": {
+              "races": 528,
+              "log_loss": 2.1257316666401658,
+              "brier_multiclass": 0.8487589833675397,
+              "top1_accuracy": 0.2556818181818182
+            },
+            "2026-05": {
+              "races": 533,
+              "log_loss": 2.064633652331236,
+              "brier_multiclass": 0.8364272683545732,
+              "top1_accuracy": 0.28330206378986866
+            },
+            "2026-06": {
+              "races": 555,
+              "log_loss": 2.0482255687995967,
+              "brier_multiclass": 0.8269465587931462,
+              "top1_accuracy": 0.2774774774774775
+            },
+            "2026-07": {
+              "races": 546,
+              "log_loss": 2.061317595159899,
+              "brier_multiclass": 0.8309403904311602,
+              "top1_accuracy": 0.2802197802197802
+            },
+            "2026-08": {
+              "races": 531,
+              "log_loss": 2.0191916151169265,
+              "brier_multiclass": 0.8311624899355765,
+              "top1_accuracy": 0.3145009416195857
+            },
+            "2026-09": {
+              "races": 488,
+              "log_loss": 2.1471097439524214,
+              "brier_multiclass": 0.8502093036729117,
+              "top1_accuracy": 0.26229508196721313
+            }
+          },
+          "ranking": {
+            "3": {
+              "races": 4574,
+              "mean_overlap": 1.379536510712724,
+              "exact_count": 250,
+              "exact_rate": 0.05465675557498907
+            },
+            "4": {
+              "races": 4574,
+              "mean_overlap": 2.073458679492785,
+              "exact_count": 143,
+              "exact_rate": 0.031263664188893744
+            },
+            "5": {
+              "races": 4574,
+              "mean_overlap": 2.861171840839528,
+              "exact_count": 115,
+              "exact_rate": 0.025142107564494972
+            }
+          }
+        },
+        "HERD52": {
+          "overall": {
+            "races": 4661,
+            "log_loss": 2.0653925967494566,
+            "brier_multiclass": 0.8356101374840712,
+            "top1_accuracy": 0.2821282986483587,
+            "calibration": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 43713,
+                "mean_probability": 0.0400417502014994,
+                "win_frequency": 0.03985084528629927
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 9539,
+                "mean_probability": 0.1392027975362331,
+                "win_frequency": 0.15431386937834154
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 2966,
+                "mean_probability": 0.2418477392103892,
+                "win_frequency": 0.24511126095751853
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 1194,
+                "mean_probability": 0.34355256003473106,
+                "win_frequency": 0.30402010050251255
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 495,
+                "mean_probability": 0.44239630931586416,
+                "win_frequency": 0.35353535353535354
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 247,
+                "mean_probability": 0.5477510705941633,
+                "win_frequency": 0.42105263157894735
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 103,
+                "mean_probability": 0.6450681282050517,
+                "win_frequency": 0.5436893203883495
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 39,
+                "mean_probability": 0.7356676130711395,
+                "win_frequency": 0.46153846153846156
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 7,
+                "mean_probability": 0.8376564144615491,
+                "win_frequency": 0.5714285714285714
+              }
+            ],
+            "runner_ece": 0.005276713712977151
+          },
+          "monthly": {
+            "2026-01": {
+              "races": 497,
+              "log_loss": 2.004400491253337,
+              "brier_multiclass": 0.826588868578313,
+              "top1_accuracy": 0.2917505030181087
+            },
+            "2026-02": {
+              "races": 458,
+              "log_loss": 2.051988915585472,
+              "brier_multiclass": 0.8361656351626634,
+              "top1_accuracy": 0.27510917030567683
+            },
+            "2026-03": {
+              "races": 525,
+              "log_loss": 2.0674114460048134,
+              "brier_multiclass": 0.8343338141375702,
+              "top1_accuracy": 0.2895238095238095
+            },
+            "2026-04": {
+              "races": 528,
+              "log_loss": 2.1257743008523797,
+              "brier_multiclass": 0.8487996642688241,
+              "top1_accuracy": 0.25757575757575757
+            },
+            "2026-05": {
+              "races": 533,
+              "log_loss": 2.0645472819075557,
+              "brier_multiclass": 0.8364461626172561,
+              "top1_accuracy": 0.2851782363977486
+            },
+            "2026-06": {
+              "races": 555,
+              "log_loss": 2.048569881306775,
+              "brier_multiclass": 0.827011227702371,
+              "top1_accuracy": 0.2810810810810811
+            },
+            "2026-07": {
+              "races": 546,
+              "log_loss": 2.0612249505634854,
+              "brier_multiclass": 0.8308570366725497,
+              "top1_accuracy": 0.2802197802197802
+            },
+            "2026-08": {
+              "races": 531,
+              "log_loss": 2.0194458714209675,
+              "brier_multiclass": 0.8312534900929225,
+              "top1_accuracy": 0.3126177024482109
+            },
+            "2026-09": {
+              "races": 488,
+              "log_loss": 2.1473002455766292,
+              "brier_multiclass": 0.8503038232721383,
+              "top1_accuracy": 0.26434426229508196
+            }
+          },
+          "ranking": {
+            "3": {
+              "races": 4574,
+              "mean_overlap": 1.3810668998688238,
+              "exact_count": 250,
+              "exact_rate": 0.05465675557498907
+            },
+            "4": {
+              "races": 4574,
+              "mean_overlap": 2.0725841714035855,
+              "exact_count": 144,
+              "exact_rate": 0.031482291211193704
+            },
+            "5": {
+              "races": 4574,
+              "mean_overlap": 2.860953213817228,
+              "exact_count": 116,
+              "exact_rate": 0.025360734586794928
+            }
+          }
+        }
+      },
+      "comparisons": {
+        "HERD51_vs_Full50": {
+          "paired": {
+            "block": "week",
+            "blocks": 40,
+            "metrics": {
+              "log_loss": {
+                "challenger_minus_classic": -0.0005519786017248084,
+                "interval_95": [
+                  -0.000632313902222918,
+                  -0.0004722849206762835
+                ]
+              },
+              "brier_multiclass": {
+                "challenger_minus_classic": -0.00015822416763065352,
+                "interval_95": [
+                  -0.0001972720237571449,
+                  -0.00011974002910575012
+                ]
+              },
+              "top1_accuracy": {
+                "challenger_minus_classic": -0.00042909246942716153,
+                "interval_95": [
+                  -0.001086962430396022,
+                  0.0
+                ]
+              }
+            },
+            "interpretation": "Exploratory paired cluster bootstrap, not corrected for model search; repeated horses can remain dependent across weeks."
+          },
+          "p_week_signflip": 4.999750012499375e-05
+        },
+        "HERD52_vs_Full50": {
+          "paired": {
+            "block": "week",
+            "blocks": 40,
+            "metrics": {
+              "log_loss": {
+                "challenger_minus_classic": -0.00036630005654256453,
+                "interval_95": [
+                  -0.0005565172356197551,
+                  -0.00018073591637191562
+                ]
+              },
+              "brier_multiclass": {
+                "challenger_minus_classic": -8.998750579393121e-05,
+                "interval_95": [
+                  -0.00014597474605343363,
+                  -3.115948080663397e-05
+                ]
+              },
+              "top1_accuracy": {
+                "challenger_minus_classic": 0.00021454623471358077,
+                "interval_95": [
+                  -0.0014786884178699992,
+                  0.0017759034270412675
+                ]
+              }
+            },
+            "interpretation": "Exploratory paired cluster bootstrap, not corrected for model search; repeated horses can remain dependent across weeks."
+          },
+          "p_week_signflip": 0.00034998250087495624
+        },
+        "HERD52_vs_HERD51": {
+          "paired": {
+            "block": "week",
+            "blocks": 40,
+            "metrics": {
+              "log_loss": {
+                "challenger_minus_classic": 0.00018567854518224396,
+                "interval_95": [
+                  2.4058937866766767e-05,
+                  0.00033732389150843223
+                ]
+              },
+              "brier_multiclass": {
+                "challenger_minus_classic": 6.823666183672226e-05,
+                "interval_95": [
+                  1.857646429871592e-05,
+                  0.00011618510840751848
+                ]
+              },
+              "top1_accuracy": {
+                "challenger_minus_classic": 0.0006436387041407423,
+                "interval_95": [
+                  -0.001078603484971915,
+                  0.002372274623065135
+                ]
+              }
+            },
+            "interpretation": "Exploratory paired cluster bootstrap, not corrected for model search; repeated horses can remain dependent across weeks."
+          },
+          "p_week_signflip": 0.029698515074246288
+        }
+      }
+    }
+  },
+  "decision": {
+    "status": "APPROFONDIR",
+    "eligible": [
+      "HERD51",
+      "HERD52"
+    ],
+    "coherent_nonconclusive": [],
+    "gates": {
+      "HERD51": {
+        "delta_2025_H2": -0.00038813090757683355,
+        "delta_2026": -0.0005519786017251782,
+        "holm_p_2026": 9.99950002499875e-05,
+        "improved_months": 9,
+        "months": 9,
+        "delta_ece": -0.00012280445016763734,
+        "passes": true
+      },
+      "HERD52": {
+        "delta_2025_H2": -0.0003121826758163415,
+        "delta_2026": -0.00036630005654281206,
+        "holm_p_2026": 0.00034998250087495624,
+        "improved_months": 7,
+        "months": 9,
+        "delta_ece": -0.00021455193590603008,
+        "passes": true
+      }
+    },
+    "activation": false
+  },
+  "limitations": [
+    "Historical declarations and gains are retrospectively archived; original prestart publication not independently proven.",
+    "Temporal feature computation and daily prior residual updates use no target-day result; early warmup is missing for both variants.",
+    "Rank expectation is a pairwise approximation from raw winner levels, not observed physical trajectories.",
+    "Reused historical 2026 sample; weekly bootstrap/sign flip is exploratory and repeated horses may induce cross-week dependence.",
+    "No biological proof of herd behaviour, no prospective validation, no operational activation."
+  ]
+}
