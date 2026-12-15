@@ -1,0 +1,172 @@
+{
+  "race_id": "2026-12-15_R4C1",
+  "status": "PRESTART_HISTORY_REPAIR_SHADOW",
+  "research_only": true,
+  "is_independent_prospective_validation": false,
+  "recommendations_allowed": false,
+  "candidate": "history_repair_shadow_v1_1_nancy_alias",
+  "frozen_v3_model_sha256": "c6ccc2335485be3753eaccdaad1926d5a34200602255ac0a6cafcc2a07ae4f24",
+  "original_predicted_at": "2026-12-15T00:16:15.173886+00:00",
+  "scheduled_start": "2026-12-15T13:12:00+00:00",
+  "candidate_evidence_origin": "Immutable original prestart individual_history_evidence",
+  "source_prediction": "reports/v4_warm/2026-12-15/R4C1/prediction.json",
+  "runners_changed_recent5": 0,
+  "runner_audit": [
+    {
+      "number": 1,
+      "status": "FEWER_THAN_FIVE_VERIFIED_STARTS",
+      "individual_prior_starts": 2
+    },
+    {
+      "number": 2,
+      "status": "UNCHANGED",
+      "old_recent5": [
+        0.0,
+        0.0,
+        0.2,
+        2.639057329615259,
+        1.0
+      ],
+      "candidate_recent5": [
+        0.0,
+        0.0,
+        0.2,
+        2.639057329615259,
+        1.0
+      ],
+      "individual_prior_starts": 9
+    },
+    {
+      "number": 3,
+      "status": "FEWER_THAN_FIVE_VERIFIED_STARTS",
+      "individual_prior_starts": 2
+    },
+    {
+      "number": 4,
+      "status": "UNCHANGED",
+      "old_recent5": [
+        0.0,
+        0.2,
+        0.2,
+        2.639057329615259,
+        1.0
+      ],
+      "candidate_recent5": [
+        0.0,
+        0.2,
+        0.2,
+        2.639057329615259,
+        1.0
+      ],
+      "individual_prior_starts": 11
+    },
+    {
+      "number": 5,
+      "status": "FEWER_THAN_FIVE_VERIFIED_STARTS",
+      "individual_prior_starts": 2
+    },
+    {
+      "number": 6,
+      "status": "UNCHANGED",
+      "old_recent5": [
+        0.0,
+        0.0,
+        0.2,
+        1.791759469228055,
+        1.0
+      ],
+      "candidate_recent5": [
+        0.0,
+        0.0,
+        0.2,
+        1.791759469228055,
+        1.0
+      ],
+      "individual_prior_starts": 7
+    },
+    {
+      "number": 7,
+      "status": "FEWER_THAN_FIVE_VERIFIED_STARTS",
+      "individual_prior_starts": 1
+    },
+    {
+      "number": 8,
+      "status": "FEWER_THAN_FIVE_VERIFIED_STARTS",
+      "individual_prior_starts": 2
+    },
+    {
+      "number": 9,
+      "status": "FEWER_THAN_FIVE_VERIFIED_STARTS",
+      "individual_prior_starts": 3
+    },
+    {
+      "number": 10,
+      "status": "FEWER_THAN_FIVE_VERIFIED_STARTS",
+      "individual_prior_starts": 1
+    }
+  ],
+  "v3_baseline": {
+    "probabilities": {
+      "1": 0.019147877917469736,
+      "2": 0.029916398263952277,
+      "3": 0.10927546478289123,
+      "4": 0.017036742700566924,
+      "5": 0.23439641335335196,
+      "6": 0.02802670211841161,
+      "7": 0.06683308764558066,
+      "8": 0.4308866607261423,
+      "9": 0.04921882650314985,
+      "10": 0.015261825988483493
+    },
+    "top4": [
+      8,
+      5,
+      3,
+      7
+    ],
+    "top5": [
+      8,
+      5,
+      3,
+      7,
+      9
+    ]
+  },
+  "research_candidate": {
+    "probabilities": {
+      "1": 0.019147877917469736,
+      "2": 0.029916398263952277,
+      "3": 0.10927546478289123,
+      "4": 0.017036742700566924,
+      "5": 0.23439641335335196,
+      "6": 0.02802670211841161,
+      "7": 0.06683308764558066,
+      "8": 0.4308866607261423,
+      "9": 0.04921882650314985,
+      "10": 0.015261825988483493
+    },
+    "top4": [
+      8,
+      5,
+      3,
+      7
+    ],
+    "top5": [
+      8,
+      5,
+      3,
+      7,
+      9
+    ]
+  },
+  "limitations": [
+    "Reuses frozen V3 model coefficients and temperature, only patches first five recent form features.",
+    "Elo, driver, trainer and 20-start DQ features remain archive-based.",
+    "Individual API source might not contain all career starts; unresolved recent outcomes abstain.",
+    "Prestart replay is not independent forward validation. No promotion or betting."
+  ],
+  "shadow_calculated_at": "2026-12-15T00:16:23.223716+00:00",
+  "source_request_id": "prospective-cohort-2026-12-15_R4C1",
+  "selection_rule": "OPERATIONAL_WARM_CACHE_ONLY",
+  "selection_index": 7
+}
