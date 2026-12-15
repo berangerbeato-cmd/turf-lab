@@ -1,0 +1,169 @@
+{
+  "race_id": "2026-12-15_R4C1",
+  "status": "PRESTART_HISTORY_REPAIR_SHADOW",
+  "research_only": true,
+  "is_independent_prospective_validation": false,
+  "recommendations_allowed": false,
+  "candidate": "history_repair_shadow_v1_1_nancy_alias",
+  "frozen_v3_model_sha256": "c6ccc2335485be3753eaccdaad1926d5a34200602255ac0a6cafcc2a07ae4f24",
+  "original_predicted_at": "2026-12-15T10:14:30.466397+00:00",
+  "scheduled_start": "2026-12-15T13:12:00+00:00",
+  "candidate_evidence_origin": "Immutable original prestart individual_history_evidence",
+  "source_prediction": "predictions_operational/2026-12-15/2026-12-15_R4C1_20261215T101318232396Z/prediction.json",
+  "runners_changed_recent5": 0,
+  "runner_audit": [
+    {
+      "number": 1,
+      "status": "FEWER_THAN_FIVE_VERIFIED_STARTS",
+      "individual_prior_starts": 2
+    },
+    {
+      "number": 2,
+      "status": "UNCHANGED",
+      "old_recent5": [
+        0.0,
+        0.0,
+        0.2,
+        2.639057329615259,
+        1.0
+      ],
+      "candidate_recent5": [
+        0.0,
+        0.0,
+        0.2,
+        2.639057329615259,
+        1.0
+      ],
+      "individual_prior_starts": 9
+    },
+    {
+      "number": 3,
+      "status": "FEWER_THAN_FIVE_VERIFIED_STARTS",
+      "individual_prior_starts": 2
+    },
+    {
+      "number": 4,
+      "status": "UNCHANGED",
+      "old_recent5": [
+        0.0,
+        0.2,
+        0.2,
+        2.639057329615259,
+        1.0
+      ],
+      "candidate_recent5": [
+        0.0,
+        0.2,
+        0.2,
+        2.639057329615259,
+        1.0
+      ],
+      "individual_prior_starts": 11
+    },
+    {
+      "number": 5,
+      "status": "FEWER_THAN_FIVE_VERIFIED_STARTS",
+      "individual_prior_starts": 2
+    },
+    {
+      "number": 6,
+      "status": "UNCHANGED",
+      "old_recent5": [
+        0.0,
+        0.0,
+        0.2,
+        1.791759469228055,
+        1.0
+      ],
+      "candidate_recent5": [
+        0.0,
+        0.0,
+        0.2,
+        1.791759469228055,
+        1.0
+      ],
+      "individual_prior_starts": 7
+    },
+    {
+      "number": 7,
+      "status": "FEWER_THAN_FIVE_VERIFIED_STARTS",
+      "individual_prior_starts": 1
+    },
+    {
+      "number": 8,
+      "status": "NON_RUNNER"
+    },
+    {
+      "number": 9,
+      "status": "FEWER_THAN_FIVE_VERIFIED_STARTS",
+      "individual_prior_starts": 3
+    },
+    {
+      "number": 10,
+      "status": "FEWER_THAN_FIVE_VERIFIED_STARTS",
+      "individual_prior_starts": 1
+    }
+  ],
+  "v3_baseline": {
+    "probabilities": {
+      "1": 0.03364510475523359,
+      "2": 0.05256667907683059,
+      "3": 0.1920100219796602,
+      "4": 0.029935588440616116,
+      "5": 0.4118624484402749,
+      "6": 0.049246257615699916,
+      "7": 0.11743370438453297,
+      "9": 0.08648334717641491,
+      "10": 0.026816848130736745,
+      "8": 0.0
+    },
+    "top4": [
+      5,
+      3,
+      7,
+      9
+    ],
+    "top5": [
+      5,
+      3,
+      7,
+      9,
+      2
+    ]
+  },
+  "research_candidate": {
+    "probabilities": {
+      "1": 0.03364510475523359,
+      "2": 0.05256667907683059,
+      "3": 0.1920100219796602,
+      "4": 0.029935588440616116,
+      "5": 0.4118624484402749,
+      "6": 0.049246257615699916,
+      "7": 0.11743370438453297,
+      "9": 0.08648334717641491,
+      "10": 0.026816848130736745,
+      "8": 0.0
+    },
+    "top4": [
+      5,
+      3,
+      7,
+      9
+    ],
+    "top5": [
+      5,
+      3,
+      7,
+      9,
+      2
+    ]
+  },
+  "limitations": [
+    "Reuses frozen V3 model coefficients and temperature, only patches first five recent form features.",
+    "Elo, driver, trainer and 20-start DQ features remain archive-based.",
+    "Individual API source might not contain all career starts; unresolved recent outcomes abstain.",
+    "Prestart replay is not independent forward validation. No promotion or betting."
+  ],
+  "shadow_calculated_at": "2026-12-15T10:15:20.035846+00:00",
+  "source_request_id": "batch-49515458943-1-R4C1"
+}
