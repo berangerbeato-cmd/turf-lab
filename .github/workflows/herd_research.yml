@@ -1,0 +1,69 @@
+name: HERD chronological research
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/herd
+    paths:
+      - '.github/workflows/herd_research.yml'
+      - 'scripts/herd_research.py'
+      - 'reports/herd/PROTOCOL.md'
+permissions:
+  contents: write
+concurrency:
+  group: turf-herd-research
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/research/herd'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*.py
+            /scripts/
+            /turf_lab/
+            /config/
+            /models/
+            /reports/full_history/datasets/
+            /reports/sport_history_cohort_v2/
+            /reports/v4_speed/evaluation.json
+            /reports/available_history_v3/test_predictions.jsonl.gz
+            /reports/dormant_data/FULL50_results.json
+            /reports/herd/
+            /data/month_*/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - name: Verify temporal feature mathematics and frozen reference hashes
+        run: |
+          python -m py_compile scripts/herd_research.py
+          python -m scripts.herd_research --self-test
+      - name: Run full retrospective HERD experiment
+        run: python -u -m scripts.herd_research
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: herd-research-${{ github.run_id }}
+          path: reports/herd/
+          retention-days: 90
+      - name: Archive results and refit coefficients on research branch only
+        run: |
+          test "$GITHUB_REF" = refs/heads/research/herd
+          test -f reports/herd/RESULTS.json
+          test -f reports/herd/RESULTS.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- reports/herd/
+          git diff --cached --quiet && exit 0
+          git commit -m 'Register completed HERD scientific experiment'
+          git push origin HEAD:research/herd
