@@ -2,12 +2,11 @@
   "research_only": true,
   "model_modified": false,
   "protocol_modified": false,
-  "races": 40,
+  "races": 32,
   "status_counts": {
-    "HORSE_IDENTITY_OR_STARTER_MISMATCH": 24,
+    "HORSE_IDENTITY_OR_STARTER_MISMATCH": 26,
     "DUPLICATE_FINISH": 3,
-    "RACE_START_MISMATCH": 3,
-    "AWAITING_VERIFIED_RESULT": 10
+    "RACE_START_MISMATCH": 3
   },
   "rows": [
     {
@@ -2282,74 +2281,150 @@
       "explanation": "AMBIGUOUS_FINISH"
     },
     {
-      "race_id": "2026-12-15_R3C1",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-15_R3C2",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
       "race_id": "2026-12-15_R3C3",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-15_R3C4",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-15_R3C5",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-15_R3C6",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-15_R3C7",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+      "reported_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "current_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "timing": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1797333360000,
+        "official_start_ms": 1797333360000,
+        "shift_seconds": 0.0,
+        "status": "EXACT"
+      },
+      "changes": [
+        {
+          "number": 8,
+          "name_before": "LE PIREE",
+          "name_after": "LE PIREE",
+          "identity_matches": true,
+          "status_before": "PARTANT",
+          "status_after": "NON_PARTANT",
+          "id_before": "LE PIREE-ATHENES-UP AND QUICK",
+          "id_after": "LE PIREE-ATHENES-UP AND QUICK",
+          "mother_before": "ATHENES",
+          "mother_after": "ATHENES",
+          "father_before": "UP AND QUICK",
+          "father_after": "UP AND QUICK"
+        }
+      ],
+      "duplicate_positions": {},
+      "official_top5_slots": {
+        "1": [
+          {
+            "number": 1,
+            "name": "LOLITA GIRL",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "2": [
+          {
+            "number": 3,
+            "name": "LOULIE MANATHIS",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "3": [
+          {
+            "number": 6,
+            "name": "LANA DE BEAUMEE",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "4": [
+          {
+            "number": 10,
+            "name": "LUMIERE DU LOOK",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "5": [
+          {
+            "number": 13,
+            "name": "LA PETITE MANON",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ]
+      },
+      "disposition": "KEEP_EXCLUDED_UNDER_FROZEN_PROTOCOL",
+      "explanation": "FIELD_OR_STATUS_CHANGE"
     },
     {
       "race_id": "2026-12-15_R4C1",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-15_R4C2",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-15_R4C4",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+      "reported_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "current_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "timing": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1797340320000,
+        "official_start_ms": 1797340320000,
+        "shift_seconds": 0.0,
+        "status": "EXACT"
+      },
+      "changes": [
+        {
+          "number": 8,
+          "name_before": "OUTSTANDING",
+          "name_after": "OUTSTANDING",
+          "identity_matches": true,
+          "status_before": "PARTANT",
+          "status_after": "NON_PARTANT",
+          "id_before": "OUTSTANDING-IO DE NAPPES-VILLAGE MYSTIC",
+          "id_after": "OUTSTANDING-IO DE NAPPES-VILLAGE MYSTIC",
+          "mother_before": "IO DE NAPPES",
+          "mother_after": "IO DE NAPPES",
+          "father_before": "VILLAGE MYSTIC",
+          "father_after": "VILLAGE MYSTIC"
+        }
+      ],
+      "duplicate_positions": {},
+      "official_top5_slots": {
+        "2": [
+          {
+            "number": 2,
+            "name": "OLIU MAG",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "1": [
+          {
+            "number": 3,
+            "name": "ONE WAY TO WIN",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "4": [
+          {
+            "number": 4,
+            "name": "OBOY BILOU",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "5": [
+          {
+            "number": 5,
+            "name": "ONLY MENSCH",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "3": [
+          {
+            "number": 7,
+            "name": "OTHELLO AS",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ]
+      },
+      "disposition": "KEEP_EXCLUDED_UNDER_FROZEN_PROTOCOL",
+      "explanation": "FIELD_OR_STATUS_CHANGE"
     }
   ]
 }
