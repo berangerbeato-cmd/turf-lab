@@ -273,3 +273,5 @@ if __name__ == "__main__":
     main()
 
 
+
+# Manual daily run requested 2026-12-15 (no functional change).
