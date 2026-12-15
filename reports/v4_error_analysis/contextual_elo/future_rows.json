@@ -18616,5 +18616,2003 @@
         ]
       }
     }
+  },
+  {
+    "race_id": "2026-12-15_R3C1",
+    "context": {
+      "distance": "MIDDLE",
+      "departure": null,
+      "venue": "LE BOUSCAT",
+      "surface": null,
+      "going": null,
+      "direction": "CORDE_DROITE"
+    },
+    "support": {
+      "distance": [
+        5,
+        10,
+        6,
+        4,
+        8,
+        5,
+        11,
+        14,
+        1,
+        5,
+        10,
+        5,
+        18,
+        6,
+        7,
+        8,
+        7,
+        3
+      ],
+      "departure": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "venue": [
+        0,
+        1,
+        2,
+        1,
+        1,
+        1,
+        4,
+        2,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "surface": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "going": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "direction": [
+        6,
+        10,
+        5,
+        5,
+        9,
+        6,
+        11,
+        15,
+        2,
+        5,
+        12,
+        4,
+        8,
+        7,
+        10,
+        2,
+        8,
+        2
+      ]
+    },
+    "metrics": {
+      "baseline": {
+        "winner_logloss": 2.390786376699331,
+        "winner_brier": 0.9390242640913601,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 12.362754998712383,
+        "position_conditional_losses": [
+          2.5339848415045223,
+          2.3660622006543313,
+          1.6409855051823452,
+          3.523016936374694,
+          2.2987055149964903
+        ]
+      },
+      "distance": {
+        "winner_logloss": 2.512473088383195,
+        "winner_brier": 0.9780629264536946,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 12.23512431560673,
+        "position_conditional_losses": [
+          2.6572601814199435,
+          2.2987026381593165,
+          1.4411016941758112,
+          3.540622469396891,
+          2.2974373324547686
+        ]
+      },
+      "departure": {
+        "winner_logloss": 2.390786376699331,
+        "winner_brier": 0.9390242640913601,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 12.362754998712383,
+        "position_conditional_losses": [
+          2.533984841504522,
+          2.3660622006543313,
+          1.6409855051823452,
+          3.523016936374694,
+          2.2987055149964903
+        ]
+      },
+      "venue": {
+        "winner_logloss": 2.3976020578424437,
+        "winner_brier": 0.9411881991861194,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 12.323870472723948,
+        "position_conditional_losses": [
+          2.5410031791979524,
+          2.3497554517074426,
+          1.6250934886303825,
+          3.5208707570739164,
+          2.287147596114255
+        ]
+      },
+      "surface": {
+        "winner_logloss": 2.390786376699331,
+        "winner_brier": 0.9390242640913601,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 12.362754998712383,
+        "position_conditional_losses": [
+          2.533984841504522,
+          2.3660622006543313,
+          1.6409855051823452,
+          3.523016936374694,
+          2.2987055149964903
+        ]
+      },
+      "going": {
+        "winner_logloss": 2.390786376699331,
+        "winner_brier": 0.9390242640913601,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 12.362754998712383,
+        "position_conditional_losses": [
+          2.533984841504522,
+          2.3660622006543313,
+          1.6409855051823452,
+          3.523016936374694,
+          2.2987055149964903
+        ]
+      },
+      "direction": {
+        "winner_logloss": 2.5543176859920935,
+        "winner_brier": 0.9842501978434558,
+        "winner_top1": 0,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 12.273385025751168,
+        "position_conditional_losses": [
+          2.698223757608788,
+          2.354961077722973,
+          1.462653093598841,
+          3.5660399085282686,
+          2.191507188292297
+        ]
+      },
+      "core_combined": {
+        "winner_logloss": 2.4520718678961813,
+        "winner_brier": 0.9585663721360647,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 12.271025039749727,
+        "position_conditional_losses": [
+          2.596140332921992,
+          2.3218591785624714,
+          1.5311041767633604,
+          3.5300665320535933,
+          2.291854819448309
+        ]
+      },
+      "all_combined": {
+        "winner_logloss": 2.485297606881134,
+        "winner_brier": 0.9670447600804744,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 12.268967772029008,
+        "position_conditional_losses": [
+          2.629313280714731,
+          2.332207129516731,
+          1.5076730034426586,
+          3.541625210220629,
+          2.2581491481342573
+        ]
+      }
+    }
+  },
+  {
+    "race_id": "2026-12-15_R3C2",
+    "context": {
+      "distance": "MIDDLE",
+      "departure": "AUTOSTART",
+      "venue": "LE BOUSCAT",
+      "surface": null,
+      "going": null,
+      "direction": null
+    },
+    "support": {
+      "distance": [
+        14,
+        15,
+        1,
+        8,
+        9,
+        3,
+        9,
+        5,
+        4,
+        3,
+        5,
+        4,
+        6,
+        5,
+        23,
+        12
+      ],
+      "departure": [
+        11,
+        9,
+        0,
+        2,
+        4,
+        4,
+        8,
+        4,
+        4,
+        2,
+        4,
+        4,
+        5,
+        5,
+        11,
+        9
+      ],
+      "venue": [
+        2,
+        5,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        0,
+        0,
+        4
+      ],
+      "surface": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "going": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "metrics": {
+      "baseline": {
+        "winner_logloss": 2.7241681620100744,
+        "winner_brier": 0.9814050854738753,
+        "winner_top1": 0,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 11.96056865309874,
+        "position_conditional_losses": [
+          2.7080575053456744,
+          2.5499624554866602,
+          2.1238824286491056,
+          2.0985452829414375,
+          2.480120980675862
+        ]
+      },
+      "distance": {
+        "winner_logloss": 2.75897997355158,
+        "winner_brier": 0.9862732411768025,
+        "winner_top1": 0,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 12.06770451850833,
+        "position_conditional_losses": [
+          2.7451821501396902,
+          2.684591892461162,
+          2.1351782148339984,
+          2.0498027819033564,
+          2.452949479170124
+        ]
+      },
+      "departure": {
+        "winner_logloss": 2.780989644995838,
+        "winner_brier": 0.9898995698990287,
+        "winner_top1": 0,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 12.038705508683197,
+        "position_conditional_losses": [
+          2.768382683581222,
+          2.64108523348821,
+          2.1429353443415957,
+          2.0403587802793903,
+          2.4459434669927784
+        ]
+      },
+      "venue": {
+        "winner_logloss": 2.7075341220487625,
+        "winner_brier": 0.9795070043817875,
+        "winner_top1": 0,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 11.966765078375433,
+        "position_conditional_losses": [
+          2.6907906384503573,
+          2.5834352709311217,
+          2.1214150817594057,
+          2.0950268025706964,
+          2.4760972846638523
+        ]
+      },
+      "surface": {
+        "winner_logloss": 2.7241681620100744,
+        "winner_brier": 0.9814050854738753,
+        "winner_top1": 0,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 11.96056865309874,
+        "position_conditional_losses": [
+          2.708057505345675,
+          2.5499624554866602,
+          2.1238824286491056,
+          2.0985452829414375,
+          2.480120980675862
+        ]
+      },
+      "going": {
+        "winner_logloss": 2.7241681620100744,
+        "winner_brier": 0.9814050854738753,
+        "winner_top1": 0,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 11.96056865309874,
+        "position_conditional_losses": [
+          2.708057505345675,
+          2.5499624554866602,
+          2.1238824286491056,
+          2.0985452829414375,
+          2.480120980675862
+        ]
+      },
+      "direction": {
+        "winner_logloss": 2.7241681620100744,
+        "winner_brier": 0.9814050854738753,
+        "winner_top1": 0,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 11.96056865309874,
+        "position_conditional_losses": [
+          2.708057505345675,
+          2.5499624554866602,
+          2.1238824286491056,
+          2.0985452829414375,
+          2.480120980675862
+        ]
+      },
+      "core_combined": {
+        "winner_logloss": 2.7487254680737028,
+        "winner_brier": 0.9851974664922055,
+        "winner_top1": 0,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 12.022504821475323,
+        "position_conditional_losses": [
+          2.7343077586678235,
+          2.6359164971673175,
+          2.132809077567699,
+          2.0613938859890166,
+          2.458077602083467
+        ]
+      },
+      "all_combined": {
+        "winner_logloss": 2.7487254680737028,
+        "winner_brier": 0.9851974664922055,
+        "winner_top1": 0,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 12.022504821475323,
+        "position_conditional_losses": [
+          2.7343077586678235,
+          2.6359164971673175,
+          2.132809077567699,
+          2.0613938859890166,
+          2.458077602083467
+        ]
+      }
+    }
+  },
+  {
+    "race_id": "2026-12-15_R3C4",
+    "context": {
+      "distance": "MIDDLE",
+      "departure": null,
+      "venue": "LE BOUSCAT",
+      "surface": null,
+      "going": null,
+      "direction": "CORDE_DROITE"
+    },
+    "support": {
+      "distance": [
+        14,
+        19,
+        21,
+        20,
+        10,
+        12,
+        29,
+        26,
+        15,
+        29,
+        19,
+        35,
+        27,
+        22,
+        31,
+        15,
+        26,
+        20
+      ],
+      "departure": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "venue": [
+        1,
+        4,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0
+      ],
+      "surface": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "going": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "direction": [
+        6,
+        10,
+        24,
+        10,
+        10,
+        10,
+        23,
+        21,
+        12,
+        20,
+        3,
+        34,
+        8,
+        8,
+        25,
+        7,
+        15,
+        20
+      ]
+    },
+    "metrics": {
+      "baseline": {
+        "winner_logloss": 2.4905506400174118,
+        "winner_brier": 0.9251335441220063,
+        "winner_top1": 0,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 11.529476152153427,
+        "position_conditional_losses": [
+          2.6700362217647116,
+          2.2620562292419253,
+          1.8063237289473253,
+          2.099701474873577,
+          2.691358497325888
+        ]
+      },
+      "distance": {
+        "winner_logloss": 1.985666654030945,
+        "winner_brier": 0.825997363488264,
+        "winner_top1": 0,
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 10.943333137597937,
+        "position_conditional_losses": [
+          2.1611903141154096,
+          2.211645039159458,
+          1.7610215555541175,
+          2.1231457953098056,
+          2.686330433459146
+        ]
+      },
+      "departure": {
+        "winner_logloss": 2.4905506400174118,
+        "winner_brier": 0.9251335441220063,
+        "winner_top1": 0,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 11.529476152153427,
+        "position_conditional_losses": [
+          2.6700362217647116,
+          2.262056229241925,
+          1.8063237289473253,
+          2.099701474873577,
+          2.691358497325888
+        ]
+      },
+      "venue": {
+        "winner_logloss": 2.5089465066027516,
+        "winner_brier": 0.9272507520369062,
+        "winner_top1": 0,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 11.480277492040349,
+        "position_conditional_losses": [
+          2.68876770459158,
+          2.281942842855315,
+          1.8253977562732229,
+          1.9891491146062343,
+          2.6950200737139967
+        ]
+      },
+      "surface": {
+        "winner_logloss": 2.4905506400174118,
+        "winner_brier": 0.9251335441220063,
+        "winner_top1": 0,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 11.529476152153427,
+        "position_conditional_losses": [
+          2.6700362217647116,
+          2.262056229241925,
+          1.8063237289473253,
+          2.099701474873577,
+          2.691358497325888
+        ]
+      },
+      "going": {
+        "winner_logloss": 2.4905506400174118,
+        "winner_brier": 0.9251335441220063,
+        "winner_top1": 0,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 11.529476152153427,
+        "position_conditional_losses": [
+          2.6700362217647116,
+          2.262056229241925,
+          1.8063237289473253,
+          2.099701474873577,
+          2.691358497325888
+        ]
+      },
+      "direction": {
+        "winner_logloss": 2.507163975961886,
+        "winner_brier": 0.9410863780682773,
+        "winner_top1": 0,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 11.283094969210648,
+        "position_conditional_losses": [
+          2.680911894841017,
+          2.1031140569789373,
+          1.6855981408384704,
+          2.0854251166673965,
+          2.7280457598848264
+        ]
+      },
+      "core_combined": {
+        "winner_logloss": 2.2393969673964764,
+        "winner_brier": 0.8813705639388308,
+        "winner_top1": 0,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 11.193547387515805,
+        "position_conditional_losses": [
+          2.4175674273460155,
+          2.2433355588553687,
+          1.790144875299007,
+          2.0535696779969794,
+          2.6889298480184336
+        ]
+      },
+      "all_combined": {
+        "winner_logloss": 2.3256725464436223,
+        "winner_brier": 0.9016905738082985,
+        "winner_top1": 0,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 11.215800183454133,
+        "position_conditional_losses": [
+          2.502508930152034,
+          2.194765045983473,
+          1.753951482253471,
+          2.0632807314473167,
+          2.7012939936178393
+        ]
+      }
+    }
+  },
+  {
+    "race_id": "2026-12-15_R3C5",
+    "context": {
+      "distance": "MIDDLE",
+      "departure": "AUTOSTART",
+      "venue": "LE BOUSCAT",
+      "surface": null,
+      "going": null,
+      "direction": null
+    },
+    "support": {
+      "distance": [
+        29,
+        17,
+        29,
+        25,
+        34,
+        23,
+        31,
+        32,
+        27,
+        20,
+        22,
+        25
+      ],
+      "departure": [
+        5,
+        12,
+        2,
+        16,
+        36,
+        8,
+        17,
+        16,
+        13,
+        13,
+        13,
+        17
+      ],
+      "venue": [
+        0,
+        1,
+        0,
+        2,
+        2,
+        3,
+        6,
+        1,
+        2,
+        5,
+        2,
+        3
+      ],
+      "surface": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "going": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "metrics": {
+      "baseline": {
+        "winner_logloss": 3.34359153975882,
+        "winner_brier": 1.0618626154762507,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 13.40840738486521,
+        "position_conditional_losses": [
+          3.4158494340504237,
+          3.1870956482040906,
+          2.3874525087635448,
+          2.3080170922394156,
+          2.1099927016077347
+        ]
+      },
+      "distance": {
+        "winner_logloss": 3.3549659778498246,
+        "winner_brier": 1.0882212702324148,
+        "winner_top1": 0,
+        "top5_overlap": 1,
+        "top5_exact": 0,
+        "ordered_logloss": 13.349872795248553,
+        "position_conditional_losses": [
+          3.427161171817569,
+          2.943520092726004,
+          2.681657396842048,
+          2.3684474065710655,
+          1.9290867272918664
+        ]
+      },
+      "departure": {
+        "winner_logloss": 3.2491375610815014,
+        "winner_brier": 1.0513083537155452,
+        "winner_top1": 0,
+        "top5_overlap": 1,
+        "top5_exact": 0,
+        "ordered_logloss": 13.731586621094287,
+        "position_conditional_losses": [
+          3.304829170321026,
+          3.4090304565911285,
+          2.4262703030999337,
+          2.446162892128388,
+          2.1452937989538103
+        ]
+      },
+      "venue": {
+        "winner_logloss": 3.2966053222102003,
+        "winner_brier": 1.0635061078690344,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 13.492289929408853,
+        "position_conditional_losses": [
+          3.36950145481104,
+          3.2444786183474448,
+          2.4504824229000084,
+          2.3314208031659898,
+          2.09640663018437
+        ]
+      },
+      "surface": {
+        "winner_logloss": 3.34359153975882,
+        "winner_brier": 1.0618626154762507,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 13.408407384865209,
+        "position_conditional_losses": [
+          3.4158494340504237,
+          3.1870956482040906,
+          2.3874525087635443,
+          2.3080170922394156,
+          2.1099927016077347
+        ]
+      },
+      "going": {
+        "winner_logloss": 3.34359153975882,
+        "winner_brier": 1.0618626154762507,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 13.408407384865209,
+        "position_conditional_losses": [
+          3.4158494340504237,
+          3.1870956482040906,
+          2.3874525087635443,
+          2.3080170922394156,
+          2.1099927016077347
+        ]
+      },
+      "direction": {
+        "winner_logloss": 3.34359153975882,
+        "winner_brier": 1.0618626154762507,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 13.408407384865209,
+        "position_conditional_losses": [
+          3.4158494340504237,
+          3.1870956482040906,
+          2.3874525087635443,
+          2.3080170922394156,
+          2.1099927016077347
+        ]
+      },
+      "core_combined": {
+        "winner_logloss": 3.289598048807884,
+        "winner_brier": 1.0648047809204717,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 13.491713556634542,
+        "position_conditional_losses": [
+          3.356347160997023,
+          3.19062935598454,
+          2.513452539377293,
+          2.3775488881519076,
+          2.053735612123779
+        ]
+      },
+      "all_combined": {
+        "winner_logloss": 3.289598048807884,
+        "winner_brier": 1.0648047809204717,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 13.491713556634542,
+        "position_conditional_losses": [
+          3.356347160997023,
+          3.19062935598454,
+          2.513452539377293,
+          2.3775488881519076,
+          2.053735612123779
+        ]
+      }
+    }
+  },
+  {
+    "race_id": "2026-12-15_R3C6",
+    "context": {
+      "distance": "MIDDLE",
+      "departure": null,
+      "venue": "LE BOUSCAT",
+      "surface": null,
+      "going": null,
+      "direction": "CORDE_DROITE"
+    },
+    "support": {
+      "distance": [
+        2,
+        0,
+        4,
+        2,
+        1,
+        0,
+        1,
+        2,
+        2,
+        5,
+        2,
+        1,
+        4,
+        2,
+        1
+      ],
+      "departure": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "venue": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "surface": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "going": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "direction": [
+        1,
+        0,
+        5,
+        1,
+        2,
+        0,
+        2,
+        2,
+        0,
+        5,
+        2,
+        1,
+        3,
+        2,
+        0
+      ]
+    },
+    "metrics": {
+      "baseline": {
+        "winner_logloss": 2.6157138318583133,
+        "winner_brier": 0.959588746835278,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 12.494895638498493,
+        "position_conditional_losses": [
+          2.59503899275203,
+          1.607394755272081,
+          3.0218094833590654,
+          2.5976391507785546,
+          2.6730132563367617
+        ]
+      },
+      "distance": {
+        "winner_logloss": 2.5973672896018054,
+        "winner_brier": 0.957700185023502,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 12.533047292806753,
+        "position_conditional_losses": [
+          2.5765489000153914,
+          1.600924543096681,
+          3.0450078375876646,
+          2.6292850926910267,
+          2.6812809194159883
+        ]
+      },
+      "departure": {
+        "winner_logloss": 2.6157138318583133,
+        "winner_brier": 0.959588746835278,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 12.494895638498493,
+        "position_conditional_losses": [
+          2.59503899275203,
+          1.607394755272081,
+          3.0218094833590654,
+          2.5976391507785546,
+          2.6730132563367617
+        ]
+      },
+      "venue": {
+        "winner_logloss": 2.6155468289429753,
+        "winner_brier": 0.9595881080124137,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 12.487990106088384,
+        "position_conditional_losses": [
+          2.5948455342171393,
+          1.6071177710286038,
+          3.021503899834298,
+          2.592184627663729,
+          2.672338273344615
+        ]
+      },
+      "surface": {
+        "winner_logloss": 2.6157138318583133,
+        "winner_brier": 0.959588746835278,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 12.494895638498493,
+        "position_conditional_losses": [
+          2.59503899275203,
+          1.607394755272081,
+          3.0218094833590654,
+          2.5976391507785546,
+          2.6730132563367617
+        ]
+      },
+      "going": {
+        "winner_logloss": 2.6157138318583133,
+        "winner_brier": 0.959588746835278,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 12.494895638498493,
+        "position_conditional_losses": [
+          2.59503899275203,
+          1.607394755272081,
+          3.0218094833590654,
+          2.5976391507785546,
+          2.6730132563367617
+        ]
+      },
+      "direction": {
+        "winner_logloss": 2.589623342750626,
+        "winner_brier": 0.9558820966978006,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 12.543121968584547,
+        "position_conditional_losses": [
+          2.568558970850675,
+          1.6104346970507502,
+          3.0168064154117267,
+          2.645869208901188,
+          2.701452676370207
+        ]
+      },
+      "core_combined": {
+        "winner_logloss": 2.6063866622551513,
+        "winner_brier": 0.9586362644224944,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 12.510290318213363,
+        "position_conditional_losses": [
+          2.5856332451966186,
+          1.6039647414418772,
+          3.0332030941295,
+          2.6106963374948826,
+          2.6767928999504846
+        ]
+      },
+      "all_combined": {
+        "winner_logloss": 2.600756794094498,
+        "winner_brier": 0.9577138019928262,
+        "winner_top1": 0,
+        "top5_overlap": 2,
+        "top5_exact": 0,
+        "ordered_logloss": 12.521091696484858,
+        "position_conditional_losses": [
+          2.5799029632905675,
+          1.6060873090559515,
+          3.027704320374084,
+          2.6223948477495007,
+          2.685002256014754
+        ]
+      }
+    }
+  },
+  {
+    "race_id": "2026-12-15_R3C7",
+    "context": {
+      "distance": "MIDDLE",
+      "departure": "AUTOSTART",
+      "venue": "LE BOUSCAT",
+      "surface": null,
+      "going": null,
+      "direction": null
+    },
+    "support": {
+      "distance": [
+        6,
+        14,
+        10,
+        14,
+        25,
+        21,
+        14,
+        11,
+        15,
+        9
+      ],
+      "departure": [
+        6,
+        8,
+        3,
+        7,
+        12,
+        8,
+        11,
+        4,
+        5,
+        2
+      ],
+      "venue": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        1
+      ],
+      "surface": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "going": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "metrics": {
+      "baseline": {
+        "winner_logloss": 2.1418892631471795,
+        "winner_brier": 0.9126037243045027,
+        "winner_top1": 0,
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 9.678803367627244,
+        "position_conditional_losses": [
+          2.162552935039841,
+          2.4047050396677307,
+          2.1355584799265266,
+          1.7533626513457088,
+          1.2226242616474374
+        ]
+      },
+      "distance": {
+        "winner_logloss": 2.2249088571638485,
+        "winner_brier": 0.9361253194461399,
+        "winner_top1": 0,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 9.835006340457763,
+        "position_conditional_losses": [
+          2.251850788707773,
+          2.555833193664316,
+          2.1733525149301363,
+          1.6453398795059362,
+          1.2086299636496027
+        ]
+      },
+      "departure": {
+        "winner_logloss": 2.188969122059537,
+        "winner_brier": 0.9365072832227743,
+        "winner_top1": 0,
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 9.63045594354997,
+        "position_conditional_losses": [
+          2.2015381256222732,
+          2.410960797742615,
+          1.9726348327606489,
+          1.8138332987243466,
+          1.2314888887000865
+        ]
+      },
+      "venue": {
+        "winner_logloss": 2.147157537235804,
+        "winner_brier": 0.9138299784395858,
+        "winner_top1": 0,
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 9.689728848821042,
+        "position_conditional_losses": [
+          2.167621197673897,
+          2.4080945496970227,
+          2.1388434946138855,
+          1.757588327308378,
+          1.2175812795278589
+        ]
+      },
+      "surface": {
+        "winner_logloss": 2.1418892631471795,
+        "winner_brier": 0.9126037243045027,
+        "winner_top1": 0,
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 9.678803367627244,
+        "position_conditional_losses": [
+          2.162552935039841,
+          2.4047050396677303,
+          2.1355584799265266,
+          1.7533626513457088,
+          1.2226242616474374
+        ]
+      },
+      "going": {
+        "winner_logloss": 2.1418892631471795,
+        "winner_brier": 0.9126037243045027,
+        "winner_top1": 0,
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 9.678803367627244,
+        "position_conditional_losses": [
+          2.162552935039841,
+          2.4047050396677303,
+          2.1355584799265266,
+          1.7533626513457088,
+          1.2226242616474374
+        ]
+      },
+      "direction": {
+        "winner_logloss": 2.1418892631471795,
+        "winner_brier": 0.9126037243045027,
+        "winner_top1": 0,
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 9.678803367627244,
+        "position_conditional_losses": [
+          2.162552935039841,
+          2.4047050396677303,
+          2.1355584799265266,
+          1.7533626513457088,
+          1.2226242616474374
+        ]
+      },
+      "core_combined": {
+        "winner_logloss": 2.1835266635284105,
+        "winner_brier": 0.9267011061428093,
+        "winner_top1": 0,
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 9.707699504136814,
+        "position_conditional_losses": [
+          2.203262308584955,
+          2.4555685293999656,
+          2.092879144665089,
+          1.7375915100063013,
+          1.2183980114805033
+        ]
+      },
+      "all_combined": {
+        "winner_logloss": 2.1835266635284105,
+        "winner_brier": 0.9267011061428093,
+        "winner_top1": 0,
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 9.707699504136814,
+        "position_conditional_losses": [
+          2.203262308584955,
+          2.4555685293999656,
+          2.092879144665089,
+          1.7375915100063013,
+          1.2183980114805033
+        ]
+      }
+    }
+  },
+  {
+    "race_id": "2026-12-15_R4C2",
+    "context": {
+      "distance": "SHORT",
+      "departure": "AUTOSTART",
+      "venue": "VINCENNES",
+      "surface": null,
+      "going": null,
+      "direction": null
+    },
+    "support": {
+      "distance": [
+        9,
+        0,
+        1,
+        3,
+        12,
+        2,
+        1,
+        10,
+        2,
+        2,
+        0,
+        2,
+        9,
+        5
+      ],
+      "departure": [
+        17,
+        1,
+        5,
+        11,
+        11,
+        9,
+        14,
+        12,
+        8,
+        8,
+        0,
+        7,
+        12,
+        4
+      ],
+      "venue": [
+        1,
+        0,
+        2,
+        5,
+        14,
+        0,
+        0,
+        8,
+        5,
+        2,
+        2,
+        4,
+        5,
+        14
+      ],
+      "surface": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "going": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "metrics": {
+      "baseline": {
+        "winner_logloss": 3.198484105879399,
+        "winner_brier": 1.0616692091411657,
+        "winner_top1": 0,
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 11.20768823306113,
+        "position_conditional_losses": [
+          3.326892680621995,
+          2.1253892142363355,
+          2.2505014092424607,
+          2.1699232255872647,
+          1.334981703373074
+        ]
+      },
+      "distance": {
+        "winner_logloss": 3.1665865797816752,
+        "winner_brier": 1.062596000556205,
+        "winner_top1": 0,
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 11.19557322217792,
+        "position_conditional_losses": [
+          3.2938690956201184,
+          2.146490421571027,
+          2.2650621335061825,
+          2.1515502770647514,
+          1.33860129441584
+        ]
+      },
+      "departure": {
+        "winner_logloss": 3.238656477305461,
+        "winner_brier": 1.0591161214800353,
+        "winner_top1": 0,
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 11.36422063161113,
+        "position_conditional_losses": [
+          3.3665584035815406,
+          2.1015402173108457,
+          2.293498686502516,
+          2.224613516899582,
+          1.3780098073166447
+        ]
+      },
+      "venue": {
+        "winner_logloss": 3.2001127061985444,
+        "winner_brier": 1.0643835513759705,
+        "winner_top1": 0,
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 11.15822715104024,
+        "position_conditional_losses": [
+          3.328127504703432,
+          2.1245347157649808,
+          2.247784978086297,
+          2.1595134311371393,
+          1.2982665213483908
+        ]
+      },
+      "surface": {
+        "winner_logloss": 3.198484105879399,
+        "winner_brier": 1.0616692091411657,
+        "winner_top1": 0,
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 11.20768823306113,
+        "position_conditional_losses": [
+          3.326892680621995,
+          2.1253892142363355,
+          2.2505014092424607,
+          2.1699232255872647,
+          1.334981703373074
+        ]
+      },
+      "going": {
+        "winner_logloss": 3.198484105879399,
+        "winner_brier": 1.0616692091411657,
+        "winner_top1": 0,
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 11.20768823306113,
+        "position_conditional_losses": [
+          3.326892680621995,
+          2.1253892142363355,
+          2.2505014092424607,
+          2.1699232255872647,
+          1.334981703373074
+        ]
+      },
+      "direction": {
+        "winner_logloss": 3.198484105879399,
+        "winner_brier": 1.0616692091411657,
+        "winner_top1": 0,
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 11.20768823306113,
+        "position_conditional_losses": [
+          3.326892680621995,
+          2.1253892142363355,
+          2.2505014092424607,
+          2.1699232255872647,
+          1.334981703373074
+        ]
+      },
+      "core_combined": {
+        "winner_logloss": 3.2006757188174157,
+        "winner_brier": 1.0619042405961412,
+        "winner_top1": 0,
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 11.23515019714872,
+        "position_conditional_losses": [
+          3.328429338284249,
+          2.1231810060559066,
+          2.267896195834435,
+          2.1778260062056343,
+          1.337817650768495
+        ]
+      },
+      "all_combined": {
+        "winner_logloss": 3.2006757188174157,
+        "winner_brier": 1.0619042405961412,
+        "winner_top1": 0,
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 11.23515019714872,
+        "position_conditional_losses": [
+          3.328429338284249,
+          2.1231810060559066,
+          2.267896195834435,
+          2.1778260062056343,
+          1.337817650768495
+        ]
+      }
+    }
+  },
+  {
+    "race_id": "2026-12-15_R4C4",
+    "context": {
+      "distance": "MIDDLE",
+      "departure": null,
+      "venue": "VINCENNES",
+      "surface": null,
+      "going": null,
+      "direction": "CORDE_GAUCHE"
+    },
+    "support": {
+      "distance": [
+        18,
+        12,
+        14,
+        18,
+        21,
+        23,
+        21,
+        16,
+        17,
+        20,
+        9,
+        19,
+        11,
+        14
+      ],
+      "departure": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "venue": [
+        0,
+        1,
+        12,
+        13,
+        6,
+        3,
+        7,
+        9,
+        17,
+        19,
+        6,
+        12,
+        1,
+        15
+      ],
+      "surface": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "going": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "direction": [
+        16,
+        5,
+        19,
+        16,
+        19,
+        15,
+        13,
+        14,
+        26,
+        28,
+        10,
+        22,
+        6,
+        22
+      ]
+    },
+    "metrics": {
+      "baseline": {
+        "winner_logloss": 2.0317337114105403,
+        "winner_brier": 0.8236782602743979,
+        "winner_top1": 0,
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 10.521704978858391,
+        "position_conditional_losses": [
+          1.9274057580292465,
+          2.24029129839625,
+          1.910464013171158,
+          2.3025843958727763,
+          2.140959513388961
+        ]
+      },
+      "distance": {
+        "winner_logloss": 1.8242536017248923,
+        "winner_brier": 0.769409610801057,
+        "winner_top1": 1,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 10.160704944559743,
+        "position_conditional_losses": [
+          1.7188888978715127,
+          2.173471178203747,
+          1.87500503050985,
+          2.3211715493902076,
+          2.0721682885844266
+        ]
+      },
+      "departure": {
+        "winner_logloss": 2.0317337114105403,
+        "winner_brier": 0.8236782602743979,
+        "winner_top1": 0,
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 10.521704978858391,
+        "position_conditional_losses": [
+          1.9274057580292465,
+          2.24029129839625,
+          1.910464013171158,
+          2.3025843958727763,
+          2.1409595133889607
+        ]
+      },
+      "venue": {
+        "winner_logloss": 1.8781902295249886,
+        "winner_brier": 0.7834721017885913,
+        "winner_top1": 1,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 10.569072864357613,
+        "position_conditional_losses": [
+          1.773476138695366,
+          2.3356727701672537,
+          1.9227092599756601,
+          2.306005407431146,
+          2.2312092880881873
+        ]
+      },
+      "surface": {
+        "winner_logloss": 2.0317337114105403,
+        "winner_brier": 0.8236782602743979,
+        "winner_top1": 0,
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 10.521704978858391,
+        "position_conditional_losses": [
+          1.9274057580292465,
+          2.24029129839625,
+          1.910464013171158,
+          2.3025843958727763,
+          2.1409595133889607
+        ]
+      },
+      "going": {
+        "winner_logloss": 2.0317337114105403,
+        "winner_brier": 0.8236782602743979,
+        "winner_top1": 0,
+        "top5_overlap": 4,
+        "top5_exact": 0,
+        "ordered_logloss": 10.521704978858391,
+        "position_conditional_losses": [
+          1.9274057580292465,
+          2.24029129839625,
+          1.910464013171158,
+          2.3025843958727763,
+          2.1409595133889607
+        ]
+      },
+      "direction": {
+        "winner_logloss": 1.7734271409367535,
+        "winner_brier": 0.7568676670737966,
+        "winner_top1": 1,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 10.113716820681969,
+        "position_conditional_losses": [
+          1.6633075089053373,
+          2.241548610403501,
+          1.7778497861157905,
+          2.354179579697234,
+          2.0768313355601054
+        ]
+      },
+      "core_combined": {
+        "winner_logloss": 1.8494453672871005,
+        "winner_brier": 0.7758270412309024,
+        "winner_top1": 1,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 10.358542065105798,
+        "position_conditional_losses": [
+          1.744372200031791,
+          2.2529391984278906,
+          1.8977086038818847,
+          2.312567699728091,
+          2.1509543630361403
+        ]
+      },
+      "all_combined": {
+        "winner_logloss": 1.8229300643599826,
+        "winner_brier": 0.7691723189713375,
+        "winner_top1": 1,
+        "top5_overlap": 3,
+        "top5_exact": 0,
+        "ordered_logloss": 10.272944242959133,
+        "position_conditional_losses": [
+          1.7161376058772548,
+          2.2481094166083375,
+          1.856879226255426,
+          2.32592943012882,
+          2.125888564089294
+        ]
+      }
+    }
   }
 ]
