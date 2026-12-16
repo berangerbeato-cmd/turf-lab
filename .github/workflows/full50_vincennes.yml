@@ -1,0 +1,66 @@
+name: Full50 Vincennes historical research
+on:
+  push:
+    branches:
+      - research/full50-vincennes-2026-12-16
+    paths:
+      - '.github/workflows/full50_vincennes.yml'
+      - 'scripts/full50_vincennes.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: full50-vincennes-v1
+  cancel-in-progress: false
+jobs:
+  research:
+    if: github.ref == 'refs/heads/research/full50-vincennes-2026-12-16'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*.py
+            /scripts/
+            /turf_lab/
+            /config/
+            /models/
+            /reports/full_history/datasets/
+            /reports/sport_history_cohort_v2/
+            /reports/v4_speed/evaluation.json
+            /reports/available_history_v3/test_predictions.jsonl.gz
+            /reports/full50_vincennes_v1/
+            /data/month_*/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - name: Validate code and track scope
+        run: |
+          python -m py_compile scripts/full50_vincennes.py
+          python -m scripts.full50_vincennes --self-test
+      - name: Fit strictly local model and evaluate paired cohorts
+        run: python -u -m scripts.full50_vincennes
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full50-vincennes-v1
+          path: |
+            models/full50_vincennes_v1/
+            reports/full50_vincennes_v1/
+          retention-days: 30
+      - name: Preserve successful research on isolated branch
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f --sparse models/full50_vincennes_v1 reports/full50_vincennes_v1
+          git commit -m 'Freeze Full50 Vincennes v1 and historical comparison'
+          git push origin HEAD:refs/heads/research/full50-vincennes-2026-12-16
