@@ -1,0 +1,571 @@
+{
+  "status": "COMPLETE",
+  "reference_reproduced": true,
+  "reference_hash": "9ba591b88d19f74dcafe9adfab02a01389aabc85bd1657c4b34815be05272e6f",
+  "coverage": {
+    "2022": {
+      "races": 5373,
+      "runners": 69360,
+      "known": 735,
+      "residual_known": 29150,
+      "positive": 376,
+      "negative": 359
+    },
+    "2023": {
+      "races": 6344,
+      "runners": 82024,
+      "known": 42960,
+      "residual_known": 80727,
+      "positive": 21292,
+      "negative": 21668
+    },
+    "2024": {
+      "races": 5815,
+      "runners": 76260,
+      "known": 54557,
+      "residual_known": 75176,
+      "positive": 26866,
+      "negative": 27691
+    },
+    "2025": {
+      "races": 6398,
+      "runners": 83041,
+      "known": 60478,
+      "positive": 30151,
+      "negative": 30327,
+      "residual_known": 81960
+    },
+    "2026": {
+      "races": 4661,
+      "runners": 58303,
+      "known": 43670,
+      "positive": 21531,
+      "negative": 22139,
+      "residual_known": 57550
+    }
+  },
+  "evaluation": {
+    "2025_H2": {
+      "Full50": {
+        "races": 3242,
+        "log_loss": 2.1462854928578916,
+        "brier_multiclass": 0.8485588963162575,
+        "top1_accuracy": 0.2550894509561999,
+        "calibration": [
+          {
+            "bin": [
+              0.0,
+              0.1
+            ],
+            "count": 32185,
+            "mean_probability": 0.04124216994357674,
+            "win_frequency": 0.041261457200559265
+          },
+          {
+            "bin": [
+              0.1,
+              0.2
+            ],
+            "count": 6784,
+            "mean_probability": 0.13851447390488483,
+            "win_frequency": 0.15109080188679244
+          },
+          {
+            "bin": [
+              0.2,
+              0.3
+            ],
+            "count": 1991,
+            "mean_probability": 0.24093078781750685,
+            "win_frequency": 0.23556002009040683
+          },
+          {
+            "bin": [
+              0.3,
+              0.4
+            ],
+            "count": 749,
+            "mean_probability": 0.3433486575669796,
+            "win_frequency": 0.31108144192256343
+          },
+          {
+            "bin": [
+              0.4,
+              0.5
+            ],
+            "count": 287,
+            "mean_probability": 0.44147329595672763,
+            "win_frequency": 0.34146341463414637
+          },
+          {
+            "bin": [
+              0.5,
+              0.6
+            ],
+            "count": 130,
+            "mean_probability": 0.5417397625539571,
+            "win_frequency": 0.4461538461538462
+          },
+          {
+            "bin": [
+              0.6,
+              0.7
+            ],
+            "count": 47,
+            "mean_probability": 0.6474507721253047,
+            "win_frequency": 0.5531914893617021
+          },
+          {
+            "bin": [
+              0.7,
+              0.8
+            ],
+            "count": 12,
+            "mean_probability": 0.7363860038444656,
+            "win_frequency": 0.3333333333333333
+          },
+          {
+            "bin": [
+              0.8,
+              0.9
+            ],
+            "count": 2,
+            "mean_probability": 0.8407014626448253,
+            "win_frequency": 0.5
+          }
+        ],
+        "runner_ece": 0.0040741730578252875
+      },
+      "METAMORPHOSE51": {
+        "races": 3242,
+        "log_loss": 2.146237963346788,
+        "brier_multiclass": 0.8485648130931629,
+        "top1_accuracy": 0.2553979025293029,
+        "calibration": [
+          {
+            "bin": [
+              0.0,
+              0.1
+            ],
+            "count": 32185,
+            "mean_probability": 0.0412271411313277,
+            "win_frequency": 0.041261457200559265
+          },
+          {
+            "bin": [
+              0.1,
+              0.2
+            ],
+            "count": 6783,
+            "mean_probability": 0.13851295515368783,
+            "win_frequency": 0.15111307680967123
+          },
+          {
+            "bin": [
+              0.2,
+              0.3
+            ],
+            "count": 1992,
+            "mean_probability": 0.24102341998629517,
+            "win_frequency": 0.2354417670682731
+          },
+          {
+            "bin": [
+              0.3,
+              0.4
+            ],
+            "count": 752,
+            "mean_probability": 0.3437291027234389,
+            "win_frequency": 0.31117021276595747
+          },
+          {
+            "bin": [
+              0.4,
+              0.5
+            ],
+            "count": 287,
+            "mean_probability": 0.44275872699419716,
+            "win_frequency": 0.34494773519163763
+          },
+          {
+            "bin": [
+              0.5,
+              0.6
+            ],
+            "count": 126,
+            "mean_probability": 0.5422967678938692,
+            "win_frequency": 0.4365079365079365
+          },
+          {
+            "bin": [
+              0.6,
+              0.7
+            ],
+            "count": 48,
+            "mean_probability": 0.6468064928599763,
+            "win_frequency": 0.5625
+          },
+          {
+            "bin": [
+              0.7,
+              0.8
+            ],
+            "count": 12,
+            "mean_probability": 0.7366365174098992,
+            "win_frequency": 0.3333333333333333
+          },
+          {
+            "bin": [
+              0.8,
+              0.9
+            ],
+            "count": 2,
+            "mean_probability": 0.8403263759299054,
+            "win_frequency": 0.5
+          }
+        ],
+        "runner_ece": 0.004104159474755229
+      },
+      "monthly": {
+        "2025-07": {
+          "Full50": 2.1115015317115775,
+          "METAMORPHOSE51": 2.1115705676703116
+        },
+        "2025-08": {
+          "Full50": 2.055125993556124,
+          "METAMORPHOSE51": 2.0548666585059734
+        },
+        "2025-09": {
+          "Full50": 2.115099412045002,
+          "METAMORPHOSE51": 2.115397887291742
+        },
+        "2025-10": {
+          "Full50": 2.1780029361519473,
+          "METAMORPHOSE51": 2.1777512314299794
+        },
+        "2025-11": {
+          "Full50": 2.1737019517940284,
+          "METAMORPHOSE51": 2.173937891234999
+        },
+        "2025-12": {
+          "Full50": 2.2673995257228983,
+          "METAMORPHOSE51": 2.2668885468736586
+        }
+      },
+      "paired": {
+        "block": "week",
+        "blocks": 27,
+        "metrics": {
+          "log_loss": {
+            "challenger_minus_classic": -4.7529511103752195e-05,
+            "interval_95": [
+              -0.00031695833435665456,
+              0.0001948665589698128
+            ]
+          },
+          "brier_multiclass": {
+            "challenger_minus_classic": 5.916776905438714e-06,
+            "interval_95": [
+              -7.101358661520756e-05,
+              8.38957803371801e-05
+            ]
+          },
+          "top1_accuracy": {
+            "challenger_minus_classic": 0.00030845157310302283,
+            "interval_95": [
+              -0.0012904165057763956,
+              0.0018692317786169388
+            ]
+          }
+        },
+        "interpretation": "Exploratory paired cluster bootstrap, not corrected for model search; repeated horses can remain dependent across weeks."
+      }
+    },
+    "2026_Jan_Sep": {
+      "Full50": {
+        "races": 4661,
+        "log_loss": 2.0657588968059994,
+        "brier_multiclass": 0.8357001249898651,
+        "top1_accuracy": 0.28191375241364514,
+        "calibration": [
+          {
+            "bin": [
+              0.0,
+              0.1
+            ],
+            "count": 43755,
+            "mean_probability": 0.04013092974887041,
+            "win_frequency": 0.039881156439264084
+          },
+          {
+            "bin": [
+              0.1,
+              0.2
+            ],
+            "count": 9510,
+            "mean_probability": 0.13914746072225254,
+            "win_frequency": 0.15467928496319663
+          },
+          {
+            "bin": [
+              0.2,
+              0.3
+            ],
+            "count": 2948,
+            "mean_probability": 0.2417330454436787,
+            "win_frequency": 0.2459294436906377
+          },
+          {
+            "bin": [
+              0.3,
+              0.4
+            ],
+            "count": 1198,
+            "mean_probability": 0.3437495327083351,
+            "win_frequency": 0.3038397328881469
+          },
+          {
+            "bin": [
+              0.4,
+              0.5
+            ],
+            "count": 488,
+            "mean_probability": 0.4426248377787366,
+            "win_frequency": 0.35040983606557374
+          },
+          {
+            "bin": [
+              0.5,
+              0.6
+            ],
+            "count": 249,
+            "mean_probability": 0.5473320552781998,
+            "win_frequency": 0.42168674698795183
+          },
+          {
+            "bin": [
+              0.6,
+              0.7
+            ],
+            "count": 107,
+            "mean_probability": 0.6442687308704588,
+            "win_frequency": 0.5233644859813084
+          },
+          {
+            "bin": [
+              0.7,
+              0.8
+            ],
+            "count": 41,
+            "mean_probability": 0.7371035023049415,
+            "win_frequency": 0.4878048780487805
+          },
+          {
+            "bin": [
+              0.8,
+              0.9
+            ],
+            "count": 7,
+            "mean_probability": 0.8418941170107654,
+            "win_frequency": 0.5714285714285714
+          }
+        ],
+        "runner_ece": 0.005491265648883181
+      },
+      "METAMORPHOSE51": {
+        "races": 4661,
+        "log_loss": 2.0656252093277794,
+        "brier_multiclass": 0.83570123273408,
+        "top1_accuracy": 0.2834155760566402,
+        "calibration": [
+          {
+            "bin": [
+              0.0,
+              0.1
+            ],
+            "count": 43743,
+            "mean_probability": 0.04010005432336966,
+            "win_frequency": 0.039709210616555794
+          },
+          {
+            "bin": [
+              0.1,
+              0.2
+            ],
+            "count": 9527,
+            "mean_probability": 0.13913076493967885,
+            "win_frequency": 0.15513802876036528
+          },
+          {
+            "bin": [
+              0.2,
+              0.3
+            ],
+            "count": 2950,
+            "mean_probability": 0.24202517771396734,
+            "win_frequency": 0.24779661016949153
+          },
+          {
+            "bin": [
+              0.3,
+              0.4
+            ],
+            "count": 1190,
+            "mean_probability": 0.34410626404480477,
+            "win_frequency": 0.2991596638655462
+          },
+          {
+            "bin": [
+              0.4,
+              0.5
+            ],
+            "count": 487,
+            "mean_probability": 0.44258213950576464,
+            "win_frequency": 0.351129363449692
+          },
+          {
+            "bin": [
+              0.5,
+              0.6
+            ],
+            "count": 251,
+            "mean_probability": 0.5469794038746181,
+            "win_frequency": 0.4342629482071713
+          },
+          {
+            "bin": [
+              0.6,
+              0.7
+            ],
+            "count": 107,
+            "mean_probability": 0.6448481399469032,
+            "win_frequency": 0.514018691588785
+          },
+          {
+            "bin": [
+              0.7,
+              0.8
+            ],
+            "count": 41,
+            "mean_probability": 0.7370362768399937,
+            "win_frequency": 0.4878048780487805
+          },
+          {
+            "bin": [
+              0.8,
+              0.9
+            ],
+            "count": 7,
+            "mean_probability": 0.8424610066263957,
+            "win_frequency": 0.5714285714285714
+          }
+        ],
+        "runner_ece": 0.00581537581817286
+      },
+      "monthly": {
+        "2026-01": {
+          "Full50": 2.0051244886751345,
+          "METAMORPHOSE51": 2.005160169111199
+        },
+        "2026-02": {
+          "Full50": 2.051741818967394,
+          "METAMORPHOSE51": 2.0519600555158206
+        },
+        "2026-03": {
+          "Full50": 2.0676628505628654,
+          "METAMORPHOSE51": 2.0676964159146034
+        },
+        "2026-04": {
+          "Full50": 2.126357552312932,
+          "METAMORPHOSE51": 2.126254781613849
+        },
+        "2026-05": {
+          "Full50": 2.0652797258469597,
+          "METAMORPHOSE51": 2.0652640148230224
+        },
+        "2026-06": {
+          "Full50": 2.048542231240963,
+          "METAMORPHOSE51": 2.0482934418543843
+        },
+        "2026-07": {
+          "Full50": 2.0616027215772026,
+          "METAMORPHOSE51": 2.0616212645168264
+        },
+        "2026-08": {
+          "Full50": 2.019966251684309,
+          "METAMORPHOSE51": 2.0193703316773743
+        },
+        "2026-09": {
+          "Full50": 2.147634450915444,
+          "METAMORPHOSE51": 2.1471192858161103
+        }
+      },
+      "paired": {
+        "block": "week",
+        "blocks": 40,
+        "metrics": {
+          "log_loss": {
+            "challenger_minus_classic": -0.00013368747821981825,
+            "interval_95": [
+              -0.00035027995207225084,
+              7.800216758425325e-05
+            ]
+          },
+          "brier_multiclass": {
+            "challenger_minus_classic": 1.1077442149586722e-06,
+            "interval_95": [
+              -7.72599017324927e-05,
+              7.870261835165298e-05
+            ]
+          },
+          "top1_accuracy": {
+            "challenger_minus_classic": 0.0015018236429950654,
+            "interval_95": [
+              0.00021285653469561516,
+              0.002823677652140367
+            ]
+          }
+        },
+        "interpretation": "Exploratory paired cluster bootstrap, not corrected for model search; repeated horses can remain dependent across weeks."
+      }
+    }
+  },
+  "gates": {
+    "relative_gain": {
+      "2025_H2": 2.2145008789335378e-05,
+      "2026_Jan_Sep": 6.471591550532386e-05
+    },
+    "test_ci95": [
+      -0.00035027995207225084,
+      7.800216758425325e-05
+    ],
+    "delta_ece": 0.00032411016928967935,
+    "pass": false
+  },
+  "decision": "NO_ACTIVATION",
+  "max_abs_correlation": {
+    "train": {
+      "feature_index_zero_based": 45,
+      "pearson": 0.4098319921919448,
+      "n": 98252
+    },
+    "validation": {
+      "feature_index_zero_based": 45,
+      "pearson": 0.4238491227258709,
+      "n": 60478
+    },
+    "test": {
+      "feature_index_zero_based": 45,
+      "pearson": 0.431015814169751,
+      "n": 43670
+    }
+  },
+  "train_races": 17532,
+  "calibration_races": 3156,
+  "limits": [
+    "Refit of winner, DQ and context only; no ordered ranking model.",
+    "Retrospective splits previously inspected; not prospective confirmation.",
+    "State from observed archive only; not necessarily complete career and not medical diagnosis.",
+    "Week bootstrap does not fully capture cross-week horse dependence."
+  ]
+}
