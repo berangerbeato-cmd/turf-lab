@@ -1,0 +1,65 @@
+name: SYMBIOSIS chronological research
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/symbiosis]
+    paths:
+      - '.github/workflows/symbiosis_research.yml'
+      - 'scripts/symbiosis_research.py'
+      - 'reports/symbiosis/PROTOCOL.md'
+permissions:
+  contents: write
+concurrency:
+  group: turf-symbiosis-research
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/research/symbiosis'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*.py
+            /scripts/
+            /turf_lab/
+            /config/
+            /models/
+            /reports/full_history/datasets/
+            /reports/sport_history_cohort_v2/
+            /reports/v4_speed/evaluation.json
+            /reports/dormant_data/FULL50_results.json
+            /reports/symbiosis/
+            /data/month_*/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - name: Test frozen model and driver interaction mathematics
+        run: |
+          python -m py_compile scripts/symbiosis_research.py
+          python -m scripts.symbiosis_research --self-test
+      - name: Execute chronological interaction research
+        run: python -u -m scripts.symbiosis_research
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: symbiosis-research-${{ github.run_id }}
+          path: reports/symbiosis/
+          retention-days: 90
+      - name: Register results only on research branch
+        run: |
+          test "$GITHUB_REF" = refs/heads/research/symbiosis
+          test -f reports/symbiosis/RESULTS.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f reports/symbiosis/
+          git commit -m 'Register completed SYMBIOSIS scientific pilot'
+          git push origin HEAD:research/symbiosis
