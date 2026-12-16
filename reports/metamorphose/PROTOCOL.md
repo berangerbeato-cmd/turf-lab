@@ -1,0 +1,11 @@
+# METAMORPHOSE — protocole fixé avant exécution
+
+Branche isolée issue de research/symbiosis uniquement pour réutiliser ses fonctions de validation Full50. Aucune modification du modèle gelé, main, données ni cohorte prospective.
+
+Hypothèse : une rupture persistante du niveau relatif d'un cheval peut rester inexpliquée par les variables de forme actuelles.
+
+- Réutiliser exactement les splits et le Full50 gelés. Vérifier leurs empreintes et reproduire le score de référence. Rang relatif officiel moins rang attendu à partir des scores bruts du modèle de victoire (approximation Bradley–Terry). DQ/distance = rang relatif zéro ; rang inconnu exclu. Historique OOF comme SYMBIOSIS (modèles 50 entraînés uniquement avant chaque bloc septembre–décembre 2022, 2023, 2024 ; modèle brut gelé pour 2025–2026). Pas de résidus pendant mars–août 2022. Mise à jour après journée entière.
+- Une seule nouvelle variable : moyenne des trois derniers résidus moins moyenne des huit résidus précédents (minimum trois anciens), multipliée par n_eff/(n_eff+3), n_eff = 1/(1/3+1/n_ancien). Valeur manquante si moins de six résidus. Calcul sur au plus onze observations antérieures du périmètre, pas nécessairement onze départs de carrière. Pas d'optimisation des fenêtres.
+- Contrôler corrélations Pearson avec les cinquante variables sur train/calibration/test (descriptif) et couverture. Réentraîner à zéro le modèle de victoire à 51 entrées, la tête DQ et la calibration contexte/tilt avec les mêmes hyperparamètres et dates que Full50. Pas de nouvelle tête de classement ordonné à ce stade. Sauvegarde des résultats agrégés seulement.
+- Comparer sur 2025-H2 et 2026 Jan–Sep : log loss, Brier, ECE, top1, mois, IC95 bootstrap apparié par semaine. Une seule variante primaire. Seuil pratique fixé : gain relatif de log loss >=0,1% sur chacune des périodes, IC95 2026 excluant 0 en faveur du challenger, ECE ne se dégradant pas de plus de 0,001. Toute autre issue : pas d'activation, réserve si signal stable mais faible, autrement abandon.
+- Tests historiques déjà examinés dans Turf Lab, pas confirmation indépendante. Les dates de publication originelles des données rétrospectives ne sont pas toutes certifiées. Pas d'inférence biologique ni médicale, pas de sortie individuelle, pas d'activation opérationnelle.
