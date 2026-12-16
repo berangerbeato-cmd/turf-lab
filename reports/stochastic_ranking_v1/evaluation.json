@@ -1,0 +1,1066 @@
+{
+  "status": "COMPLETED_EXPLORATORY_NOT_ACTIVATED",
+  "coverage": {
+    "calibration": {
+      "candidate_races": 3242,
+      "valid_top5_races": 3205,
+      "near_races": 3183,
+      "runner_history_coverage": 0.9462746600268148,
+      "runner_scale_quantiles": [
+        0.6397842860545034,
+        0.9945611767268459,
+        1.057227348486248,
+        1.1599173081208995,
+        1.5334291501982367
+      ]
+    },
+    "evaluation": {
+      "candidate_races": 4661,
+      "valid_top5_races": 4574,
+      "near_races": 4537,
+      "runner_history_coverage": 0.9481717398492838,
+      "runner_scale_quantiles": [
+        0.6308589992176875,
+        0.9989236624360622,
+        1.0648505932077221,
+        1.1665976554341246,
+        1.5169793426929266
+      ]
+    }
+  },
+  "protocol": {
+    "status": "FROZEN_BEFORE_2026_EVALUATION",
+    "source_commit": "18f4e51711b6cae47f38b504097c26d17545b3b6",
+    "baseline_lock_sha256": "9ba591b88d19f74dcafe9adfab02a01389aabc85bd1657c4b34815be05272e6f",
+    "ranking_sha256": "0734f6ba9cf9e0c12df64b80c61de2c958a97877e04ea117c141d467063b631c",
+    "input_sha256": {
+      "train": "4167c8ea32eec3466c041965be8541076bcf682baa01d1c6bdd0b18540a801dd",
+      "validation": "093aeb9b156698cab6a507812e63424514feaa841d8c78d63baf4526c60ab9f5",
+      "test": "5ecb75c8661ded0b77da38347413b1482384d28d33bf26167c8d16e469bd852a"
+    },
+    "script_sha256": "8d8780df03114c975fe67ceb64bb4f7ac4bf914a54916f8e0aab2ed80f2e3324",
+    "calibration": "2025-07..2025-12",
+    "evaluation": "2026-01..2026-09 (reused exploratory)",
+    "gap_calibrated_log_strength": 0.2,
+    "sigma_grid": [
+      0.05,
+      0.12,
+      0.24
+    ],
+    "selected_sigmas": {
+      "constant": 0.05,
+      "individual": 0.05
+    },
+    "calibration_draws": 1024,
+    "evaluation_draws": 10000,
+    "seed": 20261216,
+    "objective": "Mean of normalized expected top3/4/5 overlap, close races only",
+    "individual_scale": "Shrunk strictly prior-day variance of normalized finish percentiles; DQ=0; unknown missing; 10 pseudo-observations; clip .60..1.60",
+    "scope": "Offline aggregate evaluation only; no model refit, no production changes"
+  },
+  "calibration": {
+    "constant": [
+      {
+        "sigma": 0.05,
+        "selection_objective": 0.4974081549905967,
+        "all": {
+          "races": 3205,
+          "p_any_order_change": 0.4576223673946958,
+          "p_top5_membership_change": 0.2826820885335413,
+          "consensus_changed": 0.093603744149766,
+          "top3_baseline_overlap": 1.3238689547581903,
+          "top3_random_expected_overlap": 1.3233576686817472,
+          "top3_consensus_overlap": 1.3226209048361934,
+          "top3_baseline_exact": 0.04586583463338534,
+          "top3_random_expected_exact": 0.045613847991419654,
+          "top3_consensus_exact": 0.04492979719188767,
+          "top3_baseline_ordered_exact": 0.0109204368174727,
+          "top3_random_expected_ordered_exact": 0.011581330440717628,
+          "top3_consensus_ordered_exact": 0.01029641185647426,
+          "top4_baseline_overlap": 2.006864274570983,
+          "top4_random_expected_overlap": 2.0010137358619344,
+          "top4_consensus_overlap": 2.008736349453978,
+          "top4_baseline_exact": 0.02371294851794072,
+          "top4_random_expected_exact": 0.02567186281201248,
+          "top4_consensus_exact": 0.024336973478939157,
+          "top4_baseline_ordered_exact": 0.0028081123244929796,
+          "top4_random_expected_ordered_exact": 0.0029409613884555383,
+          "top4_consensus_ordered_exact": 0.00218408736349454,
+          "top5_baseline_overlap": 2.765990639625585,
+          "top5_random_expected_overlap": 2.7550199273595943,
+          "top5_consensus_overlap": 2.7609984399375973,
+          "top5_baseline_exact": 0.01747269890795632,
+          "top5_random_expected_exact": 0.016689316010140405,
+          "top5_consensus_exact": 0.016224648985959437,
+          "top5_baseline_ordered_exact": 0.00031201248049921997,
+          "top5_random_expected_ordered_exact": 0.00040220358814352575,
+          "top5_consensus_ordered_exact": 0.0
+        },
+        "near": {
+          "races": 3183,
+          "p_any_order_change": 0.4607853243795162,
+          "p_top5_membership_change": 0.284635907555765,
+          "consensus_changed": 0.0942507068803016,
+          "top3_baseline_overlap": 1.3239082626453031,
+          "top3_random_expected_overlap": 1.3233934427034244,
+          "top3_consensus_overlap": 1.3226515865535657,
+          "top3_baseline_exact": 0.046182846371347785,
+          "top3_random_expected_exact": 0.045929118068645934,
+          "top3_consensus_exact": 0.04524033930254477,
+          "top3_baseline_ordered_exact": 0.010995915802701853,
+          "top3_random_expected_ordered_exact": 0.011661377336632108,
+          "top3_consensus_ordered_exact": 0.010367577756833177,
+          "top4_baseline_overlap": 2.0065975494816213,
+          "top4_random_expected_overlap": 2.0007065734959157,
+          "top4_consensus_overlap": 2.008482563619227,
+          "top4_baseline_exact": 0.0235626767200754,
+          "top4_random_expected_exact": 0.025535130478322336,
+          "top4_consensus_exact": 0.02419101476594408,
+          "top4_baseline_ordered_exact": 0.002827521206409048,
+          "top4_random_expected_ordered_exact": 0.0029612884857053096,
+          "top4_consensus_ordered_exact": 0.002199183160540371,
+          "top5_baseline_overlap": 2.7656299088909835,
+          "top5_random_expected_overlap": 2.7545833701500158,
+          "top5_consensus_overlap": 2.760603204524034,
+          "top5_baseline_exact": 0.017279296261388626,
+          "top5_random_expected_exact": 0.01649049884150173,
+          "top5_consensus_exact": 0.016022620169651274,
+          "top5_baseline_ordered_exact": 0.00031416902293433867,
+          "top5_random_expected_ordered_exact": 0.00040498350612629597,
+          "top5_consensus_ordered_exact": 0.0
+        },
+        "paired_near": {
+          "random_expected": {
+            "3": {
+              "delta": -0.0005148199418787307,
+              "interval_95": [
+                -0.005128575413377722,
+                0.004141266427784042
+              ],
+              "weeks": 27
+            },
+            "4": {
+              "delta": -0.00589097598570531,
+              "interval_95": [
+                -0.01337401234549885,
+                0.0008214080801124953
+              ],
+              "weeks": 27
+            },
+            "5": {
+              "delta": -0.011046538740967641,
+              "interval_95": [
+                -0.021913673707188077,
+                -0.0016833788546661925
+              ],
+              "weeks": 27
+            }
+          },
+          "consensus": {
+            "3": {
+              "delta": -0.0012566760917373547,
+              "interval_95": [
+                -0.004393156946792379,
+                0.001864208516506181
+              ],
+              "weeks": 27
+            },
+            "4": {
+              "delta": 0.001885014137606032,
+              "interval_95": [
+                -0.002971913298804791,
+                0.00687791774979023
+              ],
+              "weeks": 27
+            },
+            "5": {
+              "delta": -0.005026704366949419,
+              "interval_95": [
+                -0.010820123503029954,
+                0.001602582539052537
+              ],
+              "weeks": 27
+            }
+          }
+        }
+      },
+      {
+        "sigma": 0.12,
+        "selection_objective": 0.4953040304585777,
+        "all": {
+          "races": 3205,
+          "p_any_order_change": 0.723144074200468,
+          "p_top5_membership_change": 0.48752254777691106,
+          "consensus_changed": 0.30234009360374414,
+          "top3_baseline_overlap": 1.3238689547581903,
+          "top3_random_expected_overlap": 1.317503778276131,
+          "top3_consensus_overlap": 1.3301092043681748,
+          "top3_baseline_exact": 0.04586583463338534,
+          "top3_random_expected_exact": 0.044240871197347896,
+          "top3_consensus_exact": 0.04492979719188767,
+          "top3_baseline_ordered_exact": 0.0109204368174727,
+          "top3_random_expected_ordered_exact": 0.011166938865054602,
+          "top3_consensus_ordered_exact": 0.01029641185647426,
+          "top4_baseline_overlap": 2.006864274570983,
+          "top4_random_expected_overlap": 1.9941671338728548,
+          "top4_consensus_overlap": 2.0043681747269892,
+          "top4_baseline_exact": 0.02371294851794072,
+          "top4_random_expected_exact": 0.026146584925897037,
+          "top4_consensus_exact": 0.024648985959438378,
+          "top4_baseline_ordered_exact": 0.0028081123244929796,
+          "top4_random_expected_ordered_exact": 0.0027441253900156006,
+          "top4_consensus_ordered_exact": 0.00218408736349454,
+          "top5_baseline_overlap": 2.765990639625585,
+          "top5_random_expected_overlap": 2.741989445202808,
+          "top5_consensus_overlap": 2.744461778471139,
+          "top5_baseline_exact": 0.01747269890795632,
+          "top5_random_expected_exact": 0.016008007507800313,
+          "top5_consensus_exact": 0.016224648985959437,
+          "top5_baseline_ordered_exact": 0.00031201248049921997,
+          "top5_random_expected_ordered_exact": 0.0005423654446177847,
+          "top5_consensus_ordered_exact": 0.00031201248049921997
+        },
+        "near": {
+          "races": 3183,
+          "p_any_order_change": 0.728142242479579,
+          "p_top5_membership_change": 0.49089216639176875,
+          "consensus_changed": 0.30442978322337416,
+          "top3_baseline_overlap": 1.3239082626453031,
+          "top3_random_expected_overlap": 1.3174990918551681,
+          "top3_consensus_overlap": 1.33019164310399,
+          "top3_baseline_exact": 0.046182846371347785,
+          "top3_random_expected_exact": 0.044546651645460254,
+          "top3_consensus_exact": 0.04524033930254477,
+          "top3_baseline_ordered_exact": 0.010995915802701853,
+          "top3_random_expected_ordered_exact": 0.01124412160304744,
+          "top3_consensus_ordered_exact": 0.010367577756833177,
+          "top4_baseline_overlap": 2.0065975494816213,
+          "top4_random_expected_overlap": 1.993812649721175,
+          "top4_consensus_overlap": 2.0040841972981465,
+          "top4_baseline_exact": 0.0235626767200754,
+          "top4_random_expected_exact": 0.02601313373782595,
+          "top4_consensus_exact": 0.024505183788878417,
+          "top4_baseline_ordered_exact": 0.002827521206409048,
+          "top4_random_expected_ordered_exact": 0.0027630920122525917,
+          "top4_consensus_ordered_exact": 0.002199183160540371,
+          "top5_baseline_overlap": 2.7656299088909835,
+          "top5_random_expected_overlap": 2.741462824968583,
+          "top5_consensus_overlap": 2.743952246308514,
+          "top5_baseline_exact": 0.017279296261388626,
+          "top5_random_expected_exact": 0.0158044813265787,
+          "top5_consensus_exact": 0.016022620169651274,
+          "top5_baseline_ordered_exact": 0.00031416902293433867,
+          "top5_random_expected_ordered_exact": 0.0005461141218975809,
+          "top5_consensus_ordered_exact": 0.00031416902293433867
+        },
+        "paired_near": {
+          "random_expected": {
+            "3": {
+              "delta": -0.006409170790135092,
+              "interval_95": [
+                -0.013690195134634556,
+                0.000984277187155032
+              ],
+              "weeks": 27
+            },
+            "4": {
+              "delta": -0.01278489976044612,
+              "interval_95": [
+                -0.02266238880615733,
+                -0.0037404714572612193
+              ],
+              "weeks": 27
+            },
+            "5": {
+              "delta": -0.024167083922400252,
+              "interval_95": [
+                -0.04021304038740501,
+                -0.010438670577178594
+              ],
+              "weeks": 27
+            }
+          },
+          "consensus": {
+            "3": {
+              "delta": 0.006283380458686773,
+              "interval_95": [
+                0.0009383518422329159,
+                0.011120721604534553
+              ],
+              "weeks": 27
+            },
+            "4": {
+              "delta": -0.0025133521834747093,
+              "interval_95": [
+                -0.010561076948817149,
+                0.004358873259221892
+              ],
+              "weeks": 27
+            },
+            "5": {
+              "delta": -0.021677662582469368,
+              "interval_95": [
+                -0.034438868585963275,
+                -0.00892860641223675
+              ],
+              "weeks": 27
+            }
+          }
+        }
+      },
+      {
+        "sigma": 0.24,
+        "selection_objective": 0.4940724851615134,
+        "all": {
+          "races": 3205,
+          "p_any_order_change": 0.8277124366224649,
+          "p_top5_membership_change": 0.5829739908346334,
+          "consensus_changed": 0.5282371294851794,
+          "top3_baseline_overlap": 1.3238689547581903,
+          "top3_random_expected_overlap": 1.313478390698128,
+          "top3_consensus_overlap": 1.3263650546021841,
+          "top3_baseline_exact": 0.04586583463338534,
+          "top3_random_expected_exact": 0.043092153373634944,
+          "top3_consensus_exact": 0.043057722308892356,
+          "top3_baseline_ordered_exact": 0.0109204368174727,
+          "top3_random_expected_ordered_exact": 0.010875950663026521,
+          "top3_consensus_ordered_exact": 0.009984399375975039,
+          "top4_baseline_overlap": 2.006864274570983,
+          "top4_random_expected_overlap": 1.990599709925897,
+          "top4_consensus_overlap": 1.994071762870515,
+          "top4_baseline_exact": 0.02371294851794072,
+          "top4_random_expected_exact": 0.02633275643525741,
+          "top4_consensus_exact": 0.024648985959438378,
+          "top4_baseline_ordered_exact": 0.0028081123244929796,
+          "top4_random_expected_ordered_exact": 0.0026262066107644306,
+          "top4_consensus_ordered_exact": 0.00187207488299532,
+          "top5_baseline_overlap": 2.765990639625585,
+          "top5_random_expected_overlap": 2.734811329953198,
+          "top5_consensus_overlap": 2.7254290171606863,
+          "top5_baseline_exact": 0.01747269890795632,
+          "top5_random_expected_exact": 0.01580781981279251,
+          "top5_consensus_exact": 0.01497659906396256,
+          "top5_baseline_ordered_exact": 0.00031201248049921997,
+          "top5_random_expected_ordered_exact": 0.000617626267550702,
+          "top5_consensus_ordered_exact": 0.00031201248049921997
+        },
+        "near": {
+          "races": 3183,
+          "p_any_order_change": 0.8334333519871191,
+          "p_top5_membership_change": 0.5870033429547596,
+          "consensus_changed": 0.5318881558278353,
+          "top3_baseline_overlap": 1.3239082626453031,
+          "top3_random_expected_overlap": 1.3134458819313541,
+          "top3_consensus_overlap": 1.326421614828778,
+          "top3_baseline_exact": 0.046182846371347785,
+          "top3_random_expected_exact": 0.043389994207508636,
+          "top3_consensus_exact": 0.043355325164938736,
+          "top3_baseline_ordered_exact": 0.010995915802701853,
+          "top3_random_expected_ordered_exact": 0.010951122172478794,
+          "top3_consensus_ordered_exact": 0.010053408733898837,
+          "top4_baseline_overlap": 2.0065975494816213,
+          "top4_random_expected_overlap": 1.9902205687441092,
+          "top4_consensus_overlap": 1.9937166195413132,
+          "top4_baseline_exact": 0.0235626767200754,
+          "top4_random_expected_exact": 0.026200592012252593,
+          "top4_consensus_exact": 0.024505183788878417,
+          "top4_baseline_ordered_exact": 0.002827521206409048,
+          "top4_random_expected_ordered_exact": 0.002644358211592837,
+          "top4_consensus_ordered_exact": 0.001885014137606032,
+          "top5_baseline_overlap": 2.7656299088909835,
+          "top5_random_expected_overlap": 2.7342350966069744,
+          "top5_consensus_overlap": 2.7247879359095193,
+          "top5_baseline_exact": 0.017279296261388626,
+          "top5_random_expected_exact": 0.01560290999057493,
+          "top5_consensus_exact": 0.014765944077913918,
+          "top5_baseline_ordered_exact": 0.00031416902293433867,
+          "top5_random_expected_ordered_exact": 0.0006218951264530318,
+          "top5_consensus_ordered_exact": 0.00031416902293433867
+        },
+        "paired_near": {
+          "random_expected": {
+            "3": {
+              "delta": -0.010462380713949105,
+              "interval_95": [
+                -0.01927852715332342,
+                -0.000994401298539537
+              ],
+              "weeks": 27
+            },
+            "4": {
+              "delta": -0.01637698073751178,
+              "interval_95": [
+                -0.027407925214538713,
+                -0.005538708085385138
+              ],
+              "weeks": 27
+            },
+            "5": {
+              "delta": -0.0313948122840088,
+              "interval_95": [
+                -0.04974666690999249,
+                -0.015226942435972788
+              ],
+              "weeks": 27
+            }
+          },
+          "consensus": {
+            "3": {
+              "delta": 0.0025133521834747093,
+              "interval_95": [
+                -0.007586947874076014,
+                0.012414064830878372
+              ],
+              "weeks": 27
+            },
+            "4": {
+              "delta": -0.012880929940307886,
+              "interval_95": [
+                -0.02723892781688063,
+                0.0014793848506412305
+              ],
+              "weeks": 27
+            },
+            "5": {
+              "delta": -0.040841972981464025,
+              "interval_95": [
+                -0.05568245657744005,
+                -0.025469889305269437
+              ],
+              "weeks": 27
+            }
+          }
+        }
+      }
+    ],
+    "individual": [
+      {
+        "sigma": 0.05,
+        "selection_objective": 0.49736952985914756,
+        "all": {
+          "races": 3205,
+          "p_any_order_change": 0.47686659028861156,
+          "p_top5_membership_change": 0.29702491224648986,
+          "consensus_changed": 0.10452418096723869,
+          "top3_baseline_overlap": 1.3238689547581903,
+          "top3_random_expected_overlap": 1.3233262846138845,
+          "top3_consensus_overlap": 1.3223088923556943,
+          "top3_baseline_exact": 0.04586583463338534,
+          "top3_random_expected_exact": 0.045557783248829954,
+          "top3_consensus_exact": 0.044617784711388456,
+          "top3_baseline_ordered_exact": 0.0109204368174727,
+          "top3_random_expected_ordered_exact": 0.011588033833853354,
+          "top3_consensus_ordered_exact": 0.01029641185647426,
+          "top4_baseline_overlap": 2.006864274570983,
+          "top4_random_expected_overlap": 2.0011322640405615,
+          "top4_consensus_overlap": 2.0093603744149764,
+          "top4_baseline_exact": 0.02371294851794072,
+          "top4_random_expected_exact": 0.02581415756630265,
+          "top4_consensus_exact": 0.024648985959438378,
+          "top4_baseline_ordered_exact": 0.0028081123244929796,
+          "top4_random_expected_ordered_exact": 0.0029522352769110766,
+          "top4_consensus_ordered_exact": 0.00218408736349454,
+          "top5_baseline_overlap": 2.765990639625585,
+          "top5_random_expected_overlap": 2.754348673946958,
+          "top5_consensus_overlap": 2.7613104524180967,
+          "top5_baseline_exact": 0.01747269890795632,
+          "top5_random_expected_exact": 0.01663721236349454,
+          "top5_consensus_exact": 0.016224648985959437,
+          "top5_baseline_ordered_exact": 0.00031201248049921997,
+          "top5_random_expected_ordered_exact": 0.00040860228159126364,
+          "top5_consensus_ordered_exact": 0.0
+        },
+        "near": {
+          "races": 3183,
+          "p_any_order_change": 0.4801625579249136,
+          "p_top5_membership_change": 0.2990778648287779,
+          "consensus_changed": 0.10524662268300346,
+          "top3_baseline_overlap": 1.3239082626453031,
+          "top3_random_expected_overlap": 1.323361841717719,
+          "top3_consensus_overlap": 1.3223374175306315,
+          "top3_baseline_exact": 0.046182846371347785,
+          "top3_random_expected_exact": 0.04587266582233742,
+          "top3_consensus_exact": 0.04492617027961043,
+          "top3_baseline_ordered_exact": 0.010995915802701853,
+          "top3_random_expected_ordered_exact": 0.011668127061734214,
+          "top3_consensus_ordered_exact": 0.010367577756833177,
+          "top4_baseline_overlap": 2.0065975494816213,
+          "top4_random_expected_overlap": 2.0008259209079484,
+          "top4_consensus_overlap": 2.0091109016650956,
+          "top4_baseline_exact": 0.0235626767200754,
+          "top4_random_expected_exact": 0.025678408733898837,
+          "top4_consensus_exact": 0.024505183788878417,
+          "top4_baseline_ordered_exact": 0.002827521206409048,
+          "top4_random_expected_ordered_exact": 0.002972640296104304,
+          "top4_consensus_ordered_exact": 0.002199183160540371,
+          "top5_baseline_overlap": 2.7656299088909835,
+          "top5_random_expected_overlap": 2.7539074772227456,
+          "top5_consensus_overlap": 2.760917373546968,
+          "top5_baseline_exact": 0.017279296261388626,
+          "top5_random_expected_exact": 0.016438035069117184,
+          "top5_consensus_exact": 0.016022620169651274,
+          "top5_baseline_ordered_exact": 0.00031416902293433867,
+          "top5_random_expected_ordered_exact": 0.0004114264255419416,
+          "top5_consensus_ordered_exact": 0.0
+        },
+        "paired_near": {
+          "random_expected": {
+            "3": {
+              "delta": -0.0005464209275840402,
+              "interval_95": [
+                -0.005374199455081044,
+                0.00420518811450241
+              ],
+              "weeks": 27
+            },
+            "4": {
+              "delta": -0.005771628573672636,
+              "interval_95": [
+                -0.013524842555031868,
+                0.0010737860791801119
+              ],
+              "weeks": 27
+            },
+            "5": {
+              "delta": -0.011722431668237512,
+              "interval_95": [
+                -0.023010244421377234,
+                -0.0017243492526149555
+              ],
+              "weeks": 27
+            }
+          },
+          "consensus": {
+            "3": {
+              "delta": -0.0015708451146716933,
+              "interval_95": [
+                -0.005047631233290885,
+                0.002143331421512397
+              ],
+              "weeks": 27
+            },
+            "4": {
+              "delta": 0.0025133521834747093,
+              "interval_95": [
+                -0.0034492247058789923,
+                0.007990538062273376
+              ],
+              "weeks": 27
+            },
+            "5": {
+              "delta": -0.00471253534401508,
+              "interval_95": [
+                -0.011649294911097487,
+                0.0023985825730693114
+              ],
+              "weeks": 27
+            }
+          }
+        }
+      },
+      {
+        "sigma": 0.12,
+        "selection_objective": 0.49521991115725467,
+        "all": {
+          "races": 3205,
+          "p_any_order_change": 0.7347756800897036,
+          "p_top5_membership_change": 0.4996724478354134,
+          "consensus_changed": 0.32730109204368174,
+          "top3_baseline_overlap": 1.3238689547581903,
+          "top3_random_expected_overlap": 1.3172191887675506,
+          "top3_consensus_overlap": 1.3297971918876754,
+          "top3_baseline_exact": 0.04586583463338534,
+          "top3_random_expected_exact": 0.04410436573712948,
+          "top3_consensus_exact": 0.044617784711388456,
+          "top3_baseline_ordered_exact": 0.0109204368174727,
+          "top3_random_expected_ordered_exact": 0.011160540171606864,
+          "top3_consensus_ordered_exact": 0.010608424336973479,
+          "top4_baseline_overlap": 2.006864274570983,
+          "top4_random_expected_overlap": 1.9941025375390016,
+          "top4_consensus_overlap": 2.002808112324493,
+          "top4_baseline_exact": 0.02371294851794072,
+          "top4_random_expected_exact": 0.026278215191107644,
+          "top4_consensus_exact": 0.024648985959438378,
+          "top4_baseline_ordered_exact": 0.0028081123244929796,
+          "top4_random_expected_ordered_exact": 0.002757836875975039,
+          "top4_consensus_ordered_exact": 0.00218408736349454,
+          "top5_baseline_overlap": 2.765990639625585,
+          "top5_random_expected_overlap": 2.7412913782176287,
+          "top5_consensus_overlap": 2.7441497659906395,
+          "top5_baseline_exact": 0.01747269890795632,
+          "top5_random_expected_exact": 0.01605615005850234,
+          "top5_consensus_exact": 0.016224648985959437,
+          "top5_baseline_ordered_exact": 0.00031201248049921997,
+          "top5_random_expected_ordered_exact": 0.0005524205343213728,
+          "top5_consensus_ordered_exact": 0.00031201248049921997
+        },
+        "near": {
+          "races": 3183,
+          "p_any_order_change": 0.7398542427544769,
+          "p_top5_membership_change": 0.503126043139334,
+          "consensus_changed": 0.32956330505812126,
+          "top3_baseline_overlap": 1.3239082626453031,
+          "top3_random_expected_overlap": 1.3172125353440152,
+          "top3_consensus_overlap": 1.3298774740810555,
+          "top3_baseline_exact": 0.046182846371347785,
+          "top3_random_expected_exact": 0.04440920269792648,
+          "top3_consensus_exact": 0.04492617027961043,
+          "top3_baseline_ordered_exact": 0.010995915802701853,
+          "top3_random_expected_ordered_exact": 0.011237678683631794,
+          "top3_consensus_ordered_exact": 0.010681746779767515,
+          "top4_baseline_overlap": 2.0065975494816213,
+          "top4_random_expected_overlap": 1.9937476069156457,
+          "top4_consensus_overlap": 2.002513352183475,
+          "top4_baseline_exact": 0.0235626767200754,
+          "top4_random_expected_exact": 0.026145673794376375,
+          "top4_consensus_exact": 0.024505183788878417,
+          "top4_baseline_ordered_exact": 0.002827521206409048,
+          "top4_random_expected_ordered_exact": 0.002776898268143261,
+          "top4_consensus_ordered_exact": 0.002199183160540371,
+          "top5_baseline_overlap": 2.7656299088909835,
+          "top5_random_expected_overlap": 2.7407599331409047,
+          "top5_consensus_overlap": 2.7436380772855795,
+          "top5_baseline_exact": 0.017279296261388626,
+          "top5_random_expected_exact": 0.01585295662503927,
+          "top5_consensus_exact": 0.016022620169651274,
+          "top5_baseline_ordered_exact": 0.00031416902293433867,
+          "top5_random_expected_ordered_exact": 0.0005562387095507383,
+          "top5_consensus_ordered_exact": 0.00031416902293433867
+        },
+        "paired_near": {
+          "random_expected": {
+            "3": {
+              "delta": -0.006695727301288093,
+              "interval_95": [
+                -0.014205206810758696,
+                0.0007682694361532314
+              ],
+              "weeks": 27
+            },
+            "4": {
+              "delta": -0.012849942565975495,
+              "interval_95": [
+                -0.02269951011300158,
+                -0.0038549814606387085
+              ],
+              "weeks": 27
+            },
+            "5": {
+              "delta": -0.024869975750078543,
+              "interval_95": [
+                -0.040844221735110965,
+                -0.0111559757753616
+              ],
+              "weeks": 27
+            }
+          },
+          "consensus": {
+            "3": {
+              "delta": 0.0059692114357524344,
+              "interval_95": [
+                0.0003386317982545435,
+                0.011784696264487415
+              ],
+              "weeks": 27
+            },
+            "4": {
+              "delta": -0.004084197298146403,
+              "interval_95": [
+                -0.013679149774258378,
+                0.004936649532606843
+              ],
+              "weeks": 27
+            },
+            "5": {
+              "delta": -0.021991831605403706,
+              "interval_95": [
+                -0.03451742333731581,
+                -0.008180230939431578
+              ],
+              "weeks": 27
+            }
+          }
+        }
+      },
+      {
+        "sigma": 0.24,
+        "selection_objective": 0.4940045021348221,
+        "all": {
+          "races": 3205,
+          "p_any_order_change": 0.8325461924726989,
+          "p_top5_membership_change": 0.5899491760920437,
+          "consensus_changed": 0.5485179407176287,
+          "top3_baseline_overlap": 1.3238689547581903,
+          "top3_random_expected_overlap": 1.3132388967433697,
+          "top3_consensus_overlap": 1.326053042121685,
+          "top3_baseline_exact": 0.04586583463338534,
+          "top3_random_expected_exact": 0.04300592336193448,
+          "top3_consensus_exact": 0.0436817472698908,
+          "top3_baseline_ordered_exact": 0.0109204368174727,
+          "top3_random_expected_ordered_exact": 0.010834511505460219,
+          "top3_consensus_ordered_exact": 0.009984399375975039,
+          "top4_baseline_overlap": 2.006864274570983,
+          "top4_random_expected_overlap": 1.9904732595553822,
+          "top4_consensus_overlap": 1.9959438377535101,
+          "top4_baseline_exact": 0.02371294851794072,
+          "top4_random_expected_exact": 0.026398571567862714,
+          "top4_consensus_exact": 0.024024960998439936,
+          "top4_baseline_ordered_exact": 0.0028081123244929796,
+          "top4_random_expected_ordered_exact": 0.0026326053042121686,
+          "top4_consensus_ordered_exact": 0.00187207488299532,
+          "top5_baseline_overlap": 2.765990639625585,
+          "top5_random_expected_overlap": 2.734355803919657,
+          "top5_consensus_overlap": 2.7297971918876756,
+          "top5_baseline_exact": 0.01747269890795632,
+          "top5_random_expected_exact": 0.015871502047581903,
+          "top5_consensus_exact": 0.01591263650546022,
+          "top5_baseline_ordered_exact": 0.00031201248049921997,
+          "top5_random_expected_ordered_exact": 0.0006234155616224649,
+          "top5_consensus_ordered_exact": 0.00031201248049921997
+        },
+        "near": {
+          "races": 3183,
+          "p_any_order_change": 0.8383005173971096,
+          "p_top5_membership_change": 0.5940267387291863,
+          "consensus_changed": 0.5523091423185674,
+          "top3_baseline_overlap": 1.3239082626453031,
+          "top3_random_expected_overlap": 1.313204732661797,
+          "top3_consensus_overlap": 1.3261074458058435,
+          "top3_baseline_exact": 0.046182846371347785,
+          "top3_random_expected_exact": 0.043303168198240656,
+          "top3_consensus_exact": 0.04398366321080741,
+          "top3_baseline_ordered_exact": 0.010995915802701853,
+          "top3_random_expected_ordered_exact": 0.010909396599120326,
+          "top3_consensus_ordered_exact": 0.010053408733898837,
+          "top4_baseline_overlap": 2.0065975494816213,
+          "top4_random_expected_overlap": 1.9900932443842287,
+          "top4_consensus_overlap": 1.9956016336789193,
+          "top4_baseline_exact": 0.0235626767200754,
+          "top4_random_expected_exact": 0.026266862040527805,
+          "top4_consensus_exact": 0.023876845743009738,
+          "top4_baseline_ordered_exact": 0.002827521206409048,
+          "top4_random_expected_ordered_exact": 0.0026508011310084826,
+          "top4_consensus_ordered_exact": 0.001885014137606032,
+          "top5_baseline_overlap": 2.7656299088909835,
+          "top5_random_expected_overlap": 2.7337764221057177,
+          "top5_consensus_overlap": 2.7291863022306,
+          "top5_baseline_exact": 0.017279296261388626,
+          "top5_random_expected_exact": 0.015667032379044925,
+          "top5_consensus_exact": 0.015708451146716932,
+          "top5_baseline_ordered_exact": 0.00031416902293433867,
+          "top5_random_expected_ordered_exact": 0.0006277244344957587,
+          "top5_consensus_ordered_exact": 0.00031416902293433867
+        },
+        "paired_near": {
+          "random_expected": {
+            "3": {
+              "delta": -0.010703529983506127,
+              "interval_95": [
+                -0.01954040942433303,
+                -0.0012841820601389095
+              ],
+              "weeks": 27
+            },
+            "4": {
+              "delta": -0.016504305097392397,
+              "interval_95": [
+                -0.027669177404473118,
+                -0.005896524242202294
+              ],
+              "weeks": 27
+            },
+            "5": {
+              "delta": -0.03185348678526547,
+              "interval_95": [
+                -0.050072094870709814,
+                -0.015629153206694207
+              ],
+              "weeks": 27
+            }
+          },
+          "consensus": {
+            "3": {
+              "delta": 0.002199183160540371,
+              "interval_95": [
+                -0.007111962940886843,
+                0.011554058204828249
+              ],
+              "weeks": 27
+            },
+            "4": {
+              "delta": -0.010995915802701853,
+              "interval_95": [
+                -0.027242787281787043,
+                0.003939364529019213
+              ],
+              "weeks": 27
+            },
+            "5": {
+              "delta": -0.036443606660383286,
+              "interval_95": [
+                -0.051120818675222134,
+                -0.020927741974742117
+              ],
+              "weeks": 27
+            }
+          }
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "constant": {
+      "all": {
+        "races": 4574,
+        "p_any_order_change": 0.4375450808919983,
+        "p_top5_membership_change": 0.2595482509838216,
+        "consensus_changed": 0.09204197638828159,
+        "top3_baseline_overlap": 1.380848272846524,
+        "top3_random_expected_overlap": 1.380484127678181,
+        "top3_consensus_overlap": 1.3815041539134236,
+        "top3_baseline_exact": 0.05574989068648885,
+        "top3_random_expected_exact": 0.05493334062090074,
+        "top3_consensus_exact": 0.054875382597289024,
+        "top3_baseline_ordered_exact": 0.01770878880629646,
+        "top3_random_expected_ordered_exact": 0.01719938784433756,
+        "top3_consensus_ordered_exact": 0.0174901617839965,
+        "top4_baseline_overlap": 2.075207695671185,
+        "top4_random_expected_overlap": 2.0686823786620026,
+        "top4_consensus_overlap": 2.0732400524704855,
+        "top4_baseline_exact": 0.03323130738959335,
+        "top4_random_expected_exact": 0.031126169654569307,
+        "top4_consensus_exact": 0.03257542632269349,
+        "top4_baseline_ordered_exact": 0.004372540445999125,
+        "top4_random_expected_ordered_exact": 0.0041510931351115,
+        "top4_consensus_ordered_exact": 0.004591167468299082,
+        "top5_baseline_overlap": 2.8517708788806297,
+        "top5_random_expected_overlap": 2.8484274814167034,
+        "top5_consensus_overlap": 2.85002186270223,
+        "top5_baseline_exact": 0.025360734586794928,
+        "top5_random_expected_exact": 0.025478968080454745,
+        "top5_consensus_exact": 0.026016615653694796,
+        "top5_baseline_ordered_exact": 0.0017490161783996502,
+        "top5_random_expected_ordered_exact": 0.0012166812418014864,
+        "top5_consensus_ordered_exact": 0.0017490161783996502
+      },
+      "near": {
+        "races": 4537,
+        "p_any_order_change": 0.4411133348027331,
+        "p_top5_membership_change": 0.26166491073396514,
+        "consensus_changed": 0.09279259422525898,
+        "top3_baseline_overlap": 1.3799867754022481,
+        "top3_random_expected_overlap": 1.3796196605686577,
+        "top3_consensus_overlap": 1.380648005289839,
+        "top3_baseline_exact": 0.055543310557637206,
+        "top3_random_expected_exact": 0.05472010138858276,
+        "top3_consensus_exact": 0.05466167070751598,
+        "top3_baseline_ordered_exact": 0.017412387039894204,
+        "top3_random_expected_ordered_exact": 0.01689883182719859,
+        "top3_consensus_ordered_exact": 0.017191977077363897,
+        "top4_baseline_overlap": 2.0738373374476526,
+        "top4_random_expected_overlap": 2.067258805378003,
+        "top4_consensus_overlap": 2.07185364778488,
+        "top4_baseline_exact": 0.033281904342076264,
+        "top4_random_expected_exact": 0.0311595988538682,
+        "top4_consensus_exact": 0.03262067445448534,
+        "top4_baseline_ordered_exact": 0.004408199250606128,
+        "top4_random_expected_ordered_exact": 0.00418494599955918,
+        "top4_consensus_ordered_exact": 0.0046286092131364335,
+        "top5_baseline_overlap": 2.849459995591801,
+        "top5_random_expected_overlap": 2.8460893321578133,
+        "top5_consensus_overlap": 2.8476967158915585,
+        "top5_baseline_exact": 0.025347145690985232,
+        "top5_random_expected_exact": 0.02546634339872162,
+        "top5_consensus_exact": 0.026008375578576153,
+        "top5_baseline_ordered_exact": 0.001763279700242451,
+        "top5_random_expected_ordered_exact": 0.0012266034824774078,
+        "top5_consensus_ordered_exact": 0.001763279700242451
+      },
+      "paired_near": {
+        "random_expected": {
+          "3": {
+            "delta": -0.00036711483359047744,
+            "interval_95": [
+              -0.0052270157068810726,
+              0.003996045580143793
+            ],
+            "weeks": 40
+          },
+          "4": {
+            "delta": -0.006578532069649547,
+            "interval_95": [
+              -0.010804028502893947,
+              -0.0016889613961081078
+            ],
+            "weeks": 40
+          },
+          "5": {
+            "delta": -0.003370663433987217,
+            "interval_95": [
+              -0.008628230288491363,
+              0.0021043671891789644
+            ],
+            "weeks": 40
+          }
+        },
+        "consensus": {
+          "3": {
+            "delta": 0.0006612298875909191,
+            "interval_95": [
+              -0.0017010541081111834,
+              0.0030110941539662293
+            ],
+            "weeks": 40
+          },
+          "4": {
+            "delta": -0.0019836896627727575,
+            "interval_95": [
+              -0.005005736582379032,
+              0.001156243248209145
+            ],
+            "weeks": 40
+          },
+          "5": {
+            "delta": -0.001763279700242451,
+            "interval_95": [
+              -0.006530568738375923,
+              0.003090561710411372
+            ],
+            "weeks": 40
+          }
+        }
+      }
+    },
+    "individual": {
+      "all": {
+        "races": 4574,
+        "p_any_order_change": 0.4575988412767818,
+        "p_top5_membership_change": 0.27442868386532576,
+        "consensus_changed": 0.10253607345867949,
+        "top3_baseline_overlap": 1.380848272846524,
+        "top3_random_expected_overlap": 1.3801524048972453,
+        "top3_consensus_overlap": 1.380848272846524,
+        "top3_baseline_exact": 0.05574989068648885,
+        "top3_random_expected_exact": 0.05481370791429821,
+        "top3_consensus_exact": 0.055094009619588984,
+        "top3_baseline_ordered_exact": 0.01770878880629646,
+        "top3_random_expected_ordered_exact": 0.017142807170966334,
+        "top3_consensus_ordered_exact": 0.0174901617839965,
+        "top4_baseline_overlap": 2.075207695671185,
+        "top4_random_expected_overlap": 2.0677354394403147,
+        "top4_consensus_overlap": 2.0723655443812854,
+        "top4_baseline_exact": 0.03323130738959335,
+        "top4_random_expected_exact": 0.031003957149103627,
+        "top4_consensus_exact": 0.03257542632269349,
+        "top4_baseline_ordered_exact": 0.004372540445999125,
+        "top4_random_expected_ordered_exact": 0.004146851770878881,
+        "top4_consensus_ordered_exact": 0.004809794490599038,
+        "top5_baseline_overlap": 2.8517708788806297,
+        "top5_random_expected_overlap": 2.8473503498032358,
+        "top5_consensus_overlap": 2.8484914735461304,
+        "top5_baseline_exact": 0.025360734586794928,
+        "top5_random_expected_exact": 0.025356733712286837,
+        "top5_consensus_exact": 0.026016615653694796,
+        "top5_baseline_ordered_exact": 0.0017490161783996502,
+        "top5_random_expected_ordered_exact": 0.0012081110625273284,
+        "top5_consensus_ordered_exact": 0.0017490161783996502
+      },
+      "near": {
+        "races": 4537,
+        "p_any_order_change": 0.4613306369847917,
+        "p_top5_membership_change": 0.27666669605466165,
+        "consensus_changed": 0.1033722724267137,
+        "top3_baseline_overlap": 1.3799867754022481,
+        "top3_random_expected_overlap": 1.3792852325325105,
+        "top3_consensus_overlap": 1.3799867754022481,
+        "top3_baseline_exact": 0.055543310557637206,
+        "top3_random_expected_exact": 0.054599493057086175,
+        "top3_consensus_exact": 0.05488208067004629,
+        "top3_baseline_ordered_exact": 0.017412387039894204,
+        "top3_random_expected_ordered_exact": 0.01684178972889575,
+        "top3_consensus_ordered_exact": 0.017191977077363897,
+        "top4_baseline_overlap": 2.0738373374476526,
+        "top4_random_expected_overlap": 2.0663041437072955,
+        "top4_consensus_overlap": 2.0709720079347584,
+        "top4_baseline_exact": 0.033281904342076264,
+        "top4_random_expected_exact": 0.031036389684813752,
+        "top4_consensus_exact": 0.03262067445448534,
+        "top4_baseline_ordered_exact": 0.004408199250606128,
+        "top4_random_expected_ordered_exact": 0.004180670046286092,
+        "top4_consensus_ordered_exact": 0.00484901917566674,
+        "top5_baseline_overlap": 2.849459995591801,
+        "top5_random_expected_overlap": 2.8450034163544196,
+        "top5_consensus_overlap": 2.8461538461538463,
+        "top5_baseline_exact": 0.025347145690985232,
+        "top5_random_expected_exact": 0.025343112188670927,
+        "top5_consensus_exact": 0.026008375578576153,
+        "top5_baseline_ordered_exact": 0.001763279700242451,
+        "top5_random_expected_ordered_exact": 0.00121796341194622,
+        "top5_consensus_ordered_exact": 0.001763279700242451
+      },
+      "paired_near": {
+        "random_expected": {
+          "3": {
+            "delta": -0.000701542869737712,
+            "interval_95": [
+              -0.005901136092507266,
+              0.003913598816676017
+            ],
+            "weeks": 40
+          },
+          "4": {
+            "delta": -0.007533193740357061,
+            "interval_95": [
+              -0.012037281485655936,
+              -0.0025235385956244587
+            ],
+            "weeks": 40
+          },
+          "5": {
+            "delta": -0.00445657923738153,
+            "interval_95": [
+              -0.00982008142853739,
+              0.0012464434900501717
+            ],
+            "weeks": 40
+          }
+        },
+        "consensus": {
+          "3": {
+            "delta": 0.0,
+            "interval_95": [
+              -0.0028750094000894763,
+              0.0028443005360226444
+            ],
+            "weeks": 40
+          },
+          "4": {
+            "delta": -0.0028653295128939827,
+            "interval_95": [
+              -0.00732185585231535,
+              0.001547055569290874
+            ],
+            "weeks": 40
+          },
+          "5": {
+            "delta": -0.0033061494379545957,
+            "interval_95": [
+              -0.008097257094130466,
+              0.0015306059394424043
+            ],
+            "weeks": 40
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Archived declarations may not be certified prestart. 2025-H2 and 2026 have been examined in earlier research.",
+    "Simulated position frequencies are stability diagnostics, not calibrated true finish probabilities.",
+    "Rank variance is a proxy for individual uncertainty, not a measured error distribution.",
+    "Positive sigma tested even if deterministic baseline is superior; never choose using 2026.",
+    "Intervals use paired week clusters; no adjustment for multiple experiments. No odds or live predictions."
+  ],
+  "production_changed": false,
+  "recommendations_allowed": false
+}

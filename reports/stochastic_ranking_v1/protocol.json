@@ -1,0 +1,30 @@
+{
+  "status": "FROZEN_BEFORE_2026_EVALUATION",
+  "source_commit": "18f4e51711b6cae47f38b504097c26d17545b3b6",
+  "baseline_lock_sha256": "9ba591b88d19f74dcafe9adfab02a01389aabc85bd1657c4b34815be05272e6f",
+  "ranking_sha256": "0734f6ba9cf9e0c12df64b80c61de2c958a97877e04ea117c141d467063b631c",
+  "input_sha256": {
+    "train": "4167c8ea32eec3466c041965be8541076bcf682baa01d1c6bdd0b18540a801dd",
+    "validation": "093aeb9b156698cab6a507812e63424514feaa841d8c78d63baf4526c60ab9f5",
+    "test": "5ecb75c8661ded0b77da38347413b1482384d28d33bf26167c8d16e469bd852a"
+  },
+  "script_sha256": "8d8780df03114c975fe67ceb64bb4f7ac4bf914a54916f8e0aab2ed80f2e3324",
+  "calibration": "2025-07..2025-12",
+  "evaluation": "2026-01..2026-09 (reused exploratory)",
+  "gap_calibrated_log_strength": 0.2,
+  "sigma_grid": [
+    0.05,
+    0.12,
+    0.24
+  ],
+  "selected_sigmas": {
+    "constant": 0.05,
+    "individual": 0.05
+  },
+  "calibration_draws": 1024,
+  "evaluation_draws": 10000,
+  "seed": 20261216,
+  "objective": "Mean of normalized expected top3/4/5 overlap, close races only",
+  "individual_scale": "Shrunk strictly prior-day variance of normalized finish percentiles; DQ=0; unknown missing; 10 pseudo-observations; clip .60..1.60",
+  "scope": "Offline aggregate evaluation only; no model refit, no production changes"
+}
