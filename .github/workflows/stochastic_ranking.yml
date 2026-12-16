@@ -1,0 +1,64 @@
+name: Stochastic Ranking historical research
+on:
+  push:
+    branches:
+      - research/stochastic-ranking-2026-12-16
+    paths:
+      - '.github/workflows/stochastic_ranking.yml'
+      - 'scripts/stochastic_ranking.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: stochastic-ranking-research-v1
+  cancel-in-progress: false
+jobs:
+  experiment:
+    if: github.ref == 'refs/heads/research/stochastic-ranking-2026-12-16'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*.py
+            /scripts/
+            /turf_lab/
+            /config/
+            /models/
+            /reports/full_history/datasets/
+            /reports/sport_history_cohort_v2/
+            /reports/v4_speed/evaluation.json
+            /reports/available_history_v3/test_predictions.jsonl.gz
+            /reports/stochastic_ranking_v1/
+            /data/month_*/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - name: Validate code and synthetic constraints
+        run: |
+          python -m py_compile scripts/stochastic_ranking.py
+          python -m scripts.stochastic_ranking --self-test
+      - name: Compare controlled randomness on frozen Full50 archive
+        run: python -u -m scripts.stochastic_ranking
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stochastic-ranking-v1
+          path: reports/stochastic_ranking_v1/
+          retention-days: 30
+      - name: Archive aggregate offline results on isolated branch
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f --sparse reports/stochastic_ranking_v1
+          git commit -m 'Archive Stochastic Ranking historical research results'
+          git push origin HEAD:refs/heads/research/stochastic-ranking-2026-12-16
