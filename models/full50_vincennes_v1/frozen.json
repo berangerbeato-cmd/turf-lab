@@ -1,0 +1,54 @@
+{
+  "version": "FULL50_VINCENNES_V1",
+  "status": "FROZEN_RESEARCH_NOT_ACTIVATED",
+  "venue": "VINCENNES",
+  "discipline": "ATTELE",
+  "features": 50,
+  "new_features": [
+    "trainer_opinion_ordinal",
+    "owner_prior_shrunk_rank_residual",
+    "relative_race_level"
+  ],
+  "periods": {
+    "train": [
+      "2022-03-02",
+      "2024-12-31"
+    ],
+    "calibration": [
+      "2025-01-01",
+      "2025-06-30"
+    ],
+    "2025_H2": [
+      "2025-07-01",
+      "2025-12-31"
+    ],
+    "2026_Jan_Sep": [
+      "2026-01-01",
+      "2026-09-30"
+    ]
+  },
+  "source_commit": "18f4e51711b6cae47f38b504097c26d17545b3b6",
+  "training_commit": "5e13640cb057d559c314a865a456a692f5a807d4",
+  "dataset_hashes": {
+    "train": "4167c8ea32eec3466c041965be8541076bcf682baa01d1c6bdd0b18540a801dd",
+    "validation": "093aeb9b156698cab6a507812e63424514feaa841d8c78d63baf4526c60ab9f5",
+    "test": "5ecb75c8661ded0b77da38347413b1482384d28d33bf26167c8d16e469bd852a"
+  },
+  "reference_lock_sha256": "9ba591b88d19f74dcafe9adfab02a01389aabc85bd1657c4b34815be05272e6f",
+  "source_hashes": {
+    "/home/runner/work/turf-lab/turf-lab/scripts/full50_vincennes.py": "616f3344e836e679c8b0b68f9e1f404d35bf07ead2fdfb2f9c19ebc326c3e58f",
+    "scripts/v4_full50_research.py": "5d8af0c9a25e65c496456958b24fa39a604d416fb9984227d6d17fa43b4d6a12",
+    "scripts/janus_model_evaluation.py": "22b9ff9b5ed34dcbaaf50d6e53f7ed3fa8685ec5b49bf51cdb58c506b81c91ee",
+    "scripts/v4_enriched_research.py": "2a9cf01898fa8d18b96bd0875489c346376af3681a918003257bc8a9c68226c8",
+    "config/v4_multifeature_training.json": "a1f927f9c671725745a79695ebec3eb592c3e66d02ce583e8ae40b51a60c7381"
+  },
+  "model_hashes": {
+    "winner.json": "f20f97b08860cbf39207116ffb1e53f1d0306f3a4eac589d6ade788a5cdc1beb",
+    "ranking.json": "8517c5dbb5cccbaafbd0aeb7739077c6ee3048ac11cd586f08e06d8375f9259b",
+    "dq.json": "0110b2c716e1dec101b2871c57a2750e1185a7f23c1216b888a48a733d8859f3",
+    "context.json": "69d646f219093c98a2888cbfb63d7264091871d6f48c2bac85a8a0411d276d7e"
+  },
+  "training_history": "Vincennes target outcomes only; input histories can use strictly earlier dates on all tracks",
+  "production_changed": false,
+  "recommendations_allowed": false
+}

@@ -1,0 +1,38 @@
+{
+  "context": {
+    "status": "RESEARCH_ONLY",
+    "minimum_races": 180,
+    "training_races": 475,
+    "groups": {
+      "VINCENNES|NON_PRECISE|middle": {
+        "temperature": 0.9969015278937712,
+        "races": 311,
+        "prior_races": 600,
+        "clipped_range": [
+          0.8,
+          1.2
+        ]
+      },
+      "NON_PRECISE|middle": {
+        "temperature": 0.9969015278937712,
+        "races": 311,
+        "prior_races": 600,
+        "clipped_range": [
+          0.8,
+          1.2
+        ]
+      },
+      "NON_PRECISE": {
+        "temperature": 1.0044134806667602,
+        "races": 354,
+        "prior_races": 600,
+        "clipped_range": [
+          0.8,
+          1.2
+        ]
+      }
+    },
+    "policy": "Shrunk groupwise logit temperature, never venue-intercept"
+  },
+  "dq_tilt": 0.3092225047223658
+}
