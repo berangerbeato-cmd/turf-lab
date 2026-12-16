@@ -1,0 +1,1349 @@
+{
+  "status": "COMPLETE",
+  "reference_sha": "9ba591b88d19f74dcafe9adfab02a01389aabc85bd1657c4b34815be05272e6f",
+  "coverage": {
+    "2022": {
+      "races": 5373,
+      "runners": 69360,
+      "volatility_known": 36478,
+      "driver_known": 69360,
+      "new_observed_pair": 34353,
+      "repeat_pair": 35007,
+      "long_known": 11657,
+      "recent_known": 17779,
+      "residual_known": 29150,
+      "distinct_drivers": 2132,
+      "distinct_horses": 12754,
+      "distinct_pairs": 34353
+    },
+    "2023": {
+      "races": 6344,
+      "runners": 82024,
+      "volatility_known": 68629,
+      "driver_known": 82024,
+      "new_observed_pair": 29107,
+      "repeat_pair": 52917,
+      "long_known": 62778,
+      "recent_known": 70456,
+      "residual_known": 80727,
+      "distinct_drivers": 2266,
+      "distinct_horses": 13976,
+      "distinct_pairs": 39121
+    },
+    "2024": {
+      "races": 5815,
+      "runners": 76260,
+      "volatility_known": 65042,
+      "driver_known": 76260,
+      "new_observed_pair": 27118,
+      "repeat_pair": 49142,
+      "long_known": 67586,
+      "recent_known": 68906,
+      "residual_known": 75176,
+      "distinct_drivers": 2225,
+      "distinct_horses": 14191,
+      "distinct_pairs": 38683
+    },
+    "2025": {
+      "races": 6398,
+      "runners": 83041,
+      "volatility_known": 70704,
+      "driver_known": 83041,
+      "new_observed_pair": 30538,
+      "repeat_pair": 52503,
+      "long_known": 76615,
+      "recent_known": 75226,
+      "residual_known": 81960,
+      "distinct_drivers": 2233,
+      "distinct_horses": 14764,
+      "distinct_pairs": 42258
+    },
+    "2026": {
+      "races": 4661,
+      "runners": 58303,
+      "volatility_known": 50225,
+      "driver_known": 58303,
+      "new_observed_pair": 21150,
+      "repeat_pair": 37153,
+      "long_known": 54663,
+      "recent_known": 53192,
+      "residual_known": 57550,
+      "distinct_drivers": 2020,
+      "distinct_horses": 13183,
+      "distinct_pairs": 32329
+    }
+  },
+  "reference_reproduced": true,
+  "coefficients": {
+    "driver_control": [
+      -0.21379714930678212
+    ],
+    "SYMBIOSIS_long": [
+      -0.22072116578272147,
+      0.6221272656436118
+    ],
+    "SYMBIOSIS_recent": [
+      -0.21683947338619694,
+      0.3172972323598197
+    ]
+  },
+  "evaluation": {
+    "2025_H2": {
+      "models": {
+        "Full50": {
+          "overall": {
+            "races": 3242,
+            "log_loss": 2.1462854928578916,
+            "brier_multiclass": 0.8485588963162575,
+            "top1_accuracy": 0.2550894509561999,
+            "calibration": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 32185,
+                "mean_probability": 0.04124216994357674,
+                "win_frequency": 0.041261457200559265
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 6784,
+                "mean_probability": 0.13851447390488483,
+                "win_frequency": 0.15109080188679244
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 1991,
+                "mean_probability": 0.24093078781750685,
+                "win_frequency": 0.23556002009040683
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 749,
+                "mean_probability": 0.3433486575669796,
+                "win_frequency": 0.31108144192256343
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 287,
+                "mean_probability": 0.44147329595672763,
+                "win_frequency": 0.34146341463414637
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 130,
+                "mean_probability": 0.5417397625539571,
+                "win_frequency": 0.4461538461538462
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 47,
+                "mean_probability": 0.6474507721253047,
+                "win_frequency": 0.5531914893617021
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 12,
+                "mean_probability": 0.7363860038444656,
+                "win_frequency": 0.3333333333333333
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 2,
+                "mean_probability": 0.8407014626448253,
+                "win_frequency": 0.5
+              }
+            ],
+            "runner_ece": 0.0040741730578252875
+          },
+          "monthly": {
+            "2025-07": 2.1115015317115775,
+            "2025-08": 2.055125993556124,
+            "2025-09": 2.115099412045002,
+            "2025-10": 2.1780029361519473,
+            "2025-11": 2.1737019517940284,
+            "2025-12": 2.2673995257228983
+          },
+          "winner_group_descriptive": {
+            "True": {
+              "races": 1192,
+              "mean_winner_logloss": 2.2060412412099146
+            },
+            "False": {
+              "races": 2050,
+              "mean_winner_logloss": 2.1115397113771053
+            }
+          }
+        },
+        "driver_control": {
+          "overall": {
+            "races": 3242,
+            "log_loss": 2.146378394919224,
+            "brier_multiclass": 0.8486091077839627,
+            "top1_accuracy": 0.2581739666872301,
+            "calibration": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 32191,
+                "mean_probability": 0.041095618059346785,
+                "win_frequency": 0.041284831163989934
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 6757,
+                "mean_probability": 0.13855693673946304,
+                "win_frequency": 0.1509545656356371
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 2006,
+                "mean_probability": 0.2411611874911932,
+                "win_frequency": 0.23629112662013957
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 750,
+                "mean_probability": 0.34406610306702373,
+                "win_frequency": 0.304
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 288,
+                "mean_probability": 0.4417932956775755,
+                "win_frequency": 0.3541666666666667
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 132,
+                "mean_probability": 0.5417142402460554,
+                "win_frequency": 0.42424242424242425
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 49,
+                "mean_probability": 0.6479591368758719,
+                "win_frequency": 0.5714285714285714
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 11,
+                "mean_probability": 0.733173909282809,
+                "win_frequency": 0.36363636363636365
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 3,
+                "mean_probability": 0.8283861729232335,
+                "win_frequency": 0.3333333333333333
+              }
+            ],
+            "runner_ece": 0.004260162490957797
+          },
+          "monthly": {
+            "2025-07": 2.1119928823135465,
+            "2025-08": 2.055511146417737,
+            "2025-09": 2.1156703749209687,
+            "2025-10": 2.1774526091328443,
+            "2025-11": 2.1732910907821976,
+            "2025-12": 2.2675687432445404
+          },
+          "winner_group_descriptive": {
+            "True": {
+              "races": 1192,
+              "mean_winner_logloss": 2.204059586085804
+            },
+            "False": {
+              "races": 2050,
+              "mean_winner_logloss": 2.112838892543339
+            }
+          }
+        },
+        "SYMBIOSIS_long": {
+          "overall": {
+            "races": 3242,
+            "log_loss": 2.1461447620162195,
+            "brier_multiclass": 0.8487291473967309,
+            "top1_accuracy": 0.25848241826033314,
+            "calibration": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 32186,
+                "mean_probability": 0.041068013588534014,
+                "win_frequency": 0.04132231404958678
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 6775,
+                "mean_probability": 0.1386294775096806,
+                "win_frequency": 0.1514391143911439
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 1991,
+                "mean_probability": 0.24132074694470565,
+                "win_frequency": 0.23254645906579607
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 745,
+                "mean_probability": 0.3436521303689339,
+                "win_frequency": 0.31140939597315437
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 295,
+                "mean_probability": 0.44215836509362316,
+                "win_frequency": 0.3423728813559322
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 130,
+                "mean_probability": 0.5417593976885717,
+                "win_frequency": 0.4307692307692308
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 51,
+                "mean_probability": 0.6477625821757005,
+                "win_frequency": 0.5686274509803921
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 11,
+                "mean_probability": 0.7350509522321423,
+                "win_frequency": 0.36363636363636365
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 3,
+                "mean_probability": 0.8309562173159707,
+                "win_frequency": 0.3333333333333333
+              }
+            ],
+            "runner_ece": 0.0045023445379552525
+          },
+          "monthly": {
+            "2025-07": 2.1119007198853676,
+            "2025-08": 2.0557777880857113,
+            "2025-09": 2.1153827799957816,
+            "2025-10": 2.177175387398539,
+            "2025-11": 2.1733470563563357,
+            "2025-12": 2.2661912729017057
+          },
+          "winner_group_descriptive": {
+            "True": {
+              "races": 1192,
+              "mean_winner_logloss": 2.204064952735214
+            },
+            "False": {
+              "races": 2050,
+              "mean_winner_logloss": 2.112466290144492
+            }
+          }
+        },
+        "SYMBIOSIS_recent": {
+          "overall": {
+            "races": 3242,
+            "log_loss": 2.1461925855416086,
+            "brier_multiclass": 0.8486188381915958,
+            "top1_accuracy": 0.25755706354102403,
+            "calibration": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 32184,
+                "mean_probability": 0.04107768214395233,
+                "win_frequency": 0.04123166790952026
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 6767,
+                "mean_probability": 0.1385336402089335,
+                "win_frequency": 0.15087926703118074
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 2004,
+                "mean_probability": 0.2412363552486585,
+                "win_frequency": 0.23602794411177644
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 751,
+                "mean_probability": 0.34435559706478364,
+                "win_frequency": 0.3062583222370173
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 284,
+                "mean_probability": 0.44213984294202324,
+                "win_frequency": 0.3591549295774648
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 133,
+                "mean_probability": 0.5409554694137985,
+                "win_frequency": 0.41353383458646614
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 50,
+                "mean_probability": 0.6475048159667584,
+                "win_frequency": 0.58
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 11,
+                "mean_probability": 0.7338284257182551,
+                "win_frequency": 0.36363636363636365
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 3,
+                "mean_probability": 0.8292929874720855,
+                "win_frequency": 0.3333333333333333
+              }
+            ],
+            "runner_ece": 0.004195545290501203
+          },
+          "monthly": {
+            "2025-07": 2.11171372494798,
+            "2025-08": 2.0553589026741155,
+            "2025-09": 2.1153352706317996,
+            "2025-10": 2.1772200564789586,
+            "2025-11": 2.1734863279334053,
+            "2025-12": 2.2671343306977962
+          },
+          "winner_group_descriptive": {
+            "True": {
+              "races": 1192,
+              "mean_winner_logloss": 2.2040181368201592
+            },
+            "False": {
+              "races": 2050,
+              "mean_winner_logloss": 2.112569143042081
+            }
+          }
+        }
+      },
+      "comparisons": {
+        "driver_control_vs_Full50": {
+          "block": "week",
+          "blocks": 27,
+          "metrics": {
+            "log_loss": {
+              "challenger_minus_classic": 9.290206133209718e-05,
+              "interval_95": [
+                -0.00030092526441208187,
+                0.00047100770962819584
+              ]
+            },
+            "brier_multiclass": {
+              "challenger_minus_classic": 5.0211467705243015e-05,
+              "interval_95": [
+                -7.199344855217945e-05,
+                0.00015947279158388947
+              ]
+            },
+            "top1_accuracy": {
+              "challenger_minus_classic": 0.0030845157310302285,
+              "interval_95": [
+                0.0012356930035672174,
+                0.005062574925888017
+              ]
+            }
+          },
+          "interpretation": "Exploratory paired cluster bootstrap, not corrected for model search; repeated horses can remain dependent across weeks.",
+          "logloss_ci_97_5": [
+            -0.00036027653858977367,
+            0.0005547590920524833
+          ]
+        },
+        "SYMBIOSIS_long_vs_Full50": {
+          "block": "week",
+          "blocks": 27,
+          "metrics": {
+            "log_loss": {
+              "challenger_minus_classic": -0.00014073084167229958,
+              "interval_95": [
+                -0.0008688996871733602,
+                0.0005719931878553695
+              ]
+            },
+            "brier_multiclass": {
+              "challenger_minus_classic": 0.0001702510804734108,
+              "interval_95": [
+                -4.008025027590855e-05,
+                0.00037325156731864037
+              ]
+            },
+            "top1_accuracy": {
+              "challenger_minus_classic": 0.003392967304133251,
+              "interval_95": [
+                0.0011708917901464247,
+                0.005838796180131243
+              ]
+            }
+          },
+          "interpretation": "Exploratory paired cluster bootstrap, not corrected for model search; repeated horses can remain dependent across weeks.",
+          "logloss_ci_97_5": [
+            -0.0009985698305880661,
+            0.0007087676089321364
+          ]
+        },
+        "SYMBIOSIS_recent_vs_Full50": {
+          "block": "week",
+          "blocks": 27,
+          "metrics": {
+            "log_loss": {
+              "challenger_minus_classic": -9.290731628303983e-05,
+              "interval_95": [
+                -0.0005105786643272298,
+                0.000278818043324239
+              ]
+            },
+            "brier_multiclass": {
+              "challenger_minus_classic": 5.9941875338335745e-05,
+              "interval_95": [
+                -7.004087743090223e-05,
+                0.00018123827311951365
+              ]
+            },
+            "top1_accuracy": {
+              "challenger_minus_classic": 0.0024676125848241827,
+              "interval_95": [
+                0.00032781015198087433,
+                0.0048558446413456925
+              ]
+            }
+          },
+          "interpretation": "Exploratory paired cluster bootstrap, not corrected for model search; repeated horses can remain dependent across weeks.",
+          "logloss_ci_97_5": [
+            -0.0005688560978050607,
+            0.00037097672044779866
+          ]
+        },
+        "SYMBIOSIS_long_vs_control": {
+          "block": "week",
+          "blocks": 27,
+          "metrics": {
+            "log_loss": {
+              "challenger_minus_classic": -0.00023363290300439687,
+              "interval_95": [
+                -0.0009440249614572592,
+                0.0004198440194663514
+              ]
+            },
+            "brier_multiclass": {
+              "challenger_minus_classic": 0.0001200396127681678,
+              "interval_95": [
+                -8.4927717007319e-05,
+                0.0003139463507426845
+              ]
+            },
+            "top1_accuracy": {
+              "challenger_minus_classic": 0.00030845157310302283,
+              "interval_95": [
+                -0.0019821675719992734,
+                0.0026622905299885126
+              ]
+            }
+          },
+          "interpretation": "Exploratory paired cluster bootstrap, not corrected for model search; repeated horses can remain dependent across weeks.",
+          "logloss_ci_97_5": [
+            -0.0010858547635975054,
+            0.000526809722514255
+          ]
+        },
+        "SYMBIOSIS_recent_vs_control": {
+          "block": "week",
+          "blocks": 27,
+          "metrics": {
+            "log_loss": {
+              "challenger_minus_classic": -0.00018580937761513704,
+              "interval_95": [
+                -0.0004110956786786033,
+                3.7991121629959796e-05
+              ]
+            },
+            "brier_multiclass": {
+              "challenger_minus_classic": 9.730407633092715e-06,
+              "interval_95": [
+                -6.137298185305877e-05,
+                8.054341085016075e-05
+              ]
+            },
+            "top1_accuracy": {
+              "challenger_minus_classic": -0.0006169031462060457,
+              "interval_95": [
+                -0.0021748258560351733,
+                0.0008397963570218093
+              ]
+            }
+          },
+          "interpretation": "Exploratory paired cluster bootstrap, not corrected for model search; repeated horses can remain dependent across weeks.",
+          "logloss_ci_97_5": [
+            -0.0004383146213889278,
+            7.030801010686327e-05
+          ]
+        }
+      }
+    },
+    "2026_Jan_Sep": {
+      "models": {
+        "Full50": {
+          "overall": {
+            "races": 4661,
+            "log_loss": 2.0657588968059994,
+            "brier_multiclass": 0.8357001249898651,
+            "top1_accuracy": 0.28191375241364514,
+            "calibration": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 43755,
+                "mean_probability": 0.04013092974887041,
+                "win_frequency": 0.039881156439264084
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 9510,
+                "mean_probability": 0.13914746072225254,
+                "win_frequency": 0.15467928496319663
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 2948,
+                "mean_probability": 0.2417330454436787,
+                "win_frequency": 0.2459294436906377
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 1198,
+                "mean_probability": 0.3437495327083351,
+                "win_frequency": 0.3038397328881469
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 488,
+                "mean_probability": 0.4426248377787366,
+                "win_frequency": 0.35040983606557374
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 249,
+                "mean_probability": 0.5473320552781998,
+                "win_frequency": 0.42168674698795183
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 107,
+                "mean_probability": 0.6442687308704588,
+                "win_frequency": 0.5233644859813084
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 41,
+                "mean_probability": 0.7371035023049415,
+                "win_frequency": 0.4878048780487805
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 7,
+                "mean_probability": 0.8418941170107654,
+                "win_frequency": 0.5714285714285714
+              }
+            ],
+            "runner_ece": 0.005491265648883181
+          },
+          "monthly": {
+            "2026-01": 2.0051244886751345,
+            "2026-02": 2.051741818967394,
+            "2026-03": 2.0676628505628654,
+            "2026-04": 2.126357552312932,
+            "2026-05": 2.0652797258469597,
+            "2026-06": 2.048542231240963,
+            "2026-07": 2.0616027215772026,
+            "2026-08": 2.019966251684309,
+            "2026-09": 2.147634450915444
+          },
+          "winner_group_descriptive": {
+            "False": {
+              "races": 3015,
+              "mean_winner_logloss": 2.021185505716634
+            },
+            "True": {
+              "races": 1646,
+              "mean_winner_logloss": 2.1474045676045628
+            }
+          }
+        },
+        "driver_control": {
+          "overall": {
+            "races": 4661,
+            "log_loss": 2.0661149803434524,
+            "brier_multiclass": 0.8358633488594831,
+            "top1_accuracy": 0.2810555674747908,
+            "calibration": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 43746,
+                "mean_probability": 0.03994808563291202,
+                "win_frequency": 0.03995793901156677
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 9504,
+                "mean_probability": 0.1391770344281352,
+                "win_frequency": 0.15361952861952863
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 2956,
+                "mean_probability": 0.24224121970148366,
+                "win_frequency": 0.2472936400541272
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 1191,
+                "mean_probability": 0.3442440887995821,
+                "win_frequency": 0.3022670025188917
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 496,
+                "mean_probability": 0.4424556778603457,
+                "win_frequency": 0.3487903225806452
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 252,
+                "mean_probability": 0.5474705012623455,
+                "win_frequency": 0.4246031746031746
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 109,
+                "mean_probability": 0.6449470343595736,
+                "win_frequency": 0.5229357798165137
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 42,
+                "mean_probability": 0.7384554120514938,
+                "win_frequency": 0.5
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 7,
+                "mean_probability": 0.8425455587930477,
+                "win_frequency": 0.5714285714285714
+              }
+            ],
+            "runner_ece": 0.005235664211448821
+          },
+          "monthly": {
+            "2026-01": 2.0054282386645235,
+            "2026-02": 2.052088930983661,
+            "2026-03": 2.0684107261656415,
+            "2026-04": 2.126310862293974,
+            "2026-05": 2.065493128186051,
+            "2026-06": 2.0483058300487578,
+            "2026-07": 2.061955118223388,
+            "2026-08": 2.0207125951721245,
+            "2026-09": 2.148475689055885
+          },
+          "winner_group_descriptive": {
+            "False": {
+              "races": 3015,
+              "mean_winner_logloss": 2.0225978819942467
+            },
+            "True": {
+              "races": 1646,
+              "mean_winner_logloss": 2.145825825740083
+            }
+          }
+        },
+        "SYMBIOSIS_long": {
+          "overall": {
+            "races": 4661,
+            "log_loss": 2.0659813778426868,
+            "brier_multiclass": 0.835881031210209,
+            "top1_accuracy": 0.2804119287706501,
+            "calibration": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 43772,
+                "mean_probability": 0.03998164313783587,
+                "win_frequency": 0.039957050169057845
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 9483,
+                "mean_probability": 0.13924279509481124,
+                "win_frequency": 0.15448697669513867
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 2946,
+                "mean_probability": 0.242095631791827,
+                "win_frequency": 0.24643584521384929
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 1198,
+                "mean_probability": 0.3443465862531035,
+                "win_frequency": 0.3013355592654424
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 500,
+                "mean_probability": 0.44404289924410323,
+                "win_frequency": 0.342
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 244,
+                "mean_probability": 0.5494097895282485,
+                "win_frequency": 0.4385245901639344
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 110,
+                "mean_probability": 0.6458318869024748,
+                "win_frequency": 0.509090909090909
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 43,
+                "mean_probability": 0.737867174847582,
+                "win_frequency": 0.5116279069767442
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 7,
+                "mean_probability": 0.8422735359925986,
+                "win_frequency": 0.5714285714285714
+              }
+            ],
+            "runner_ece": 0.005397555626886491
+          },
+          "monthly": {
+            "2026-01": 2.00429635866231,
+            "2026-02": 2.052432229442734,
+            "2026-03": 2.0674095478503487,
+            "2026-04": 2.1260548517353537,
+            "2026-05": 2.0650739422209545,
+            "2026-06": 2.0489038724571915,
+            "2026-07": 2.061916156483785,
+            "2026-08": 2.0210180581482455,
+            "2026-09": 2.1488731674441546
+          },
+          "winner_group_descriptive": {
+            "False": {
+              "races": 3015,
+              "mean_winner_logloss": 2.0223701613204246
+            },
+            "True": {
+              "races": 1646,
+              "mean_winner_logloss": 2.1458646207434278
+            }
+          }
+        },
+        "SYMBIOSIS_recent": {
+          "overall": {
+            "races": 4661,
+            "log_loss": 2.0659911815767207,
+            "brier_multiclass": 0.8358433733695453,
+            "top1_accuracy": 0.2810555674747908,
+            "calibration": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 43755,
+                "mean_probability": 0.03995661483843067,
+                "win_frequency": 0.039881156439264084
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 9502,
+                "mean_probability": 0.13924137690940655,
+                "win_frequency": 0.15438854977899388
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 2953,
+                "mean_probability": 0.24239951577458116,
+                "win_frequency": 0.24619031493396545
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 1185,
+                "mean_probability": 0.34436334777327743,
+                "win_frequency": 0.3037974683544304
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 499,
+                "mean_probability": 0.44262175607036197,
+                "win_frequency": 0.3466933867735471
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 250,
+                "mean_probability": 0.547862606596067,
+                "win_frequency": 0.428
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 109,
+                "mean_probability": 0.6449789193763158,
+                "win_frequency": 0.5137614678899083
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 43,
+                "mean_probability": 0.7375577676389329,
+                "win_frequency": 0.5116279069767442
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 7,
+                "mean_probability": 0.8426890012839465,
+                "win_frequency": 0.5714285714285714
+              }
+            ],
+            "runner_ece": 0.005321258478104999
+          },
+          "monthly": {
+            "2026-01": 2.004907541469426,
+            "2026-02": 2.0517002023827273,
+            "2026-03": 2.0683072654451666,
+            "2026-04": 2.126296388063896,
+            "2026-05": 2.0652091210343806,
+            "2026-06": 2.0483112126692076,
+            "2026-07": 2.0619135848954455,
+            "2026-08": 2.020517889857349,
+            "2026-09": 2.1488777620105557
+          },
+          "winner_group_descriptive": {
+            "False": {
+              "races": 3015,
+              "mean_winner_logloss": 2.022428725302797
+            },
+            "True": {
+              "races": 1646,
+              "mean_winner_logloss": 2.1457851096847893
+            }
+          }
+        }
+      },
+      "comparisons": {
+        "driver_control_vs_Full50": {
+          "block": "week",
+          "blocks": 40,
+          "metrics": {
+            "log_loss": {
+              "challenger_minus_classic": 0.00035608353745301036,
+              "interval_95": [
+                0.00010885141904330622,
+                0.0006052346989824704
+              ]
+            },
+            "brier_multiclass": {
+              "challenger_minus_classic": 0.00016322386961799875,
+              "interval_95": [
+                8.751928494677965e-05,
+                0.00023742331581146154
+              ]
+            },
+            "top1_accuracy": {
+              "challenger_minus_classic": -0.0008581849388543231,
+              "interval_95": [
+                -0.0024581830637126524,
+                0.0006469979766288541
+              ]
+            }
+          },
+          "interpretation": "Exploratory paired cluster bootstrap, not corrected for model search; repeated horses can remain dependent across weeks.",
+          "logloss_ci_97_5": [
+            6.592928266124868e-05,
+            0.0006431518160288375
+          ]
+        },
+        "SYMBIOSIS_long_vs_Full50": {
+          "block": "week",
+          "blocks": 40,
+          "metrics": {
+            "log_loss": {
+              "challenger_minus_classic": 0.00022248103668752987,
+              "interval_95": [
+                -0.0003487342756171595,
+                0.0007964826594332897
+              ]
+            },
+            "brier_multiclass": {
+              "challenger_minus_classic": 0.000180906220343875,
+              "interval_95": [
+                -2.0426715522618813e-05,
+                0.00037713425852555074
+              ]
+            },
+            "top1_accuracy": {
+              "challenger_minus_classic": -0.0015018236429950654,
+              "interval_95": [
+                -0.003975998249791432,
+                0.0008836804667411086
+              ]
+            }
+          },
+          "interpretation": "Exploratory paired cluster bootstrap, not corrected for model search; repeated horses can remain dependent across weeks.",
+          "logloss_ci_97_5": [
+            -0.00043468213027177995,
+            0.0008557860291226456
+          ]
+        },
+        "SYMBIOSIS_recent_vs_Full50": {
+          "block": "week",
+          "blocks": 40,
+          "metrics": {
+            "log_loss": {
+              "challenger_minus_classic": 0.00023228477072144747,
+              "interval_95": [
+                -8.001868180507337e-05,
+                0.0005790206120138733
+              ]
+            },
+            "brier_multiclass": {
+              "challenger_minus_classic": 0.00014324837968018265,
+              "interval_95": [
+                3.741143696883539e-05,
+                0.00025181481977641895
+              ]
+            },
+            "top1_accuracy": {
+              "challenger_minus_classic": -0.0008581849388543231,
+              "interval_95": [
+                -0.0026993495634144407,
+                0.0008577670828082984
+              ]
+            }
+          },
+          "interpretation": "Exploratory paired cluster bootstrap, not corrected for model search; repeated horses can remain dependent across weeks.",
+          "logloss_ci_97_5": [
+            -0.00013965230192709865,
+            0.0006083509179035331
+          ]
+        },
+        "SYMBIOSIS_long_vs_control": {
+          "block": "week",
+          "blocks": 40,
+          "metrics": {
+            "log_loss": {
+              "challenger_minus_classic": -0.0001336025007654804,
+              "interval_95": [
+                -0.0006354792924378827,
+                0.00035706332975390123
+              ]
+            },
+            "brier_multiclass": {
+              "challenger_minus_classic": 1.7682350725876274e-05,
+              "interval_95": [
+                -0.00017079174061753605,
+                0.00020448560692331016
+              ]
+            },
+            "top1_accuracy": {
+              "challenger_minus_classic": -0.0006436387041407423,
+              "interval_95": [
+                -0.002964302731555535,
+                0.0019071938312564154
+              ]
+            }
+          },
+          "interpretation": "Exploratory paired cluster bootstrap, not corrected for model search; repeated horses can remain dependent across weeks.",
+          "logloss_ci_97_5": [
+            -0.0007077263665568903,
+            0.0004300059687593327
+          ]
+        },
+        "SYMBIOSIS_recent_vs_control": {
+          "block": "week",
+          "blocks": 40,
+          "metrics": {
+            "log_loss": {
+              "challenger_minus_classic": -0.00012379876673156284,
+              "interval_95": [
+                -0.0003184340930377556,
+                6.680423178485751e-05
+              ]
+            },
+            "brier_multiclass": {
+              "challenger_minus_classic": -1.9975489937816047e-05,
+              "interval_95": [
+                -9.727176842736864e-05,
+                5.128392135755224e-05
+              ]
+            },
+            "top1_accuracy": {
+              "challenger_minus_classic": 0.0,
+              "interval_95": [
+                -0.0017138236112603565,
+                0.0018101912866984636
+              ]
+            }
+          },
+          "interpretation": "Exploratory paired cluster bootstrap, not corrected for model search; repeated horses can remain dependent across weeks.",
+          "logloss_ci_97_5": [
+            -0.00035110366358692214,
+            8.024663874697552e-05
+          ]
+        }
+      }
+    }
+  },
+  "gates": {
+    "SYMBIOSIS_long": {
+      "relative_gain": {
+        "2025_H2": 6.556948837440456e-05,
+        "2026_Jan_Sep": -0.00010769942079460893
+      },
+      "vs_control_ci97_5": [
+        -0.0007077263665568903,
+        0.0004300059687593327
+      ],
+      "delta_ece": -9.371002199669038e-05,
+      "pass": false
+    },
+    "SYMBIOSIS_recent": {
+      "relative_gain": {
+        "2025_H2": 4.328749208441243e-05,
+        "2026_Jan_Sep": -0.00011244524764259095
+      },
+      "vs_control_ci97_5": [
+        -0.00035110366358692214,
+        8.024663874697552e-05
+      ],
+      "delta_ece": -0.0001700071707781822,
+      "pass": false
+    }
+  },
+  "decision": "NO_FULL_RETRAIN; KEEP_OR_ABANDON_AFTER_REVIEW",
+  "limits": [
+    "Stage-one fixed-offset pilot only, no full retraining or operational activation.",
+    "Prior same-day outcomes excluded; historical publication not fully certified.",
+    "Assignment of drivers nonrandom; association is not causal. Winner subgroups are retrospective and not a selection mechanism.",
+    "Reused historical evaluation; weekly uncertainty may miss cross-week dependence."
+  ]
+}
