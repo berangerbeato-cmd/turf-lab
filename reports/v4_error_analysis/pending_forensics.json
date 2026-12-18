@@ -2,12 +2,11 @@
   "research_only": true,
   "model_modified": false,
   "protocol_modified": false,
-  "races": 44,
+  "races": 35,
   "status_counts": {
-    "HORSE_IDENTITY_OR_STARTER_MISMATCH": 28,
+    "HORSE_IDENTITY_OR_STARTER_MISMATCH": 29,
     "DUPLICATE_FINISH": 3,
-    "RACE_START_MISMATCH": 3,
-    "AWAITING_VERIFIED_RESULT": 10
+    "RACE_START_MISMATCH": 3
   },
   "rows": [
     {
@@ -2574,74 +2573,78 @@
       "explanation": "FIELD_OR_STATUS_CHANGE"
     },
     {
-      "race_id": "2026-12-17_R1C1",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-17_R1C3",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-17_R1C4",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-17_R1C5",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-17_R2C1",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-17_R2C2",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-17_R2C3",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-17_R2C4",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
-      "race_id": "2026-12-17_R2C5",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
-    },
-    {
       "race_id": "2026-12-17_R2C6",
-      "reported_status": "AWAITING_VERIFIED_RESULT",
-      "current_status": "AWAITING_VERIFIED_RESULT",
-      "timing": {},
-      "disposition": "WAIT_FOR_VERIFIED_OFFICIAL_RESULT"
+      "reported_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "current_status": "HORSE_IDENTITY_OR_STARTER_MISMATCH",
+      "timing": {
+        "policy": "same_race_final_programme_shift_v1",
+        "original_start_ms": 1797511380000,
+        "official_start_ms": 1797511560000,
+        "shift_seconds": 180.0,
+        "status": "SCHEDULE_SHIFT_VERIFIED",
+        "lead_before_earliest_seconds": 48516.274
+      },
+      "changes": [
+        {
+          "number": 14,
+          "name_before": "NOE DE BELLEVUE",
+          "name_after": "NOE DE BELLEVUE",
+          "identity_matches": true,
+          "status_before": "PARTANT",
+          "status_after": "NON_PARTANT",
+          "id_before": "NOE DE BELLEVUE-FILOUTE-BOCCADOR DE SIMM",
+          "id_after": "NOE DE BELLEVUE-FILOUTE-BOCCADOR DE SIMM",
+          "mother_before": "FILOUTE",
+          "mother_after": "FILOUTE",
+          "father_before": "BOCCADOR DE SIMM",
+          "father_after": "BOCCADOR DE SIMM"
+        }
+      ],
+      "duplicate_positions": {},
+      "official_top5_slots": {
+        "4": [
+          {
+            "number": 1,
+            "name": "NUAGE DUEM",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "1": [
+          {
+            "number": 2,
+            "name": "NOBLESSE DE BEYLEV",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "2": [
+          {
+            "number": 4,
+            "name": "NOVA MIX",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "3": [
+          {
+            "number": 6,
+            "name": "NIXON DE BANVILLE",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ],
+        "5": [
+          {
+            "number": 9,
+            "name": "NEW MAN JIJI",
+            "status": "PARTANT",
+            "incident": null
+          }
+        ]
+      },
+      "disposition": "KEEP_EXCLUDED_UNDER_FROZEN_PROTOCOL",
+      "explanation": "FIELD_OR_STATUS_CHANGE"
     }
   ]
 }
