@@ -1,0 +1,191 @@
+{
+  "race_id": "2026-12-19_R2C6",
+  "status": "PRESTART_HISTORY_REPAIR_SHADOW",
+  "research_only": true,
+  "is_independent_prospective_validation": false,
+  "recommendations_allowed": false,
+  "candidate": "history_repair_shadow_v1_1_nancy_alias",
+  "frozen_v3_model_sha256": "c6ccc2335485be3753eaccdaad1926d5a34200602255ac0a6cafcc2a07ae4f24",
+  "original_predicted_at": "2026-12-19T08:52:34.783011+00:00",
+  "scheduled_start": "2026-12-19T12:19:00+00:00",
+  "candidate_evidence_origin": "Immutable original prestart individual_history_evidence",
+  "source_prediction": "predictions_operational/2026-12-19/2026-12-19_R2C6_20261219T085108728631Z/prediction.json",
+  "runners_changed_recent5": 0,
+  "runner_audit": [
+    {
+      "number": 1,
+      "status": "MULTIPLE_STARTS_SAME_DAY",
+      "individual_prior_starts": 10
+    },
+    {
+      "number": 2,
+      "status": "MULTIPLE_STARTS_SAME_DAY",
+      "individual_prior_starts": 12
+    },
+    {
+      "number": 3,
+      "status": "UNCHANGED",
+      "old_recent5": [
+        0.0,
+        0.2,
+        0.4,
+        2.833213344056216,
+        1.0
+      ],
+      "candidate_recent5": [
+        0.0,
+        0.2,
+        0.4,
+        2.833213344056216,
+        1.0
+      ],
+      "individual_prior_starts": 11
+    },
+    {
+      "number": 4,
+      "status": "UNCHANGED",
+      "old_recent5": [
+        0.6,
+        0.8,
+        0.0,
+        4.406719247264253,
+        1.0
+      ],
+      "candidate_recent5": [
+        0.6,
+        0.8,
+        0.0,
+        4.406719247264253,
+        1.0
+      ],
+      "individual_prior_starts": 6
+    },
+    {
+      "number": 5,
+      "status": "MULTIPLE_STARTS_SAME_DAY",
+      "individual_prior_starts": 4
+    },
+    {
+      "number": 6,
+      "status": "UNCHANGED",
+      "old_recent5": [
+        0.4,
+        0.6,
+        0.2,
+        5.6131281063880705,
+        1.0
+      ],
+      "candidate_recent5": [
+        0.4,
+        0.6,
+        0.2,
+        5.6131281063880705,
+        1.0
+      ],
+      "individual_prior_starts": 5
+    },
+    {
+      "number": 7,
+      "status": "MULTIPLE_STARTS_SAME_DAY",
+      "individual_prior_starts": 11
+    },
+    {
+      "number": 8,
+      "status": "UNCHANGED",
+      "old_recent5": [
+        0.2,
+        0.4,
+        0.2,
+        4.727387818712341,
+        1.0
+      ],
+      "candidate_recent5": [
+        0.2,
+        0.4,
+        0.2,
+        4.727387818712341,
+        1.0
+      ],
+      "individual_prior_starts": 13
+    },
+    {
+      "number": 9,
+      "status": "UNCHANGED",
+      "old_recent5": [
+        0.0,
+        0.2,
+        0.0,
+        2.3978952727983707,
+        1.0
+      ],
+      "candidate_recent5": [
+        0.0,
+        0.2,
+        0.0,
+        2.3978952727983707,
+        1.0
+      ],
+      "individual_prior_starts": 13
+    }
+  ],
+  "v3_baseline": {
+    "probabilities": {
+      "1": 0.04880007582975028,
+      "2": 0.03174838783377837,
+      "3": 0.04867330906016381,
+      "4": 0.15198607728885477,
+      "5": 0.05196588245896078,
+      "6": 0.06981886522797896,
+      "7": 0.4926981505302377,
+      "8": 0.06294377715201019,
+      "9": 0.04136547461826516
+    },
+    "top4": [
+      7,
+      4,
+      6,
+      8
+    ],
+    "top5": [
+      7,
+      4,
+      6,
+      8,
+      5
+    ]
+  },
+  "research_candidate": {
+    "probabilities": {
+      "1": 0.04880007582975028,
+      "2": 0.03174838783377837,
+      "3": 0.04867330906016381,
+      "4": 0.15198607728885477,
+      "5": 0.05196588245896078,
+      "6": 0.06981886522797896,
+      "7": 0.4926981505302377,
+      "8": 0.06294377715201019,
+      "9": 0.04136547461826516
+    },
+    "top4": [
+      7,
+      4,
+      6,
+      8
+    ],
+    "top5": [
+      7,
+      4,
+      6,
+      8,
+      5
+    ]
+  },
+  "limitations": [
+    "Reuses frozen V3 model coefficients and temperature, only patches first five recent form features.",
+    "Elo, driver, trainer and 20-start DQ features remain archive-based.",
+    "Individual API source might not contain all career starts; unresolved recent outcomes abstain.",
+    "Prestart replay is not independent forward validation. No promotion or betting."
+  ],
+  "shadow_calculated_at": "2026-12-19T08:53:36.152110+00:00",
+  "source_request_id": "batch-50467008820-1-R2C6"
+}
