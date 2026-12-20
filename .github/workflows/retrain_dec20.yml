@@ -1,0 +1,42 @@
+name: Retrain three offline candidates
+on:
+  push:
+    branches: [research/retrain-20261220]
+    paths: ['scripts/retrain_dec20.py', '.github/workflows/retrain_dec20.yml']
+permissions:
+  contents: read
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [V3, V4, Full50]
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 18f4e51711b6cae47f38b504097c26d17545b3b6
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate_code
+          sparse-checkout: scripts/retrain_dec20.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - run: |
+          cp candidate_code/scripts/retrain_dec20.py scripts/
+          python -u -m scripts.retrain_dec20 ${{ matrix.model }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.model }}-R
+          path: retrained/
+          if-no-files-found: error
+          retention-days: 90
