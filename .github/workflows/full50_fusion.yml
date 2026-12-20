@@ -1,0 +1,49 @@
+name: CatBoost and Full50 fusion with confidence audit
+on:
+  push:
+    branches: [research/retrain-20261220]
+    paths: ['scripts/full50_fusion.py', '.github/workflows/full50_fusion.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 18f4e51711b6cae47f38b504097c26d17545b3b6
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate_code
+          sparse-checkout: |
+            /scripts/full50_fusion.py
+            /scripts/full50_trees.py
+            /scripts/retrain_dec20.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0 lightgbm==4.6.0 catboost==1.2.8 pandas==2.3.3
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50655625168
+          name: Full50-LightGBM
+          path: tree_models
+      - run: |
+          cp candidate_code/scripts/{full50_fusion,full50_trees,retrain_dec20}.py scripts/
+          python -u -m scripts.full50_fusion 
+          cp scripts/full50_fusion.py combined/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Full50-fusion
+          path: combined/
+          if-no-files-found: error
+          retention-days: 90
