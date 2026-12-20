@@ -1,0 +1,44 @@
+name: Freeze confidence reference and verify probabilities
+on:
+  push:
+    branches: [research/retrain-20261220]
+    paths: ['scripts/daily_reference.py', '.github/workflows/daily_reference.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 18f4e51711b6cae47f38b504097c26d17545b3b6
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate_code
+          sparse-checkout: |
+            /scripts/daily_reference.py
+            /scripts/full50_trees.py
+            /scripts/full50_fusion.py
+            /scripts/full50_specialists.py
+            /scripts/retrain_dec20.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0 lightgbm==4.6.0 catboost==1.2.8 pandas==2.3.3
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50657133488
+          name: Full50-fusion
+          path: bundle
+      - run: |
+          cp candidate_code/scripts/{daily_reference,full50_fusion,full50_specialists,full50_trees,retrain_dec20}.py scripts/
+          python -u -m scripts.daily_reference
