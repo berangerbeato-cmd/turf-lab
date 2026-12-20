@@ -64,7 +64,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install numpy==2.3.5 scipy==1.17.0 openpyxl==3.1.5
+      - run: pip install numpy==2.3.5 scipy==1.17.0 openpyxl==3.1.5 lightgbm==4.6.0 catboost==1.2.8 pandas==2.3.3
       - name: Fetch frozen Full50 research candidate
         run: |
           git fetch origin research/dormant-data-2026-12-14
