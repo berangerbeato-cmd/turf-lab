@@ -1,0 +1,41 @@
+name: Fit and audit four Full50 specialists
+on:
+  push:
+    branches: [research/retrain-20261220]
+    paths: ['scripts/full50_specialists.py', '.github/workflows/full50_specialists.yml']
+permissions:
+  contents: read
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 18f4e51711b6cae47f38b504097c26d17545b3b6
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate_code
+          sparse-checkout: |
+            /scripts/full50_specialists.py
+            /scripts/retrain_dec20.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - run: |
+          cp candidate_code/scripts/{full50_specialists,retrain_dec20}.py scripts/
+          python -u -m scripts.full50_specialists 
+          cp scripts/full50_specialists.py specialists/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Full50-specialists
+          path: specialists/
+          if-no-files-found: error
+          retention-days: 90
