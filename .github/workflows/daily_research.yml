@@ -1,7 +1,7 @@
 name: Turf Lab - Daily V3 V4 Full50 and Excel
 on:
   schedule:
-    - cron: '0 6 * * *'
+    - cron: '37 4 * * *'
       timezone: Europe/Paris
   workflow_dispatch:
   push:
@@ -10,6 +10,9 @@ on:
       - '.github/workflows/daily_research.yml'
       - 'scripts/daily_excel_full50.py'
       - 'scripts/daily_full50.py'
+      - 'scripts/daily_dashboard.py'
+      - 'scripts/daily_grid.py'
+      - 'config/daily_percentiles.json'
       - '.github/workflows/daily_full50_batch.yml'
 permissions:
   contents: write
@@ -29,12 +32,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install numpy==2.3.5 scipy==1.17.0 openpyxl==3.1.5
+      - run: pip install numpy==2.3.5 scipy==1.17.0 openpyxl==3.1.5 lightgbm==4.6.0 catboost==1.2.8 pandas==2.3.3
       - name: Fetch frozen model for preflight
         run: |
           git fetch origin research/dormant-data-2026-12-14
           git archive 18f4e51711b6cae47f38b504097c26d17545b3b6 models/v4_full50_research | tar -x
       - run: |
+          python -m scripts.daily_dashboard
           python -m scripts.daily_full50 --self-test
           python -m scripts.daily_excel_full50 --self-test
           python -m scripts.daily_preparation_plan --self-test
@@ -91,8 +95,8 @@ jobs:
             export ROUTE_RESULT=unknown PLAN_RESULT=failure
           fi
           out="reports/daily_excel/$DAY/Synthese_${DAY}_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}.xlsx"
-          python -m scripts.daily_excel_full50 --date "$DAY" --output "$out"
-          cp "$out" reports/daily_excel/latest.xlsx
+          python -m scripts.daily_grid "$out"
+          if grep -qx 'status=COMPLETE' "$GITHUB_OUTPUT"; then cp "$out" reports/daily_excel/latest.xlsx; fi
           echo "file=$out" >> "$GITHUB_OUTPUT"
       - name: Upload Excel (including incomplete diagnostics)
         uses: actions/upload-artifact@v4
