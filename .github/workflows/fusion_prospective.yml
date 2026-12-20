@@ -1,0 +1,59 @@
+name: Fusion paired prospective research cohort
+on:
+  workflow_run:
+    workflows: ["Turf Lab forward history-repair cohort"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '07 7,11,15,19 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fusion_prospective.yml'
+      - 'scripts/fusion_prospective.py'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: fusion-forward-writer
+  cancel-in-progress: false
+jobs:
+  paired-study:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        if: hashFiles('models/fusion_forward_20261220/frozen.json') == ''
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50657133488
+          name: Full50-fusion
+          path: models/fusion_forward_20261220
+      - run: pip install numpy==2.3.5 scipy==1.17.0 lightgbm==4.6.0 catboost==1.2.8 pandas==2.3.3
+      - name: Check frozen bundle, capture prestart and score prior observations
+        env:
+          OPENBLAS_NUM_THREADS: '2'
+          OMP_NUM_THREADS: '2'
+        run: python -u -m scripts.fusion_prospective
+      - name: Archive only the fusion cohort and its frozen model files
+        run: |
+          git add -f models/fusion_forward_20261220/{*.cbm,*.txt,ranking.json,frozen.json}
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f reports/fusion_prospective
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive parallel prospective Fusion cohort'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
