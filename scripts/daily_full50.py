@@ -67,6 +67,8 @@ def run():
         if set(p)!=set(by) or not all(math.isfinite(v) and 0<=v<=1 for v in p.values()) or abs(sum(p.values())-1)>1e-8:raise ValueError("Invalid common field")
     joint={"V4":rank_summary(old,base["ranking"],saved["top5"]["numbers"]),
            "FULL50":rank_summary(new,m["ranking"])}
+    from scripts.daily_dashboard import dashboard
+    grid=dashboard(new)
     finished=now()
     if finished>=start:raise ValueError("Late completion")
     dest=Path("reports/daily_full50")/req["date"]/rid.split("_")[1]/req["request_id"]/"status.json"
@@ -75,7 +77,7 @@ def run():
         "generated_at":finished.isoformat(),"scheduled_start":start.isoformat(),"source":str(src),
         "source_hashes":{f:sha(src.parent/f) for f in FILES},"model_hashes":lock["model_hashes"],
         "history_sha256":pred["history_sha256"],"coverage":dict(coverage),
-        "models":{"V3":p3,"V4":p4,"FULL50":p50},"topk":joint,"recommendations_allowed":False})
+        "models":{"V3":p3,"V4":p4,"FULL50":p50},"dashboard":grid,"topk":joint,"recommendations_allowed":False})
     print(dest,flush=True)
 
 def selftest():
