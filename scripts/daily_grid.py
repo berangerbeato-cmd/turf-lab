@@ -1,0 +1,95 @@
+"""Single-sheet daily export. Only verified evidence from this run."""
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+import os,json,sys,tempfile
+from openpyxl import Workbook,load_workbook
+from openpyxl.styles import Alignment,Font,PatternFill
+from openpyxl.utils import get_column_letter
+from scripts.daily_excel_full50 import result,read
+
+KEYS=['4O','4D','5O','5D']
+def percent(p):
+    if not 0<p<=1:raise ValueError('invalid event probability')
+    return '< 0,001 %' if p<.00001 else (f'{100*p:.3f}' if p<.001 else f'{100*p:.2f}').replace('.',',')+' %'
+
+def display(r):
+    n=r['confidence']
+    assert isinstance(n,int) and 0<=n<=100
+    items=[];sets=[]
+    for key in KEYS:
+        v=r[key];nums=v['numbers']
+        assert len(nums)==len(set(nums))==int(key[0])
+        sets.append(set(nums))
+        items.append(' – '.join(map(str,nums))+'\n'+percent(v['p']))
+    return [n,*items,' · '.join(map(str,sorted(set.intersection(*sets)))) or '—']
+
+def render(day,rows,status,output):
+    w=Workbook();s=w.active;s.title='Synthèse'
+    s.sheet_view.showGridLines=False;s.sheet_view.zoomScale=85
+    s.freeze_panes='C5';s.print_title_rows='1:4'
+    s.sheet_properties.pageSetUpPr.fitToPage=True
+    s.page_setup.orientation='landscape';s.page_setup.fitToWidth=1;s.page_setup.fitToHeight=0
+    def cell(i,j,v,bg,fg='17324B',bold=False,size=11,align='center'):
+        c=s.cell(i,j,v)
+        c.fill=PatternFill('solid',fgColor=bg)
+        c.font=Font(name='Calibri',size=size,bold=bold,color=fg)
+        c.alignment=Alignment(horizontal=align,vertical='center',wrap_text=True,indent=int(align=='left'))
+        return c
+    def band(i,v,bg,fg,size):
+        s.merge_cells(start_row=i,end_row=i,start_column=1,end_column=10)
+        cell(i,1,v,bg,fg,True,size,'left')
+    for j,width in enumerate([11,11,22,12,16,24,24,26,26,21],1):
+        s.column_dimensions[get_column_letter(j)].width=width
+    label={'COMPLETE':'Historique et calculs vérifiés','INCOMPLETE':'INCOMPLET • consulter GitHub','NO_ELIGIBLE':'Aucune course éligible'}[status]
+    band(1,'TURF LAB     /     '+datetime.fromisoformat(day).strftime('%d.%m.%Y')+'      •      '+str(len(rows))+' courses      /      '+label,'123149','FFFFFF',15)
+    band(2,'Confiance sur 100  •  Rang par rapport aux 1 592 courses de référence. Les pourcentages estiment la réussite de chaque combinaison.','E3F3EF','135E59',11)
+    band(3,'Ordre exact  •  Full50 optimisé (4) et original (5)      /      Sans ordre  •  Fusion, ordre exact inclus      /      Consensus  •  Numéros communs aux quatre sélections','EFF4F7','36556B',10)
+    for i,h in enumerate([34,24,23,32],1):s.row_dimensions[i].height=h
+    for j,title in enumerate(['Heure','Course','Hippodrome','Partants','Confiance','Top 4 · ordre','Top 4 · sans ordre','Top 5 · ordre','Top 5 · sans ordre','Consensus'],1):
+        cell(4,j,title,'116D69' if j in (7,9) else '244762','FFFFFF',True)
+    for i,(start,race,venue,count,data) in enumerate(rows,5):
+        s.row_dimensions[i].height=43
+        values=[start,race,venue,count]+(display(data) if data else [None,'Indisponible',None,None,None,None])
+        for j,v in enumerate(values,1):
+            bg=(('E1F2F1' if i%2 else 'EDF9F8') if j in (7,9) else ('F1F5F9' if i%2 else 'FFFFFF'))
+            if j==5 and data:
+                bg=['F9DEDB','FBE8D3','FFF1BB','D9F0CE','AAE6D0'][sum(v>=q for q in (50,70,80,90))]
+            c=cell(i,j,v,bg,bold=j in (2,5,7,9),align='left' if j==3 else 'center')
+            if j==1:c.number_format='hh:mm'
+            if j==5:c.number_format='0" / 100"'
+    s.auto_filter.ref='A4:J'+str(4+len(rows))
+    Path(output).parent.mkdir(exist_ok=True,parents=True)
+    w.save(output)
+    check=load_workbook(output)
+    assert check.sheetnames==['Synthèse'] and check.active.max_column==10 and check.active.max_row==4+len(rows)
+    check.close()
+
+def export():
+    env=os.environ;day=env['DAY'];run=env['GITHUB_RUN_ID'];attempt=env['GITHUB_RUN_ATTEMPT']
+    plan=read('daily-plan/batch-plan.json') if env['PLAN_RESULT']=='success' else None
+    rows=[];ok=plan is not None and env['HISTORY_RESULT']=='success' and env['ROUTE_RESULT']=='success'
+    for row in (plan or {}).get('include',[]):
+        r=result(row,day,run,attempt)
+        start=datetime.fromisoformat(row['scheduled_start']).astimezone(ZoneInfo('Europe/Paris')).time()
+        data=None;count=None
+        try:
+            if not all(r[m]=='VERIFIED' for m in ['v3','v4','full50']):raise ValueError(r['error'])
+            st=read(r['source']);item=st['dashboard']
+            active={p[0] for p in r['rows'] if p[2]=='PARTANT'}
+            assert all(set(item[k]['numbers'])<=active for k in KEYS)
+            display(item);data=item;count=len(active)
+        except (ValueError,KeyError,AssertionError,TypeError,OSError) as exc:
+            print('Unavailable',row['race'],exc);ok=False
+        rows.append((start,row['race'],row.get('venue'),count,data))
+    ok=ok and env['INFERENCE_RESULT']==('success' if rows else 'skipped')
+    status=('COMPLETE' if rows else 'NO_ELIGIBLE') if ok else 'INCOMPLETE'
+    path=Path(sys.argv[1])
+    render(day,sorted(rows),status,path)
+    meta=dict(day=day,run=run,attempt=attempt,event=env['GITHUB_EVENT_NAME'],status=status,file=str(path),races=len(rows),verified=sum(r[-1] is not None for r in rows),history=env['HISTORY_RESULT'],models=env['MODELS_RESULT'])
+    path.with_suffix('.json').write_text(json.dumps(meta,indent=2))
+    if status=='COMPLETE':
+        Path('reports/daily_excel/verified.json').write_text(json.dumps(meta,indent=2))
+    with open(env['GITHUB_OUTPUT'],'a') as out:print('status='+status,file=out)
+
+if __name__=='__main__':export()
