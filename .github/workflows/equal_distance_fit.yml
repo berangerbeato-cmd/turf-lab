@@ -1,0 +1,36 @@
+name: Equal distance training
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/equal_distance_fit.yml'
+      - 'scripts/equal_distance_data.py'
+      - 'scripts/equal_distance_fit.py'
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '2'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0 openpyxl==3.1.5 lightgbm==4.6.0 catboost==1.2.8 pandas==2.3.3
+      - run: python -m scripts.daily_preparation_plan --self-test
+      - run: python -m scripts.equal_distance_data
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: equal-distance-${{ github.run_id }}
+          path: equal_distance/
+          if-no-files-found: error
+          retention-days: 90
