@@ -1,0 +1,36 @@
+name: GENESIS 2 Registry Audit
+on:
+  push:
+    branches: ['research/genesis-equides-pilot']
+    paths:
+      - 'scripts/genesis_equides_audit.py'
+      - 'tests/test_genesis_equides_audit.py'
+      - '.github/workflows/genesis_equides_audit.yml'
+      - 'docs/GENESIS_2.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: genesis-equides-pilot
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate registry matching and audit isolation
+        run: python -m unittest discover -s tests -p test_genesis_equides_audit.py -v
+      - name: Bounded registry coverage audit
+        run: python -m scripts.genesis_equides_audit
+      - name: Preserve audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: genesis-equides-audit-${{ github.run_id }}
+          path: reports/genesis_equides/pilot/
+          if-no-files-found: warn
+          retention-days: 30
