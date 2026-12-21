@@ -24,7 +24,7 @@ def display(r):
         items.append(' – '.join(map(str,nums))+'\n'+percent(v['p']))
     return [n,*items,' · '.join(map(str,sorted(set.intersection(*sets)))) or '—']
 
-def render(day,rows,status,output):
+def render(day,rows,status,output,replay=False):
     w=Workbook();s=w.active;s.title='Synthèse'
     s.sheet_view.showGridLines=False;s.sheet_view.zoomScale=85
     s.freeze_panes='C5';s.print_title_rows='1:4'
@@ -42,8 +42,9 @@ def render(day,rows,status,output):
     for j,width in enumerate([11,11,22,12,16,24,24,26,26,21],1):
         s.column_dimensions[get_column_letter(j)].width=width
     label={'COMPLETE':'Historique et calculs vérifiés','INCOMPLETE':'INCOMPLET • consulter GitHub','NO_ELIGIBLE':'Aucune course éligible'}[status]
+    if replay: label='Recalcul rétrospectif sur données d’avant-course'
     band(1,'TURF LAB     /     '+datetime.fromisoformat(day).strftime('%d.%m.%Y')+'      •      '+str(len(rows))+' courses      /      '+label,'123149','FFFFFF',15)
-    band(2,'Confiance sur 100  •  Rang par rapport aux 1 592 courses de référence. Les pourcentages estiment la réussite de chaque combinaison.','E3F3EF','135E59',11)
+    band(2,'Sans recul   •   Confiance sur 100 parmi 1 068 courses    /    Rouge < 50    ·    Orange 50–69    ·    Jaune 70–79    ·    Vert ≥ 80    /    % de réussite estimé par sélection','E3F3EF','135E59',11)
     band(3,'Ordre exact  •  Full50 optimisé (4) et original (5)      /      Sans ordre  •  Fusion, ordre exact inclus      /      Consensus  •  Numéros communs aux quatre sélections','EFF4F7','36556B',10)
     for i,h in enumerate([34,24,23,32],1):s.row_dimensions[i].height=h
     for j,title in enumerate(['Heure','Course','Hippodrome','Partants','Confiance','Top 4 · ordre','Top 4 · sans ordre','Top 5 · ordre','Top 5 · sans ordre','Consensus'],1):
@@ -57,7 +58,10 @@ def render(day,rows,status,output):
                 bg=['F9DEDB','FBE8D3','FFF1BB','D9F0CE','AAE6D0'][sum(v>=q for q in (50,70,80,90))]
             c=cell(i,j,v,bg,bold=j in (2,5,7,9),align='left' if j==3 else 'center')
             if j==1:c.number_format='hh:mm'
-            if j==5:c.number_format='0" / 100"'
+            if j==5 and data:
+                tone=['B32130','9C4907','795700','18713A','00613D'][sum(v>=q for q in (50,70,80,90))]
+                c.font=Font(name='Calibri',size=12,bold=True,color=tone)
+                c.number_format='"●  "0" / 100"'
     s.auto_filter.ref='A4:J'+str(4+len(rows))
     Path(output).parent.mkdir(exist_ok=True,parents=True)
     w.save(output)
@@ -76,6 +80,7 @@ def export():
         try:
             if not all(r[m]=='VERIFIED' for m in ['v3','v4','full50']):raise ValueError(r['error'])
             st=read(r['source']);item=st['dashboard']
+            if st.get('release')!='50849480651':raise ValueError('Wrong daily model release')
             active={p[0] for p in r['rows'] if p[2]=='PARTANT'}
             assert all(set(item[k]['numbers'])<=active for k in KEYS)
             display(item);data=item;count=len(active)

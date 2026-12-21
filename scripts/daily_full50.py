@@ -4,13 +4,15 @@ from collections import Counter
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import numpy as np
-from scripts.full50_prospective import (FILES,now,stamp,read,sha,load_models,history_for,
-    scalar,full_prob,identity,active,frozen,enhanced_frame,dump)
+from scripts.full50_prospective import (FILES,now,stamp,read,sha,history_for,
+    scalar,full_prob,identity,active,enhanced_frame,dump)
 from scripts.score_v4_integrated_prospective import assert_reproduced
 from turf_lab.v4_multifeature_inference import run as reproduce_v4
 from scripts.train_v4_full import matrix_for
 from scripts.operational_topk import weights,best_set,set_probability
 from scripts.daily_excel import ordered_top5
+
+from scripts.daily_release import release, calculate, RELEASE, ROOT
 
 def rank_summary(row,model,top5=None):
     nums=[h["number"] for h in active(row)]
@@ -27,6 +29,18 @@ def rank_summary(row,model,top5=None):
     order,mass=ordered_top5(nums,stage)
     results["Top 5 ordre"]={"numbers":list(order),"joint_probability":mass}
     return results
+
+def compute(src,stats):
+    pred=read(src.parent/FILES[0])
+    target=pred["target_snapshot"]
+    extras={str(p["numPmu"]):scalar(p,target,stats) for p in target["participants"]}
+    models,old,new,coverage=calculate(src,extras)
+    fitted=release()
+    joint={"V4":rank_summary(old,fitted["v4"]["ranking"]),
+           "FULL50":rank_summary(new,fitted["full50"]["ranking"])}
+    from scripts.daily_dashboard import dashboard
+    return dict(release=RELEASE,model_hashes=read(ROOT/"complete.json")["hashes"],
+                coverage=coverage,extras=extras,models=models,dashboard=dashboard(new),topk=joint)
 
 def run():
     req=read("config/prediction_request.json");st=read("reports/operational/request_status.json")
@@ -47,42 +61,19 @@ def run():
     if today.isoformat()!=req["date"]:raise ValueError("Not today's request")
     hashes,stats=history_for(today)
     if pred["history_sha256"] not in hashes:raise ValueError("History parity failure")
-    base,_=frozen();lock,m=load_models()
-    rr,_,_,_,_=enhanced_frame(pred,repair,speed,aux,src.parent/FILES[0],gen)
-    target=pred["target_snapshot"];by={p["numPmu"]:p for p in target["participants"]}
-    old=dict(target,runners=rr);new=dict(old,runners=[]);coverage=Counter()
-    for h in rr:
-        p=by[h["number"]]
-        if identity(p)!=h["horse_id"] or len(h["features"])!=47:raise ValueError("Input identity/width mismatch")
-        vals=scalar(p,target,stats)
-        if not h["non_runner"]:
-            coverage["active"]+=1
-            for i,v in enumerate(vals):coverage[str(i)]+=v is not None
-        new["runners"].append(dict(h,features=list(h["features"])+vals))
-    p3={int(k):float(v) for k,v in pred["models"]["available_history_v3"]["probabilities"].items()}
-    p4={r["number"]:r["probability"] for r in saved["winner_ranking"]}
-    p4.update({h["number"]:0. for h in rr if h["non_runner"]})
-    p50=full_prob(new,m)
-    for p in (p3,p4,p50):
-        if set(p)!=set(by) or not all(math.isfinite(v) and 0<=v<=1 for v in p.values()) or abs(sum(p.values())-1)>1e-8:raise ValueError("Invalid common field")
-    joint={"V4":rank_summary(old,base["ranking"],saved["top5"]["numbers"]),
-           "FULL50":rank_summary(new,m["ranking"])}
-    from scripts.daily_dashboard import dashboard
-    grid=dashboard(new)
+    values=compute(src,stats)
     finished=now()
     if finished>=start:raise ValueError("Late completion")
     dest=Path("reports/daily_full50")/req["date"]/rid.split("_")[1]/req["request_id"]/"status.json"
     if dest.exists():raise ValueError("Refusing to overwrite")
     dump(dest,{"race_id":rid,"request_id":req["request_id"],"status":"PRESTART_RESEARCH_OUTSIDE_COHORT",
         "generated_at":finished.isoformat(),"scheduled_start":start.isoformat(),"source":str(src),
-        "source_hashes":{f:sha(src.parent/f) for f in FILES},"model_hashes":lock["model_hashes"],
-        "history_sha256":pred["history_sha256"],"coverage":dict(coverage),
-        "models":{"V3":p3,"V4":p4,"FULL50":p50},"dashboard":grid,"topk":joint,"recommendations_allowed":False})
+        "source_hashes":{f:sha(src.parent/f) for f in FILES},"history_sha256":pred["history_sha256"],**values,"recommendations_allowed":False})
     print(dest,flush=True)
 
 def selftest():
     from scripts.full50_prospective import selftest as check
-    check();lock,m=load_models()
+    check();m=release()["full50"]
     # Synthetic runner frame: tests actual frozen inference and ranking, never live data.
     row={"venue":"TEST","start_type":"AUTOSTART","distance_m":2100,
          "runners":[{"number":i+1,"non_runner":False,"features":[0.]*50} for i in range(6)]}

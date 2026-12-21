@@ -91,7 +91,7 @@ def predict(data,models,base):
     return out,np.stack(design,axis=1)
 
 
-def bundle():
+def bundle(BUNDLE=BUNDLE):
     lock=read(BUNDLE/'frozen.json')
     for file,h in lock['hashes'].items():
         if sha(BUNDLE/file)!=h: raise ValueError('changed model '+file)

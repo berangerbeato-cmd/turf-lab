@@ -65,10 +65,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install numpy==2.3.5 scipy==1.17.0 openpyxl==3.1.5 lightgbm==4.6.0 catboost==1.2.8 pandas==2.3.3
-      - name: Fetch frozen Full50 research candidate
-        run: |
-          git fetch origin research/dormant-data-2026-12-14
-          git archive 18f4e51711b6cae47f38b504097c26d17545b3b6 models/v4_full50_research | tar -x
       - name: Verify complete previous-day history
         run: |
           python - <<'PY'
@@ -80,7 +76,7 @@ jobs:
           if state["status"]!="OK" or state["programme"] is None or state["pending"] or state["issues"] or len(state["records"])+len(state["cancellations"])!=state["expected"]:
               raise SystemExit("Previous-day history not ready: "+day)
           PY
-      - name: Isolate request and calculate frozen V3 and V4
+      - name: Capture reference features and baseline evidence
         run: |
           python - <<'PY'
           import os,json
@@ -90,7 +86,7 @@ jobs:
           Path("config/prediction_request.json").write_text(json.dumps(request))
           PY
           python -m scripts.run_prediction_request
-      - name: Compute independent Full50 research evidence
+      - name: Score equal-distance V3 V4 Full50 and Fusion
         run: python -m scripts.daily_full50
       - name: Preserve immutable evidence
         if: always()

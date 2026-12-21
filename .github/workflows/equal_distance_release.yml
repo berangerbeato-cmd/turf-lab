@@ -1,40 +1,35 @@
-name: Verify equal distance release
+name: Check daily equal-distance dashboard and recalculate December 21
 on:
+  workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/equal_distance_release.yml']
-  workflow_dispatch:
+    paths: ['.github/workflows/equal_distance_release.yml','scripts/replay_equal_daily.py']
 permissions:
   contents: write
-  actions: read
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/setup-python@v5
         with:
-          github-token: ${{ github.token }}
-          run-id: 50849480651
-          name: equal-distance-50849480651
-          path: models/equal_50849480651
-      - name: Check and preserve trained files
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0 openpyxl==3.1.5 lightgbm==4.6.0 catboost==1.2.8 pandas==2.3.3
+      - run: |
+          python -m scripts.daily_dashboard
+          python -m scripts.daily_full50 --self-test
+          python -m scripts.daily_excel_full50 --self-test
+          python -m scripts.daily_preparation_plan --self-test
+      - run: python -u -m scripts.replay_equal_daily
+      - name: Save separate recalculation
         run: |
-          cd models/equal_50849480651
-          python - <<'PY'
-          from pathlib import Path
-          import json,hashlib
-          lock=json.load(open('complete.json'))
-          for f,d in lock['hashes'].items():
-              assert f.startswith('equal_distance/')
-              assert hashlib.sha256(Path(f.split('/',1)[1]).read_bytes()).hexdigest()==d
-          assert len(json.load(open('daily_percentiles.json'))['scores'])==1068
-          print('Manifest digest',hashlib.sha256(Path('complete.json').read_bytes()).hexdigest())
-          PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f .
+          git add -f reports/daily_excel/2026-12-21/Synthese_2026-12-21_sans_recul.{json,xlsx}
           git diff --cached --quiet && exit 0
-          git commit -m "Preserve verified equal-distance weights from 50849480651"
+          git commit -m "Archive recalculated equal-distance dashboard for 21 December"
           git pull --rebase origin main
           git push origin HEAD:main

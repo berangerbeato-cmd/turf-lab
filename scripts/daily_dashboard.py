@@ -5,15 +5,17 @@ from scripts.fusion_prospective import bundle,infer,active,matrix_for,read,np
 from pathlib import Path
 
 def dashboard(row):
-    models,base,conf,lock=bundle()
-    ref=read('config/daily_percentiles.json')
+    from scripts.daily_release import release,ROOT
+    release()
+    models,base,conf,lock=bundle(ROOT/'fusion')
+    ref=read(ROOT/'daily_percentiles.json')
     assert lock==ref['lock']
     f=infer(row,models,base,conf)
     nums=[h['number'] for h in active(row)]
     raw=np.array(base['coefficients'])@matrix_for(row,np.asarray(base['mean']),np.asarray(base['scale'])).T
     w=strengths(raw,base['temperatures'])
     values=ref['scores']
-    assert len(values)==1592 and values==sorted(values)
+    assert len(values)==1068 and values==sorted(values)
     out=dict(confidence=100*bisect_right(values,f['confidence'])//len(values),score=f['confidence'],lock=lock)
     for k,name in [('4O','Full50_search'),('4D','Fusion'),('5O','Full50'),('5D','Fusion')]:
         seq=f['ranks'][k][name]

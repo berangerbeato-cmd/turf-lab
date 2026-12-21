@@ -12,7 +12,7 @@ on:
       - 'scripts/daily_full50.py'
       - 'scripts/daily_dashboard.py'
       - 'scripts/daily_grid.py'
-      - 'config/daily_percentiles.json'
+      - 'scripts/daily_release.py'
       - '.github/workflows/daily_full50_batch.yml'
 permissions:
   contents: write
@@ -33,10 +33,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install numpy==2.3.5 scipy==1.17.0 openpyxl==3.1.5 lightgbm==4.6.0 catboost==1.2.8 pandas==2.3.3
-      - name: Fetch frozen model for preflight
-        run: |
-          git fetch origin research/dormant-data-2026-12-14
-          git archive 18f4e51711b6cae47f38b504097c26d17545b3b6 models/v4_full50_research | tar -x
       - run: |
           python -m scripts.daily_dashboard
           python -m scripts.daily_full50 --self-test
@@ -71,7 +67,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install openpyxl==3.1.5
+      - run: pip install numpy==2.3.5 scipy==1.17.0 openpyxl==3.1.5 lightgbm==4.6.0 catboost==1.2.8 pandas==2.3.3
       - name: Recover this run's plan, including partial runs
         id: plan
         continue-on-error: true

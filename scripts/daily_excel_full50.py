@@ -97,9 +97,20 @@ def result(row, day, run_id, attempt, archive_check=archived_before):
         field={p["numPmu"] for p in participants};active={p["numPmu"] for p in participants if p["statut"]=="PARTANT"}
         p3,p4,p50=(probabilities(s["models"][m],field,active) for m in ("V3","V4","FULL50"))
         m=original["models"]["available_history_v3"]
-        check3=probabilities(m["probabilities"],field,active)
-        check4=probabilities({r["number"]:r["probability"] for r in v4["winner_ranking"]},field,active)
-        if any(abs(p3[n]-check3[n])>1e-10 or abs(p4[n]-check4[n])>1e-10 for n in active):raise ValueError("Baseline probability mismatch")
+        if s.get("release"):
+            from scripts.daily_release import calculate,RELEASE,ROOT
+            if s["release"]!=RELEASE or s["model_hashes"]!=read(ROOT/"complete.json")["hashes"]:
+                raise ValueError("Unexpected model release")
+            check,_,new,_=calculate(src,s["extras"])
+            from scripts.daily_dashboard import dashboard
+            if dashboard(new)!=s["dashboard"]:raise ValueError("Dashboard mismatch")
+            for key,actual in zip(("V3","V4","FULL50"),(p3,p4,p50)):
+                if any(abs(actual[n]-check[key][n])>1e-10 for n in active):raise ValueError("Daily model mismatch")
+            m={"model_sha256":s["model_hashes"]["equal_distance/v3/winner.json"]}
+        else:
+            check3=probabilities(m["probabilities"],field,active)
+            check4=probabilities({r["number"]:r["probability"] for r in v4["winner_ranking"]},field,active)
+            if any(abs(p3[n]-check3[n])>1e-10 or abs(p4[n]-check4[n])>1e-10 for n in active):raise ValueError("Baseline probability mismatch")
         if set(s["topk"])!={"V4","FULL50"}:raise ValueError("Incomplete TopK")
         tops=[]
         for model,ks in s["topk"].items():
