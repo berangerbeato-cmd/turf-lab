@@ -1,0 +1,22 @@
+name: Equal distance cohort 200
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/equal_distance_cohort.yml','scripts/equal_distance_cohort.py']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/workflows
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          for p in sorted(Path('.github/workflows').glob('*.y*ml')):
+              t=p.read_text()
+              print('WF',p.name,t.splitlines()[0],','.join(l.strip() for l in t.splitlines() if 'workflows:' in l or 'cron:' in l))
+          PY
