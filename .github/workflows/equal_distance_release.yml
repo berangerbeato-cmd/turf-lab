@@ -1,0 +1,40 @@
+name: Verify equal distance release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/equal_distance_release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50849480651
+          name: equal-distance-50849480651
+          path: models/equal_50849480651
+      - name: Check and preserve trained files
+        run: |
+          cd models/equal_50849480651
+          python - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          lock=json.load(open('complete.json'))
+          for f,d in lock['hashes'].items():
+              assert f.startswith('equal_distance/')
+              assert hashlib.sha256(Path(f.split('/',1)[1]).read_bytes()).hexdigest()==d
+          assert len(json.load(open('daily_percentiles.json'))['scores'])==1068
+          print('Manifest digest',hashlib.sha256(Path('complete.json').read_bytes()).hexdigest())
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f .
+          git diff --cached --quiet && exit 0
+          git commit -m "Preserve verified equal-distance weights from 50849480651"
+          git pull --rebase origin main
+          git push origin HEAD:main
