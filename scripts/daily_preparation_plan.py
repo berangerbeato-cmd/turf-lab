@@ -35,7 +35,32 @@ def norm(s):
     return re.sub(r"[^A-Z0-9]","",unicodedata.normalize("NFKD",s.upper()).encode("ascii","ignore").decode())
 
 
-def plan(req, programme, now):
+def declared_recul(course):
+    return re.search(r"\b(?:recul(?:er)?|rend(?:re)?)\s+(?:de\s+)?[1-9]\d*\s*m(?:etres?)?\b",
+                 unicodedata.normalize("NFKD", course.get("conditions") or "").encode("ascii","ignore").decode(),
+                 re.I) is not None
+
+
+def distance_exclusion(course, participants):
+    """Exclude the whole race, never trim the field to its first echelon."""
+    if declared_recul(course):
+        return "REND_DISTANCE"
+    if not isinstance(participants, list) or len(participants) < 2:
+        return "DISTANCE_UNVERIFIED"
+    distances = set()
+    for runner in participants:
+        value = runner.get("handicapDistance") if isinstance(runner, dict) else None
+        if not re.fullmatch(r"[1-9]\d*", str(value)):
+            return "DISTANCE_UNVERIFIED"
+        distances.add(int(value))
+    if len(distances) > 1:
+        return "REND_DISTANCE"
+    if course.get("distance") and str(course["distance"]) != str(next(iter(distances))):
+        return "DISTANCE_UNVERIFIED"
+    return None
+
+
+def plan(req, programme, now, store=None):
     day=req["date"]
     today=now.astimezone(ZoneInfo("Europe/Paris")).date()
     if not 0<=(date.fromisoformat(day)-today).days<=7:
@@ -77,6 +102,13 @@ def plan(req, programme, now):
             if c.get("discipline") not in ("ATTELE","TROT_ATTELE"): reason="OUTSIDE_HARNESS_SCOPE"
             elif c.get("statut")=="COURSE_ANNULEE": reason="CANCELLED"
             elif start<=now or c.get("ordreArrivee") or c.get("arriveeDefinitive"): reason="ALREADY_STARTED"
+            elif declared_recul(c):
+                reason = "REND_DISTANCE"
+            elif store is not None:
+                raw = store.race(day, rn, cn, "participants")
+                reason = distance_exclusion(c, raw.get("participants") if isinstance(raw, dict) else None)
+            elif c.get("participants"):
+                reason = distance_exclusion(c, c["participants"])
             row={"date":day,"reunion":rn,"course":cn,"race":rid,"venue":hip.get("libelleCourt"),"scheduled_start":start.isoformat()}
             if reason: skipped.append(dict(row,reason=reason))
             else: selected.append(row)
@@ -90,6 +122,15 @@ def plan(req, programme, now):
 
 
 class Regression(unittest.TestCase):
+    def test_distance(self):
+        def field(*values):
+            return [{"handicapDistance": v} for v in values]
+        self.assertIsNone(distance_exclusion({"conditions":"Autostart"}, field(2150,"2150")))
+        for other in (2900, 2925, 2915):
+            self.assertEqual(distance_exclusion({}, field(2875,other)), "REND_DISTANCE")
+        self.assertEqual(distance_exclusion({"conditions":"Recul de 25 m."}, None), "REND_DISTANCE")
+        self.assertEqual(distance_exclusion({}, field(2875,None)), "DISTANCE_UNVERIFIED")
+
     def test_history_scopes(self):
         h=[{"date":"2024-11-02","race_id":"a"},{"date":"2026-12-03","race_id":"b"}]
         policy={"excluded_months":{"2024-11":""},"excluded_races":{}}
@@ -155,9 +196,10 @@ def main():
     from turf_lab.evidence import EvidenceStore
     req=json.loads(Path(args.request).read_text())
     with tempfile.TemporaryDirectory() as tmp:
-        programme=EvidenceStore(Path(tmp),max_requests=1,delay=0).programme(req["date"])
-    if not programme: raise ValueError("PMU programme unavailable")
-    result=plan(req,programme,datetime.now(timezone.utc))
+        store = EvidenceStore(Path(tmp), max_requests=257)
+        programme = store.programme(req["date"])
+        if not programme: raise ValueError("PMU programme unavailable")
+        result = plan(req, programme, datetime.now(timezone.utc), store)
     Path(args.output).write_text(json.dumps(result,ensure_ascii=False,indent=2))
     print(json.dumps(result,ensure_ascii=False))
 
