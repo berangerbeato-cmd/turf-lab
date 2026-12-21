@@ -103,7 +103,8 @@ def result(row, day, run_id, attempt, archive_check=archived_before):
                 raise ValueError("Unexpected model release")
             check,_,new,_=calculate(src,s["extras"])
             from scripts.daily_dashboard import dashboard
-            if dashboard(new)!=s["dashboard"]:raise ValueError("Dashboard mismatch")
+            from scripts.score_v4_integrated_prospective import assert_reproduced
+            assert_reproduced(s["dashboard"],dashboard(new),"daily_dashboard")
             for key,actual in zip(("V3","V4","FULL50"),(p3,p4,p50)):
                 if any(abs(actual[n]-check[key][n])>1e-10 for n in active):raise ValueError("Daily model mismatch")
             m={"model_sha256":s["model_hashes"]["equal_distance/v3/winner.json"]}
