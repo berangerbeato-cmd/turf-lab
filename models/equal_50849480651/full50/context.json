@@ -1,0 +1,56 @@
+{
+  "context": {
+    "status": "RESEARCH_ONLY",
+    "minimum_races": 180,
+    "training_races": 1043,
+    "groups": {
+      "AUTOSTART|sprint": {
+        "temperature": 1.0256688618286334,
+        "races": 198,
+        "prior_races": 600,
+        "clipped_range": [
+          0.8,
+          1.2
+        ]
+      },
+      "AUTOSTART": {
+        "temperature": 1.022299250250105,
+        "races": 437,
+        "prior_races": 600,
+        "clipped_range": [
+          0.8,
+          1.2
+        ]
+      },
+      "NON_PRECISE|middle": {
+        "temperature": 0.9810130424731824,
+        "races": 470,
+        "prior_races": 600,
+        "clipped_range": [
+          0.8,
+          1.2
+        ]
+      },
+      "NON_PRECISE": {
+        "temperature": 0.9805022014420194,
+        "races": 606,
+        "prior_races": 600,
+        "clipped_range": [
+          0.8,
+          1.2
+        ]
+      },
+      "AUTOSTART|middle": {
+        "temperature": 1.0017661080198466,
+        "races": 238,
+        "prior_races": 600,
+        "clipped_range": [
+          0.8,
+          1.2
+        ]
+      }
+    },
+    "policy": "Shrunk groupwise logit temperature, never venue-intercept"
+  },
+  "dq_tilt": 0.8322152699084526
+}
