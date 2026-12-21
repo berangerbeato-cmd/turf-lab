@@ -28,6 +28,11 @@ def live_record(day, meeting, course, participants, now):
         raise ValueError('Start date mismatch')
     if not participants:
         raise ValueError('No participants')
+    if course.get("discipline") in ("ATTELE", "TROT_ATTELE"):
+        from scripts.daily_preparation_plan import distance_exclusion
+        reason = distance_exclusion(course, participants)
+        if reason:
+            raise ValueError(reason)
     numbers, ids = set(), set()
     for p in participants:
         if p.get('statut') not in ('PARTANT', 'NON_PARTANT'):
