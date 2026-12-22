@@ -1,17 +1,7 @@
 name: Full50 paired prospective research cohort
+# Retired 2026-12-22. Historical results preserved. Manual only.
 on:
-  workflow_run:
-    workflows: ["Turf Lab forward history-repair cohort"]
-    types: [completed]
-    branches: [main]
-  schedule:
-    - cron: '53 4,6,8,10,12,14,16,18 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/full50_prospective.yml'
-      - 'scripts/full50_prospective.py'
 permissions:
   contents: write
 concurrency:

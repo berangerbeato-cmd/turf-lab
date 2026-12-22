@@ -1,15 +1,7 @@
 name: Turf Lab simplification and Elo reliability research
+# Retired 2026-12-22. Historical results preserved. Manual only.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/v4_simplification_research.yml'
-      - 'scripts/v4_simplification_research.py'
-  workflow_run:
-    workflows: ["Turf Lab forward history-repair cohort", "Refresh full-history daily results"]
-    types: [completed]
-    branches: [main]
 permissions:
   contents: write
 concurrency:

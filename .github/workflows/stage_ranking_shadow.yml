@@ -1,15 +1,7 @@
 name: Prospective Top4 and Top5 shadow
+# Retired 2026-12-22. Historical results preserved. Manual only.
 on:
-  # Scheduled collection follows a completed, successful history refresh.
-  # The refresh workflow has redundant daily windows for recovery.
-  workflow_run:
-    workflows: ['Refresh full-history daily results']
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/stage_ranking_shadow.yml']
 permissions:
   contents: write
 concurrency:

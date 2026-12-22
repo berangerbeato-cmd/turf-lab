@@ -39,7 +39,11 @@ def compute(src,stats):
     joint={"V4":rank_summary(old,fitted["v4"]["ranking"]),
            "FULL50":rank_summary(new,fitted["full50"]["ranking"])}
     from scripts.daily_dashboard import dashboard
-    return dict(release=RELEASE,model_hashes=read(ROOT/"complete.json")["hashes"],
+    from scripts.train_v4_full import rank_top5
+    third=dict(target,runners=pred["models"]["available_history_v3"]["runners"])
+    paired={"V3":rank_top5(third,fitted["v3"]["ranking"]),
+            "V4":rank_top5(old,fitted["v4"]["ranking"])}
+    return dict(paired=paired,release=RELEASE,model_hashes=read(ROOT/"complete.json")["hashes"],
                 coverage=coverage,extras=extras,models=models,dashboard=dashboard(new),topk=joint)
 
 def run():

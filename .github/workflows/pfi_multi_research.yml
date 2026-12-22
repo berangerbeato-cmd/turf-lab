@@ -1,16 +1,7 @@
 name: Turf Lab PFI multi intervention research
+# Retired 2026-12-22. Historical results preserved. Manual only.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/pfi_multi_research.yml'
-      - 'scripts/pfi_multi_research.py'
-      - 'scripts/audit_v4_pending.py'
-  workflow_run:
-    workflows: ["Turf Lab forward history-repair cohort", "Refresh full-history daily results"]
-    types: [completed]
-    branches: [main]
 permissions:
   contents: write
 concurrency:

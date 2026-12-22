@@ -1,40 +1,7 @@
 name: Turf Lab forward history-repair cohort
+# Retired 2026-12-22. Historical results preserved. Manual only.
 on:
-  schedule:
-    # UTC, staggered away from the busiest minute and history refresh.
-    # Early windows cover France in both winter and summer.
-    - cron: '23 4,6,8,10,12,14,16,18 * * *'
-  workflow_run:
-    workflows: ["Refresh full-history daily results"]
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/history_repair_cohort.yml'
-      - 'scripts/capture_history_repair_prospective.py'
-      - 'scripts/score_history_repair_prospective.py'
-      - 'tests/test_history_repair_prospective.py'
-      - 'tests/test_prospective_ten_daily.py'
-      - 'turf_lab/v4_unified.py'
-      - 'turf_lab/v4_full_inference.py'
-      - 'scripts/score_v4_full_prospective.py'
-      - 'turf_lab/v4_speed_shadow.py'
-      - 'scripts/score_v4_speed_prospective.py'
-      - 'tests/test_v4_speed_shadow.py'
-      - 'tests/test_v4_full_inference.py'
-      - 'config/v4_active.json'
-      - 'turf_lab/v4_active_inference.py'
-      - 'turf_lab/v4_speed_data.py'
-      - 'scripts/score_v4_integrated_prospective.py'
-      - 'tests/test_v4_multifeature_inference.py'
-      - 'tests/test_capture_v4_context.py'
-      - 'scripts/capture_v4_context.py'
-      - 'turf_lab/v4_multifeature_inference.py'
-      - 'turf_lab/v4_multi_features.py'
-      - 'turf_lab/v4_reliability_market.py'
-      - 'scripts/score_v4_prospective.py'
 permissions:
   contents: write
 concurrency:

@@ -1,17 +1,7 @@
 name: Fusion paired prospective research cohort
+# Retired 2026-12-22. Historical results preserved. Manual only.
 on:
-  workflow_run:
-    workflows: ["Turf Lab forward history-repair cohort"]
-    types: [completed]
-    branches: [main]
-  schedule:
-    - cron: '07 7,11,15,19 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/fusion_prospective.yml'
-      - 'scripts/fusion_prospective.py'
 permissions:
   contents: write
   actions: read

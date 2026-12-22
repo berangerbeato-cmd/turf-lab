@@ -16,7 +16,7 @@ def dashboard(row):
     w=strengths(raw,base['temperatures'])
     values=ref['scores']
     assert len(values)==1068 and values==sorted(values)
-    out=dict(confidence=100*bisect_right(values,f['confidence'])//len(values),score=f['confidence'],lock=lock)
+    out=dict(component_ranks=f["ranks"],confidence=100*bisect_right(values,f['confidence'])//len(values),score=f['confidence'],lock=lock)
     for k,name in [('4O','Full50_search'),('4D','Fusion'),('5O','Full50'),('5D','Fusion')]:
         seq=f['ranks'][k][name]
         order=k.endswith('O')

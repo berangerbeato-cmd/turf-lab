@@ -1,11 +1,7 @@
 name: Turf Lab bounded prospective observation
+# Retired 2026-12-22. Historical results preserved. Manual only.
 on:
-  schedule:
-    - cron: '15 6 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/daily_shadow.yml', 'config/shadow_protocol.json', 'scripts/daily_shadow.py', 'turf_lab/shadow.py']
 permissions:
   contents: write
 concurrency:

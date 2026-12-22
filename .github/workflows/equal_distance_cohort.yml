@@ -4,19 +4,66 @@ on:
   push:
     branches: [main]
     paths: ['.github/workflows/equal_distance_cohort.yml','scripts/equal_distance_cohort.py']
+  workflow_run:
+    workflows: ['Turf Lab - Daily V3 V4 Full50 and Excel', 'Refresh full-history daily results']
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '40 22 * * *'
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: equal-distance-cohort
+  cancel-in-progress: false
 jobs:
-  audit:
+  cohort:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: .github/workflows
-      - run: |
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m scripts.daily_preparation_plan --self-test
+      - name: Validate six rankings on archived inputs without counting them
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        run: |
+          pip install numpy==2.3.5 scipy==1.17.0 openpyxl==3.1.5 lightgbm==4.6.0 catboost==1.2.8 pandas==2.3.3
           python - <<'PY'
-          from pathlib import Path
-          for p in sorted(Path('.github/workflows').glob('*.y*ml')):
-              t=p.read_text()
-              print('WF',p.name,t.splitlines()[0],','.join(l.strip() for l in t.splitlines() if 'workflows:' in l or 'cron:' in l))
+          from scripts.equal_distance_cohort import *
+          from scripts.daily_release import calculate,release
+          from scripts.daily_dashboard import dashboard
+          from scripts.train_v4_full import rank_top5
+          data=read("reports/daily_excel/2026-12-21/Synthese_2026-12-21_sans_recul.json")["results"]
+          assert len(data)==8
+          for s in data.values():
+              src=Path(read(s["source"])["source"])
+              pred=read(src.parent/"prediction.json")
+              _,old,new,_=calculate(src,s["extras"])
+              third=dict(old,runners=pred["models"]["available_history_v3"]["runners"])
+              grid=dashboard(new)
+              assert grid["confidence"]==s["dashboard"]["confidence"]
+              paired={"V3":rank_top5(third,release()["v3"]["ranking"]),"V4":rank_top5(old,release()["v4"]["ranking"])}
+              _,picks=selections(dict(dashboard=grid,paired=paired),{h["number"] for h in old["runners"] if not h["non_runner"]})
+              reference=picks["5D"]["Fusion"]
+              test=measure(picks,reference)
+              assert test["Fusion"]["5D"]==1 and test["Fusion"]["overlap5"]==5
+              assert aggregate([dict(performance=test)])["models"]["Dashboard"]["hits"]["5D"]==1
+          print("Verified 8 fixtures outside cohort")
           PY
+      - run: python -m scripts.equal_distance_cohort
+      - name: Archive scorecard
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f reports/equal_distance_cohort/summary.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update paired equal-distance cohort and confidence bands"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main
+            git push origin HEAD:main && exit 0
+            sleep 3
+          done
+          exit 1

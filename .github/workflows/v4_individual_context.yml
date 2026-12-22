@@ -1,17 +1,7 @@
 name: Turf Lab individual feature and context research
+# Retired 2026-12-22. Historical results preserved. Manual only.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/v4_individual_context.yml'
-      - 'scripts/audit_v4_individual47.py'
-      - 'scripts/audit_v4_cohort_plans.py'
-      - 'scripts/pfi_context_research.py'
-  workflow_run:
-    workflows: ["Turf Lab forward history-repair cohort", "Refresh full-history daily results"]
-    types: [completed]
-    branches: [main]
 permissions:
   contents: write
 concurrency:
