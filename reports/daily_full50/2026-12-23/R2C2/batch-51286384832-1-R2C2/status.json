@@ -1,0 +1,404 @@
+{
+  "race_id": "2026-12-23_R2C2",
+  "request_id": "batch-51286384832-1-R2C2",
+  "status": "PRESTART_RESEARCH_OUTSIDE_COHORT",
+  "generated_at": "2026-12-23T08:34:38.241214+00:00",
+  "scheduled_start": "2026-12-23T11:25:00+00:00",
+  "source": "predictions_operational/2026-12-23/2026-12-23_R2C2_20261223T083122192901Z/v4_integrated.json",
+  "source_hashes": {
+    "prediction.json": "95405a4c0382d5ce6f82d2df4ae5a72dc1300636f5980bfc905a53142a7be8cb",
+    "history_repair_shadow_v1_1.json": "5afd7b5f6f5d340f1a01064a5f2b0734a77e0c57d41da456d3f6c9a34bdba771",
+    "v4_speed_context.json": "9eda46410fe89fdce9fd64898d1860d685aebe3a0a84f7b74f49141f81194ce0",
+    "v4_aux_context.json": "91930906039f08fc491ad3aaae7536d38bd9a1bc05c5be37ed22aa40341b4753",
+    "v4_integrated.json": "c35382555e95980e78231fbc3e09c3436c5804bb6eae2c8dd3be22047b3d65b7"
+  },
+  "history_sha256": "5084d93e3471f9ba0c8f55ceea5815c42794476a53ea6fc89943d528c7fd4060",
+  "paired": {
+    "V3": [
+      6,
+      9,
+      8,
+      7,
+      4
+    ],
+    "V4": [
+      6,
+      8,
+      9,
+      7,
+      4
+    ]
+  },
+  "release": "50849480651",
+  "model_hashes": {
+    "equal_distance/scope.json": "503fd7b717d4dbb1519bb126edba8dc430f2f625bdb5048dc6e49580cf7e9827",
+    "equal_distance/daily_percentiles.json": "a56507bba1764d126a33f65dc5bca7af6069546627b4943b66cb7ab8e3d79bc8",
+    "equal_distance/full50/ranking.json": "10f43597ca7963bc3fdbe431cada9df7ee325f18badb19741824a054d0b192ac",
+    "equal_distance/full50/dq.json": "ba8b6935f16ec8e1f4c185b151d28552cea7db760452a3593c69db329e9c0a82",
+    "equal_distance/full50/metrics.json": "ef52b80b5bfccf732f5d8c0dbf41bb6029d09b7e930ba6b2a08a529c5a500ed5",
+    "equal_distance/full50/frozen.json": "8d5f0c413364c63bd74b125d63ffd5952890266fb4440bb213d379c8413c59a5",
+    "equal_distance/full50/context.json": "652945589bea7f91e010cc4bd2438d2680e9bba04511d84976b6f91edd2b2854",
+    "equal_distance/full50/winner.json": "716e00398b8f7418b6f62dc3fa458ea3ad50db397375ece1440da9c5307e160e",
+    "equal_distance/v3/ranking.json": "93a60016a6de1aa02e71deeb6f68135912924fc5be8d464de97b7c96d8131514",
+    "equal_distance/v3/metrics.json": "baf2305ccd42c65b113f604c5f68d2a0e3c570c3dc78b1c7f535afb1f6ac382e",
+    "equal_distance/v3/frozen.json": "4f46c15718acc5cc46809c043a55e68849abfacbf6342a90d77cc0d48b9b853b",
+    "equal_distance/v3/winner.json": "11bf7cfbf9ea3ee8b003ab90656d8adfcec4f52d548b1a7e102f19957c20958e",
+    "equal_distance/fusion/5O.cbm": "b2bac9848cf38b8d5469f48037d80915c8826b1d45bdb0aa48f69f36ee8d95e9",
+    "equal_distance/fusion/ranking.json": "10f43597ca7963bc3fdbe431cada9df7ee325f18badb19741824a054d0b192ac",
+    "equal_distance/fusion/4D.cbm": "add005d59b73ead6fcbdda8abb3484a8fed1cde86d45a17346e9a33d6166be25",
+    "equal_distance/fusion/4D.txt": "33c8f54f9860f0af0ac7aeffde65081c5c373c5331b0cb2a09ff642749c2dd0b",
+    "equal_distance/fusion/5O.txt": "b674bf74f7c74c361ca2c7be4eb189c3069a7c30af77ca4dc5e87e3228492259",
+    "equal_distance/fusion/5D.cbm": "35c9e98bf68282a230071aafbf9f7fc494dfa35ce05599cf7b375fbc43e5e553",
+    "equal_distance/fusion/metrics.json": "82bfe013310fec17b2043d38ce09e0cd08c877bef35054da3e0405960a00bbc4",
+    "equal_distance/fusion/frozen.json": "afc1137f77b5ec40a30caa79d78569792d319caa6eb38d1e1939e5222b31865d",
+    "equal_distance/fusion/5D.txt": "1b880f1211b5af5e49338d3163949d7c38967e5747970a9437a8fd4e69455f21",
+    "equal_distance/fusion/4O.cbm": "1de35422a3643ef4dd61e179af898799ff867782d7ce708f92aa6e897ea9cc5e",
+    "equal_distance/fusion/4O.txt": "a615557197f0f64ad9029a4644cc2b6c18e0bdfb3db0dbfc4f278cca540c49e7",
+    "equal_distance/v4/ranking.json": "a7fd8dcbfbe5d20f69c67c27e77d66cbb85347f3f7e90e0fa20c793aeaf1bc35",
+    "equal_distance/v4/dq.json": "4b7b31506f288728bd41973f1168cce2e8b459d7881d7500ba8446892dd82d65",
+    "equal_distance/v4/metrics.json": "e9246b2d27ce33eadd8e25d5d10a75b0cc102042911fe6bf1b426eda5cac4e35",
+    "equal_distance/v4/frozen.json": "3a95e5808d56b36ca0990929ea1f12fb4e400fe4ed94be109792e83b6fd8e788",
+    "equal_distance/v4/context.json": "6074204ba764920910ffdf5c8b9caaef62f1ea00fd13b5ada44e1dfe91634854",
+    "equal_distance/v4/winner.json": "0508f858a22a78425d25cfd8f342384606b46300fed166f1b4c5cfea447a41eb"
+  },
+  "coverage": {
+    "active": 9,
+    "0": 9,
+    "1": 7,
+    "2": 5
+  },
+  "extras": {
+    "1": [
+      0.0,
+      -0.057321566677216836,
+      2.321928094887362
+    ],
+    "2": [
+      0.0,
+      null,
+      null
+    ],
+    "3": [
+      0.0,
+      null,
+      null
+    ],
+    "4": [
+      0.0,
+      0.0535989472241496,
+      null
+    ],
+    "5": [
+      0.0,
+      0.0047661027123502,
+      null
+    ],
+    "6": [
+      0.0,
+      -0.014611002958937849,
+      1.9803475413259077
+    ],
+    "7": [
+      0.0,
+      0.122970115839473,
+      0.265691623106202
+    ],
+    "8": [
+      1.0,
+      0.011549057003602453,
+      0.7572865864148786
+    ],
+    "9": [
+      1.0,
+      0.03844340743969527,
+      0.7945765619219397
+    ]
+  },
+  "models": {
+    "V3": {
+      "1": 0.07799368127297411,
+      "2": 0.0562779253510876,
+      "3": 0.03475843262503634,
+      "4": 0.05020384965667358,
+      "5": 0.0398313922901344,
+      "6": 0.23956439415600006,
+      "7": 0.13660073171469772,
+      "8": 0.16377477122298498,
+      "9": 0.2009948217104112
+    },
+    "V4": {
+      "1": 0.04456524687565817,
+      "2": 0.04822634179026602,
+      "3": 0.02968368931159283,
+      "4": 0.04277485838008067,
+      "5": 0.0337553756896998,
+      "6": 0.2504355761989327,
+      "7": 0.15345277388945416,
+      "8": 0.2007985411089455,
+      "9": 0.19630759675537018
+    },
+    "FULL50": {
+      "1": 0.015333341421056816,
+      "2": 0.04610130079758081,
+      "3": 0.030144531167734346,
+      "4": 0.04978727054047846,
+      "5": 0.035789964810585786,
+      "6": 0.11934721851047794,
+      "7": 0.1619740410503312,
+      "8": 0.2733467385750989,
+      "9": 0.2681755931266558
+    }
+  },
+  "dashboard": {
+    "component_ranks": {
+      "4O": {
+        "Full50": [
+          8,
+          9,
+          7,
+          6
+        ],
+        "LightGBM": [
+          9,
+          8,
+          7,
+          6
+        ],
+        "CatBoost": [
+          8,
+          9,
+          7,
+          6
+        ],
+        "Fusion": [
+          8,
+          9,
+          7,
+          6
+        ],
+        "Full50_search": [
+          9,
+          8,
+          6,
+          7
+        ]
+      },
+      "4D": {
+        "Full50": [
+          8,
+          9,
+          7,
+          6
+        ],
+        "LightGBM": [
+          8,
+          9,
+          7,
+          6
+        ],
+        "CatBoost": [
+          8,
+          9,
+          6,
+          7
+        ],
+        "Fusion": [
+          8,
+          9,
+          7,
+          6
+        ]
+      },
+      "5O": {
+        "Full50": [
+          8,
+          9,
+          7,
+          6,
+          4
+        ],
+        "LightGBM": [
+          8,
+          9,
+          7,
+          6,
+          4
+        ],
+        "CatBoost": [
+          8,
+          9,
+          7,
+          6,
+          4
+        ],
+        "Fusion": [
+          8,
+          9,
+          7,
+          6,
+          4
+        ]
+      },
+      "5D": {
+        "Full50": [
+          8,
+          9,
+          7,
+          6,
+          4
+        ],
+        "LightGBM": [
+          8,
+          9,
+          7,
+          6,
+          4
+        ],
+        "CatBoost": [
+          8,
+          9,
+          7,
+          6,
+          4
+        ],
+        "Fusion": [
+          8,
+          9,
+          7,
+          6,
+          4
+        ]
+      }
+    },
+    "confidence": 93,
+    "score": 0.8532651742655288,
+    "lock": "afc1137f77b5ec40a30caa79d78569792d319caa6eb38d1e1939e5222b31865d",
+    "4O": {
+      "numbers": [
+        9,
+        8,
+        6,
+        7
+      ],
+      "p": 0.003974238532992459,
+      "raw": 0.004534016195610581,
+      "model": "Full50_search"
+    },
+    "4D": {
+      "numbers": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "p": 0.0919079288315706,
+      "raw": 0.07424298044216716,
+      "model": "Fusion"
+    },
+    "5O": {
+      "numbers": [
+        8,
+        9,
+        7,
+        6,
+        4
+      ],
+      "p": 0.0009198692489215636,
+      "raw": 0.0010040122303465824,
+      "model": "Full50"
+    },
+    "5D": {
+      "numbers": [
+        4,
+        6,
+        7,
+        8,
+        9
+      ],
+      "p": 0.07375939030040321,
+      "raw": 0.05429863877781355,
+      "model": "Fusion"
+    }
+  },
+  "topk": {
+    "V4": {
+      "top3": {
+        "numbers": [
+          6,
+          8,
+          9
+        ],
+        "joint_probability": 0.08017153669594825
+      },
+      "top4": {
+        "numbers": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "joint_probability": 0.08651790670873821
+      },
+      "top5": {
+        "numbers": [
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "joint_probability": 0.05181026088492334
+      },
+      "Top 5 ordre": {
+        "numbers": [
+          6,
+          8,
+          9,
+          7,
+          4
+        ],
+        "joint_probability": 0.0011314092615959163
+      }
+    },
+    "FULL50": {
+      "top3": {
+        "numbers": [
+          7,
+          8,
+          9
+        ],
+        "joint_probability": 0.10890416072353554
+      },
+      "top4": {
+        "numbers": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "joint_probability": 0.07424298044216718
+      },
+      "top5": {
+        "numbers": [
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "joint_probability": 0.054298638777813574
+      },
+      "Top 5 ordre": {
+        "numbers": [
+          9,
+          8,
+          6,
+          7,
+          4
+        ],
+        "joint_probability": 0.0010476868773862161
+      }
+    }
+  },
+  "recommendations_allowed": false
+}
