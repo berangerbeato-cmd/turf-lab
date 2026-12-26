@@ -1,0 +1,219 @@
+{
+  "race_id": "2026-12-26_R4C7",
+  "status": "PRESTART_HISTORY_REPAIR_SHADOW",
+  "research_only": true,
+  "is_independent_prospective_validation": false,
+  "recommendations_allowed": false,
+  "candidate": "history_repair_shadow_v1_1_nancy_alias",
+  "frozen_v3_model_sha256": "c6ccc2335485be3753eaccdaad1926d5a34200602255ac0a6cafcc2a07ae4f24",
+  "original_predicted_at": "2026-12-26T09:33:31.634622+00:00",
+  "scheduled_start": "2026-12-26T19:06:00+00:00",
+  "candidate_evidence_origin": "Immutable original prestart individual_history_evidence",
+  "source_prediction": "predictions_operational/2026-12-26/2026-12-26_R4C7_20261226T093214358589Z/prediction.json",
+  "runners_changed_recent5": 4,
+  "runner_audit": [
+    {
+      "number": 1,
+      "status": "FEWER_THAN_FIVE_VERIFIED_STARTS",
+      "individual_prior_starts": 0
+    },
+    {
+      "number": 2,
+      "status": "UNCHANGED",
+      "old_recent5": [
+        0.0,
+        0.4,
+        0.6,
+        5.5053315359323625,
+        1.0
+      ],
+      "candidate_recent5": [
+        0.0,
+        0.4,
+        0.6,
+        5.5053315359323625,
+        1.0
+      ],
+      "individual_prior_starts": 7
+    },
+    {
+      "number": 3,
+      "status": "UPDATED",
+      "old_recent5": [
+        0.0,
+        0.3333333333333333,
+        0.0,
+        3.828641396489095,
+        0.6
+      ],
+      "candidate_recent5": [
+        0.0,
+        0.4,
+        0.0,
+        3.828641396489095,
+        1.0
+      ],
+      "individual_prior_starts": 5
+    },
+    {
+      "number": 4,
+      "status": "FEWER_THAN_FIVE_VERIFIED_STARTS",
+      "individual_prior_starts": 4
+    },
+    {
+      "number": 5,
+      "status": "FEWER_THAN_FIVE_VERIFIED_STARTS",
+      "individual_prior_starts": 3
+    },
+    {
+      "number": 6,
+      "status": "UPDATED",
+      "old_recent5": [
+        0.0,
+        0.3333333333333333,
+        0.3333333333333333,
+        2.1972245773362196,
+        0.6
+      ],
+      "candidate_recent5": [
+        0.0,
+        0.2,
+        0.0,
+        2.1972245773362196,
+        1.0
+      ],
+      "individual_prior_starts": 8
+    },
+    {
+      "number": 7,
+      "status": "UNCHANGED",
+      "old_recent5": [
+        0.0,
+        0.4,
+        0.2,
+        2.639057329615259,
+        1.0
+      ],
+      "candidate_recent5": [
+        0.0,
+        0.4,
+        0.2,
+        2.639057329615259,
+        1.0
+      ],
+      "individual_prior_starts": 12
+    },
+    {
+      "number": 8,
+      "status": "UPDATED",
+      "old_recent5": [
+        0.0,
+        0.0,
+        0.0,
+        2.639057329615259,
+        0.2
+      ],
+      "candidate_recent5": [
+        0.0,
+        0.0,
+        0.2,
+        2.639057329615259,
+        1.0
+      ],
+      "individual_prior_starts": 6
+    },
+    {
+      "number": 9,
+      "status": "FEWER_THAN_FIVE_VERIFIED_STARTS",
+      "individual_prior_starts": 3
+    },
+    {
+      "number": 10,
+      "status": "UPDATED",
+      "old_recent5": [
+        0.0,
+        0.5,
+        0.0,
+        2.1972245773362196,
+        0.8
+      ],
+      "candidate_recent5": [
+        0.0,
+        0.6,
+        0.0,
+        2.1972245773362196,
+        1.0
+      ],
+      "individual_prior_starts": 6
+    },
+    {
+      "number": 11,
+      "status": "FEWER_THAN_FIVE_VERIFIED_STARTS",
+      "individual_prior_starts": 2
+    }
+  ],
+  "v3_baseline": {
+    "probabilities": {
+      "1": 0.02785658378846119,
+      "2": 0.03346867945723857,
+      "3": 0.025242773888562494,
+      "4": 0.07351221773446168,
+      "5": 0.05199518078681209,
+      "6": 0.05359531551774129,
+      "7": 0.05322501199226489,
+      "8": 0.04244607783183361,
+      "9": 0.05877281813994878,
+      "10": 0.1274458173955041,
+      "11": 0.4524395234671713
+    },
+    "top4": [
+      11,
+      10,
+      4,
+      9
+    ],
+    "top5": [
+      11,
+      10,
+      4,
+      9,
+      6
+    ]
+  },
+  "research_candidate": {
+    "probabilities": {
+      "1": 0.02726358472433446,
+      "2": 0.032756212496235226,
+      "3": 0.027468396327013835,
+      "4": 0.07194732102460479,
+      "5": 0.05088832957419314,
+      "6": 0.052813810938434916,
+      "7": 0.05209198065794094,
+      "8": 0.04964983826397149,
+      "9": 0.05752168747662901,
+      "10": 0.1347906544853248,
+      "11": 0.4428081840313174
+    },
+    "top4": [
+      11,
+      10,
+      4,
+      9
+    ],
+    "top5": [
+      11,
+      10,
+      4,
+      9,
+      6
+    ]
+  },
+  "limitations": [
+    "Reuses frozen V3 model coefficients and temperature, only patches first five recent form features.",
+    "Elo, driver, trainer and 20-start DQ features remain archive-based.",
+    "Individual API source might not contain all career starts; unresolved recent outcomes abstain.",
+    "Prestart replay is not independent forward validation. No promotion or betting."
+  ],
+  "shadow_calculated_at": "2026-12-26T09:34:21.904429+00:00",
+  "source_request_id": "batch-51774227987-2-R4C7"
+}
