@@ -2,7 +2,7 @@
   "start": "2026-12-22",
   "target": 200,
   "release": "50849480651",
-  "checked_at": "2026-12-26T02:36:29.569033+00:00",
+  "checked_at": "2026-12-26T09:37:33.973398+00:00",
   "protocol": "Earliest valid prestart archive per race. First 200 verified in start order. O exact order, D exact set. 5D overlap out of five.",
   "thresholds": {
     "red": 0,
@@ -10,31 +10,51 @@
     "yellow": 70,
     "green": 80
   },
-  "captured": 28,
-  "verified": 18,
+  "captured": 39,
+  "verified": 24,
   "pending": [
     {
-      "race_id": "2026-12-25_R1C1",
+      "race_id": "2026-12-26_R1C2",
       "reason": "AWAITING_VERIFIED_RESULT"
     },
     {
-      "race_id": "2026-12-25_R1C3",
+      "race_id": "2026-12-26_R1C4",
       "reason": "AWAITING_VERIFIED_RESULT"
     },
     {
-      "race_id": "2026-12-25_R1C5",
+      "race_id": "2026-12-26_R1C7",
       "reason": "AWAITING_VERIFIED_RESULT"
     },
     {
-      "race_id": "2026-12-25_R1C6",
+      "race_id": "2026-12-26_R1C8",
       "reason": "AWAITING_VERIFIED_RESULT"
     },
     {
-      "race_id": "2026-12-25_R1C7",
+      "race_id": "2026-12-26_R1C9",
       "reason": "AWAITING_VERIFIED_RESULT"
     },
     {
-      "race_id": "2026-12-25_R1C8",
+      "race_id": "2026-12-26_R4C1",
+      "reason": "AWAITING_VERIFIED_RESULT"
+    },
+    {
+      "race_id": "2026-12-26_R4C2",
+      "reason": "AWAITING_VERIFIED_RESULT"
+    },
+    {
+      "race_id": "2026-12-26_R4C4",
+      "reason": "AWAITING_VERIFIED_RESULT"
+    },
+    {
+      "race_id": "2026-12-26_R4C5",
+      "reason": "AWAITING_VERIFIED_RESULT"
+    },
+    {
+      "race_id": "2026-12-26_R4C7",
+      "reason": "AWAITING_VERIFIED_RESULT"
+    },
+    {
+      "race_id": "2026-12-26_R4C8",
       "reason": "AWAITING_VERIFIED_RESULT"
     }
   ],
@@ -58,7 +78,7 @@
   ],
   "complete": false,
   "overall": {
-    "n": 18,
+    "n": 24,
     "models": {
       "V3": {
         "hits": {
@@ -67,7 +87,7 @@
           "5O": 0,
           "5D": 0
         },
-        "mean_overlap5": 2.5555555555555554
+        "mean_overlap5": 2.6666666666666665
       },
       "V4": {
         "hits": {
@@ -76,7 +96,7 @@
           "5O": 0,
           "5D": 0
         },
-        "mean_overlap5": 2.388888888888889
+        "mean_overlap5": 2.5
       },
       "Full50": {
         "hits": {
@@ -85,7 +105,7 @@
           "5O": 0,
           "5D": 0
         },
-        "mean_overlap5": 2.4444444444444446
+        "mean_overlap5": 2.625
       },
       "LightGBM": {
         "hits": {
@@ -94,7 +114,7 @@
           "5O": 0,
           "5D": 1
         },
-        "mean_overlap5": 2.5555555555555554
+        "mean_overlap5": 2.75
       },
       "CatBoost": {
         "hits": {
@@ -103,7 +123,7 @@
           "5O": 0,
           "5D": 0
         },
-        "mean_overlap5": 2.5555555555555554
+        "mean_overlap5": 2.7083333333333335
       },
       "Fusion": {
         "hits": {
@@ -112,7 +132,7 @@
           "5O": 0,
           "5D": 0
         },
-        "mean_overlap5": 2.5555555555555554
+        "mean_overlap5": 2.7083333333333335
       },
       "Dashboard": {
         "hits": {
@@ -121,13 +141,13 @@
           "5O": 0,
           "5D": 0
         },
-        "mean_overlap5": 2.5555555555555554
+        "mean_overlap5": 2.7083333333333335
       }
     }
   },
   "by_color": {
     "red": {
-      "n": 13,
+      "n": 17,
       "models": {
         "V3": {
           "hits": {
@@ -136,7 +156,7 @@
             "5O": 0,
             "5D": 0
           },
-          "mean_overlap5": 2.3846153846153846
+          "mean_overlap5": 2.4705882352941178
         },
         "V4": {
           "hits": {
@@ -145,7 +165,7 @@
             "5O": 0,
             "5D": 0
           },
-          "mean_overlap5": 2.1538461538461537
+          "mean_overlap5": 2.2941176470588234
         },
         "Full50": {
           "hits": {
@@ -154,7 +174,7 @@
             "5O": 0,
             "5D": 0
           },
-          "mean_overlap5": 2.3846153846153846
+          "mean_overlap5": 2.5294117647058822
         },
         "LightGBM": {
           "hits": {
@@ -163,7 +183,7 @@
             "5O": 0,
             "5D": 1
           },
-          "mean_overlap5": 2.4615384615384617
+          "mean_overlap5": 2.6470588235294117
         },
         "CatBoost": {
           "hits": {
@@ -172,7 +192,7 @@
             "5O": 0,
             "5D": 0
           },
-          "mean_overlap5": 2.4615384615384617
+          "mean_overlap5": 2.588235294117647
         },
         "Fusion": {
           "hits": {
@@ -181,7 +201,7 @@
             "5O": 0,
             "5D": 0
           },
-          "mean_overlap5": 2.5384615384615383
+          "mean_overlap5": 2.6470588235294117
         },
         "Dashboard": {
           "hits": {
@@ -190,7 +210,7 @@
             "5O": 0,
             "5D": 0
           },
-          "mean_overlap5": 2.5384615384615383
+          "mean_overlap5": 2.6470588235294117
         }
       }
     },
@@ -331,7 +351,7 @@
       }
     },
     "green": {
-      "n": 1,
+      "n": 3,
       "models": {
         "V3": {
           "hits": {
@@ -340,7 +360,7 @@
             "5O": 0,
             "5D": 0
           },
-          "mean_overlap5": 3.0
+          "mean_overlap5": 3.3333333333333335
         },
         "V4": {
           "hits": {
@@ -358,7 +378,7 @@
             "5O": 0,
             "5D": 0
           },
-          "mean_overlap5": 3.0
+          "mean_overlap5": 3.3333333333333335
         },
         "LightGBM": {
           "hits": {
@@ -367,7 +387,7 @@
             "5O": 0,
             "5D": 0
           },
-          "mean_overlap5": 3.0
+          "mean_overlap5": 3.3333333333333335
         },
         "CatBoost": {
           "hits": {
@@ -376,7 +396,7 @@
             "5O": 0,
             "5D": 0
           },
-          "mean_overlap5": 3.0
+          "mean_overlap5": 3.3333333333333335
         },
         "Fusion": {
           "hits": {
@@ -385,7 +405,7 @@
             "5O": 0,
             "5D": 0
           },
-          "mean_overlap5": 3.0
+          "mean_overlap5": 3.3333333333333335
         },
         "Dashboard": {
           "hits": {
@@ -394,7 +414,7 @@
             "5O": 0,
             "5D": 0
           },
-          "mean_overlap5": 3.0
+          "mean_overlap5": 3.3333333333333335
         }
       }
     }
@@ -1568,6 +1588,396 @@
           "5O": 0,
           "5D": 0,
           "overlap5": 2
+        }
+      }
+    },
+    {
+      "race_id": "2026-12-25_R1C1",
+      "start": "2026-12-25T11:48:00+00:00",
+      "source": "reports/daily_full50/2026-12-25/R1C1/batch-51765771011-1-R1C1/status.json",
+      "confidence": 18,
+      "color": "red",
+      "truth": [
+        12,
+        7,
+        11,
+        10,
+        9
+      ],
+      "performance": {
+        "V3": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "V4": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "Full50": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 4
+        },
+        "LightGBM": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 4
+        },
+        "CatBoost": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 4
+        },
+        "Fusion": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 4
+        },
+        "Dashboard": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 4
+        }
+      }
+    },
+    {
+      "race_id": "2026-12-25_R1C3",
+      "start": "2026-12-25T12:58:00+00:00",
+      "source": "reports/daily_full50/2026-12-25/R1C3/batch-51765771011-1-R1C3/status.json",
+      "confidence": 81,
+      "color": "green",
+      "truth": [
+        5,
+        8,
+        9,
+        3,
+        10
+      ],
+      "performance": {
+        "V3": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "V4": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 2
+        },
+        "Full50": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "LightGBM": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "CatBoost": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "Fusion": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "Dashboard": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        }
+      }
+    },
+    {
+      "race_id": "2026-12-25_R1C5",
+      "start": "2026-12-25T14:15:00+00:00",
+      "source": "reports/daily_full50/2026-12-25/R1C5/batch-51765771011-1-R1C5/status.json",
+      "confidence": 6,
+      "color": "red",
+      "truth": [
+        13,
+        2,
+        6,
+        1,
+        4
+      ],
+      "performance": {
+        "V3": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 2
+        },
+        "V4": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 2
+        },
+        "Full50": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 2
+        },
+        "LightGBM": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 2
+        },
+        "CatBoost": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 2
+        },
+        "Fusion": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 2
+        },
+        "Dashboard": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 2
+        }
+      }
+    },
+    {
+      "race_id": "2026-12-25_R1C6",
+      "start": "2026-12-25T14:50:00+00:00",
+      "source": "reports/daily_full50/2026-12-25/R1C6/batch-51765771011-1-R1C6/status.json",
+      "confidence": 88,
+      "color": "green",
+      "truth": [
+        7,
+        3,
+        5,
+        8,
+        6
+      ],
+      "performance": {
+        "V3": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 4
+        },
+        "V4": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 4
+        },
+        "Full50": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 4
+        },
+        "LightGBM": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 4
+        },
+        "CatBoost": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 4
+        },
+        "Fusion": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 4
+        },
+        "Dashboard": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 4
+        }
+      }
+    },
+    {
+      "race_id": "2026-12-25_R1C7",
+      "start": "2026-12-25T15:25:00+00:00",
+      "source": "reports/daily_full50/2026-12-25/R1C7/batch-51765771011-1-R1C7/status.json",
+      "confidence": 49,
+      "color": "red",
+      "truth": [
+        12,
+        8,
+        5,
+        3,
+        10
+      ],
+      "performance": {
+        "V3": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "V4": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "Full50": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "LightGBM": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 4
+        },
+        "CatBoost": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "Fusion": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "Dashboard": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        }
+      }
+    },
+    {
+      "race_id": "2026-12-25_R1C8",
+      "start": "2026-12-25T16:02:00+00:00",
+      "source": "reports/daily_full50/2026-12-25/R1C8/batch-51765771011-1-R1C8/status.json",
+      "confidence": 7,
+      "color": "red",
+      "truth": [
+        7,
+        1,
+        11,
+        6,
+        3
+      ],
+      "performance": {
+        "V3": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "V4": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "Full50": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "LightGBM": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "CatBoost": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "Fusion": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "Dashboard": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
         }
       }
     }
