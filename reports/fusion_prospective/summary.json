@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-21T21:45:15.465841+00:00",
+  "checked_at": "2026-12-27T09:10:46.849037+00:00",
   "start": "2026-12-21",
   "end": "2027-03-22",
   "target": 200,
@@ -14,9 +14,9 @@
     "50": 0.3337045202480995
   },
   "captured": 9,
-  "verified": 0,
+  "verified": 7,
   "overall": {
-    "n": 0,
+    "n": 7,
     "hits": {
       "4O": {
         "Full50": 0,
@@ -137,7 +137,7 @@
       }
     },
     "50": {
-      "n": 0,
+      "n": 2,
       "hits": {
         "4O": {
           "Full50": 0,
@@ -169,43 +169,275 @@
   },
   "pending": [
     {
-      "race_id": "2026-12-21_R3C3",
-      "reason": "AWAITING_VERIFIED_RESULT"
-    },
-    {
       "race_id": "2026-12-21_R3C5",
-      "reason": "AWAITING_VERIFIED_RESULT"
-    },
-    {
-      "race_id": "2026-12-21_R3C6",
-      "reason": "AWAITING_VERIFIED_RESULT"
-    },
-    {
-      "race_id": "2026-12-21_R3C7",
-      "reason": "AWAITING_VERIFIED_RESULT"
-    },
-    {
-      "race_id": "2026-12-21_R3C8",
-      "reason": "AWAITING_VERIFIED_RESULT"
+      "reason": "HORSE_IDENTITY_OR_STARTER_MISMATCH"
     },
     {
       "race_id": "2026-12-21_R4C1",
-      "reason": "AWAITING_VERIFIED_RESULT"
-    },
-    {
-      "race_id": "2026-12-21_R4C2",
-      "reason": "AWAITING_VERIFIED_RESULT"
-    },
-    {
-      "race_id": "2026-12-21_R4C3",
-      "reason": "AWAITING_VERIFIED_RESULT"
-    },
-    {
-      "race_id": "2026-12-21_R4C4",
-      "reason": "AWAITING_VERIFIED_RESULT"
+      "reason": "HORSE_IDENTITY_OR_STARTER_MISMATCH"
     }
   ],
   "invalid": [],
-  "scored": [],
+  "scored": [
+    {
+      "race_id": "2026-12-21_R3C3",
+      "start": "2026-12-21T11:55:00+00:00",
+      "selected": {
+        "10": false,
+        "20": false,
+        "30": false,
+        "50": false
+      },
+      "hits": {
+        "4O": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0,
+          "Full50_search": 0
+        },
+        "4D": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0
+        },
+        "5O": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0
+        },
+        "5D": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0
+        }
+      }
+    },
+    {
+      "race_id": "2026-12-21_R3C6",
+      "start": "2026-12-21T13:47:00+00:00",
+      "selected": {
+        "10": false,
+        "20": false,
+        "30": false,
+        "50": false
+      },
+      "hits": {
+        "4O": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0,
+          "Full50_search": 0
+        },
+        "4D": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0
+        },
+        "5O": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0
+        },
+        "5D": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0
+        }
+      }
+    },
+    {
+      "race_id": "2026-12-21_R3C7",
+      "start": "2026-12-21T14:22:00+00:00",
+      "selected": {
+        "10": false,
+        "20": false,
+        "30": false,
+        "50": false
+      },
+      "hits": {
+        "4O": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0,
+          "Full50_search": 0
+        },
+        "4D": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0
+        },
+        "5O": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0
+        },
+        "5D": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0
+        }
+      }
+    },
+    {
+      "race_id": "2026-12-21_R3C8",
+      "start": "2026-12-21T14:57:00+00:00",
+      "selected": {
+        "10": false,
+        "20": false,
+        "30": false,
+        "50": true
+      },
+      "hits": {
+        "4O": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0,
+          "Full50_search": 0
+        },
+        "4D": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0
+        },
+        "5O": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0
+        },
+        "5D": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0
+        }
+      }
+    },
+    {
+      "race_id": "2026-12-21_R4C2",
+      "start": "2026-12-21T16:07:00+00:00",
+      "selected": {
+        "10": false,
+        "20": false,
+        "30": false,
+        "50": false
+      },
+      "hits": {
+        "4O": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0,
+          "Full50_search": 0
+        },
+        "4D": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0
+        },
+        "5O": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0
+        },
+        "5D": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0
+        }
+      }
+    },
+    {
+      "race_id": "2026-12-21_R4C3",
+      "start": "2026-12-21T16:42:00+00:00",
+      "selected": {
+        "10": false,
+        "20": false,
+        "30": false,
+        "50": true
+      },
+      "hits": {
+        "4O": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0,
+          "Full50_search": 0
+        },
+        "4D": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0
+        },
+        "5O": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0
+        },
+        "5D": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0
+        }
+      }
+    },
+    {
+      "race_id": "2026-12-21_R4C4",
+      "start": "2026-12-21T17:20:00+00:00",
+      "selected": {
+        "10": false,
+        "20": false,
+        "30": false,
+        "50": false
+      },
+      "hits": {
+        "4O": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0,
+          "Full50_search": 0
+        },
+        "4D": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0
+        },
+        "5O": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0
+        },
+        "5D": {
+          "Full50": 0,
+          "LightGBM": 0,
+          "CatBoost": 0,
+          "Fusion": 0
+        }
+      }
+    }
+  ],
   "validation_ready": false
 }
