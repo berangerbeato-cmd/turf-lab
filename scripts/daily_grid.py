@@ -24,7 +24,12 @@ def display(r):
         items.append(' – '.join(map(str,nums))+'\n'+percent(v['p']))
     return [n,*items,' · '.join(map(str,sorted(set.intersection(*sets)))) or '—']
 
-def render(day,rows,status,output,replay=False):
+def benter_cells(grid):
+    if not grid:
+        return ['Indisponible',None,None,None]
+    return [' – '.join(map(str,grid[k]['numbers']))+'\n'+percent(grid[k]['p']) for k in KEYS]
+
+def render(day,rows,status,output,replay=False,benter=None):
     w=Workbook();s=w.active;s.title='Synthèse'
     s.sheet_view.showGridLines=False;s.sheet_view.zoomScale=85
     s.freeze_panes='C5';s.print_title_rows='1:4'
@@ -36,24 +41,39 @@ def render(day,rows,status,output,replay=False):
         c.font=Font(name='Calibri',size=size,bold=bold,color=fg)
         c.alignment=Alignment(horizontal=align,vertical='center',wrap_text=True,indent=int(align=='left'))
         return c
+    last=14 if benter is not None else 10
     def band(i,v,bg,fg,size):
         s.merge_cells(start_row=i,end_row=i,start_column=1,end_column=10)
         cell(i,1,v,bg,fg,True,size,'left')
-    for j,width in enumerate([11,11,22,12,16,24,24,26,26,21],1):
+    for j,width in enumerate([11,11,22,12,16,24,24,26,26,21,23,23,26,26][:last],1):
         s.column_dimensions[get_column_letter(j)].width=width
     label={'COMPLETE':'Historique et calculs vérifiés','INCOMPLETE':'INCOMPLET • consulter GitHub','NO_ELIGIBLE':'Aucune course éligible'}[status]
     if replay: label='Recalcul rétrospectif sur données d’avant-course'
     band(1,'TURF LAB     /     '+datetime.fromisoformat(day).strftime('%d.%m.%Y')+'      •      '+str(len(rows))+' courses      /      '+label,'123149','FFFFFF',15)
     band(2,'Sans recul   •   Confiance sur 100 parmi 1 068 courses    /    Rouge < 50    ·    Orange 50–69    ·    Jaune 70–79    ·    Vert ≥ 80    /    % de réussite estimé par sélection','E3F3EF','135E59',11)
     band(3,'Ordre exact  •  Full50 optimisé (4) et original (5)      /      Sans ordre  •  Fusion, ordre exact inclus      /      Consensus  •  Numéros communs aux quatre sélections','EFF4F7','36556B',10)
+    if benter is not None:
+        for i,label in enumerate([
+            f'BENTER59     /     {len(benter)} sur {len(rows)} courses',
+            'Probabilités du modèle expérimental · confiance et consensus inchangés',
+            'Mêmes chevaux en ordre et sans ordre · le pourcentage sans ordre inclut toutes les permutations'
+        ],1):
+            s.merge_cells(start_row=i,end_row=i,start_column=11,end_column=14)
+            cell(i,11,label,'503B78' if i==1 else 'F0ECF8','FFFFFF' if i==1 else '503B78',True,14 if i==1 else 10)
+        for j,k in enumerate(KEYS,11):
+            cell(4,j,'Benter59 · Top '+k[0]+'\n'+('ordre' if k[1]=='O' else 'sans ordre'),'624A88' if j%2 else '493369','FFFFFF',True,10)
     for i,h in enumerate([34,24,23,32],1):s.row_dimensions[i].height=h
     for j,title in enumerate(['Heure','Course','Hippodrome','Partants','Confiance','Top 4 · ordre','Top 4 · sans ordre','Top 5 · ordre','Top 5 · sans ordre','Consensus'],1):
         cell(4,j,title,'116D69' if j in (7,9) else '244762','FFFFFF',True)
     for i,(start,race,venue,count,data) in enumerate(rows,5):
         s.row_dimensions[i].height=43
         values=[start,race,venue,count]+(display(data) if data else [None,'Indisponible',None,None,None,None])
+        if benter is not None:
+            values.extend(benter_cells(benter.get(race)))
         for j,v in enumerate(values,1):
             bg=(('E1F2F1' if i%2 else 'EDF9F8') if j in (7,9) else ('F1F5F9' if i%2 else 'FFFFFF'))
+            if j>=11:
+                bg=('EEE8F8' if i%2 else 'F6F2FC') if not j%2 else ('F6F2FC' if i%2 else 'FFFFFF')
             if j==5 and data:
                 bg=['F9DEDB','FBE8D3','FFF1BB','D9F0CE','AAE6D0'][sum(v>=q for q in (50,70,80,90))]
             c=cell(i,j,v,bg,bold=j in (2,5,7,9),align='left' if j==3 else 'center')
@@ -62,17 +82,24 @@ def render(day,rows,status,output,replay=False):
                 tone=['B32130','9C4907','795700','18713A','00613D'][sum(v>=q for q in (50,70,80,90))]
                 c.font=Font(name='Calibri',size=12,bold=True,color=tone)
                 c.number_format='"●  "0" / 100"'
-    s.auto_filter.ref='A4:J'+str(4+len(rows))
+    s.auto_filter.ref='A4:'+get_column_letter(last)+str(4+len(rows))
     Path(output).parent.mkdir(exist_ok=True,parents=True)
     w.save(output)
     check=load_workbook(output)
-    assert check.sheetnames==['Synthèse'] and check.active.max_column==10 and check.active.max_row==4+len(rows)
+    assert check.sheetnames==['Synthèse'] and check.active.max_column==last and check.active.max_row==4+len(rows)
     check.close()
 
 def export():
     env=os.environ;day=env['DAY'];run=env['GITHUB_RUN_ID'];attempt=env['GITHUB_RUN_ATTEMPT']
     plan=read('daily-plan/batch-plan.json') if env['PLAN_RESULT']=='success' else None
     rows=[];ok=plan is not None and env['HISTORY_RESULT']=='success' and env['ROUTE_RESULT']=='success'
+    benter={};engine=None
+    if (plan or {}).get('include'):
+        try:
+            from scripts.benter59_grid import DailyBenter
+            engine=DailyBenter(day)
+        except Exception as exc:
+            print('::warning::Benter59 unavailable',exc)
     for row in (plan or {}).get('include',[]):
         r=result(row,day,run,attempt)
         start=datetime.fromisoformat(row['scheduled_start']).astimezone(ZoneInfo('Europe/Paris')).time()
@@ -86,12 +113,19 @@ def export():
             display(item);data=item;count=len(active)
         except (ValueError,KeyError,AssertionError,TypeError,OSError) as exc:
             print('Unavailable',row['race'],exc);ok=False
+        if data and engine is not None:
+            try:
+                grid=engine.get(r['source'],active)
+                benter_cells(grid)
+                benter[row['race']]=grid
+            except Exception as exc:
+                print('::warning::Benter59 unavailable',row['race'],exc)
         rows.append((start,row['race'],row.get('venue'),count,data))
     ok=ok and env['INFERENCE_RESULT']==('success' if rows else 'skipped')
     status=('COMPLETE' if rows else 'NO_ELIGIBLE') if ok else 'INCOMPLETE'
     path=Path(sys.argv[1])
-    render(day,sorted(rows),status,path)
-    meta=dict(day=day,run=run,attempt=attempt,event=env['GITHUB_EVENT_NAME'],status=status,file=str(path),races=len(rows),verified=sum(r[-1] is not None for r in rows),history=env['HISTORY_RESULT'],models=env['MODELS_RESULT'])
+    render(day,sorted(rows),status,path,benter=benter)
+    meta=dict(benter59_verified=len(benter),day=day,run=run,attempt=attempt,event=env['GITHUB_EVENT_NAME'],status=status,file=str(path),races=len(rows),verified=sum(r[-1] is not None for r in rows),history=env['HISTORY_RESULT'],models=env['MODELS_RESULT'])
     path.with_suffix('.json').write_text(json.dumps(meta,indent=2))
     if status=='COMPLETE':
         Path('reports/daily_excel/verified.json').write_text(json.dumps(meta,indent=2))

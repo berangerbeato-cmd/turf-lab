@@ -42,4 +42,15 @@ if __name__=='__main__':
         assert sh.auto_filter.ref=='A4:J5'
         assert all(3 not in d[k]['numbers'] for k in ('4O','4D','5O','5D'))
         render('2026-12-20',[],'NO_ELIGIBLE',path)
-        print('Fusion single-sheet preflight passed')
+        from scripts.benter59_grid import selections
+        nums=[1,2,4,5,6,7,8,9,10]
+        b=selections(dict(numbers=nums,Benter59=dict(weights=[[1.]*9]*5)),set(nums))
+        assert b['5O']['numbers']==nums[:5] and abs(b['5D']['p']-120*b['5O']['p'])<1e-10
+        rows=[(datetime.time(14,15),'R1C1','Essai',9,d),(datetime.time(15),'R1C2','Essai',9,d)]
+        render('2026-12-20',rows,'COMPLETE',path,benter={'R1C1':b})
+        wb=load_workbook(path)
+        assert wb.sheetnames==['Synthèse'] and wb.active.auto_filter.ref=='A4:N6'
+        assert all('%' in wb.active.cell(5,j).value for j in range(11,15))
+        assert wb.active['K6'].value=='Indisponible' and wb.active['E6'].value==d['confidence']
+        wb.close()
+        print('Fusion and Benter59 single-sheet preflight passed')
