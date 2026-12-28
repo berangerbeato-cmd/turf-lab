@@ -1,0 +1,11 @@
+# Benter59 contre Full50 · 500 courses
+
+Étude prospective indépendante démarrée le 28 décembre 2026. Aucune modification du classement quotidien, du classeur ou de la cohorte de 200 courses.
+
+Les deux modèles reçoivent le même instantané sportif Full50 50849480651, sans recul ni cote. La première archive admissible disponible est retenue par course. Les deux distributions sont enregistrées ensemble avant le départ. Le contrôle utilise la date du commit Git, les empreintes des sources, les partants et le départ officiel. Aucun rattrapage après départ. Seules les arrivées avec cinq places uniques sont évaluées. Les 500 premières courses valides sont ordonnées par départ puis par identifiant. Les bilans à 50, 100, 200 et 500 attendent les résultats antérieurs en suspens.
+
+Le critère principal est la perte logarithmique moyenne du gagnant (plus faible = meilleur). Les autres mesures sont le nombre de gagnants trouvés, les pertes et succès exacts des quatre et cinq premiers en ordre (O) et désordre (D), et le nombre moyen de chevaux communs au top 5. Les deux classements sont construits séquentiellement avec la même règle de sélection. Les probabilités désordre somment toutes les permutations. Aucun remplacement automatique du modèle en production.
+
+Les paramètres proviennent de l'expérience 63626927c55160891def2238cf3859c0bc5d402f, référence 2022, ajustement 2023–2025, calibration au premier trimestre 2026. Les températures sont intégrées dans les coefficients. Les neuf variables complémentaires résument les écarts entre part observée et attendue des adversaires battus. Le fichier history.json.gz couvre 2023 au 30 septembre 2026. Seules les courses vérifiées des cohortes 200 et 500 des jours précédents complètent cet historique à partir du 22 décembre, sans doublons. La période du 1er octobre au 21 décembre est absente de ces neuf variables. Ces données de contexte ne comptent jamais comme nouvelles prévisions.
+
+Exécution depuis la racine avec historique Git complet. Lancer python -m scripts.benter59_cohort capture, archiver les nouveaux fichiers forecasts dans Git, puis lancer python -m scripts.benter59_cohort score. Le rapport est dans reports/benter59_500/summary.json.

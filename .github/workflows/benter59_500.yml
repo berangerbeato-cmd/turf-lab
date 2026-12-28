@@ -1,0 +1,50 @@
+name: Benter59 vs Full50 - 500
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/benter59_500.yml', 'scripts/benter59_cohort.py', 'models/benter59/**']
+  workflow_run:
+    workflows: ['Turf Lab - Daily V3 V4 Full50 and Excel', 'Refresh full-history daily results']
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '25 9,13,17,22 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: benter59-paired-500
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0 openpyxl==3.1.5
+      - name: Seal paired predictions before scoring
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          archive_phase() {
+            python -m scripts.benter59_cohort "$1"
+            git add -f reports/benter59_500
+            if git diff --cached --quiet; then return 0; fi
+            git commit -m "Benter59 paired 500 - $1"
+            for attempt in 1 2 3 4; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then return 0; fi
+              sleep 3
+            done
+            return 1
+          }
+          archive_phase capture
+          archive_phase score
