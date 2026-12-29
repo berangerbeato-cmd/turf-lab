@@ -4,7 +4,7 @@
 Dernière journée complète : 2026-12-28
 Dernière journée collectée : 2026-12-28
 Continuité complète depuis 2022-01-01 : 2023-01-21
-Courses récupérées : 15 ; vérifiées : 31834
+Courses récupérées : 0 ; vérifiées : 31834
 Journées incomplètes : 6 ; courses connues manquantes : 21
 Journées sans programme vérifiable : 1 (nombre de courses inconnu)
 Cible : 2026-12-28
