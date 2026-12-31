@@ -1,0 +1,35 @@
+name: Fusion59 historical comparison
+on:
+  push:
+    branches: ['research/fusion59-20261231']
+    paths: ['research/fusion59/**', '.github/workflows/research_fusion59.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '3'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0 catboost==1.2.10 lightgbm==4.7.0 scikit-learn==1.8.0 pandas==2.2.3 openpyxl==3.1.5
+      - run: |
+          export PYTHONPATH="$PWD"
+          python -m scripts.equal_distance_data
+          python research/fusion59/prepare.py
+          python research/fusion59/run.py
+          echo '### Fusion59' >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^/    /' fusion59.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fusion59
+          path: fusion59.json
+          if-no-files-found: error
