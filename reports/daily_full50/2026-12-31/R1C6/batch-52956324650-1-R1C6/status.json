@@ -1,0 +1,452 @@
+{
+  "race_id": "2026-12-31_R1C6",
+  "request_id": "batch-52956324650-1-R1C6",
+  "status": "PRESTART_RESEARCH_OUTSIDE_COHORT",
+  "generated_at": "2026-12-31T11:35:58.307760+00:00",
+  "scheduled_start": "2026-12-31T14:15:00+00:00",
+  "source": "predictions_operational/2026-12-31/2026-12-31_R1C6_20261231T113228976854Z/v4_integrated.json",
+  "source_hashes": {
+    "prediction.json": "3a4dc288f70456844f8b6ba5f2196fe2043e03b533dc9a1a2ea000c28c8f95d2",
+    "history_repair_shadow_v1_1.json": "298031164478f1c3a72f4a46155c1807fca7d2b18c9114661c6bb779b604c021",
+    "v4_speed_context.json": "254d8a826685c915c573fd0c686269d4887f7d1c388b47279a9a4f4a8b147aab",
+    "v4_aux_context.json": "2d5521746b869ba6c24276c983db596e4699a6538a58751bf1b99c870e65491c",
+    "v4_integrated.json": "ff892f09649977d79ea6dfdaa850dcf8c586ccb866ef02c187e519f7159af75c"
+  },
+  "history_sha256": "12d88124958b598649e805ed9bef44cf271a960ea7d564e6a256a0fde80cd52e",
+  "paired": {
+    "V3": [
+      14,
+      4,
+      5,
+      8,
+      6
+    ],
+    "V4": [
+      14,
+      5,
+      4,
+      8,
+      6
+    ]
+  },
+  "release": "50849480651",
+  "model_hashes": {
+    "equal_distance/scope.json": "503fd7b717d4dbb1519bb126edba8dc430f2f625bdb5048dc6e49580cf7e9827",
+    "equal_distance/daily_percentiles.json": "a56507bba1764d126a33f65dc5bca7af6069546627b4943b66cb7ab8e3d79bc8",
+    "equal_distance/full50/ranking.json": "10f43597ca7963bc3fdbe431cada9df7ee325f18badb19741824a054d0b192ac",
+    "equal_distance/full50/dq.json": "ba8b6935f16ec8e1f4c185b151d28552cea7db760452a3593c69db329e9c0a82",
+    "equal_distance/full50/metrics.json": "ef52b80b5bfccf732f5d8c0dbf41bb6029d09b7e930ba6b2a08a529c5a500ed5",
+    "equal_distance/full50/frozen.json": "8d5f0c413364c63bd74b125d63ffd5952890266fb4440bb213d379c8413c59a5",
+    "equal_distance/full50/context.json": "652945589bea7f91e010cc4bd2438d2680e9bba04511d84976b6f91edd2b2854",
+    "equal_distance/full50/winner.json": "716e00398b8f7418b6f62dc3fa458ea3ad50db397375ece1440da9c5307e160e",
+    "equal_distance/v3/ranking.json": "93a60016a6de1aa02e71deeb6f68135912924fc5be8d464de97b7c96d8131514",
+    "equal_distance/v3/metrics.json": "baf2305ccd42c65b113f604c5f68d2a0e3c570c3dc78b1c7f535afb1f6ac382e",
+    "equal_distance/v3/frozen.json": "4f46c15718acc5cc46809c043a55e68849abfacbf6342a90d77cc0d48b9b853b",
+    "equal_distance/v3/winner.json": "11bf7cfbf9ea3ee8b003ab90656d8adfcec4f52d548b1a7e102f19957c20958e",
+    "equal_distance/fusion/5O.cbm": "b2bac9848cf38b8d5469f48037d80915c8826b1d45bdb0aa48f69f36ee8d95e9",
+    "equal_distance/fusion/ranking.json": "10f43597ca7963bc3fdbe431cada9df7ee325f18badb19741824a054d0b192ac",
+    "equal_distance/fusion/4D.cbm": "add005d59b73ead6fcbdda8abb3484a8fed1cde86d45a17346e9a33d6166be25",
+    "equal_distance/fusion/4D.txt": "33c8f54f9860f0af0ac7aeffde65081c5c373c5331b0cb2a09ff642749c2dd0b",
+    "equal_distance/fusion/5O.txt": "b674bf74f7c74c361ca2c7be4eb189c3069a7c30af77ca4dc5e87e3228492259",
+    "equal_distance/fusion/5D.cbm": "35c9e98bf68282a230071aafbf9f7fc494dfa35ce05599cf7b375fbc43e5e553",
+    "equal_distance/fusion/metrics.json": "82bfe013310fec17b2043d38ce09e0cd08c877bef35054da3e0405960a00bbc4",
+    "equal_distance/fusion/frozen.json": "afc1137f77b5ec40a30caa79d78569792d319caa6eb38d1e1939e5222b31865d",
+    "equal_distance/fusion/5D.txt": "1b880f1211b5af5e49338d3163949d7c38967e5747970a9437a8fd4e69455f21",
+    "equal_distance/fusion/4O.cbm": "1de35422a3643ef4dd61e179af898799ff867782d7ce708f92aa6e897ea9cc5e",
+    "equal_distance/fusion/4O.txt": "a615557197f0f64ad9029a4644cc2b6c18e0bdfb3db0dbfc4f278cca540c49e7",
+    "equal_distance/v4/ranking.json": "a7fd8dcbfbe5d20f69c67c27e77d66cbb85347f3f7e90e0fa20c793aeaf1bc35",
+    "equal_distance/v4/dq.json": "4b7b31506f288728bd41973f1168cce2e8b459d7881d7500ba8446892dd82d65",
+    "equal_distance/v4/metrics.json": "e9246b2d27ce33eadd8e25d5d10a75b0cc102042911fe6bf1b426eda5cac4e35",
+    "equal_distance/v4/frozen.json": "3a95e5808d56b36ca0990929ea1f12fb4e400fe4ed94be109792e83b6fd8e788",
+    "equal_distance/v4/context.json": "6074204ba764920910ffdf5c8b9caaef62f1ea00fd13b5ada44e1dfe91634854",
+    "equal_distance/v4/winner.json": "0508f858a22a78425d25cfd8f342384606b46300fed166f1b4c5cfea447a41eb"
+  },
+  "coverage": {
+    "active": 15,
+    "0": 15,
+    "1": 11,
+    "2": 14
+  },
+  "extras": {
+    "1": [
+      0.0,
+      -0.00038635199925522143,
+      1.1926881217949539
+    ],
+    "2": [
+      0.0,
+      -0.06448148754048062,
+      1.1625018069292052
+    ],
+    "3": [
+      0.0,
+      0.05467227533166814,
+      0.6287514641440521
+    ],
+    "4": [
+      1.0,
+      0.020281248476341867,
+      0.9444355617181678
+    ],
+    "5": [
+      0.0,
+      0.013757831323601349,
+      0.5659375173627808
+    ],
+    "6": [
+      0.0,
+      null,
+      0.9982503187988296
+    ],
+    "7": [
+      0.0,
+      null,
+      -0.9270621332010418
+    ],
+    "8": [
+      0.0,
+      0.049051754075502725,
+      0.16818447203159573
+    ],
+    "9": [
+      1.0,
+      0.03520202020202021,
+      -0.2110097924271198
+    ],
+    "10": [
+      0.0,
+      null,
+      null
+    ],
+    "11": [
+      0.0,
+      -0.01086575666221684,
+      1.1871002255895078
+    ],
+    "12": [
+      0.0,
+      0.02676027676027676,
+      0.8827673731814885
+    ],
+    "13": [
+      0.0,
+      -0.060906135075348214,
+      0.9396007075920998
+    ],
+    "14": [
+      0.0,
+      0.06286498282296601,
+      1.3733437682757494
+    ],
+    "15": [
+      0.0,
+      null,
+      0.8006451272623701
+    ]
+  },
+  "models": {
+    "V3": {
+      "1": 0.006865526543445688,
+      "2": 0.015588432858489874,
+      "3": 0.028116344719030118,
+      "4": 0.1325517481985484,
+      "5": 0.11204812680054009,
+      "6": 0.1297034721585393,
+      "7": 0.0038582555699697265,
+      "8": 0.08931519047631108,
+      "9": 0.06197569916274947,
+      "10": 0.005728021558618977,
+      "11": 0.025648768094733817,
+      "12": 0.024833908351615974,
+      "13": 0.019409081482679284,
+      "14": 0.33729437428537606,
+      "15": 0.007063049739352101
+    },
+    "V4": {
+      "1": 0.006997356519555943,
+      "2": 0.013846708671303646,
+      "3": 0.02587267525187548,
+      "4": 0.11481976354661301,
+      "5": 0.10799023365864142,
+      "6": 0.12211947278163172,
+      "7": 0.002286939419585321,
+      "8": 0.0851787254412982,
+      "9": 0.07013934615032734,
+      "10": 0.007142667000089175,
+      "11": 0.01933626632013155,
+      "12": 0.03179546193424335,
+      "13": 0.020433313143924266,
+      "14": 0.36401621538203127,
+      "15": 0.008024854778748336
+    },
+    "FULL50": {
+      "1": 0.005964258621185324,
+      "2": 0.009455784916684355,
+      "3": 0.028375881180000725,
+      "4": 0.17143934808867628,
+      "5": 0.10033034444047434,
+      "6": 0.09175169372733562,
+      "7": 0.004028361728174137,
+      "8": 0.09955595838089015,
+      "9": 0.16068054421386105,
+      "10": 0.008311938670938981,
+      "11": 0.01604414870156073,
+      "12": 0.027485734673496996,
+      "13": 0.015147802847191165,
+      "14": 0.253712145125434,
+      "15": 0.007716054684096191
+    }
+  },
+  "dashboard": {
+    "component_ranks": {
+      "4O": {
+        "Full50": [
+          14,
+          4,
+          8,
+          5
+        ],
+        "LightGBM": [
+          14,
+          9,
+          5,
+          4
+        ],
+        "CatBoost": [
+          9,
+          5,
+          4,
+          8
+        ],
+        "Fusion": [
+          14,
+          9,
+          4,
+          5
+        ],
+        "Full50_search": [
+          14,
+          9,
+          4,
+          8
+        ]
+      },
+      "4D": {
+        "Full50": [
+          14,
+          4,
+          8,
+          5
+        ],
+        "LightGBM": [
+          4,
+          14,
+          9,
+          8
+        ],
+        "CatBoost": [
+          9,
+          4,
+          14,
+          8
+        ],
+        "Fusion": [
+          4,
+          14,
+          9,
+          8
+        ]
+      },
+      "5O": {
+        "Full50": [
+          14,
+          4,
+          8,
+          5,
+          3
+        ],
+        "LightGBM": [
+          14,
+          9,
+          8,
+          5,
+          4
+        ],
+        "CatBoost": [
+          14,
+          9,
+          4,
+          8,
+          5
+        ],
+        "Fusion": [
+          14,
+          9,
+          4,
+          8,
+          5
+        ]
+      },
+      "5D": {
+        "Full50": [
+          14,
+          4,
+          8,
+          5,
+          3
+        ],
+        "LightGBM": [
+          9,
+          4,
+          14,
+          8,
+          5
+        ],
+        "CatBoost": [
+          9,
+          14,
+          8,
+          4,
+          5
+        ],
+        "Fusion": [
+          14,
+          9,
+          4,
+          8,
+          5
+        ]
+      }
+    },
+    "confidence": 39,
+    "score": 0.19481828463533563,
+    "lock": "afc1137f77b5ec40a30caa79d78569792d319caa6eb38d1e1939e5222b31865d",
+    "4O": {
+      "numbers": [
+        14,
+        9,
+        4,
+        8
+      ],
+      "p": 0.001308675999031065,
+      "raw": 0.0016001234121364447,
+      "model": "Full50_search"
+    },
+    "4D": {
+      "numbers": [
+        4,
+        8,
+        9,
+        14
+      ],
+      "p": 0.027191171866246335,
+      "raw": 0.02279230458583437,
+      "model": "Fusion"
+    },
+    "5O": {
+      "numbers": [
+        14,
+        4,
+        8,
+        5,
+        3
+      ],
+      "p": 0.0002188832899020547,
+      "raw": 0.0002541533558705313,
+      "model": "Full50"
+    },
+    "5D": {
+      "numbers": [
+        4,
+        5,
+        8,
+        9,
+        14
+      ],
+      "p": 0.02195356462226917,
+      "raw": 0.016586627780212873,
+      "model": "Fusion"
+    }
+  },
+  "topk": {
+    "V4": {
+      "top3": {
+        "numbers": [
+          4,
+          5,
+          14
+        ],
+        "joint_probability": 0.041862048909042014
+      },
+      "top4": {
+        "numbers": [
+          4,
+          5,
+          8,
+          14
+        ],
+        "joint_probability": 0.025556284813872645
+      },
+      "top5": {
+        "numbers": [
+          4,
+          5,
+          6,
+          8,
+          14
+        ],
+        "joint_probability": 0.020003695347869877
+      },
+      "Top 5 ordre": {
+        "numbers": [
+          14,
+          4,
+          6,
+          5,
+          8
+        ],
+        "joint_probability": 0.00040560197313431993
+      }
+    },
+    "FULL50": {
+      "top3": {
+        "numbers": [
+          4,
+          9,
+          14
+        ],
+        "joint_probability": 0.03916149306889463
+      },
+      "top4": {
+        "numbers": [
+          4,
+          8,
+          9,
+          14
+        ],
+        "joint_probability": 0.022792304585834377
+      },
+      "top5": {
+        "numbers": [
+          4,
+          5,
+          8,
+          9,
+          14
+        ],
+        "joint_probability": 0.01658662778021288
+      },
+      "Top 5 ordre": {
+        "numbers": [
+          14,
+          9,
+          4,
+          5,
+          8
+        ],
+        "joint_probability": 0.00028023066724455677
+      }
+    }
+  },
+  "recommendations_allowed": false
+}
