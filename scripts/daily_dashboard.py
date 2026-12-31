@@ -53,4 +53,17 @@ if __name__=='__main__':
         assert all('%' in wb.active.cell(5,j).value for j in range(11,15))
         assert wb.active['K6'].value=='Indisponible' and wb.active['E6'].value==d['confidence']
         wb.close()
+        from scripts.fusion59_grid import DailyFusion59
+        f=DailyFusion59('2026-12-20')
+        grid=f.select(nums,np.array([h['features']+[0.]*9 for h in active(row)]))
+        assert all(len(set(grid[k]))==int(k[0]) and set(grid[k])<=set(nums) for k in grid)
+        render('2026-12-20',rows,'COMPLETE',path,benter={'R1C1':b},fusion59={'R1C1':grid})
+        wb=load_workbook(path)
+        sh=wb.active
+        assert sh.auto_filter.ref=='A4:R6' and sh['O6'].value=='Indisponible'
+        assert sh['E5'].value==d['confidence'] and '%' in sh['K5'].value
+        for j,k in enumerate(('4O','4D','5O','5D'),15):
+            assert sh.cell(5,j).value==' – '.join(map(str,grid[k]))
+        wb.close()
+        print('Fusion59 columns verified')
         print('Fusion and Benter59 single-sheet preflight passed')

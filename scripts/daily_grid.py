@@ -29,7 +29,7 @@ def benter_cells(grid):
         return ['Indisponible',None,None,None]
     return [' – '.join(map(str,grid[k]['numbers']))+'\n'+percent(grid[k]['p']) for k in KEYS]
 
-def render(day,rows,status,output,replay=False,benter=None):
+def render(day,rows,status,output,replay=False,benter=None,fusion59=None):
     w=Workbook();s=w.active;s.title='Synthèse'
     s.sheet_view.showGridLines=False;s.sheet_view.zoomScale=85
     s.freeze_panes='C5';s.print_title_rows='1:4'
@@ -41,11 +41,11 @@ def render(day,rows,status,output,replay=False,benter=None):
         c.font=Font(name='Calibri',size=size,bold=bold,color=fg)
         c.alignment=Alignment(horizontal=align,vertical='center',wrap_text=True,indent=int(align=='left'))
         return c
-    last=14 if benter is not None else 10
+    last=18 if fusion59 is not None else 14 if benter is not None else 10
     def band(i,v,bg,fg,size):
         s.merge_cells(start_row=i,end_row=i,start_column=1,end_column=10)
         cell(i,1,v,bg,fg,True,size,'left')
-    for j,width in enumerate([11,11,22,12,16,24,24,26,26,21,23,23,26,26][:last],1):
+    for j,width in enumerate([11,11,22,12,16,24,24,26,26,21,23,23,26,26,23,23,26,26][:last],1):
         s.column_dimensions[get_column_letter(j)].width=width
     label={'COMPLETE':'Historique et calculs vérifiés','INCOMPLETE':'INCOMPLET • consulter GitHub','NO_ELIGIBLE':'Aucune course éligible'}[status]
     if replay: label='Recalcul rétrospectif sur données d’avant-course'
@@ -62,6 +62,16 @@ def render(day,rows,status,output,replay=False,benter=None):
             cell(i,11,label,'503B78' if i==1 else 'F0ECF8','FFFFFF' if i==1 else '503B78',True,14 if i==1 else 10)
         for j,k in enumerate(KEYS,11):
             cell(4,j,'Benter59 · Top '+k[0]+'\n'+('ordre' if k[1]=='O' else 'sans ordre'),'624A88' if j%2 else '493369','FFFFFF',True,10)
+    if fusion59 is not None:
+        for i,label in enumerate([
+            f'FUSION59     /     {len(fusion59)} sur {len(rows)} courses',
+            'Benter59, LightGBM59 et CatBoost59 · mêmes poids',
+            'Classements expérimentaux sans probabilité calibrée · hors consensus'
+        ],1):
+            s.merge_cells(start_row=i,end_row=i,start_column=15,end_column=18)
+            cell(i,15,label,'11566B' if i==1 else 'E4F3F8','FFFFFF' if i==1 else '11566B',True,14 if i==1 else 10)
+        for j,k in enumerate(KEYS,15):
+            cell(4,j,'Fusion59 · Top '+k[0]+'\n'+('ordre' if k[1]=='O' else 'sans ordre'),'19657B' if j%2 else '114B61','FFFFFF',True,10)
     for i,h in enumerate([34,24,23,32],1):s.row_dimensions[i].height=h
     for j,title in enumerate(['Heure','Course','Hippodrome','Partants','Confiance','Top 4 · ordre','Top 4 · sans ordre','Top 5 · ordre','Top 5 · sans ordre','Consensus'],1):
         cell(4,j,title,'116D69' if j in (7,9) else '244762','FFFFFF',True)
@@ -70,10 +80,15 @@ def render(day,rows,status,output,replay=False,benter=None):
         values=[start,race,venue,count]+(display(data) if data else [None,'Indisponible',None,None,None,None])
         if benter is not None:
             values.extend(benter_cells(benter.get(race)))
+        if fusion59 is not None:
+            grid=fusion59.get(race)
+            values.extend([' – '.join(map(str,grid[k])) for k in KEYS] if grid else ['Indisponible',None,None,None])
         for j,v in enumerate(values,1):
             bg=(('E1F2F1' if i%2 else 'EDF9F8') if j in (7,9) else ('F1F5F9' if i%2 else 'FFFFFF'))
             if j>=11:
                 bg=('EEE8F8' if i%2 else 'F6F2FC') if not j%2 else ('F6F2FC' if i%2 else 'FFFFFF')
+            if j>=15:
+                bg=('D9EFF5' if i%2 else 'EAF7FA') if not j%2 else ('EDF7FA' if i%2 else 'FFFFFF')
             if j==5 and data:
                 bg=['F9DEDB','FBE8D3','FFF1BB','D9F0CE','AAE6D0'][sum(v>=q for q in (50,70,80,90))]
             c=cell(i,j,v,bg,bold=j in (2,5,7,9),align='left' if j==3 else 'center')
@@ -94,12 +109,18 @@ def export():
     plan=read('daily-plan/batch-plan.json') if env['PLAN_RESULT']=='success' else None
     rows=[];ok=plan is not None and env['HISTORY_RESULT']=='success' and env['ROUTE_RESULT']=='success'
     benter={};engine=None
+    fusion59={};fusion_engine=None
     if (plan or {}).get('include'):
         try:
             from scripts.benter59_grid import DailyBenter
             engine=DailyBenter(day)
         except Exception as exc:
             print('::warning::Benter59 unavailable',exc)
+        try:
+            from scripts.fusion59_grid import DailyFusion59
+            fusion_engine=DailyFusion59(day)
+        except Exception as exc:
+            print('::warning::Fusion59 unavailable',exc)
     for row in (plan or {}).get('include',[]):
         r=result(row,day,run,attempt)
         start=datetime.fromisoformat(row['scheduled_start']).astimezone(ZoneInfo('Europe/Paris')).time()
@@ -120,12 +141,17 @@ def export():
                 benter[row['race']]=grid
             except Exception as exc:
                 print('::warning::Benter59 unavailable',row['race'],exc)
+        if data and fusion_engine is not None:
+            try:
+                fusion59[row['race']]=fusion_engine.get(r['source'],active,engine)
+            except Exception as exc:
+                print('::warning::Fusion59 unavailable',row['race'],exc)
         rows.append((start,row['race'],row.get('venue'),count,data))
     ok=ok and env['INFERENCE_RESULT']==('success' if rows else 'skipped')
     status=('COMPLETE' if rows else 'NO_ELIGIBLE') if ok else 'INCOMPLETE'
     path=Path(sys.argv[1])
-    render(day,sorted(rows),status,path,benter=benter)
-    meta=dict(benter59_verified=len(benter),day=day,run=run,attempt=attempt,event=env['GITHUB_EVENT_NAME'],status=status,file=str(path),races=len(rows),verified=sum(r[-1] is not None for r in rows),history=env['HISTORY_RESULT'],models=env['MODELS_RESULT'])
+    render(day,sorted(rows),status,path,benter=benter,fusion59=fusion59)
+    meta=dict(fusion59_verified=len(fusion59),benter59_verified=len(benter),day=day,run=run,attempt=attempt,event=env['GITHUB_EVENT_NAME'],status=status,file=str(path),races=len(rows),verified=sum(r[-1] is not None for r in rows),history=env['HISTORY_RESULT'],models=env['MODELS_RESULT'])
     path.with_suffix('.json').write_text(json.dumps(meta,indent=2))
     if status=='COMPLETE':
         Path('reports/daily_excel/verified.json').write_text(json.dumps(meta,indent=2))
