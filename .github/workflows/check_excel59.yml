@@ -1,0 +1,22 @@
+name: Check daily Fusion59
+on:
+  push:
+    branches: ['check/excel-fusion59-20261231']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0 openpyxl==3.1.5 lightgbm==4.6.0 catboost==1.2.8 pandas==2.3.3
+      - run: |
+          python -m scripts.daily_dashboard
+          python -m scripts.daily_full50 --self-test
+          python -m scripts.daily_excel_full50 --self-test
+          python -m scripts.daily_preparation_plan --self-test
