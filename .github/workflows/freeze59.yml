@@ -1,0 +1,51 @@
+name: Fusion59 freeze for Excel
+on:
+  push:
+    branches: ['research/fusion59-20261231']
+    paths: ['.github/workflows/freeze59.yml']
+permissions:
+  contents: write
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '3'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0 catboost==1.2.10 lightgbm==4.7.0 scikit-learn==1.8.0 pandas==2.2.3 openpyxl==3.1.5
+      - run: |
+          export PYTHONPATH="$PWD"
+          python -m scripts.equal_distance_data
+          python research/fusion59/prepare.py
+          python - <<'PY'
+          from pathlib import Path
+          folder=Path("models/fusion59")
+          folder.mkdir(parents=True)
+          s=Path("research/fusion59/run.py").read_text()
+          s=s.replace('        test=A[starts[b]:]', '''        if suffix=="59":
+                      light.booster_.save_model("models/fusion59/"+task+".txt")
+                      cat.save_model("models/fusion59/"+task+".cbm")
+                  test=A[starts[b]:]''')
+          exec(compile(s,'run.py','exec'))
+          PY
+          python - <<'PY'
+          import json,hashlib,pathlib
+          p=pathlib.Path("models/fusion59")
+          a=json.load(open("fusion59.json"))
+          b=json.load(open("research/results/fusion59_20261231.json"))
+          assert all(a[t]==b[t] for t in ("4O","4D","5O","5D"))
+          files={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in p.iterdir()}
+          assert len(files)==8
+          (p/"manifest.json").write_text(json.dumps(files,indent=2))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f models/fusion59
+          git commit -m 'Freeze eight Fusion59 tree models after historical replication'
+          git push origin HEAD:research/fusion59-20261231
