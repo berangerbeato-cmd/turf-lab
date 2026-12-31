@@ -1,0 +1,226 @@
+{
+  "run": 53021338712,
+  "training": "2023-2025",
+  "calibration": "2026 Q1",
+  "test": "2026 Q3",
+  "notes": "Exploratory paired historical comparison. Refit controls. Delta = mean overlap difference 59 minus 50, then 95% paired interval resampling days (2000 draws). D unordered, O ordered.",
+  "n_train": 12356,
+  "n_tune": 1017,
+  "n_test": 1093,
+  "5D": {
+    "Logit50": {
+      "exact": 31,
+      "mean_overlap": 2.835315645013724
+    },
+    "LightGBM50": {
+      "exact": 33,
+      "mean_overlap": 2.8526989935956086
+    },
+    "CatBoost50": {
+      "exact": 30,
+      "mean_overlap": 2.8472095150960657
+    },
+    "Fusion50": {
+      "exact": 29,
+      "mean_overlap": 2.856358645928637
+    },
+    "Logit59": {
+      "exact": 30,
+      "mean_overlap": 2.8325709057639523,
+      "delta_overlap_vs_50": [
+        -0.0027447392497712718,
+        -0.03336716799963409,
+        0.02675206866079314
+      ]
+    },
+    "LightGBM59": {
+      "exact": 28,
+      "mean_overlap": 2.854528819762123,
+      "delta_overlap_vs_50": [
+        0.0018298261665141812,
+        -0.023940734417558125,
+        0.026089114738659536
+      ]
+    },
+    "CatBoost59": {
+      "exact": 27,
+      "mean_overlap": 2.859103385178408,
+      "delta_overlap_vs_50": [
+        0.011893870082342177,
+        -0.011515210874156844,
+        0.035646354039458324
+      ]
+    },
+    "Fusion59": {
+      "exact": 29,
+      "mean_overlap": 2.8755718206770355,
+      "delta_overlap_vs_50": [
+        0.0192131747483989,
+        -0.006014655302996552,
+        0.044266649027437
+      ]
+    }
+  },
+  "4D": {
+    "Logit50": {
+      "exact": 33,
+      "mean_overlap": 2.0667886550777674
+    },
+    "LightGBM50": {
+      "exact": 36,
+      "mean_overlap": 2.0969807868252515
+    },
+    "CatBoost50": {
+      "exact": 32,
+      "mean_overlap": 2.0814272644098812
+    },
+    "Fusion50": {
+      "exact": 33,
+      "mean_overlap": 2.0832570905763954
+    },
+    "Logit59": {
+      "exact": 35,
+      "mean_overlap": 2.0457456541628547,
+      "delta_overlap_vs_50": [
+        -0.021043000914913082,
+        -0.05065709647271145,
+        0.008405541461867753
+      ]
+    },
+    "LightGBM59": {
+      "exact": 31,
+      "mean_overlap": 2.088746569075938,
+      "delta_overlap_vs_50": [
+        -0.008234217749313814,
+        -0.031008105584790356,
+        0.014075094295349744
+      ]
+    },
+    "CatBoost59": {
+      "exact": 34,
+      "mean_overlap": 2.0850869167429096,
+      "delta_overlap_vs_50": [
+        0.0036596523330283625,
+        -0.02016702356669808,
+        0.025480618078924985
+      ]
+    },
+    "Fusion59": {
+      "exact": 29,
+      "mean_overlap": 2.077767612076853,
+      "delta_overlap_vs_50": [
+        -0.0054894784995425435,
+        -0.02917164625999964,
+        0.017059907612826757
+      ]
+    }
+  },
+  "4O": {
+    "Logit50": {
+      "exact": 2,
+      "mean_overlap": 2.0667886550777674
+    },
+    "LightGBM50": {
+      "exact": 5,
+      "mean_overlap": 2.082342177493138
+    },
+    "CatBoost50": {
+      "exact": 3,
+      "mean_overlap": 2.101555352241537
+    },
+    "Fusion50": {
+      "exact": 5,
+      "mean_overlap": 2.0951509606587373
+    },
+    "Logit59": {
+      "exact": 4,
+      "mean_overlap": 2.0457456541628547,
+      "delta_overlap_vs_50": [
+        -0.021043000914913082,
+        -0.05065709647271145,
+        0.008405541461867753
+      ]
+    },
+    "LightGBM59": {
+      "exact": 3,
+      "mean_overlap": 2.099725526075023,
+      "delta_overlap_vs_50": [
+        0.01738334858188472,
+        -0.0038103471936324963,
+        0.03822178379765874
+      ]
+    },
+    "CatBoost59": {
+      "exact": 3,
+      "mean_overlap": 2.10064043915828,
+      "delta_overlap_vs_50": [
+        -0.0009149130832570906,
+        -0.019230769230769232,
+        0.017392146134096547
+      ]
+    },
+    "Fusion59": {
+      "exact": 4,
+      "mean_overlap": 2.1143641354071363,
+      "delta_overlap_vs_50": [
+        0.0192131747483989,
+        -0.003938220875926214,
+        0.04409212818631945
+      ]
+    }
+  },
+  "5O": {
+    "Logit50": {
+      "exact": 0,
+      "mean_overlap": 2.835315645013724
+    },
+    "LightGBM50": {
+      "exact": 0,
+      "mean_overlap": 2.8472095150960657
+    },
+    "CatBoost50": {
+      "exact": 3,
+      "mean_overlap": 2.869167429094236
+    },
+    "Fusion50": {
+      "exact": 1,
+      "mean_overlap": 2.876486733760293
+    },
+    "Logit59": {
+      "exact": 2,
+      "mean_overlap": 2.8325709057639523,
+      "delta_overlap_vs_50": [
+        -0.0027447392497712718,
+        -0.03336716799963409,
+        0.02675206866079314
+      ]
+    },
+    "LightGBM59": {
+      "exact": 0,
+      "mean_overlap": 2.856358645928637,
+      "delta_overlap_vs_50": [
+        0.009149130832570906,
+        -0.015891635670155085,
+        0.03303719173268591
+      ]
+    },
+    "CatBoost59": {
+      "exact": 2,
+      "mean_overlap": 2.869167429094236,
+      "delta_overlap_vs_50": [
+        0,
+        -0.023585119679484987,
+        0.023838825272491263
+      ]
+    },
+    "Fusion59": {
+      "exact": 1,
+      "mean_overlap": 2.8856358645928637,
+      "delta_overlap_vs_50": [
+        0.009149130832570906,
+        -0.0176286508467427,
+        0.03768213127300557
+      ]
+    }
+  }
+}
