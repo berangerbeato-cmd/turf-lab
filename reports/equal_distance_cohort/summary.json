@@ -2,7 +2,7 @@
   "start": "2026-12-22",
   "target": 200,
   "release": "50849480651",
-  "checked_at": "2027-01-02T02:53:39.173009+00:00",
+  "checked_at": "2027-01-02T09:25:51.965496+00:00",
   "protocol": "Earliest valid prestart archive per race. First 200 verified in start order. O exact order, D exact set. 5D overlap out of five.",
   "thresholds": {
     "red": 0,
@@ -10,27 +10,67 @@
     "yellow": 70,
     "green": 80
   },
-  "captured": 88,
-  "verified": 69,
+  "captured": 103,
+  "verified": 73,
   "pending": [
     {
-      "race_id": "2027-01-01_R1C4",
+      "race_id": "2027-01-02_R1C2",
       "reason": "AWAITING_VERIFIED_RESULT"
     },
     {
-      "race_id": "2027-01-01_R1C5",
+      "race_id": "2027-01-02_R1C4",
       "reason": "AWAITING_VERIFIED_RESULT"
     },
     {
-      "race_id": "2027-01-01_R1C6",
+      "race_id": "2027-01-02_R1C5",
       "reason": "AWAITING_VERIFIED_RESULT"
     },
     {
-      "race_id": "2027-01-01_R1C7",
+      "race_id": "2027-01-02_R1C7",
       "reason": "AWAITING_VERIFIED_RESULT"
     },
     {
-      "race_id": "2027-01-01_R1C8",
+      "race_id": "2027-01-02_R1C9",
+      "reason": "AWAITING_VERIFIED_RESULT"
+    },
+    {
+      "race_id": "2027-01-02_R3C4",
+      "reason": "AWAITING_VERIFIED_RESULT"
+    },
+    {
+      "race_id": "2027-01-02_R3C5",
+      "reason": "AWAITING_VERIFIED_RESULT"
+    },
+    {
+      "race_id": "2027-01-02_R3C6",
+      "reason": "AWAITING_VERIFIED_RESULT"
+    },
+    {
+      "race_id": "2027-01-02_R3C8",
+      "reason": "AWAITING_VERIFIED_RESULT"
+    },
+    {
+      "race_id": "2027-01-02_R6C1",
+      "reason": "AWAITING_VERIFIED_RESULT"
+    },
+    {
+      "race_id": "2027-01-02_R6C2",
+      "reason": "AWAITING_VERIFIED_RESULT"
+    },
+    {
+      "race_id": "2027-01-02_R6C3",
+      "reason": "AWAITING_VERIFIED_RESULT"
+    },
+    {
+      "race_id": "2027-01-02_R6C5",
+      "reason": "AWAITING_VERIFIED_RESULT"
+    },
+    {
+      "race_id": "2027-01-02_R6C6",
+      "reason": "AWAITING_VERIFIED_RESULT"
+    },
+    {
+      "race_id": "2027-01-02_R6C7",
       "reason": "AWAITING_VERIFIED_RESULT"
     }
   ],
@@ -90,11 +130,15 @@
     {
       "race_id": "2026-12-30_R6C5",
       "reason": "HORSE_IDENTITY_OR_STARTER_MISMATCH"
+    },
+    {
+      "race_id": "2027-01-01_R1C5",
+      "reason": "HORSE_IDENTITY_OR_STARTER_MISMATCH"
     }
   ],
   "complete": false,
   "overall": {
-    "n": 69,
+    "n": 73,
     "models": {
       "V3": {
         "hits": {
@@ -103,7 +147,7 @@
           "5O": 0,
           "5D": 0
         },
-        "mean_overlap5": 2.63768115942029
+        "mean_overlap5": 2.6301369863013697
       },
       "V4": {
         "hits": {
@@ -112,7 +156,7 @@
           "5O": 0,
           "5D": 0
         },
-        "mean_overlap5": 2.6231884057971016
+        "mean_overlap5": 2.643835616438356
       },
       "Full50": {
         "hits": {
@@ -121,7 +165,7 @@
           "5O": 0,
           "5D": 0
         },
-        "mean_overlap5": 2.681159420289855
+        "mean_overlap5": 2.671232876712329
       },
       "LightGBM": {
         "hits": {
@@ -130,7 +174,7 @@
           "5O": 0,
           "5D": 1
         },
-        "mean_overlap5": 2.782608695652174
+        "mean_overlap5": 2.7534246575342465
       },
       "CatBoost": {
         "hits": {
@@ -139,7 +183,7 @@
           "5O": 0,
           "5D": 0
         },
-        "mean_overlap5": 2.7681159420289854
+        "mean_overlap5": 2.7260273972602738
       },
       "Fusion": {
         "hits": {
@@ -148,7 +192,7 @@
           "5O": 0,
           "5D": 0
         },
-        "mean_overlap5": 2.782608695652174
+        "mean_overlap5": 2.73972602739726
       },
       "Dashboard": {
         "hits": {
@@ -157,13 +201,13 @@
           "5O": 0,
           "5D": 0
         },
-        "mean_overlap5": 2.782608695652174
+        "mean_overlap5": 2.73972602739726
       }
     }
   },
   "by_color": {
     "red": {
-      "n": 43,
+      "n": 47,
       "models": {
         "V3": {
           "hits": {
@@ -172,7 +216,7 @@
             "5O": 0,
             "5D": 0
           },
-          "mean_overlap5": 2.441860465116279
+          "mean_overlap5": 2.4468085106382977
         },
         "V4": {
           "hits": {
@@ -181,7 +225,7 @@
             "5O": 0,
             "5D": 0
           },
-          "mean_overlap5": 2.4186046511627906
+          "mean_overlap5": 2.4680851063829787
         },
         "Full50": {
           "hits": {
@@ -190,7 +234,7 @@
             "5O": 0,
             "5D": 0
           },
-          "mean_overlap5": 2.558139534883721
+          "mean_overlap5": 2.5531914893617023
         },
         "LightGBM": {
           "hits": {
@@ -199,7 +243,7 @@
             "5O": 0,
             "5D": 1
           },
-          "mean_overlap5": 2.697674418604651
+          "mean_overlap5": 2.6595744680851063
         },
         "CatBoost": {
           "hits": {
@@ -208,7 +252,7 @@
             "5O": 0,
             "5D": 0
           },
-          "mean_overlap5": 2.627906976744186
+          "mean_overlap5": 2.574468085106383
         },
         "Fusion": {
           "hits": {
@@ -217,7 +261,7 @@
             "5O": 0,
             "5D": 0
           },
-          "mean_overlap5": 2.697674418604651
+          "mean_overlap5": 2.6382978723404253
         },
         "Dashboard": {
           "hits": {
@@ -226,7 +270,7 @@
             "5O": 0,
             "5D": 0
           },
-          "mean_overlap5": 2.697674418604651
+          "mean_overlap5": 2.6382978723404253
         }
       }
     },
@@ -4988,6 +5032,266 @@
           "5O": 0,
           "5D": 0,
           "overlap5": 2
+        }
+      }
+    },
+    {
+      "race_id": "2027-01-01_R1C4",
+      "start": "2027-01-01T12:58:00+00:00",
+      "source": "reports/daily_full50/2027-01-01/R1C4/batch-53116317129-1-R1C4/status.json",
+      "confidence": 49,
+      "color": "red",
+      "truth": [
+        11,
+        14,
+        4,
+        6,
+        5
+      ],
+      "performance": {
+        "V3": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 4
+        },
+        "V4": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 4
+        },
+        "Full50": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 2
+        },
+        "LightGBM": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 4
+        },
+        "CatBoost": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "Fusion": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "Dashboard": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        }
+      }
+    },
+    {
+      "race_id": "2027-01-01_R1C6",
+      "start": "2027-01-01T14:15:00+00:00",
+      "source": "reports/daily_full50/2027-01-01/R1C6/batch-53116317129-1-R1C6/status.json",
+      "confidence": 19,
+      "color": "red",
+      "truth": [
+        14,
+        16,
+        11,
+        12,
+        10
+      ],
+      "performance": {
+        "V3": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 1
+        },
+        "V4": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 2
+        },
+        "Full50": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 1
+        },
+        "LightGBM": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 1
+        },
+        "CatBoost": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 2
+        },
+        "Fusion": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 1
+        },
+        "Dashboard": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 1
+        }
+      }
+    },
+    {
+      "race_id": "2027-01-01_R1C7",
+      "start": "2027-01-01T14:50:00+00:00",
+      "source": "reports/daily_full50/2027-01-01/R1C7/batch-53116317129-1-R1C7/status.json",
+      "confidence": 0,
+      "color": "red",
+      "truth": [
+        14,
+        13,
+        6,
+        1,
+        2
+      ],
+      "performance": {
+        "V3": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 1
+        },
+        "V4": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 2
+        },
+        "Full50": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "LightGBM": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 1
+        },
+        "CatBoost": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 0
+        },
+        "Fusion": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 1
+        },
+        "Dashboard": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 1
+        }
+      }
+    },
+    {
+      "race_id": "2027-01-01_R1C8",
+      "start": "2027-01-01T15:25:00+00:00",
+      "source": "reports/daily_full50/2027-01-01/R1C8/batch-53116317129-1-R1C8/status.json",
+      "confidence": 38,
+      "color": "red",
+      "truth": [
+        8,
+        4,
+        10,
+        7,
+        12
+      ],
+      "performance": {
+        "V3": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 4
+        },
+        "V4": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 4
+        },
+        "Full50": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 4
+        },
+        "LightGBM": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "CatBoost": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "Fusion": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
+        },
+        "Dashboard": {
+          "4O": 0,
+          "4D": 0,
+          "5O": 0,
+          "5D": 0,
+          "overlap5": 3
         }
       }
     }
